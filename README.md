@@ -1,5 +1,13 @@
 # Miragent-Dataset
 
+## 评测准备进度
+
+[完善计划](evaluation/PLAN.md) · [核验报告与使用方法](evaluation/README.md) · [120 条逐项进度](evaluation/data/readiness.csv) · [69 条原件追溯](evaluation/data/recovery.csv)
+
+基于下方原始包生成了 41 条隔离工作副本，完成 56 个工程的路径检查。9 条合法控制经本机 Miri 验证。尚未执行目标负例和参考端验证，当前没有冻结为正式计分任务的样本。评审数据可能包含修复线索，不能整体提供给模型。
+
+## 原始材料
+
 - [A级数据集全量目录（120条）](Miragent%20A级数据集全量目录（120条）.md)
 - [Miragent-A120 统一输入包](Miragent-A120/README.md)：与 A-001 至 A-120 一一对应，包含 120 条 case 的漏洞版本源码归档、解压源码及元数据；其中 51 条含恢复的原始 harness，69 条的原始触发程序未恢复。
 

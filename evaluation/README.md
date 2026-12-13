@@ -1,0 +1,88 @@
+# A120 评测准备与核验记录
+
+截至 2026-12-13，原始数据为 [5d379b3](https://github.com/jiuxiyan/Miragent-Dataset/tree/5d379b3d0cdedc9852185ecca7e2ff4500eae921)。本目录对候选材料做派生整理，原始目录和 120 个样本保持不变。先看[完善计划](PLAN.md)，再按 [120 条进度表](data/readiness.csv)筛选下一步。**未冻结正式评测集。** 本次运行没有执行目标负例、参考端或自动修复。下列数字只描述有证据的准备进度。
+
+## 核验结果
+
+| 证据层级 | Case 数 | 工程数 | 解释 |
+|---|---:|---:|---|
+| 原包 | 120 | — | 112 个 crate、116 个不同归档。6,541 项 SHA-256 均通过，含 120 份归档和 5,743 份解压源码文件 |
+| 找到原始工程 | 51 | 70 | 含多工程、重复副本和配置差异 |
+| 已生成工作副本 | 41 | 56 | Cargo 的直接依赖声明逐项指向对应的 subject 目录 |
+| 完整依赖解析命中 | 23 | 36 | 离线锁定解析后核对直接依赖包的名称、版本、本地清单路径及来源 |
+| 所有纳入检查的工程均通过类型检查 | 18 | 31 个工程分别通过 | 18 条的全部 29 个工程通过。另有 A-086 的 2 个工程通过，1 个未通过 |
+| 合法输入经 Miri 运行并符合断言和标准输出 | 9 | 9 | 每题仅运行一个预先核对的合法控制，使用当前设备环境 |
+| 符合正式评分条件 | 0 | — | 缺同配置的目标诊断、参考端校准及已复核的评分依据。尚不能据此计算修复率 |
+
+当前实验环境为 macOS arm64，rustc 1.94.0-nightly，提交 4f14395c3，Miri 0.1.0（4f14395c37），Cargo 1.94.0-nightly（3861f60f6）。原目录中相当一部分记录使用不同的 Linux 目标、工具链、profile 或检查模型。这里的本机测试只能证明所列配置下的结果。没有自动修改原始历史证据。
+
+[逐工程回执](results/macos-arm64/preflight.csv)记录了 56 次声明检查、36 次完整解析、32 次类型检查及锁摘要。20 个工程缺离线依赖，另有 4 个工程完整解析后未进入仅含两个本地包的类型检查范围。A-008 类型检查沿用历史 lint 上限。A-042 两种 feature 配置均被保留，每种检查 6 个实际二进制入口，排除共享模块 common.rs。A-086 的 project-01 在本机类型检查未通过，需核对原工程和工具链，不能视为修复端预期编译拒绝。
+
+[合法对照回执](results/macos-arm64/controls.jsonl)覆盖 A-005、007、008、019、020、062、073、074、117。均在旧版发布源码上以 dev profile 运行一次，保留命令、环境、输入源码摘要、退出码、标准输出及清理机器路径后的标准错误。此处没有用文件名推断所有控制都合法。例如 A-001 的历史比较项同样出现 UB，未作为通过对照使用。
+
+## 文件与用途
+
+| 文件 | 用途 |
+|---|---|
+| [cases.jsonl](data/cases.jsonl) | 120 条身份、来源、版本、候选轨道、共同来源分组及上游修复线索。用于内部评审 |
+| [history.jsonl](data/history.jsonl) | 120 条目录中的旧版和参考端摘要、环境、重复控制、历史入口。摘要不可冒充原始 stderr |
+| [projects.jsonl](data/projects.jsonl) | 70 个原始工程的文件、原始锁及配置摘要、绑定方式、额外本地依赖和特殊标志 |
+| [recovery.csv](data/recovery.csv) | 69 条无原始工程记录，按回收优先级排序 |
+| [readiness.csv](data/readiness.csv) | 按 case 计数的实测进度。staged、resolved、typechecked 三列均为工程数，未运行和失败分列见逐工程回执 |
+| [stage.py](stage.py) | 从校验清单构建独立副本，保留测试源码与目标依赖原有 feature。不会调用 Cargo |
+| [review.py](review.py) | 在仓库外为每题准备评审表，核验补录证据及人工准入条件。不会生成或执行测试 |
+
+### 每题下一步
+
+下表互斥，合计 120 条。原始工程缺失的 69 条由前三项组成。准备任务按实际材料分派，原归类不因本机能否构建而变化。
+
+| readiness.next_step | 数量 | 需要解决的问题 |
+|---|---:|---|
+| trace_original | 54 | 有历史入口线索的运行期候选。先追溯历史入包的 26 条，再查其余 28 条 |
+| trace_provenance | 11 | 回查父清单原始证据和归档映射，目录中缺入口字段 |
+| compile_only | 4 | A-075、078、082、119 单列。旧端主证据为编译接受，Miri 合法控制不等于动态 UB |
+| external_paths | 5 | A-010、018、050、083、115 还需取回 20 个不同的本地依赖版本，见 projects.jsonl 的 additional_local_deps |
+| adapter_review | 5 | A-013、034、093、105、113 核对原测试适配和探针。A-113 的工程需要发布清单未声明的 feature |
+| supply_locked_cache | 18 | 对照锁文件补齐离线依赖，不自动改版本 |
+| check_additional_builds | 4 | A-015、046、101、120 需验证包含额外依赖的构建环境 |
+| review_build_difference | 1 | 核查 A-086 的辅助工程，不改动原始测试规避编译错误 |
+| validate_control | 9 | 已通过类型检查，待确认合法控制的角色与行为断言 |
+| verify_target_and_reference | 9 | 合法控制已通过。下一步补目标诊断、独立参考证据和隐藏回归 |
+
+### 追溯缺失原件
+
+69 条都属于父清单，仓库基线的历史分支、PR #1 和发布记录中没有发现额外原始材料。优先找 `candidate-manifest-B20261116-172.jsonl` 及关联原始证据包。目录记录父清单 SHA-256 为 `3904f7a9c432a00ca504463e9d51a97bd00596e946a74ffdcbc19c057939b14f`。清单可能只有路径，仍需匹配的文件内容。
+
+`recovery.csv` 的 priority 1 至 4 分别有 26、28、11、4 条。按 case_id 匹配，优先核对 historical_harness_hint。30 条路径显式含批次号，其中 28 条的 evidence_batch_hint 与 snapshot_batch 不同。例如 A-006 快照为 B20260923-021，原入口路径对应 B20260925-030。不要覆盖任一值。路径记录属历史线索，不能直接执行。后补入口须保留来源、摘要及与原目标一致性的审核结果。
+
+### 评测口径与输入隔离
+
+运行时的 116 条中，25 条历史参考端对原负例编译拒绝，其余 91 条未确认这一编译门。另 4 条编译期候选也有参考端编译拒绝。应分别检查预期诊断和合法客户代码。A-033 的历史安全 panic、A-093 的同退出码不同语义、A-067 的功能变化都需要单独的行为判据。A-015 的增强检查和 A-117 的 profile 差异不可合并。9 条没有明确 fixed_version 的样本只保留 reference_endpoint。
+
+同一仓库、源码哈希、crate 或已知修复提交的记录按连通分量生成 split_group，共 110 组。A-039 至 041 的同一修复应再确认是一题多场景还是不同任务。分组仅作隔离，不宣称根因相同。恢复集只覆盖 48 个历史批次中的 12 个，追加批次占 31/51。不能向全部 120 条外推。
+
+**模型不可直接访问整仓、评审表或工作目录的父目录。** 单题工作副本中 subject 是被修源码，checks 和 staging.json 由评测端保管。可见材料应采用中性任务名、审核后的源码、清理路径的旧版诊断、可改范围和行为要求。若研究设计还提供入口，需单独审查并对所有方法等量提供。原始工程注释、目录、A 编号、版本对和修复链接会透露答案。注意工作副本自身不等于已完成脱敏的输入包。
+
+## 验证与补录
+
+从仓库根目录执行。索引生成需要 Node.js 18 或更新版本。Python 推荐 3.11 或更新版本，3.9 和 3.10 需安装 tomli。下列检查不执行 Rust 程序。
+
+```sh
+node evaluation/build.mjs --check
+python3 evaluation/verify.py
+python3 evaluation/test_dataset.py
+```
+
+`build.mjs` 不带 --check 可重新派生基础索引。`verify.py --write` 从已保存回执重新生成本快照的进度表。verify.py 固定本版数量、目录与摘要，新增证据请另存版本。以下命令示例使用新的仓库外目录，预检和对照需具备相应工具链及本地依赖缓存。第二行仅对包含目标与测试工程且无构建脚本和过程宏的项目做类型检查。第三行只执行九项白名单合法输入。
+
+```sh
+python3 evaluation/stage.py all ../a120-work
+RUSTUP_TOOLCHAIN=nightly python3 evaluation/preflight.py ../a120-check.csv --check-local
+RUSTUP_TOOLCHAIN=nightly python3 evaluation/controls.py ../a120-controls.jsonl
+python3 evaluation/review.py init ../a120-review
+python3 evaluation/review.py check ../a120-review
+```
+
+nightly 是本机工具链别名，不保证在别的机器上指向相同版本。比较结果前应核对回执中的完整版本。工作副本不复制旧构建缓存与失效的源替代目录。A-011、017、022 将目标的注册表依赖改绑经过校验的本地工作树。A-059 仅修正工作锁的工程名。A-073、117 的四份新锁由 Cargo 1.91.0 在离线环境生成，仅包括工程和对应本地目标，保存在 locks 目录。均未改写原始锁。
+
+在私有评审目录按 A 编号填写 record.json。witness、original_report、visible_diagnostic、reference.receipt 都是含 file 和 sha256 的对象，路径相对本条目录。legal_controls 与 hidden_regressions 为数组，每项含 assertion、passed 和同格式 receipt。环境显式列出工具链、平台、profile、features、flags、种子和重复次数。approved 与 inputs_redacted 只能由审核人确认后填写。review.py 只检验完整性、一致性与部分泄漏特征，不能证明证据真伪或自动判定补丁正确。未填写记录全部保留在 held。已审候选按轨道及 split_group 汇总后再独立冻结。
