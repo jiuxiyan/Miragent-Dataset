@@ -2,6 +2,8 @@
 
 ## 评测准备进度
 
+[父清单核对与原件追溯](evaluation/PARENT.md) · [120 条原版与验证端点校验表](evaluation/data/endpoints.csv)
+
 [完善计划](evaluation/PLAN.md) · [核验报告与使用方法](evaluation/README.md) · [120 条逐项进度](evaluation/data/readiness.csv) · [69 条原件追溯](evaluation/data/recovery.csv)
 
 基于下方原始包生成了 41 条隔离工作副本，完成 56 个工程的路径检查。9 条合法控制经本机 Miri 验证。尚未执行目标负例和参考端验证，当前没有冻结为正式计分任务的样本。评审数据可能包含修复线索，不能整体提供给模型。
