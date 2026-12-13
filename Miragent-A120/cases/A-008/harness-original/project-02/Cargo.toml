@@ -1,0 +1,14 @@
+[package]
+name = "probe-ca-ctrl-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# compact_arena has zero normal dependencies (only dev-dependencies, which are
+# not built for a path-dependency lib build). 
+[dependencies]
+compact_arena = { path = "../../sources/compact_arena-0.3.2" }
+
+[[bin]]
+name = "legal_control"
+path = "src/bin/legal_control.rs"

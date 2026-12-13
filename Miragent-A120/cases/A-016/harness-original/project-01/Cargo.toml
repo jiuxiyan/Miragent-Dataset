@@ -1,0 +1,21 @@
+[package]
+name = "probe-lzf-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# lzf has zero dependencies; a pure path dependency is enough, no registry/[patch] required.
+[dependencies]
+lzf = { path = "../../sources/lzf-0.3.1" }
+
+[[bin]]
+name = "legal_control"
+path = "src/bin/legal_control.rs"
+
+[[bin]]
+name = "uninit_compress"
+path = "src/bin/uninit_compress.rs"
+
+[[bin]]
+name = "sb_aliasing_decompress"
+path = "src/bin/sb_aliasing_decompress.rs"

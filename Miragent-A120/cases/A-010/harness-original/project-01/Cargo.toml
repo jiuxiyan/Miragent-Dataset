@@ -1,0 +1,24 @@
+[package]
+name = "probe-cq-ub-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+crossbeam-queue = { path = "../../sources/crossbeam-queue-0.2.1", default-features = false, features = ["std"] }
+
+# Environment-only source redirect: the sparse-index object store is network-blocked in this
+# sandbox, so the exact registry dependency versions that crossbeam-queue resolves are unpacked
+# read-only under sources/ and pointed at by path. Versions and yank status are unchanged;
+# production crate sources stay byte-untouched.
+[patch.crates-io]
+crossbeam-utils = { path = "../../sources/crossbeam-utils-0.7.2" }
+cfg-if = { path = "../../sources/cfg-if-0.1.10" }
+
+[[bin]]
+name = "zeroed_ref"
+path = "src/bin/zeroed_ref.rs"
+
+[[bin]]
+name = "zeroed_box"
+path = "src/bin/zeroed_box.rs"

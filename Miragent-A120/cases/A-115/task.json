@@ -1,0 +1,32 @@
+{
+  "a_id": "A-115",
+  "case_id": "MRG-CRATES-DYNC-0001",
+  "crate": "dync",
+  "vulnerable_version": "0.4.0",
+  "source_archive": "source/dync-0.4.0.crate",
+  "source_tree": "source/dync-0.4.0",
+  "source_sha256": "19f568ec2b0cf3dce8c7df883e22864adaca761e2ce586a83a179f7da4430690",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-dyc-ub-old",
+      "content_sha256": "c556a3393521426554cafb3110c6d0cbefdf982dd9ca893faaaaef6a5b5bb0bf",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-dyc-ctrl-old",
+      "content_sha256": "bfcd436de775e70cdcc24ef129d973e11b399149a52815da53d9581abdd791e2",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

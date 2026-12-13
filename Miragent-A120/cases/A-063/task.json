@@ -1,0 +1,13 @@
+{
+  "a_id": "A-063",
+  "case_id": "MRG-CRATES-LRU-0001",
+  "crate": "lru",
+  "vulnerable_version": "0.7.0",
+  "source_archive": "source/lru-0.7.0.crate",
+  "source_tree": "source/lru-0.7.0",
+  "source_sha256": "6c748cfe47cb8da225c37595b3108bea1c198c84aaae8ea0ba76d01dda9fc803",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

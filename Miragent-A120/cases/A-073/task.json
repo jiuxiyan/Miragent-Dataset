@@ -1,0 +1,32 @@
+{
+  "a_id": "A-073",
+  "case_id": "MRG-CRATES-ABOX-0001",
+  "crate": "abox",
+  "vulnerable_version": "0.4.0",
+  "source_archive": "source/abox-0.4.0.crate",
+  "source_tree": "source/abox-0.4.0",
+  "source_sha256": "2437443a505b449e91341f6973a0d8b544bf3220d9b3d53b68be320f0a14388f",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-abx-ub-old",
+      "content_sha256": "3c29dbcf5fca1a31afe2510377ec654c7c19f79f6c23035ec851a8289ba27522",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-abx-ctrl-old",
+      "content_sha256": "6458095c7c765bdfe908b5bee8c2b625f3d91a800de9502e4e8b95cfca82bf83",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

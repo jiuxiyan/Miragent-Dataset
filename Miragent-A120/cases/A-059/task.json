@@ -1,0 +1,23 @@
+{
+  "a_id": "A-059",
+  "case_id": "MRG-CRATES-DASHMAP-0001",
+  "crate": "dashmap",
+  "vulnerable_version": "5.0.0",
+  "source_archive": "source/dashmap-5.0.0.crate",
+  "source_tree": "source/dashmap-5.0.0",
+  "source_sha256": "b799062aaf67eb976af3bdca031ee6f846d2f0a5710ddbb0d2efee33f3cc4760",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-c5000",
+      "content_sha256": "741126b1539f7302c00c6954794e4aab4847861d80708f50ebe285f7dadec4fb",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

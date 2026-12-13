@@ -1,0 +1,13 @@
+{
+  "a_id": "A-114",
+  "case_id": "MRG-CRATES-COMPACTSTR-0001",
+  "crate": "compact_str",
+  "vulnerable_version": "0.9.0",
+  "source_archive": "source/compact_str-0.9.0.crate",
+  "source_tree": "source/compact_str-0.9.0",
+  "source_sha256": "3fdb1325a1cece981e8a296ab8f0f9b63ae357bd0784a9faaf548cc7b480707a",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

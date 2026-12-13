@@ -1,0 +1,13 @@
+{
+  "a_id": "A-100",
+  "case_id": "MRG-CRATES-ONCECELL-0001",
+  "crate": "once_cell",
+  "vulnerable_version": "1.0.0",
+  "source_archive": "source/once_cell-1.0.0.crate",
+  "source_tree": "source/once_cell-1.0.0",
+  "source_sha256": "9dc7fa5d371dd640cd4da68820a00552dc9c3404cdf600067126575b19a91daf",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

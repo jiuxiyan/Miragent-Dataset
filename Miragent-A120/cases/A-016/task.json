@@ -1,0 +1,23 @@
+{
+  "a_id": "A-016",
+  "case_id": "MRG-CRATES-LZF-0001",
+  "crate": "lzf",
+  "vulnerable_version": "0.3.1",
+  "source_archive": "source/lzf-0.3.1.crate",
+  "source_tree": "source/lzf-0.3.1",
+  "source_sha256": "17e5be0eb77da2184c83107a92e19f0e1881214ac3b4776f8db2823411300d00",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-lzf-old",
+      "content_sha256": "a14459161f0015118200a232313fc3159d20546b9774ac09688a054b9d55ee02",
+      "rust_files": 3,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,13 @@
+{
+  "a_id": "A-044",
+  "case_id": "MRG-CRATES-PARTIALSORT-0001",
+  "crate": "partial_sort",
+  "vulnerable_version": "0.1.2",
+  "source_archive": "source/partial_sort-0.1.2.crate",
+  "source_tree": "source/partial_sort-0.1.2",
+  "source_sha256": "00cf940f4ef65cb3c91884b1897d846adbdd54896b2db1936a23e43526b59c91",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

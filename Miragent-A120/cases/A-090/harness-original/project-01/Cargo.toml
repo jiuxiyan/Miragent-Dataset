@@ -1,0 +1,7 @@
+[package]
+name = "probe-a291"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arrow2 = { path = "../sources/arrow2-0.9.1", default-features = false }

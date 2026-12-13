@@ -1,0 +1,23 @@
+{
+  "a_id": "A-060",
+  "case_id": "MRG-CRATES-ERRORSTACK-0001",
+  "crate": "error-stack",
+  "vulnerable_version": "0.7.1",
+  "source_archive": "source/error-stack-0.7.1.crate",
+  "source_tree": "source/error-stack-0.7.1",
+  "source_sha256": "c179ac93a7a9670668c9c1558269344d224aecf2fb089bf0e215e8adf1c73643",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-es7",
+      "content_sha256": "5b531e706f4f1667773275fdc59404f3452bfa57ae57f206bdedeac196e5ed93",
+      "rust_files": 6,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

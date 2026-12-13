@@ -1,0 +1,13 @@
+{
+  "a_id": "A-079",
+  "case_id": "MRG-CRATES-HASHCONSING-0001",
+  "crate": "hashconsing",
+  "vulnerable_version": "1.0.1",
+  "source_archive": "source/hashconsing-1.0.1.crate",
+  "source_tree": "source/hashconsing-1.0.1",
+  "source_sha256": "07bb91ed985c61aa3642d572e45d45d22d7a595ba83d000b7deb25c1c17b3d37",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

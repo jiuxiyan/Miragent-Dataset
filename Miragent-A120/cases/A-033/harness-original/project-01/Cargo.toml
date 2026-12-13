@@ -1,0 +1,16 @@
+[package]
+name = "probe-fastable-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+fast-able = { path = "../../sources/fast-able-1.13.6" }
+
+[[bin]]
+name = "legal_control"
+path = "src/bin/legal_control.rs"
+
+[[bin]]
+name = "oob_get_uncheck"
+path = "src/bin/oob_get_uncheck.rs"

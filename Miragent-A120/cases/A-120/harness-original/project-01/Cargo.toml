@@ -1,0 +1,12 @@
+[package]
+name = "probe-eyre-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+eyre = { path = "../../sources/eyre-0.6.11" }
+
+[[bin]]
+name = "wrong_type_drop"
+path = "src/bin/wrong_type_drop.rs"

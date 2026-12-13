@@ -1,0 +1,13 @@
+{
+  "a_id": "A-075",
+  "case_id": "MRG-CRATES-CONQUERONCE-0001",
+  "crate": "conquer-once",
+  "vulnerable_version": "0.3.1",
+  "source_archive": "source/conquer-once-0.3.1.crate",
+  "source_tree": "source/conquer-once-0.3.1",
+  "source_sha256": "5cb45322099323eefa1b48850ce6c148f5b510894c531e038539f6370c887214",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

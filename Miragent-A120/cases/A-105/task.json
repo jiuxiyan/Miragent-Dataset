@@ -1,0 +1,23 @@
+{
+  "a_id": "A-105",
+  "case_id": "MRG-CRATES-ROCKETHTTP-0001",
+  "crate": "rocket_http",
+  "vulnerable_version": "0.4.6",
+  "source_archive": "source/rocket_http-0.4.6.crate",
+  "source_tree": "source/rocket_http-0.4.6",
+  "source_sha256": "a9d087de7203c7a60a0ed5cd3a135b552dbfbed9932c52d49d083e8629935257",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-c046",
+      "content_sha256": "930e8df38ee44003b0a568a85043c139cce040ee511972c8bda84c4199694a97",
+      "rust_files": 38,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": true
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

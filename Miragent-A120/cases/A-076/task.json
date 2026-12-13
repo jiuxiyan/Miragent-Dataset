@@ -1,0 +1,13 @@
+{
+  "a_id": "A-076",
+  "case_id": "MRG-CRATES-CONQUEUE-0001",
+  "crate": "conqueue",
+  "vulnerable_version": "0.3.0",
+  "source_archive": "source/conqueue-0.3.0.crate",
+  "source_tree": "source/conqueue-0.3.0",
+  "source_sha256": "5269208b375288dd468239796cf03b8a7322ff0e5616bf9dab303836a58e5e63",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,23 @@
+{
+  "a_id": "A-066",
+  "case_id": "MRG-CRATES-OUROBOROS-0001",
+  "crate": "ouroboros",
+  "vulnerable_version": "0.15.0",
+  "source_archive": "source/ouroboros-0.15.0.crate",
+  "source_tree": "source/ouroboros-0.15.0",
+  "source_sha256": "9f31a3b678685b150cba82b702dcdc5e155893f63610cf388d30cd988d4ca2bf",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-ob15",
+      "content_sha256": "8a959623af38c62f7812afbe99a9651fa78b4f2186c007eef67bb79ff5f53c1c",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

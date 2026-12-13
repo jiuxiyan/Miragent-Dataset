@@ -1,0 +1,23 @@
+{
+  "a_id": "A-057",
+  "case_id": "MRG-CRATES-AVDATA-0001",
+  "crate": "av-data",
+  "vulnerable_version": "0.2.2",
+  "source_archive": "source/av-data-0.2.2.crate",
+  "source_tree": "source/av-data-0.2.2",
+  "source_sha256": "1a4e19d30e8a30e5bb1f449804d0e2c24557e53793071214f8e718f9579311c5",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "harness-0.2.2",
+      "content_sha256": "05fce1f62505d03850816e76c4e4f81ef9e37c072ae47858c3049e8ff9f2b333",
+      "rust_files": 3,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

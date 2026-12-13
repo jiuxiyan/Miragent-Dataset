@@ -1,0 +1,32 @@
+{
+  "a_id": "A-020",
+  "case_id": "MRG-CRATES-RGB-0001",
+  "crate": "rgb",
+  "vulnerable_version": "0.8.18",
+  "source_archive": "source/rgb-0.8.18.crate",
+  "source_tree": "source/rgb-0.8.18",
+  "source_sha256": "6714061b32e0b0527005d5874c28a57d905559fecfacd361462ad0b01e701996",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-rgb-ub-old",
+      "content_sha256": "43f8e96dc04a87554d2b8e9580af83d72a2c1a50461b141f460109e8342a8795",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-rgb-ctrl-old",
+      "content_sha256": "f7556b8cf781256873463a6a0b70e0f3e18cebc30c36ea857e1b8c356a158e98",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

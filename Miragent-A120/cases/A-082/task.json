@@ -1,0 +1,13 @@
+{
+  "a_id": "A-082",
+  "case_id": "MRG-CRATES-METRICSUTIL-0001",
+  "crate": "metrics-util",
+  "vulnerable_version": "0.6.2",
+  "source_archive": "source/metrics-util-0.6.2.crate",
+  "source_tree": "source/metrics-util-0.6.2",
+  "source_sha256": "8ace44e2c64f785c3c37605ecf7504e5fc4efbb2936a49cc56c1084d79657a4d",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,13 @@
+{
+  "a_id": "A-077",
+  "case_id": "MRG-CRATES-FRAGILE-0001",
+  "crate": "fragile",
+  "vulnerable_version": "2.0.0",
+  "source_archive": "source/fragile-2.0.0.crate",
+  "source_tree": "source/fragile-2.0.0",
+  "source_sha256": "6c2141d6d6c8512188a7891b4b01590a45f6dac67afb4f255c4124dbb86d4eaa",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,13 @@
+{
+  "a_id": "A-006",
+  "case_id": "MRG-CRATES-CDR-0001",
+  "crate": "cdr",
+  "vulnerable_version": "0.2.3",
+  "source_archive": "source/cdr-0.2.3.crate",
+  "source_tree": "source/cdr-0.2.3",
+  "source_sha256": "88bc92553d7cce54baf6adfa850807832e08150823bd4c7ac25258819c14b86f",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

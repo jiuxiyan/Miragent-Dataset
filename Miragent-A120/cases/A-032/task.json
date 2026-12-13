@@ -1,0 +1,13 @@
+{
+  "a_id": "A-032",
+  "case_id": "MRG-CRATES-DAHLSALSO-0001",
+  "crate": "dahl-salso",
+  "vulnerable_version": "0.6.6",
+  "source_archive": "source/dahl-salso-0.6.6.crate",
+  "source_tree": "source/dahl-salso-0.6.6",
+  "source_sha256": "b1a74eff0c9a790c65e319c0565dc0d184bf69f4f6ef8209df4c7d2777fd0755",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

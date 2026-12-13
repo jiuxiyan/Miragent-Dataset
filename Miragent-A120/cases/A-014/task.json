@@ -1,0 +1,13 @@
+{
+  "a_id": "A-014",
+  "case_id": "MRG-CRATES-GENERICARRAY-0001",
+  "crate": "generic-array",
+  "vulnerable_version": "0.14.4",
+  "source_archive": "source/generic-array-0.14.4.crate",
+  "source_tree": "source/generic-array-0.14.4",
+  "source_sha256": "501466ecc8a30d1d3b7fc9229b122b2ce8ed6e9d9223f1138d4babb253e51817",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,13 @@
+{
+  "a_id": "A-069",
+  "case_id": "MRG-CRATES-SALSA-RUST-0001",
+  "crate": "salsa",
+  "vulnerable_version": "0.28.4",
+  "source_archive": "source/salsa-0.28.4.crate",
+  "source_tree": "source/salsa-0.28.4",
+  "source_sha256": "5ad7a025e8eda1fcde5a8c442e2cdd34be28ba1c7bb5328c541b82cda212165f",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

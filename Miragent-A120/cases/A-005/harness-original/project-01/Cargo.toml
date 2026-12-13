@@ -1,0 +1,17 @@
+[package]
+name = "probe-bra-ub-old"
+version = "0.0.0"
+edition = "2018"
+publish = false
+
+[lib]
+name = "bra_probe"
+path = "src/lib.rs"
+
+# bra has zero dependencies on both versions; no patch section needed.
+[dependencies]
+bra = { path = "../../sources/bra-0.1.0" }
+
+[[bin]]
+name = "error_then_read"
+path = "src/bin/error_then_read.rs"

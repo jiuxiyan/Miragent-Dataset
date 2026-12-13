@@ -1,0 +1,13 @@
+{
+  "a_id": "A-088",
+  "case_id": "MRG-CRATES-ALIGNEDBOX-0001",
+  "crate": "aligned_box",
+  "vulnerable_version": "0.3.0",
+  "source_archive": "source/aligned_box-0.3.0.crate",
+  "source_tree": "source/aligned_box-0.3.0",
+  "source_sha256": "5ebdec4a15fc241b75eb9a55d320cef51549f95f739f8ce3dce24b19b9e5f24a",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

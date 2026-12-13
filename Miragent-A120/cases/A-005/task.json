@@ -1,0 +1,32 @@
+{
+  "a_id": "A-005",
+  "case_id": "MRG-CRATES-BRA-0001",
+  "crate": "bra",
+  "vulnerable_version": "0.1.0",
+  "source_archive": "source/bra-0.1.0.crate",
+  "source_tree": "source/bra-0.1.0",
+  "source_sha256": "a6b39516f03320951fccfe7acd53fa43b514e38e9717ab047da82e8be355980c",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-bra-ub-old",
+      "content_sha256": "c9af738dac994ceded18a967b919dd45942cf82c49d70ba0aa8248fbb15f255d",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-bra-ctrl-old",
+      "content_sha256": "8aee4bb0b1f5c9c40ab5545b2c5eca1c44ffd8a24e4e6b6dfd050c6f963301de",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

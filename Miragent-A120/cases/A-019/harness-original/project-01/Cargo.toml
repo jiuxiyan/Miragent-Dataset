@@ -1,0 +1,13 @@
+[package]
+name = "probe-ro-ub-old"
+version = "0.0.0"
+edition = "2018"
+publish = false
+
+# reorder has zero normal dependencies (rand is dev-only); no patch section needed.
+[dependencies]
+reorder = { path = "../../sources/reorder-1.0.3" }
+
+[[bin]]
+name = "uninit_set_len"
+path = "src/bin/uninit_set_len.rs"
