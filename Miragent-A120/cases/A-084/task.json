@@ -1,0 +1,23 @@
+{
+  "a_id": "A-084",
+  "case_id": "MRG-CRATES-SPIN-0001",
+  "crate": "spin",
+  "vulnerable_version": "0.5.1",
+  "source_archive": "source/spin-0.5.1.crate",
+  "source_tree": "source/spin-0.5.1",
+  "source_sha256": "cbdb51a221842709c2dd65b62ad4b78289fc3e706a02c17a26104528b6aa7837",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-051",
+      "content_sha256": "9f49132a02b87c28f70fff12d0f6de96bd4040da34942b2bec0dc5f453587557",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

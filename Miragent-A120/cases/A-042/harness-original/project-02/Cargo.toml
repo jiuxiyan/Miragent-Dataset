@@ -1,0 +1,9 @@
+[package]
+name = "unsafe-decode-0-12-0"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies.lz4_flex]
+path = "/home/ida/sessions/30918030/output/miragent/batch-20261116-172/cases/sources/lz4_flex-0.12.0"
+default-features = false
+features = ["std", "safe-encode"]

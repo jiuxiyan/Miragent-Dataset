@@ -1,0 +1,16 @@
+[package]
+name = "probe-transpose-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+transpose = { path = "../../sources/transpose-0.2.2" }
+
+[[bin]]
+name = "legal_control"
+path = "src/bin/legal_control.rs"
+
+[[bin]]
+name = "overflow_oob"
+path = "src/bin/overflow_oob.rs"

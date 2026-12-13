@@ -1,0 +1,13 @@
+{
+  "a_id": "A-089",
+  "case_id": "MRG-CRATES-ARRAYINITCURSOR-0001",
+  "crate": "array-init-cursor",
+  "vulnerable_version": "0.2.0",
+  "source_archive": "source/array-init-cursor-0.2.0.crate",
+  "source_tree": "source/array-init-cursor-0.2.0",
+  "source_sha256": "bf7d0a018de4f6aa429b9d33d69edf69072b1c5b1cb8d3e4a5f7ef898fc3eb76",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,32 @@
+{
+  "a_id": "A-050",
+  "case_id": "MRG-CRATES-STACK-0001",
+  "crate": "stack",
+  "vulnerable_version": "0.3.0",
+  "source_archive": "source/stack-0.3.0.crate",
+  "source_tree": "source/stack-0.3.0",
+  "source_sha256": "a7f3ed2856d65d6ab4875666dab1f2a9c65d1cb8b1ac389c0a38042a84861795",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-st-ub-old",
+      "content_sha256": "9098051eca359d5df63d5b98e5b5e5bd1e4fa183afd5f27f1c00ad0d7a851cf0",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-st-ctrl-old",
+      "content_sha256": "1e2fb868175b9ac1a53c45a2491c2dd871d8b021ac23cd06ce025468475d3bb2",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

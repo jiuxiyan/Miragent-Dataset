@@ -1,0 +1,10 @@
+[package]
+name = "b220-c046"
+version = "0.1.0"
+edition = "2018"
+
+[dependencies]
+rocket_http = { path = "../sources/rocket-046-work" }
+
+[profile.dev]
+opt-level = 0

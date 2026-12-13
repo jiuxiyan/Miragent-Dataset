@@ -1,0 +1,32 @@
+{
+  "a_id": "A-007",
+  "case_id": "MRG-CRATES-CLAXON-0001",
+  "crate": "claxon",
+  "vulnerable_version": "0.3.1",
+  "source_archive": "source/claxon-0.3.1.crate",
+  "source_tree": "source/claxon-0.3.1",
+  "source_sha256": "84d1237389598ada39533a0015b2d04a9e21cae771c1ab9327fb87520c9e84c7",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-clx-ub-old",
+      "content_sha256": "c8dfcc779734e0e3a9520e9b6394ef14035e2c8ab9c1784303be435d6f5ae6dd",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-clx-ctrl-old",
+      "content_sha256": "ba26fa1b2a5a915dda9fa4a35d62b8b3bafd2be56c9ebe273fdf6c09b8d59238",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

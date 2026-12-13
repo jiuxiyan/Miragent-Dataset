@@ -1,0 +1,23 @@
+{
+  "a_id": "A-052",
+  "case_id": "MRG-CRATES-TRANSPOSE-0001",
+  "crate": "transpose",
+  "vulnerable_version": "0.2.2",
+  "source_archive": "source/transpose-0.2.2.crate",
+  "source_tree": "source/transpose-0.2.2",
+  "source_sha256": "e6522d49d03727ffb138ae4cbc1283d3774f0d10aa7f9bf52e6784c45daf9b23",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-transpose-old",
+      "content_sha256": "1a8c42ad00130294770426144c16434ab9f7eacd53102be2835d0bff24116455",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

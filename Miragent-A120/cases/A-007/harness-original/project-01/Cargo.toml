@@ -1,0 +1,18 @@
+[package]
+name = "probe-clx-ub-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# claxon has zero normal dependencies (only dev-dependencies, which are never
+# built for a path-dependency library build).
+[dependencies]
+claxon = { path = "../../sources/claxon-0.3.1" }
+
+[lib]
+name = "clx_probe"
+path = "src/lib.rs"
+
+[[bin]]
+name = "uninit_partition"
+path = "src/bin/uninit_partition.rs"

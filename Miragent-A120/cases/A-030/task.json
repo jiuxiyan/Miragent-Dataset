@@ -1,0 +1,13 @@
+{
+  "a_id": "A-030",
+  "case_id": "MRG-CRATES-CROSSBEAMEPOCH-0001",
+  "crate": "crossbeam-epoch",
+  "vulnerable_version": "0.9.4",
+  "source_archive": "source/crossbeam-epoch-0.9.4.crate",
+  "source_tree": "source/crossbeam-epoch-0.9.4",
+  "source_sha256": "52fb27eab85b17fbb9f6fd667089e07d6a2eb8743d02639ee7f6a7a7729c9c94",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

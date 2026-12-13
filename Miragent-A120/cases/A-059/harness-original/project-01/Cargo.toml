@@ -1,0 +1,15 @@
+[package]
+name="b226-c5000"
+version="0.1.0"
+edition="2018"
+
+[dependencies]
+dashmap={ path="../sources/dashmap-5.0.0", default-features=false }
+
+[[bin]]
+name="negative"
+path="src/negative.rs"
+
+[[bin]]
+name="legal"
+path="src/legal.rs"

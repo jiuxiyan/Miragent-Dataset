@@ -1,0 +1,16 @@
+[package]
+name = "probe-rsw-ub-old"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ref-swap = { path = "../../sources/ref-swap-0.1.2" }
+
+[[bin]]
+name = "into_inner"
+path = "src/bin/into_inner.rs"
+
+[[bin]]
+name = "covariance"
+path = "src/bin/covariance.rs"

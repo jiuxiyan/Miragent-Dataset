@@ -1,0 +1,23 @@
+{
+  "a_id": "A-062",
+  "case_id": "MRG-CRATES-INTAGLIO-0001",
+  "crate": "intaglio",
+  "vulnerable_version": "1.8.0",
+  "source_archive": "source/intaglio-1.8.0.crate",
+  "source_tree": "source/intaglio-1.8.0",
+  "source_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-in-old",
+      "content_sha256": "a7287efad40320c5338f5919010e4b8e7f95fd874cefc151fd455bd9f31a8a86",
+      "rust_files": 4,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

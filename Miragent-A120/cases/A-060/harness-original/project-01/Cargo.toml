@@ -1,0 +1,7 @@
+[package]
+name = "probe-es7"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+error-stack = { path = "../../../evidence/acquisition-r31/view-r31/error-stack-0.7.1" }

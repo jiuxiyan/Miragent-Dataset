@@ -1,0 +1,16 @@
+[package]
+name = "b139-candidate-probes-0-26-1"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+imageproc = { path = "/home/ida/sessions/30918030/output/miragent/batch-20261119-199/cases/sources/imageproc-0.26.1/imageproc-0.26.1", version = "=0.26.1", default-features = false }
+
+[[bin]]
+name = "negative_overflow_oob"
+path = "src/bin/negative_overflow_oob.rs"
+
+[[bin]]
+name = "legal_3x3_filter"
+path = "src/bin/legal_3x3_filter.rs"

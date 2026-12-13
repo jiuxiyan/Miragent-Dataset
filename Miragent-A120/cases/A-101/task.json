@@ -1,0 +1,23 @@
+{
+  "a_id": "A-101",
+  "case_id": "MRG-CRATES-ORDEREDFLOAT-0001",
+  "crate": "ordered-float",
+  "vulnerable_version": "1.1.0",
+  "source_archive": "source/ordered-float-1.1.0.crate",
+  "source_tree": "source/ordered-float-1.1.0",
+  "source_sha256": "3741934be594d77de1c8461ebcbbe866f585ea616a9753aa78f2bdc69f0e4579",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-of-old",
+      "content_sha256": "6f1a23adab39806c380078df25387f53f376cce1e5611207e2a6f5b1f82222d4",
+      "rust_files": 6,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

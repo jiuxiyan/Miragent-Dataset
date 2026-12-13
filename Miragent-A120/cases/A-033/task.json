@@ -1,0 +1,23 @@
+{
+  "a_id": "A-033",
+  "case_id": "MRG-CRATES-FASTABLE-0001",
+  "crate": "fast-able",
+  "vulnerable_version": "1.13.6",
+  "source_archive": "source/fast-able-1.13.6.crate",
+  "source_tree": "source/fast-able-1.13.6",
+  "source_sha256": "961a9f83589e8affc41c81a0bb33d21e43421f3f00810ebec3d7e34cf22cc890",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-fastable-old",
+      "content_sha256": "ff6a6c309fb0f6a692ecc414648578fe984a37be9a0728208bd0157e8fdd7796",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

@@ -1,0 +1,13 @@
+{
+  "a_id": "A-037",
+  "case_id": "MRG-CRATES-ICEDX86-0001",
+  "crate": "iced-x86",
+  "vulnerable_version": "1.10.3",
+  "source_archive": "source/iced-x86-1.10.3.crate",
+  "source_tree": "source/iced-x86-1.10.3",
+  "source_sha256": "644fd8d7e49d1ccae568a8fbb873a7ee7fcb3bc9214a474a5e55c03b6d1fa5ac",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

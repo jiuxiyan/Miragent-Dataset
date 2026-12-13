@@ -1,0 +1,32 @@
+{
+  "a_id": "A-042",
+  "case_id": "MRG-CRATES-LZ4FLEX-0001",
+  "crate": "lz4_flex",
+  "vulnerable_version": "0.12.0",
+  "source_archive": "source/lz4_flex-0.12.0.crate",
+  "source_tree": "source/lz4_flex-0.12.0",
+  "source_sha256": "ab6473172471198271ff72e9379150e9dfd70d8e533e0752a27e515b48dd375e",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "safe-decode-0.12.0",
+      "content_sha256": "d9e5764192d0480ab5f28269d142f10777e7705a9a2c3b2efb7e178ab14d5a66",
+      "rust_files": 8,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "unsafe-decode-0.12.0",
+      "content_sha256": "6e78611e0585ec9ba1db0b707b568f06f6c9e9bdc85dd590fe8da107a07c3458",
+      "rust_files": 8,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

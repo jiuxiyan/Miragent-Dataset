@@ -1,0 +1,10 @@
+[package]
+name = "probe-ls-old"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+late-static = { path = "/home/ida/sessions/30918030/output/miragent/batch-20261125-248/evidence/acquisition-r33/view-r33/late-static-0.3.0" }
+
+[workspace]

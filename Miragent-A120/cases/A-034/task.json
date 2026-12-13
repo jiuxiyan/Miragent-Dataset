@@ -1,0 +1,23 @@
+{
+  "a_id": "A-034",
+  "case_id": "MRG-CRATES-FASTFLOAT2-0001",
+  "crate": "fast-float2",
+  "vulnerable_version": "0.2.1",
+  "source_archive": "source/fast-float2-0.2.1.crate",
+  "source_tree": "source/fast-float2-0.2.1",
+  "source_sha256": "3bdfaec53f91244c8625b3d77019e6c882c9f1f6e40f5b58a25e25f87390412e",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-c021",
+      "content_sha256": "68a0e8e3da10c151c05fd55656c3572470b24f31a41759ed77eb35bf7c3583f8",
+      "rust_files": 12,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": true
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

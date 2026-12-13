@@ -1,0 +1,41 @@
+{
+  "a_id": "A-086",
+  "case_id": "MRG-CRATES-TICKETEDLOCK-0001",
+  "crate": "ticketed_lock",
+  "vulnerable_version": "0.2.0",
+  "source_archive": "source/ticketed_lock-0.2.0.crate",
+  "source_tree": "source/ticketed_lock-0.2.0",
+  "source_sha256": "fec238b81c1f54ce27586b8f38f8a9ae390f51e7f9f8e57fb0a40508d35b6c4d",
+  "source_checksum_verified": true,
+  "harness_status": "recovered_original_files",
+  "harness_projects": [
+    {
+      "directory": "harness-original/project-01",
+      "original_project_name": "probe-tl-bound-old",
+      "content_sha256": "6f5567921dee01eb9fe8fdda8ed9d3bd6bc28716aca1df7d9364de46e4559a47",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-02",
+      "original_project_name": "probe-tl-ub-old",
+      "content_sha256": "55ce0a64d5666cbc117740942c4a7ba672902dc5d3b268d7e1cf2762e2e16275",
+      "rust_files": 2,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    },
+    {
+      "directory": "harness-original/project-03",
+      "original_project_name": "probe-tl-ctrl-old",
+      "content_sha256": "e37baec147cf3b68ca2af1103776d4ebf66b1806aa3d33e9e0c155611db737c8",
+      "rust_files": 1,
+      "status": "original_old_arm_files_not_rerun",
+      "path_dependencies_require_relocation": true,
+      "private_in_crate_probe": false
+    }
+  ],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

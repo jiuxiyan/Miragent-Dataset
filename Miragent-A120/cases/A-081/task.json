@@ -1,0 +1,13 @@
+{
+  "a_id": "A-081",
+  "case_id": "MRG-CRATES-LOCKAPI-0001",
+  "crate": "lock_api",
+  "vulnerable_version": "0.4.1",
+  "source_archive": "source/lock_api-0.4.1.crate",
+  "source_tree": "source/lock_api-0.4.1",
+  "source_sha256": "28247cc5a5be2f05fbcd76dd0cf2c7d3b5400cb978a28042abcd4fa0b3f8261c",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

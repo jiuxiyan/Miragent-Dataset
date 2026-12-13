@@ -1,0 +1,13 @@
+{
+  "a_id": "A-045",
+  "case_id": "MRG-CRATES-RUSTDX-0001",
+  "crate": "rustdx",
+  "vulnerable_version": "0.4.3",
+  "source_archive": "source/rustdx-0.4.3.crate",
+  "source_tree": "source/rustdx-0.4.3",
+  "source_sha256": "6a4b2781885bab9c2b20f239a5df718f17028492480bb88bb3960b82fc74796b",
+  "source_checksum_verified": true,
+  "harness_status": "original_trigger_not_recovered",
+  "harness_projects": [],
+  "execution_note": "仅打包实际原始文件；本次未重新执行编译、Miri或repair。原Cargo路径可能需重定位，私有探针可能依赖原插桩源码，不承诺直接运行。"
+}

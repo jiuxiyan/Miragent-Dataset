@@ -1,0 +1,16 @@
+[package]
+name = "b169_vuln_drop_field_0_11_0"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies.simd-json-derive]
+version = "=0.11.0"
+default-features = false
+
+[dependencies.simd-json]
+version = "=0.11.0"
+features = ["allow-non-simd"]
+
+[dependencies.serde]
+version = "1"
+default-features = false
