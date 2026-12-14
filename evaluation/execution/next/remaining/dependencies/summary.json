@@ -1,0 +1,47 @@
+{
+  "approvals": 0,
+  "archive_origins": {
+    "local_cache": 125,
+    "recovered_inventory": 23,
+    "recovered_object": 30
+  },
+  "executed_samples": 0,
+  "filtered_metadata_pairs": [
+    "A-067"
+  ],
+  "filtered_metadata_views": 9,
+  "index_for_missing": {
+    "absent": 21,
+    "indexed": 77,
+    "version_absent": 23
+  },
+  "missing": 121,
+  "new_builds": 0,
+  "paths": 150,
+  "pin_scope": {
+    "dev": 55,
+    "foreign_target": 5,
+    "normal": 29,
+    "other_feature": 21,
+    "unresolved": 11
+  },
+  "pins": 299,
+  "recovered_new": 0,
+  "results": {
+    "filtered_metadata_matched": 2,
+    "locked_version_absent": 4,
+    "not_run_inline_review": 4,
+    "not_run_name_conflict": 2,
+    "not_run_variant": 3,
+    "package_not_found": 3
+  },
+  "scoped_cases": 8,
+  "shared_pins": 1,
+  "target": "aarch64-apple-darwin",
+  "target_cfg_sha256": "0e646dc945c438da870faef00c69977808d4235ac9bdbf50e46ff0b83bf69097",
+  "tools": {
+    "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+    "rustc": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)"
+  },
+  "views": 18
+}
