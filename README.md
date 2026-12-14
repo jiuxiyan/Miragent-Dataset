@@ -1,12 +1,12 @@
 # Miragent-Dataset
 
-## 评测准备进度
+## A120 评测准备进度
 
-[父清单核对与原件追溯](evaluation/PARENT.md) · [120 条原版与验证端点校验表](evaluation/data/endpoints.csv)
+[最新核验报告](evaluation/RECOVERY.md) · [逐条进度](evaluation/data/recovered/cases.csv) · [49 条优先复核项](evaluation/data/recovered/review-queue.csv) · [参考版本归档](evaluation/data/recovered/reference-archives.csv)
 
-[完善计划](evaluation/PLAN.md) · [核验报告与使用方法](evaluation/README.md) · [120 条逐项进度](evaluation/data/readiness.csv) · [69 条原件追溯](evaluation/data/recovery.csv)
+120 条候选中已核对 114 条历史入口，其中 113 条有原工程，A-045 有构建器留存的清单和回执。所有版本对均有匹配的发行归档。正常输入对照有 15 条旧端通过、11 条双端通过，仍未冻结评分集。数据包含评测端证据，须与模型输入隔离。
 
-基于下方原始包生成了 41 条隔离工作副本，完成 56 个工程的路径检查。9 条合法控制经本机 Miri 验证。尚未执行目标负例和参考端验证，当前没有冻结为正式计分任务的样本。评审数据可能包含修复线索，不能整体提供给模型。
+[完善计划](evaluation/PLAN.md) · [原包基线](evaluation/README.md) · [父清单](evaluation/PARENT.md) · [版本表](evaluation/data/endpoints.csv)
 
 ## 原始材料
 
