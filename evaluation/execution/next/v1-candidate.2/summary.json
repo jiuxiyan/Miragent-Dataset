@@ -1,0 +1,104 @@
+{
+  "added_legal_pairs_by_case": [
+    "A-075",
+    "A-092",
+    "A-100",
+    "A-110",
+    "A-112",
+    "A-119"
+  ],
+  "approved_merges": 0,
+  "cases": 120,
+  "cases_with_identified_scenarios": 26,
+  "changed_status": {
+    "A-036": [
+      "待复核",
+      "阻塞"
+    ],
+    "A-067": [
+      "阻塞",
+      "待复核"
+    ]
+  },
+  "complete_scenario_total": null,
+  "decision_ledger_sha256": "d884cafcf91f36a50d9e41821fc08abf28ab8e79a397806ef07537930fe24d05",
+  "decisions": {
+    "hold": 120
+  },
+  "excluded": 0,
+  "formal_review_records": 0,
+  "frozen": false,
+  "held": 120,
+  "historical_groups": 110,
+  "identified_scenarios": 73,
+  "independent_task_total": null,
+  "isolation_groups": 109,
+  "materials_commit": "4cf91206a12f29b53aa310c979d95941fc4ae1e3",
+  "missing_registry_archives": 147,
+  "new_scenarios": 23,
+  "official_denominator": null,
+  "pairs_by_track": {
+    "compile": 2,
+    "runtime": 21
+  },
+  "parent_commit": "ab15567ba8bc51e32fdb6b2a1a54d38af8989bd8",
+  "previous_version": "v1-candidate.1",
+  "repair_rate": null,
+  "review_date": "2026-12-15",
+  "reviewed_by_track": {
+    "compile": {
+      "待复核": 3,
+      "阻塞": 1
+    },
+    "runtime": {
+      "待复核": 67,
+      "阻塞": 49
+    }
+  },
+  "scenario_origins": {
+    "baseline": 15,
+    "compile_history": 7,
+    "p1_public": 2,
+    "p2_history": 11,
+    "p2_regression": 2,
+    "p3_public": 10,
+    "p4_public": 3,
+    "p52_compile": 4,
+    "p53_compat": 6,
+    "p53_normal": 9,
+    "p54_coverage": 4
+  },
+  "scored_by_track": {
+    "compile": 0,
+    "runtime": 0
+  },
+  "scored_tasks": 0,
+  "scoring_scenarios": 0,
+  "state": "candidate_only",
+  "status": {
+    "待复核": 70,
+    "阻塞": 50
+  },
+  "target_replays": 0,
+  "technical_reviews": 120,
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  },
+  "unsigned_reviews": 0,
+  "version": "v1-candidate.2",
+  "with_legal_pair": {
+    "append_batch": 13,
+    "cases": 23,
+    "families": {
+      "其他不变量与类型契约": 1,
+      "分配器与内存布局": 2,
+      "初始化与值有效性": 5,
+      "并发与线程安全": 5,
+      "析构与panic安全": 4,
+      "生命周期与借用别名": 3,
+      "边界与整数溢出": 3
+    },
+    "source_batches": 8
+  }
+}
