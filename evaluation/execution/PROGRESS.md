@@ -1,6 +1,6 @@
 # Miragent A120 进度与续执行记录
 
-[执行计划](README.md) · [逐题状态](cases.csv) · [P5 候选版](p5/README.md) · [六项复核](p5/v1-candidate.1/gates.csv) · [逐题恢复条件](p5/v1-candidate.1/held.csv) · [P5 隔离组](p5/lineage/groups.csv)
+[执行计划](README.md) · [P5 后续计划](P5-NEXT.md) · [逐题状态](cases.csv) · [P5 候选版](p5/README.md) · [六项复核](p5/v1-candidate.1/gates.csv) · [逐题恢复条件](p5/v1-candidate.1/held.csv) · [P5 隔离组](p5/lineage/groups.csv)
 
 ## 当前接续点
 
