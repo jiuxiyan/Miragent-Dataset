@@ -1,0 +1,10 @@
+﻿a_id,scenario_id,role,configurations,observations,evidence
+A-007,A-007-P53-REG,private_regression,dev,matched,receipts.json
+A-019,A-019-P53-REG,private_regression,dev,matched,receipts.json
+A-029,A-029-P53-REG,private_regression,dev,matched,receipts.json
+A-076,A-076-P53-REG,private_regression,dev,matched,receipts.json
+A-020,A-020-P53-REG,private_regression,dev,matched,receipts.json
+A-065,A-065-P53-REG,private_regression,dev,matched,receipts.json
+A-068,A-068-P53-REG,private_regression,dev,matched,receipts.json
+A-073,A-073-P53-REG,private_regression,dev,matched,receipts.json
+A-117,A-117-P53-REG,private_regression,dev release,matched,receipts.json

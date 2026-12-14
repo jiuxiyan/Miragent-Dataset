@@ -26,10 +26,10 @@ def demo():
                reason_digest=h("reason"))
         if action in {"admit","merge"}:
             binding=dict(tree=h("tree"),compiled_tree=h("tree"),patch=h("p"),receipt_patch=h("p"),dependency_graph=h("g"))
-            obs={s:dict(scenario_id=s,environment=h("env"),reference_environment=h("env"),tree=h("tree"),
+            obs={s:dict(scenario_id=s,contract_digest=h(s),environment=h("env"),reference_environment=h("env"),tree=h("tree"),
                    patch=h("p"),dependency_graph=h("g"),contract_verified=True,old_receipt=h([s,"old"]),
                    reference_receipt=h([s,"reference"])) for s in by[i]}
-            v.update(group_cleared=True,technical_review_valid=True,required=sorted(obs),observations=obs,
+            v.update(approved_environment=h("env"),contract_digests={s:h(s) for s in by[i]},group_cleared=True,technical_review_valid=True,technical_record_sha256=h("technical"),required=sorted(obs),observations=obs,
                      task_id=root,members=["DEMO1","DEMO2"] if root=="DEMO1" else [root],
                      binding=binding,objective_digest=obj_hash(root),
                      gates={g:{"pass":True,"sha256":h(g)} for g in GATES})
@@ -132,6 +132,64 @@ class TestPolicy(unittest.TestCase):
     def test_unmatched_config(self):
         next(iter(self.first["observations"].values()))["environment"]=obj_hash("other")
         self.reject()
+
+    def test_synthetic_cannot_enter_actual_version(self):
+        for r in self.data[2]:r["version"]=VERSION
+        with self.assertRaises(ValueError):
+            materialize(*self.data,version=VERSION)
+
+    def test_missing_group_member_use(self):
+        del self.data[2][1]
+        self.first["members"]=["DEMO1"]
+        self.reject()
+
+    def test_incomplete_technical_record(self):
+        self.first.pop("technical_record_sha256")
+        self.reject()
+
+    def test_checker_digest_validation(self):
+        tables=materialize(*self.data,version="demo")
+        for field in ["reviewer_digest","reason_digest","technical_record_sha256"]:
+            copy=deepcopy(self.data)
+            del copy[2][0][field]
+            with self.assertRaises(ValueError):
+                verify(*copy,*tables,"demo")
+
+    def test_checker_rejects_bad_receipts(self):
+        tables=materialize(*self.data,version="demo")
+        for mode in ("missing","recycled","nonhex"):
+            c=deepcopy(self.data)
+            review=c[2][0]
+            obs=list(review["observations"].values())
+            if mode=="missing":del obs[0]["old_receipt"]
+            if mode=="recycled":obs[0]["old_receipt"]=obs[1]["old_receipt"]
+            if mode=="nonhex":review["gates"]["scope"]["sha256"]="z"*64
+            with self.assertRaises(ValueError):
+                verify(*c,*tables,"demo")
+
+    def test_wrong_approved_configuration(self):
+        self.first["approved_environment"]=obj_hash("not-reviewed")
+        self.reject()
+
+    def test_different_contract(self):
+        name=self.first["required"][0]
+        self.first["contract_digests"][name]=obj_hash("substitute")
+        self.reject()
+
+    def test_private_evidence_link(self):
+        from capture import contract_link
+        h=obj_hash("record")
+        test={"scenario_id":"DEMO1-legal","assertion":"synthetic assertion","receipt":{"sha256":obj_hash("test")}}
+        raw={"environment":{"test":1},"legal_controls":[test]}
+        digest=obj_hash(test["assertion"])
+        sig={"contract_digests":{"DEMO1-legal":digest}}
+        wrapper=dict(environment=obj_hash(raw["environment"]),technical_record_sha256=h,
+                     evaluation_receipt_sha256=test["receipt"]["sha256"],contract_sha256=digest)
+        def run(obs):return contract_link(raw,"DEMO1-legal","legal_control",sig,obs,h)
+        self.assertEqual(run(wrapper),digest)
+        for key in wrapper:
+            with self.assertRaises(ValueError):
+                run({**wrapper,key:obj_hash("wrong")})
 
     def test_independent_checker(self):
         tables=materialize(*self.data,version="demo")

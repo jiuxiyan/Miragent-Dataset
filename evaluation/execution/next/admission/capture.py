@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse
 import sys
-from policy import (HERE,EXEC,VERSION,GATES,catalog,check,digest,identity,index_catalog,
+from policy import (HERE,EXEC,VERSION,GATES,catalog,check,digest,identity,index_catalog,confirm_roster,
                     json_bytes,keys,load,obj_hash,review_decisions)
 import json
 
@@ -16,9 +16,36 @@ def read_private(folder, name):
     return json.loads(raw,object_pairs_hook=keys),digest(raw)
 
 
+def linked_json(folder,ref):
+    obj,h=read_private(folder,ref["file"])
+    check(ref["sha256"]==h,"changed evidence")
+    return obj,h
+
+
+def contract_link(record, sid, role, gate, receipt, h):
+    # Bind an approval to an underlying contract and its original receipts.
+    # Wrappers are separate files, so the approval digest has no self-reference.
+    check(receipt["technical_record_sha256"]==h and
+          receipt["environment"]==obj_hash(record["environment"]),"wrong approved environment")
+    if role in {"legal_control","private_regression"}:
+        key="legal_controls" if role=="legal_control" else "hidden_regressions"
+        tests=[x for x in record[key] if x.get("scenario_id")==sid]
+        check(len(tests)==1,"missing or ambiguous reviewed behavior")
+        item=tests[0]
+        check(receipt["evaluation_receipt_sha256"]==item["receipt"]["sha256"],"wrong evaluation receipt")
+        expected=obj_hash(item["assertion"])
+    else:
+        expected=obj_hash(dict(goal=record["goal"],outcomes=record["allowed_outcomes"],
+                         rejection=record["rejection_rule"],rules=record["outcome_rules"],scenario=sid))
+    check(receipt["contract_sha256"]==gate["contract_digests"][sid]==expected,"changed contract")
+    return expected
+
+
 def capture(root,tasks,scenes,version=VERSION):
     check(root.is_dir() and not root.is_symlink() and EVAL.parent not in root.resolve().parents,
           "expected an external evaluator case directory")
+    check(version==VERSION,"no synthetic intake")
+    confirm_roster(tasks,version)
     rows,by_case=index_catalog(tasks,scenes)
     source={x["a_id"]:x for x in review.rows("cases.jsonl")}
     result=[]
@@ -51,22 +78,26 @@ def capture(root,tasks,scenes,version=VERSION):
                      objective_digest=obj["objective_digest"],required=obj["required"],gates={},observations={})
             check(set(obj["gates"])==set(GATES) and set(obj["observations"])==set(obj["required"]),i)
             for g,ref in obj["gates"].items():
-                gh=review.artifact(folder,ref)
-                gate,_=read_private(folder,ref["file"])
+                gate,gh=linked_json(folder,ref)
+                check(gate["technical_record_sha256"]==h,"wrong gate evidence")
                 check(all(gate.get(k)==v for k,v in expected.items()) and gate["gate"]==g
                       and gate["reviewer"]==obj["reviewer"] and review.nonempty(gate["basis"]),i+" gate "+g)
                 r["gates"][g]={"pass":gate["pass"],"sha256":gh}
                 if g=="binding":
                     r["binding"]={k:gate[k] for k in ("tree","compiled_tree","patch","receipt_patch","dependency_graph")}
                 if g=="scope":
+                    scope=gate
+                    check(set(gate["contract_digests"])==set(r["required"]),"scope contract mismatch")
                     check(gate["required"]==r["required"] and gate["objective_digest"]==r["objective_digest"]
                           and gate["members"]==r["members"],"scope mismatch")
+            r["approved_environment"]=obj_hash(evidence["environment"])
+            r["contract_digests"]=scope["contract_digests"]
             for sid,ref in obj["observations"].items():
                 linked={}
                 for side,archive in (("old","source_sha256"),("reference","reference_sha256")):
                     pointer=ref[side]
-                    linked[side+"_receipt"]=review.artifact(folder,pointer)
-                    obs,_=read_private(folder,pointer["file"])
+                    obs,linked[side+"_receipt"]=linked_json(folder,pointer)
+                    linked["contract_digest"]=contract_link(evidence,sid,by_case[i][sid]["role"],scope,obs,h)
                     check(obs["a_id"]==i and obs["case_id"]==rows[i]["case_id"] and obs["side"]==side
                           and obs["scenario_id"]==sid and obs["version"]==version
                           and obs["archive_sha256"]==expected[archive]

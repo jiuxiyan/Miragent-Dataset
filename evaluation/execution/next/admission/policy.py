@@ -92,8 +92,25 @@ def identity(t, catalog, version):
     return dict(version=version, **{k:t[k] for k in IDENTITY}, catalog_sha256=obj_hash(catalog))
 
 
+def confirm_roster(rows,version):
+    if version=="demo":
+        check(all(re.fullmatch(r"DEMO[0-9]+", r["a_id"]) for r in rows),"synthetic scope")
+        return
+    check(version==VERSION, "wrong candidate version")
+    pinned=unique(load(PREV/"tasks.csv"))
+    groups=unique(load(EXEC/"p5/lineage/assignments.csv"))
+    endpoints=unique(load(EXEC.parent/"data/endpoints.csv"))
+    roster=unique(rows)
+    check(set(roster)==set(pinned)==set(groups)==set(endpoints)=={f"A-{x:03}" for x in range(1,121)},"official roster")
+    for i,t in roster.items():
+        check(all(t[k]==pinned[i][k] for k in (*IDENTITY,"crate","version","reference_endpoint","split_group")) and
+              all(t[k]==endpoints[i][k] for k in ("case_id","source_sha256","reference_sha256")) and
+              all(t[k]==groups[i][k] for k in ("track","split_group","isolation_group")),i+" roster mismatch")
+
+
 def review_decisions(rows, scenarios, reviews, version=VERSION):
     """Do not infer approval from the existence of a receipt. Mixed inputs are supported."""
+    confirm_roster(rows, version)
     tasks, by_case = index_catalog(rows, scenarios)
     records = unique(reviews)
     check(set(records) <= set(tasks), "unknown reviewed candidate")
@@ -108,19 +125,24 @@ def review_decisions(rows, scenarios, reviews, version=VERSION):
               ["reviewer_digest","reason_digest","record_digest"]), "missing review authority")
         check(r.get("method_tuning") in {"used","unused","unknown"}, "tuning provenance")
         decisions[i]=d
-    for k in ("record_digest",):
-        check(len({r[k] for r in reviews})==len(reviews), "reused approval")
+    check(len({r["record_digest"] for r in reviews})==len(reviews), "reused approval")
     affected = {r["isolation_group"] for r in reviews
                 if r["decision"]=="development" or r["method_tuning"]=="used"}
     approved=set()
-    used_evidence=set()
+    used_evidence={r["record_digest"] for r in reviews}
     for i,r in records.items():
         if decisions[i] not in ("admit","merge"):
             continue
         sc=by_case[i]
         check(r["isolation_group"] not in affected and r["method_tuning"]=="unused"
               and r["group_cleared"] is True, "development overlap or unknown group clearance")
-        check(r["technical_review_valid"] is True and set(r["gates"])==set(GATES), "missing review")
+        peers={j for j,t in tasks.items() if t["isolation_group"]==r["isolation_group"]}
+        check(all(records.get(j,{}).get("method_tuning")=="unused" for j in peers),
+              "incomplete method-use review for shared group")
+        proof=r.get("technical_record_sha256")
+        check(r["technical_review_valid"] is True and pin(proof) and proof not in used_evidence and
+              set(r["gates"])==set(GATES), "missing or reused technical review")
+        used_evidence.add(proof)
         for g in GATES:
             ev=r["gates"][g]
             check(ev.get("pass") is True and pin(ev.get("sha256")), "failed or unbound gate: "+g)
@@ -130,6 +152,8 @@ def review_decisions(rows, scenarios, reviews, version=VERSION):
         check(isinstance(mandatory,list) and mandatory and len(set(mandatory))==len(mandatory)
               and set(mandatory)<=set(sc), "missing, repeated or foreign scenario")
         check(set(r["observations"])==set(mandatory), "unpaired compulsory scenario")
+        check(pin(r.get("approved_environment")) and set(r["contract_digests"])==set(mandatory),
+              "missing approved environment or contracts")
         target="compile_target" if r["track"]=="compile" else "target"
         roles={sc[x]["role"] for x in mandatory}
         check({target,"legal_control","private_regression"} <= roles, "missing target or behavioral evidence")
@@ -142,7 +166,9 @@ def review_decisions(rows, scenarios, reviews, version=VERSION):
             check(obs["scenario_id"]==name and obs["contract_verified"] is True and
                   obs["tree"]==binding["tree"] and obs["patch"]==binding["patch"] and
                   obs["dependency_graph"]==binding["dependency_graph"], "unbound observation")
-            check(pin(obs["environment"]) and obs["environment"]==obs["reference_environment"],
+            check(pin(obs.get("contract_digest")) and obs["contract_digest"]==r["contract_digests"][name],
+                  "wrong scenario contract")
+            check(pin(obs["environment"]) and obs["environment"]==obs["reference_environment"]==r["approved_environment"],
                   "incomparable environment")
             for side in ("old_receipt","reference_receipt"):
                 h=obs[side]

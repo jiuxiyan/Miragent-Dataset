@@ -1,0 +1,7 @@
+﻿a_id,scenario_id,role,configurations,observations,evidence
+A-005,A-005-P53-C,private_regression,dev aarch64-apple-darwin adapted_type,matched,receipts.json
+A-008,A-008-P53-C,private_regression,dev aarch64-apple-darwin default,matched,receipts.json
+A-036,A-036-P53-C,private_regression,dev aarch64-apple-darwin adapted_collection,old_matched_reference_assertion_mismatch,receipts.json
+A-042,A-042-P53-C,private_regression,dev aarch64-apple-darwin std safe-encode safe-decode,matched,receipts.json
+A-084,A-084-P53-C,private_regression,dev aarch64-apple-darwin single_thread,matched,receipts.json
+A-118,A-118-P53-C,private_regression,dev aarch64-apple-darwin no_default little_endian,matched,receipts.json

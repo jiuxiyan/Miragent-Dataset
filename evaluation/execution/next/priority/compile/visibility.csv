@@ -1,0 +1,3 @@
+a_id,priority,files,finding,next_step,hint_files,inclusion_files,inline_files,unscoped_test_attrs,source_list_sha256,release
+A-078,hint,156,具体变更或讨论链接 65 处，文档或注册表链接 4 处，其他外链 3 处，含旧版本的链接 1 处，测试属性 4 处，测试条件 1 处，文档围栏标记 334 处。,仅将确认属于测试的项隔离，保留生产代码，单列未归入已定位模块的测试项，复核文档示例措辞及与控制材料的重合，按上下文核对外链与身份信息。,15,0,2,1,ce65509665152697175e28b4cf73eafad43f76bd169982decd05d822fdc18bdf,held_for_review
+A-082,test_or_example,16,文档或注册表链接 1 处，其他外链 3 处，测试属性 27 处，测试条件 11 处，文档围栏标记 4 处。,仅将确认属于测试的项隔离，保留生产代码，复核文档示例措辞及与控制材料的重合，按上下文核对外链与身份信息。,0,0,11,0,7f0f6c1f15998d92febb920b97e551e85b4630e61cca30864a7b26689272ccb3,held_for_review
