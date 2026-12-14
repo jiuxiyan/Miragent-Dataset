@@ -1,5 +1,7 @@
 # A120 历史材料核验与评测准备
 
+后续工作见[逐题行为判据及复核分工](adjudication/README.md)。已有 49 条运行期候选与 4 条编译期候选的评审草案，首批建议复核 A-062、A-074。未改变本报告的历史数据或正式评分清单。
+
 2026-12-14 · [逐条状态](data/recovered/cases.csv) · [补录记录](data/recovered/corrections.csv) · [参考归档](data/recovered/reference-archives.csv) · [优先复核清单](data/recovered/review-queue.csv) · [机器可读汇总](data/recovered/summary.json)
 
 **120 条候选中，114 条有历史入口，113 条可关联同一工程的 Cargo 清单。另 1 条只有构建器留存的工程材料。** 旧版与参考端的源码归档已全部验收。49 条运行期记录具备优先复核的材料，其中 8 条已有两端合法对照结果。尚未冻结正式评测集，[评分清单](data/recovered/scored.csv)只含表头。

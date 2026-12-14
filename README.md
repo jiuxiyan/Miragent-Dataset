@@ -2,6 +2,8 @@
 
 ## A120 评测准备进度
 
+[逐题评审说明与首批复核](evaluation/adjudication/README.md) · [全量材料对照](evaluation/adjudication/material-map.csv) · [120 条复核分工](evaluation/adjudication/routing.csv) · [53 条判据草案](evaluation/adjudication/review.jsonl)
+
 [最新核验报告](evaluation/RECOVERY.md) · [逐条进度](evaluation/data/recovered/cases.csv) · [49 条优先复核项](evaluation/data/recovered/review-queue.csv) · [参考版本归档](evaluation/data/recovered/reference-archives.csv)
 
 120 条候选中已核对 114 条历史入口，其中 113 条有原工程，A-045 有构建器留存的清单和回执。所有版本对均有匹配的发行归档。正常输入对照有 15 条旧端通过、11 条双端通过，仍未冻结评分集。数据包含评测端证据，须与模型输入隔离。
