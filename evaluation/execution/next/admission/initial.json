@@ -1,0 +1,9 @@
+{
+  "catalog_sha256": "c7ce12f86dd360d8cffcf404af9ecb406422836eaed34a7a4c084be7882a7552",
+  "indexed_cases": 120,
+  "records": [],
+  "review_validator": "f62f78b162492adf3175cff6f5d35bc975033b392e08431f6c643dd542841556",
+  "source": "private_review_store",
+  "unsigned": [],
+  "version": "v1-candidate.2"
+}
