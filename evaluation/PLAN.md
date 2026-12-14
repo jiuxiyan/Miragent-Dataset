@@ -1,5 +1,7 @@
 # Miragent A120 评测数据集完善计划
 
+后续工作从[执行计划](execution/README.md)、[当前进度](execution/PROGRESS.md)和[逐题跟踪表](execution/cases.csv)继续。下文保留最初的分阶段设计。
+
 基线为 [5d379b3](https://github.com/jiuxiyan/Miragent-Dataset/tree/5d379b3d0cdedc9852185ecca7e2ff4500eae921)，2026-12-13。保留 `Miragent-A120/` 的原始归档、旧工程、校验清单、A级编号和历史目录。新增内容存入 `evaluation/`。此计划先于实现提交，后续实测和阻塞情况另记。
 
 ## 目标与边界

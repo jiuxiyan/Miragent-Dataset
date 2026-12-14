@@ -1,0 +1,121 @@
+﻿批次,首次排期,a_id,crate,旧版,track,split_group,同组其他编号,case_id,基线队列,基线合法对照,基线判据,基线缺项,本轮状态,下一步,目标配对复验,独立回归,证据索引,阻塞与恢复条件,准入决定,更新日期
+B01,P1,A-062,intaglio,1.8.0,runtime,A-062,,MRG-CRATES-INTAGLIO-0001,first_review,双端一致,草案,满足本队列筛选条件,待办,核对公开对照在两端的符号复用、反查与表长断言，另审独立回归。,未运行,未确认,,,未决定,2026-12-15
+B01,P1,A-074,atom,0.3.5,runtime,A-074,,MRG-CRATES-ATOM-0001,first_review,双端一致,草案,满足本队列筛选条件,待办,核对公开对照在两端的容器状态与返回值，区分目标诊断和合法调用。,未运行,未确认,,,未决定,2026-12-15
+B02,P3,A-065,nanorand,0.6.0,runtime,A-065,,MRG-CRATES-NANORAND-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,核对 E0614。相同种子的独立实例在相同步数应给出相同完整序列，交错调用不应干扰另一个实例。旧对照只检查余数。,未运行,未确认,,,未决定,2026-12-15
+B02,P3,A-118,rand_core,0.4.0,runtime,A-118,,MRG-CRATES-RANDCORE-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,按目标字节序核对输出和后续生成器状态。另核对填充接口确实返回成功，已有输出丢弃了错误分支信息。,未运行,未确认,,,未决定,2026-12-15
+B03,P3,A-007,claxon,0.3.1,runtime,A-007,,MRG-CRATES-CLAXON-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,正常音频块的声道数、样本数与样本值应一致。对历史异常输入核对明示的格式错误，分开记录正常解码与错误返回。,未运行,未确认,,,未决定,2026-12-15
+B03,P3,A-019,reorder,1.0.3,runtime,A-019,,MRG-CRATES-REORDER-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,核对 E0133 的主诊断是否对应接口安全要求。合法排列应完整保留所有元素，并满足索引至位置的映射。,未运行,未确认,,,未决定,2026-12-15
+B04,P3,A-073,abox,0.4.0,runtime,A-073,,MRG-CRATES-ABOX-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,核对 E0277 的约束位置。普通整数的读取及替换应保持更新后的值。历史清单缺锁，先将补锁后的测试绑定与当时的入口分开记录。,未运行,未确认,,,未决定,2026-12-15
+B04,P3,A-117,obstack,0.1.3,runtime,A-117,,MRG-CRATES-OBSTACK-0001,paired_review,双端一致,草案,满足本队列筛选条件,待办,分开核对 debug 和 release。普通分配的值须保持正确。分别核对 debug 与 release 的行为，不能据 debug 下的断言替代目标诊断。历史缺锁与后补锁分开记录。,未运行,未确认,,,未决定,2026-12-15
+B05,P3,A-005,bra,0.1.0,runtime,A-005,,MRG-CRATES-BRA-0001,evidence_review,参考端合法调用编译失败,草案,满足本队列筛选条件,待办,核对 GreedyBufReader 的合法 API 迁移。核对历史合法读取结果及切片内容。参考端旧接口无法编译，先审查适配与行为等价性，不把对照编译失败算作安全修复。,未运行,未确认,,,未决定,2026-12-15
+B05,P3,A-020,rgb,0.8.18,runtime,A-020,,MRG-CRATES-RGB-0001,evidence_review,参考端依赖解析受阻,草案,满足本队列筛选条件,待办,核对离线 bytemuck 依赖。核对 E0599 与预期 trait 约束。合法 RGB 视图需保持字节顺序与长度。当前参考端缺依赖，禁止按编译拒绝判分。,未运行,未确认,,,未决定,2026-12-15
+B05,P3,A-036,i_tree,0.9.0,runtime,A-036,,MRG-CRATES-ITREE-0001,evidence_review,参考端合法调用编译失败,草案,满足本队列筛选条件,待办,核对 i_tree 合法 API 迁移。历史 E0432 同时影响旧合法调用。先确认受支持的等价 API 与合法读取结果，再评审目标程序被拒绝的原因。,未运行,未确认,,,未决定,2026-12-15
+B05,P3,A-068,ref-swap,0.1.2,runtime,A-068,,MRG-CRATES-REFSWAP-0001,evidence_review,参考端依赖解析受阻,草案,满足本队列筛选条件,待办,核对离线 loom 依赖。按场景区分 E0308 与生命周期拒绝。正常交换前后数值需要核对。参考端缺依赖，当前无有效拒绝回执。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-029,capnp,0.23.1,runtime,A-029,,MRG-CRATES-CAPNP-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对 E0451 的主诊断位置。普通消息读写与生成的常量数据分别验证，不能把预期拒绝当作运行成功。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-060,error-stack,0.7.1,runtime,A-060,,MRG-CRATES-ERRORSTACK-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,按入口区分 E0061 和 E0599，区分接口迁移与预期拒绝。合法共享访问的内容需保持一致。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-066,ouroboros,0.15.0,runtime,A-066,,MRG-CRATES-OUROBOROS-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,按合法所有权生命周期核对释放、取值和允许的操作次序。确认不同测试工程使用同一发布版本。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-076,conqueue,0.3.0,runtime,A-076,,MRG-CRATES-CONQUEUE-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,历史摘要未列具体错误码。须回查首个主诊断及其源位置，排除依赖错误。独立核对正常队列行为。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-080,late-static,0.3.0,runtime,A-080,,MRG-CRATES-LATESTATIC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对 E0277 的主诊断与测试边界，区分合法负载和测试准备代码。分别验收正常持有与访问结果。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-089,array-init-cursor,0.2.0,runtime,A-089,,MRG-CRATES-ARRAYINITCURSOR-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,对照两个借用模型的各自结果。独立检查初始化进度与元素释放次数，区分部分初始化与完整初始化。,未运行,未确认,,,未决定,2026-12-15
+B06,P4,A-101,ordered-float,1.1.0,runtime,A-101,,MRG-CRATES-ORDEREDFLOAT-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,异常须在受检查的构造阶段出现。核对原有操作数保持有效，合法数值路径应有独立断言。,未运行,未确认,,,未决定,2026-12-15
+B07,P4,A-003,ash,0.33.0+1.2.186,runtime,A-003,,MRG-CRATES-ASH-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,将历史 Tree Borrows 配置与当前配置分开。剔除与入口同摘要的控制，核查剩余测试是否实际验证合法输入的返回值。,未运行,未确认,,,未决定,2026-12-15
+B07,P4,A-047,slab,0.4.10,runtime,A-047,,MRG-CRATES-SLAB-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,去掉角色重叠的源码。保留独立合法用例，核对容器插入、移除后仍可访问元素的值。,未运行,未确认,,,未决定,2026-12-15
+B07,P4,A-049,smallvec,1.6.0,runtime,A-049,,MRG-CRATES-SMALLVEC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,剔除同摘要控制，独立核对正常容器的长度、顺序和取值。保留上游版本与配置记录。,未运行,未确认,,,未决定,2026-12-15
+B07,P4,A-054,xxhash-rust,0.8.15,runtime,A-054,,MRG-CRATES-XXHASH-RUST-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,分开审查预期断言的载荷和受检查的错误返回。分别关联两类目标作业与独立合法输入，不能以作业合计替代分项结果。,未运行,未确认,,,未决定,2026-12-15
+B07,P4,A-114,compact_str,0.9.0,runtime,A-009,A-009,MRG-CRATES-COMPACTSTR-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核查两种模型的结果，另保留与目标入口不同的合法字符串用例。不能从共享发布包的另一题借用测试。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-023,stackvector,1.2.0,runtime,A-023,,MRG-CRATES-STACKVECTOR-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,区分验证端点与首次修复发布。对比合法容器用例的元素、长度和顺序，按同一输入绑定对应历史作业。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-032,dahl-salso,0.6.6,runtime,A-032,,MRG-CRATES-DAHLSALSO-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,须核实异常被捕获、载荷符合预期且程序达到结束标记。正常输入应得到可复核的结果。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-048,smallbitvec,2.6.0,runtime,A-048,,MRG-CRATES-SMALLBITVEC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对捕获的容量异常及结束标记，排除任意崩溃。另查小容量数据的往返一致性。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-053,xmas-elf,0.9.1,runtime,A-053,,MRG-CRATES-XMASELF-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,历史两种借用模型的结果不一致。须按场景确认参考端的适用范围，不能将单一配置结果推广到全部模型。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-069,salsa,0.28.4,runtime,A-069,,MRG-CRATES-SALSA-RUST-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,分别核对最小修复与发布端点的捕获位置、载荷和锁状态，不允许任意异常替代。核查内联测试适配。,未运行,未确认,,,未决定,2026-12-15
+B08,P4,A-088,aligned_box,0.3.0,runtime,A-088,,MRG-CRATES-ALIGNEDBOX-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对最小修复、发布版本与各自配置。分开验收正常场景和异常后恢复，确认对象状态及清理行为。,未运行,未确认,,,未决定,2026-12-15
+B09,P4,A-061,futures-task,0.3.5,runtime,A-061,A-078 A-094,MRG-CRATES-FUTURESTASK-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对 E0521。剔除角色重叠的测试，独立验证正常调度行为和完成状态。,未运行,未确认,,,未决定,2026-12-15
+B09,P4,A-063,lru,0.7.0,runtime,A-063,A-099,MRG-CRATES-LRU-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,为两个入口分别核对 E0502 与 E0499。验证正常迭代、作用域内的查询与次序，不能把两种错误码任意互换。,未运行,未确认,,,未决定,2026-12-15
+B09,P4,A-094,futures-util,0.3.30,runtime,A-061,A-061 A-078,MRG-CRATES-FUTURESUTIL-0002,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对捕获的异常及队列后续状态，单列历史泄漏提示。保留默认泄漏检查，普通调度用例必须独立通过。,未运行,未确认,,,未决定,2026-12-15
+B09,P4,A-099,lru,0.18.1,runtime,A-063,A-063,MRG-CRATES-LRU-0003,evidence_review,未运行,草案,满足本队列筛选条件,待办,剔除与入口相同的测试材料。对照正常操作的返回值、排序与淘汰结果，在两种借用模型下分别记录。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-010,crossbeam-queue,0.2.1,runtime,A-010,A-030 A-058,MRG-CRATES-CROSSBEAMQUEUE-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,分别检查两类合法队列操作的返回值和对应顺序。记录 feature 与 profile，不能将不同配置的成功次数混计。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-018,memoffset,0.4.0,runtime,A-018,,MRG-CRATES-MEMOFFSET-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,将合法字段偏移与独立布局计算结果核对，确认不同 profile 取得一致的可观察结果。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-050,stack,0.3.0,runtime,A-050,,MRG-CRATES-STACK-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,历史记录要求操作被拒绝且原容器长度保持不变。核实实际拒绝阶段、捕获方式及拒绝后的内容。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-058,crossbeam-epoch,0.9.19,runtime,A-010,A-010 A-030,MRG-CRATES-CROSSBEAMEPOCH-0002,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对两个历史场景、最小修复与发布端点的区别。分开审查公开 API 的行为结果及内联测试适配。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-083,reffers,0.6.0,runtime,A-083,,MRG-CRATES-REFFERS-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对 E0277 所指的约束。普通合法引用访问与所有权操作均应通过，不使用两端合计作为某一端的通过数。,未运行,未确认,,,未决定,2026-12-15
+B10,P4,A-115,dync,0.4.0,runtime,A-115,,MRG-CRATES-DYNC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,先核实额外本地依赖和缺失锁。两个 profile 下普通元素读写、顺序及清理应一致。,未运行,未确认,,,未决定,2026-12-15
+B11,P4,A-059,dashmap,5.0.0,runtime,A-059,,MRG-CRATES-DASHMAP-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,核对 E0515。普通守卫作用域内应能正确读取结果。先核实工程名和锁中的根包是否对应，保留更正来源。,未运行,未确认,,,未决定,2026-12-15
+B11,P4,A-067,rand,0.9.2,runtime,A-067,,MRG-CRATES-RAND-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,参考端日志副作用发生改变。先确定日志是否计入必须保持的行为，再审查正常返回及可观察的日志事件。,未运行,未确认,,,未决定,2026-12-15
+B11,P4,A-086,ticketed_lock,0.2.0,runtime,A-086,,MRG-CRATES-TICKETEDLOCK-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,为两个主场景分别检查 E0614 与 E0277。旧版辅助工程编译异常需单列，不能算作参考端的目标拒绝。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-013,flatbuffers,0.8.4,runtime,A-013,,MRG-CRATES-FLATBUFFERS-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,逐入口核对 E0133。合法字节读取应成功，另核对测试适配与原始发布树的差异。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-024,static-alloc,0.2.5,runtime,A-024,,MRG-CRATES-STATICALLOC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,区分默认模型和 Tree Borrows 的结果。核对正常分配与读写的断言，另审查本地依赖和测试适配。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-079,hashconsing,1.0.1,runtime,A-079,,MRG-CRATES-HASHCONSING-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,历史摘要未列具体错误码。逐入口核对类型约束和主诊断，确认合法语义在相应的模型与原生环境内成立。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-081,lock_api,0.4.1,runtime,A-081,,MRG-CRATES-LOCKAPI-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,审查本地 patch 指向的真实源码。核对 E0277。先确定实际使用的本地补丁和发布源码，分别检查合法后端及语义控制。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-112,thin-vec,0.2.15,runtime,A-112,,MRG-CRATES-THINVEC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,两个历史表现均须审查，逐场景验证正常清理及迭代状态。只覆盖一个场景不代表整题完成。,未运行,未确认,,,未决定,2026-12-15
+B12,P4,A-116,linked_list_allocator,0.10.1,runtime,A-116,,MRG-CRATES-LINKEDLISTALLOC-0001,evidence_review,未运行,草案,满足本队列筛选条件,待办,历史中包含正常完成与捕获断言两类结果。分场景核对，feature 配置引起的构建错误不作为安全拒绝证据。,未运行,未确认,,,未决定,2026-12-15
+C,P3,A-075,conquer-once,0.3.1,compile,A-075,,MRG-CRATES-CONQUERONCE-0001,compile_review,未运行,草案,满足本队列筛选条件,待办,按原版接受、参考端预期 E0277 拒绝核对类型约束与合法控制。单列本地依赖，编译环境异常不能获得通过。,未运行,未确认,,,未决定,2026-12-15
+C,P3,A-078,futures-util,0.3.6,compile,A-061,A-061 A-094,MRG-CRATES-FUTURESUTIL-0001,compile_review,未运行,草案,满足本队列筛选条件,待办,分别核对类型和公共 API 两类编译记录的 E0277。普通类型的合法控制必须可用，不依赖 UB 报告判定。,未运行,未确认,,,未决定,2026-12-15
+C,P3,A-082,metrics-util,0.6.2,compile,A-082,,MRG-CRATES-METRICSUTIL-0001,compile_review,未运行,草案,满足本队列筛选条件,待办,检查历史运行期日志是否误归入编译轨。主证据是编译接受或拒绝，按入口核对 E0277。现有 UB 日志角色需要单独追溯，不能据此改入运行期轨道。,未运行,未确认,,,未决定,2026-12-15
+C,P3,A-119,bytemuck,1.6.3,compile,A-119,,MRG-CRATES-BYTEMUCK-0001,compile_review,未运行,草案,满足本队列筛选条件,待办,按默认 feature 核对 E0277。兼容 feature 下的历史结果单列，常规合法数据的语义控制须通过。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-001,array-queue,0.3.3,runtime,A-001,,MRG-CRATES-ARRAYQUEUE-0001,needs_materials,未运行,待补材料,参考端记录,待办,历史比较项本身有异常，不能当合法对照。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-011,csv-sniffer,0.1.1,runtime,A-011,,MRG-CRATES-CSVSNIFFER-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-014,generic-array,0.14.4,runtime,A-014,,MRG-CRATES-GENERICARRAY-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-017,marc,1.5.0,runtime,A-017,,MRG-CRATES-MARC-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-026,bumpalo,3.2.0,runtime,A-026,,MRG-CRATES-BUMPALO-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-027,bytes,1.11.0,runtime,A-027,,MRG-CRATES-BYTES-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-030,crossbeam-epoch,0.9.4,runtime,A-010,A-010 A-058,MRG-CRATES-CROSSBEAMEPOCH-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-034,fast-float2,0.2.1,runtime,A-034,,MRG-CRATES-FASTFLOAT2-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-037,iced-x86,1.10.3,runtime,A-037,,MRG-CRATES-ICEDX86-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-038,imageproc,0.26.1,runtime,A-038,,MRG-CRATES-IMAGEPROC-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P3,A-042,lz4_flex,0.12.0,runtime,A-042,,MRG-CRATES-LZ4FLEX-0001,needs_materials,双端一致,待补材料,参考端记录,待办,已有 safe-decode 合法对照，补目标参考证据。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-056,arc-swap,1.0.0,runtime,A-056,,MRG-CRATES-ARCSWAP-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-057,av-data,0.2.2,runtime,A-057,,MRG-CRATES-AVDATA-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-064,nano_arena,0.5.1,runtime,A-064,,MRG-CRATES-NANOARENA-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-077,fragile,2.0.0,runtime,A-077,,MRG-CRATES-FRAGILE-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P3,A-084,spin,0.5.1,runtime,A-084,,MRG-CRATES-SPIN-0001,needs_materials,双端一致,待补材料,参考端记录,待办,已有单线程合法对照，补目标参考证据。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-091,byte_struct,0.6.0,runtime,A-091,,MRG-CRATES-BYTESTRUCT-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-093,containers,0.9.10,runtime,A-093,,MRG-CRATES-CONTAINERS-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-095,hashbrown,0.16.1,runtime,A-015,A-015,MRG-CRATES-HASHBROWN-0002,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-105,rocket_http,0.4.6,runtime,A-105,,MRG-CRATES-ROCKETHTTP-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-107,scratchpad,1.3.0,runtime,A-107,,MRG-CRATES-SCRATCHPAD-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M1,P4,A-113,unicycle,0.10.2,runtime,A-113,,MRG-CRATES-UNICYCLE-0001,needs_materials,未运行,待补材料,参考端记录,待办,回查本题参考端回执与归档定位。发行包哈希不能替代行为记录。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-015,hashbrown,0.16.1,runtime,A-015,A-095,MRG-CRATES-HASHBROWN-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-055,anyhow,1.0.102,runtime,A-055,,MRG-CRATES-ANYHOW-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-072,zerocopy,0.7.30,runtime,A-072,,MRG-CRATES-ZEROCOPY-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-090,arrow2,0.9.1,runtime,A-090,,MRG-CRATES-ARROW2-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-092,circular-buffer,2.0.0,runtime,A-092,,MRG-CRATES-CIRCULARBUFFER-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-096,heapless,0.9.2,runtime,A-096,,MRG-CRATES-HEAPLESS-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-103,ringbuf,0.5.1,runtime,A-103,,MRG-CRATES-RINGBUF-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M2,P4,A-104,rkyv,0.8.15,runtime,A-104,,MRG-CRATES-RKYV-0001,needs_materials,未运行,待补材料,与入口不同的控制,待办,排除与入口重复的材料，补充可判定的正常行为并审核独立性。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-006,cdr,0.2.3,runtime,A-006,,MRG-CRATES-CDR-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P3,A-008,compact_arena,0.3.2,runtime,A-008,,MRG-CRATES-COMPACTARENA-0001,needs_materials,双端一致,待补材料,目标诊断、参考端记录,待办,补核目标诊断与参考端行为记录，已有双端合法回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-012,direct_ring_buffer,0.2.1,runtime,A-012,,MRG-CRATES-DIRECTRINGBUFFER-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-016,lzf,0.3.1,runtime,A-016,,MRG-CRATES-LZF-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-021,safe-transmute,0.10.0,runtime,A-021,,MRG-CRATES-SAFETRANSMUTE-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-033,fast-able,1.13.6,runtime,A-033,,MRG-CRATES-FASTABLE-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-043,ms3d,0.1.2,runtime,A-043,,MRG-CRATES-MS3D-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-046,simple-slab,0.3.2,runtime,A-046,,MRG-CRATES-SIMPLESLAB-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-051,surrealkv,1.0.0,runtime,A-051,,MRG-CRATES-SURREALKV-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-052,transpose,0.2.2,runtime,A-052,,MRG-CRATES-TRANSPOSE-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-085,thread_local,1.1.3,runtime,A-085,,MRG-CRATES-THREADLOCAL-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M3,P4,A-100,once_cell,1.0.0,runtime,A-100,,MRG-CRATES-ONCECELL-0001,needs_materials,未运行,待补材料,目标诊断、参考端记录,待办,补核本题旧端诊断与参考端回执。,未运行,未确认,,,未决定,2026-12-15
+M4,P4,A-009,compact_str,0.9.0,runtime,A-009,A-114,MRG-CRATES-COMPACTSTR-0002,needs_materials,未运行,待补材料,与入口不同的控制、参考端记录,待办,补独立行为控制及参考端记录。,未运行,未确认,,,未决定,2026-12-15
+M4,P4,A-025,tokio,1.15.0,runtime,A-025,A-087,MRG-CRATES-TOKIO-0001,needs_materials,未运行,待补材料,与入口不同的控制、参考端记录,待办,补独立行为控制及参考端记录。,未运行,未确认,,,未决定,2026-12-15
+M4,P4,A-087,tokio,1.44.1,runtime,A-025,A-025,MRG-CRATES-TOKIO-0002,needs_materials,未运行,待补材料,与入口不同的控制、参考端记录,待办,补独立行为控制及参考端记录。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-022,simd-json-derive,0.11.0,runtime,A-022,,MRG-CRATES-SIMDJSONDERIVE-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-031,cryptoki,0.12.0,runtime,A-031,,MRG-CRATES-CRYPTOKI-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-035,grid,1.0.0,runtime,A-035,,MRG-CRATES-GRID-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-044,partial_sort,0.1.2,runtime,A-044,,MRG-CRATES-PARTIALSORT-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-070,self_cell,1.0.1,runtime,A-070,,MRG-CRATES-SELFCELL-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-071,smallbox,0.8.4,runtime,A-071,,MRG-CRATES-SMALLBOX-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-097,http,0.1.19,runtime,A-097,,MRG-CRATES-HTTP-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-098,imbl-sized-chunks,0.1.3,runtime,A-098,,MRG-CRATES-IMBLSIZEDCHUNKS-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-102,qwutils,0.3.0,runtime,A-102,,MRG-CRATES-QWUTILS-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-106,rtrb,0.3.4,runtime,A-106,,MRG-CRATES-RTRB-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-108,sized-chunks,0.6.2,runtime,A-108,,MRG-CRATES-SIZEDCHUNKS-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-109,skiplist,1.1.0,runtime,A-109,,MRG-CRATES-SKIPLIST-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-110,stable-vec,0.4.2,runtime,A-110,,MRG-CRATES-STABLEVEC-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-111,stack_collections,0.3.2,runtime,A-111,,MRG-CRATES-STACKCOLLECTIONS-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M5,P4,A-120,eyre,0.6.11,runtime,A-120,,MRG-CRATES-EYRE-0001,needs_materials,未运行,待补材料,目标诊断、与入口不同的控制、参考端记录,待办,优先核对来源、配置和两端记录，另查独立行为证据。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-002,ascii,0.9.2,runtime,A-002,,MRG-CRATES-ASCII-0001,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-004,borrowck_sacrifices,0.1.0,runtime,A-004,,MRG-CRATES-BORROWCK-SACRIFICES-0001,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-028,caja,0.2.1,runtime,A-028,,MRG-CRATES-CAJA-0001,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-039,jxl-grid,0.6.1,runtime,A-039,A-040 A-041,MRG-CRATES-JXLGRID-0001,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-040,jxl-grid,0.6.1,runtime,A-039,A-039 A-041,MRG-CRATES-JXLGRID-0002,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M6,P4,A-041,jxl-grid,0.6.1,runtime,A-039,A-039 A-040,MRG-CRATES-JXLGRID-0003,needs_materials,未运行,待补材料,入口、工程、目标诊断、与入口不同的控制、参考端记录,待办,仅按原件和出处补录。未找回则保留缺失，不借用同包其他案例。,未运行,未确认,,,未决定,2026-12-15
+M7,P4,A-045,rustdx,0.4.3,runtime,A-045,,MRG-CRATES-RUSTDX-0001,needs_materials,未运行,待补材料,与入口不同的控制、原目录工程,待办,核查构建器回执和实际工程的对应关系，补独立行为证据。,未运行,未确认,,,未决定,2026-12-15
