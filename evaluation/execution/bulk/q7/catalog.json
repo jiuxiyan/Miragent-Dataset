@@ -1,0 +1,13 @@
+{
+  "archive_index_sha256": "24f083d11b8824dbfae876872dc5229a775381befa9f8d69ebf7eefd1f9e1f6a",
+  "case_count": 50,
+  "central_directory_projection": "08ae13da5bb4d3d85659af6bd01f7589ffc3cfb61c6766c96bfe6576a886f81b",
+  "new_original_names": 0,
+  "new_volume_names": 0,
+  "object_bytes": 89705931,
+  "object_count": 3800,
+  "object_set_digest": "3df63782a4ce54b0d026ae92b1ea43e7c94f09cf61508cbf408dc2fe2ddbbc69",
+  "originals": 431,
+  "volumes": 19,
+  "whole_volume_rehashed": false
+}
