@@ -1,0 +1,143 @@
+﻿a_id,scenario_id,role,observation_scope,proposed,required,scoring,evidence
+A-005,A-005-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-005,A-005-H516-01,target,debug release,,no,no,bulk/q2/history.csv
+A-005,A-005-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-005,A-005-P53-C,private_regression,dev aarch64-apple-darwin adapted_type,,no,no,next/priority/compat/receipts.json
+A-007,A-007-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-007,A-007-H59-01,target,debug release,,no,no,admission/extension/behavior/history.csv
+A-007,A-007-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-007,A-007-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-008,A-008-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-008,A-008-P53-C,private_regression,dev aarch64-apple-darwin default,,no,no,next/priority/compat/receipts.json
+A-011,A-011-H517-01,target,SB,,no,no,bulk/q3a/history.csv
+A-014,A-014-H517-01,target,TB,,no,no,bulk/q3a/history.csv
+A-017,A-017-H517-01,target,SB,,no,no,bulk/q3a/history.csv
+A-019,A-019-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-019,A-019-H59-01,target,debug release,,no,no,admission/extension/behavior/history.csv
+A-019,A-019-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-019,A-019-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-020,A-020-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-020,A-020-H516-01,target,debug release,,no,no,bulk/q2/history.csv
+A-020,A-020-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-020,A-020-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-026,A-026-H518-01,target,TB,,no,no,bulk/q3b/history.csv
+A-027,A-027-H518-01,target,TB,,no,no,bulk/q3b/history.csv
+A-029,A-029-H59-01,target,SB TB,,no,no,admission/extension/behavior/history.csv
+A-029,A-029-P4,legal_control,dev,,no,no,p4/controls/receipts.json
+A-029,A-029-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-030,A-030-H518-01,target,TB,,no,no,bulk/q3b/history.csv
+A-034,A-034-H518-01,target,SB,,no,no,bulk/q3b/history.csv
+A-036,A-036-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-036,A-036-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-036,A-036-P53-C,private_regression,dev aarch64-apple-darwin adapted_collection,,no,no,next/priority/compat/receipts.json
+A-037,A-037-H517-01,target,TB,,no,no,bulk/q3a/history.csv
+A-038,A-038-H517-01,target,SB,,no,no,bulk/q3a/history.csv
+A-042,A-042-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-042,A-042-H516-01,target,feature_off,,no,no,bulk/q2/history.csv
+A-042,A-042-H516-02,target,feature_off,,no,no,bulk/q2/history.csv
+A-042,A-042-P53-C,private_regression,dev aarch64-apple-darwin std safe-encode safe-decode,,no,no,next/priority/compat/receipts.json
+A-043,A-043-H517-01,target,SB,,no,no,bulk/q3a/history.csv
+A-056,A-056-H517-01,target,TB,,no,no,bulk/q3a/history.csv
+A-057,A-057-H518-01,target,SB,,no,no,bulk/q3b/history.csv
+A-062,A-062-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-062,A-062-H-legal_control-01,legal_control,debug release,,no,no,p2/history/history.json
+A-062,A-062-H-profile_probe-01,profile_probe,debug release,,no,no,p2/history/history.json
+A-062,A-062-H-target-01,target,debug release,debug,no,no,p2/history/history.json
+A-062,A-062-H-target-01,target,debug release,release,no,no,p2/history/history.json
+A-062,A-062-H-target-02,target,debug release,debug,no,no,p2/history/history.json
+A-062,A-062-H-target-02,target,debug release,release,no,no,p2/history/history.json
+A-062,A-062-P1,legal_control,dev,debug,no,no,p1/public.json
+A-062,A-062-P1,legal_control,dev,release,no,no,p1/public.json
+A-062,A-062-P2,private_regression,dev,debug,no,no,p2/regression/summary.json
+A-062,A-062-P2,private_regression,dev,release,no,no,p2/regression/summary.json
+A-064,A-064-H517-01,target,TB,,no,no,bulk/q3a/history.csv
+A-065,A-065-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-065,A-065-H516-01,target,debug release,,no,no,bulk/q2/history.csv
+A-065,A-065-H516-02,target,debug release,,no,no,bulk/q2/history.csv
+A-065,A-065-H516-03,target,debug release,,no,no,bulk/q2/history.csv
+A-065,A-065-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-065,A-065-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-068,A-068-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-068,A-068-H516-01,target,debug release,,no,no,bulk/q2/history.csv
+A-068,A-068-H516-02,target,debug release,,no,no,bulk/q2/history.csv
+A-068,A-068-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-068,A-068-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-073,A-073-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-073,A-073-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-073,A-073-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-074,A-074-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-074,A-074-H-legal_control-01,legal_control,debug release,,no,no,p2/history/history.json
+A-074,A-074-H-supplemental-01,supplemental,debug release,,no,no,p2/history/history.json
+A-074,A-074-H-supplemental-02,supplemental,debug release,,no,no,p2/history/history.json
+A-074,A-074-H-supplemental-03,supplemental,debug release,,no,no,p2/history/history.json
+A-074,A-074-H-supplemental-04,supplemental,debug release,,no,no,p2/history/history.json
+A-074,A-074-H-target-01,target,debug release,debug,no,no,p2/history/history.json
+A-074,A-074-H-target-01,target,debug release,release,no,no,p2/history/history.json
+A-074,A-074-H-target-02,target,debug release,debug,no,no,p2/history/history.json
+A-074,A-074-H-target-02,target,debug release,release,no,no,p2/history/history.json
+A-074,A-074-P1,legal_control,dev,debug,no,no,p1/public.json
+A-074,A-074-P1,legal_control,dev,release,no,no,p1/public.json
+A-074,A-074-P2,private_regression,dev,debug,no,no,p2/regression/summary.json
+A-074,A-074-P2,private_regression,dev,release,no,no,p2/regression/summary.json
+A-075,A-075-C01,compile_target,archived_baseline,baseline,no,no,p5/compile/scenarios.csv
+A-075,A-075-C02,compile_target,archived_baseline,baseline,no,no,p5/compile/scenarios.csv
+A-075,A-075-P52-01,legal_control,dev tree_borrows std,baseline,no,no,next/pilots/compile/receipts.json
+A-075,A-075-P52-02,private_regression,dev tree_borrows std,baseline,no,no,next/pilots/compile/receipts.json
+A-076,A-076-H59-01,target,SB TB,,no,no,admission/extension/behavior/history.csv
+A-076,A-076-H59-02,target,SB TB,,no,no,admission/extension/behavior/history.csv
+A-076,A-076-H59-03,target,SB TB,,no,no,admission/extension/behavior/history.csv
+A-076,A-076-P4,legal_control,dev,,no,no,p4/controls/receipts.json
+A-076,A-076-P53-REG,private_regression,dev,,no,no,next/priority/normal/receipts.json
+A-077,A-077-H517-01,target,TB,,no,no,bulk/q3a/history.csv
+A-078,A-078-C01,compile_target,archived_baseline,,no,no,p5/compile/scenarios.csv
+A-078,A-078-C02,compile_target,archived_baseline,,no,no,p5/compile/scenarios.csv
+A-082,A-082-C01,compile_target,archived_baseline,,no,no,p5/compile/scenarios.csv
+A-082,A-082-C02,compile_target,archived_baseline,,no,no,p5/compile/scenarios.csv
+A-084,A-084-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-084,A-084-H516-01,target,SB,,no,no,bulk/q2/history.csv
+A-084,A-084-P53-C,private_regression,dev aarch64-apple-darwin single_thread,,no,no,next/priority/compat/receipts.json
+A-089,A-089-P4,legal_control,dev,,no,no,p4/controls/held.json
+A-091,A-091-H518-01,target,SB,,no,no,bulk/q3b/history.csv
+A-091,A-091-H518-02,target,SB,,no,no,bulk/q3b/history.csv
+A-092,A-092-H516-01,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-02,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-03,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-04,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-05,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-06,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-07,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-H516-08,target,miri,,no,no,bulk/q2/history.csv
+A-092,A-092-P54-PUBLIC,legal_control,dev,,no,no,next/remaining/coverage/receipts.json
+A-092,A-092-P59-R,private_regression,dev,,no,no,admission/extension/coverage/receipts.json
+A-093,A-093-H518-01,target,SB,,no,no,bulk/q3b/history.csv
+A-095,A-095-H518-01,target,TB,,no,no,bulk/q3b/history.csv
+A-100,A-100-H516-01,target,SB TB,,no,no,bulk/q2/history.csv
+A-100,A-100-P54-PUBLIC,legal_control,dev,,no,no,next/remaining/coverage/receipts.json
+A-100,A-100-P59-R,private_regression,dev,,no,no,admission/extension/coverage/receipts.json
+A-105,A-105-H518-01,target,SB,,no,no,bulk/q3b/history.csv
+A-107,A-107-H518-01,target,SB TB,,no,no,bulk/q3b/history.csv
+A-107,A-107-H518-02,target,SB TB,,no,no,bulk/q3b/history.csv
+A-107,A-107-H518-03,target,SB TB,,no,no,bulk/q3b/history.csv
+A-110,A-110-H516-01,target,dev-SB dev-TB release-SB release-TB,,no,no,bulk/q2/history.csv
+A-110,A-110-H516-02,target,release-SB release-TB,,no,no,bulk/q2/history.csv
+A-110,A-110-H516-03,target,release-SB release-TB,,no,no,bulk/q2/history.csv
+A-110,A-110-P54-PUBLIC,legal_control,dev,,no,no,next/remaining/coverage/receipts.json
+A-110,A-110-P59-R,private_regression,dev,,no,no,admission/extension/coverage/receipts.json
+A-112,A-112-P54-PUBLIC,legal_control,dev,,no,no,next/remaining/coverage/receipts.json
+A-112,A-112-P59-R,private_regression,dev,,no,no,admission/extension/coverage/receipts.json
+A-113,A-113-H517-01,target,SB,,no,no,bulk/q3a/history.csv
+A-117,A-117-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-117,A-117-P3,legal_control,dev release,,no,no,p3/controls/receipts.jsonl
+A-117,A-117-P53-REG,private_regression,dev release,,no,no,next/priority/normal/receipts.json
+A-118,A-118-BASE,legal_control,archived,,no,no,../adjudication/controls.csv
+A-118,A-118-H516-01,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-H516-02,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-H516-03,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-H516-04,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-H516-05,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-H516-06,target,debug release,,no,no,bulk/q2/history.csv
+A-118,A-118-P3,legal_control,dev,,no,no,p3/controls/receipts.jsonl
+A-118,A-118-P53-C,private_regression,dev aarch64-apple-darwin no_default little_endian,,no,no,next/priority/compat/receipts.json
+A-119,A-119-C01,compile_target,archived_baseline,baseline,no,no,p5/compile/scenarios.csv
+A-119,A-119-P52-01,legal_control,dev tree_borrows no_features,baseline,no,no,next/pilots/compile/receipts.json
+A-119,A-119-P52-02,private_regression,dev tree_borrows no_features,baseline,no,no,next/pilots/compile/receipts.json

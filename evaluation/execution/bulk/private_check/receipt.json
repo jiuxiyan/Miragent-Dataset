@@ -1,0 +1,32 @@
+{
+  "additional_reference_objects": 53,
+  "approvals_issued": 0,
+  "checked_members": 76356,
+  "distinct_case_role_hashes_including_empty": 11042,
+  "distinct_member_objects": 8709,
+  "distinct_reference_releases": 116,
+  "historical_coverage_corrections": 13,
+  "index_set_sha256": "e2ed57039a52d42d3161590c15ee60778c2be1d27bebe544a33076df4731244c",
+  "inventory_rows": 213716,
+  "inventory_sha256": "5954b8e67fb00b12a3877879c93645f4821992d7becf793b87ddc658041ce206",
+  "isolation_groups": 109,
+  "member_references": 72533,
+  "object_bytes": 240722644,
+  "originals": 431,
+  "private_indexes": 120,
+  "project_views": 260,
+  "public_input_digests": "eae9cd2f2e5385645be02a858c3cf17bbfd4174cf9a5d0ab620776390edc5cab",
+  "reconstructed_indexes_equal": 120,
+  "result": "matched",
+  "role_references": 86010,
+  "scope": "P5.24-private-recovery-crosscheck",
+  "target_executions": 0,
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  },
+  "upstream_audit_sha256": "8de5a79e9df373980872b542a628ee65bdaca1f200b27acd669f93ab293e7155",
+  "verified_objects": 8762,
+  "volume_bytes": 7653065136,
+  "volumes": 19
+}

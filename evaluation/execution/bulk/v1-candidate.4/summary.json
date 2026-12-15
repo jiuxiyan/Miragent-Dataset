@@ -1,0 +1,112 @@
+{
+  "additions_by_batch": {
+    "q2": 28,
+    "q3a": 10,
+    "q3b": 13
+  },
+  "cases": 120,
+  "cases_with_scenarios": 46,
+  "catalog_sha256": "7037d93dc7f45109e5b10b66a5154e4804bb27f42f63176ff41663baf8ce1562",
+  "change_status": [],
+  "cutoff_date": "2026-12-15",
+  "decisions": {
+    "hold": 120
+  },
+  "freezable": 0,
+  "frozen": false,
+  "frozen_tasks": 0,
+  "gap_to_goal": 30,
+  "goal": 30,
+  "groups": 109,
+  "identified_scenarios": 134,
+  "method_runs": 0,
+  "new_scenarios": 51,
+  "new_target_case_count": 30,
+  "new_target_executions": 0,
+  "official_denominator": null,
+  "plan_commit": "93a0520191f76d3c94fd9d6c68b15dda6be94267",
+  "previous_version": "v1-candidate.3",
+  "private_index_set": "e2ed57039a52d42d3161590c15ee60778c2be1d27bebe544a33076df4731244c",
+  "proposed_configuration_pairs": 23,
+  "ready": 0,
+  "repair_rate": null,
+  "required_pairs": 0,
+  "scenario_roles": {
+    "compile_target": 7,
+    "legal_control": 38,
+    "private_regression": 23,
+    "profile_probe": 1,
+    "supplemental": 4,
+    "target": 61
+  },
+  "scope": "p5-bulk-1",
+  "scored_tasks": 0,
+  "signed": 0,
+  "source_manifest_sha256": "f84ea7d3eb0a1272bd8bb3e5b426ecec3ba13ef82b1fe3106dbf7778df00056a",
+  "state": "candidate_only",
+  "status": {
+    "待复核": 70,
+    "阻塞": 50
+  },
+  "stretch_goal": 40,
+  "submitted": 0,
+  "tracks": {
+    "compile": {
+      "admitted": 0,
+      "admitted_minus_frozen": 0,
+      "candidates": 4,
+      "freezable": 0,
+      "frozen": 0,
+      "official_denominator": null,
+      "ready": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "status": {
+        "待复核": 3,
+        "阻塞": 1
+      },
+      "submitted": 0
+    },
+    "runtime": {
+      "admitted": 0,
+      "admitted_minus_frozen": 0,
+      "candidates": 116,
+      "freezable": 0,
+      "frozen": 0,
+      "official_denominator": null,
+      "ready": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "status": {
+        "待复核": 67,
+        "阻塞": 49
+      },
+      "submitted": 0
+    }
+  },
+  "unknown_usage_groups": 109,
+  "version": "v1-candidate.4",
+  "with_target_and_matched_controls": [
+    "A-005",
+    "A-007",
+    "A-019",
+    "A-020",
+    "A-029",
+    "A-042",
+    "A-062",
+    "A-065",
+    "A-068",
+    "A-074",
+    "A-075",
+    "A-076",
+    "A-084",
+    "A-092",
+    "A-100",
+    "A-110",
+    "A-118",
+    "A-119"
+  ],
+  "with_targets": 40
+}
