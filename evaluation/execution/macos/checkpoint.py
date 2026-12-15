@@ -1,7 +1,7 @@
 """Recompute the unsigned per-batch snapshot, including the initially unregistered cohort."""
 import argparse
 from collections import Counter
-from catalog import EX,EV,HERE,compare,encoded,keyed,load,queue,require,table
+from catalog import EX,EV,HERE,PRIVATE,sha,compare,encoded,keyed,load,queue,require,table
 from intake import scan
 
 
@@ -11,7 +11,13 @@ def empty(r):
 
 def snapshot(phase):
     q=queue()
-    live=scan()
+    if phase<'P5.36':
+        # Keep earlier checkpoints reproducible after an actual new packet arrives.
+        previous=PRIVATE/'pre36-unsigned.json'
+        require(sha(previous.read_bytes())=='379285bd5befdfcea7c6a031949afc322b986d32729acf3d7a1d86675bfc7bd3',
+                'unsigned checkpoint changed')
+        live=load(previous)
+    else:live=scan()
     require(not live['scores'] and not live['summary']['signed'] and not live['summary']['ready'],
             'signed scope changed, retain this snapshot and use release comparison')
     records=keyed(live['rows'])

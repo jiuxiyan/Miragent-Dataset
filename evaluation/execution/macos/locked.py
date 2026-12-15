@@ -66,9 +66,11 @@ def overlay(item,home,extra,material):
             origin=next((z/relative for z in [INDEX,CACHE/'registry/index'/INDEX.name] if (z/relative).is_file()),None)
             f.write_bytes(origin.read_bytes() if origin else b'\x03\x02\x00\x00\x00etag: "offline"\x00')
         if not dep.read_sparse(out,p)[0]:
-            require(h in extra and f.read_bytes().endswith(b'\0'),'unavailable registry metadata')
+            other,_=dep.read_sparse(CACHE/'registry/index'/INDEX.name,p)
+            require((h in extra or other) and f.read_bytes().endswith(b'\0'),'unavailable registry metadata')
+            line=extra[h]['line'] if h in extra else json.dumps(other,separators=(',',':'))
             with f.open('ab') as stream:
-                stream.write(p['version'].encode()+b'\0'+extra[h]['line'].encode()+b'\0')
+                stream.write(p['version'].encode()+b'\0'+line.encode()+b'\0')
         require(dep.read_sparse(out,p)[0],'invalid index overlay')
         if h in material:(dest/filename(h)).write_bytes(material[h])
     return dest

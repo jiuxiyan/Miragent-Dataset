@@ -48,7 +48,7 @@ def marker(t,c):
             (policy.FIX.search(t) and policy.CONCERN.search(t)))
 
 
-def clean(c,name,b):
+def clean(c,name,b,extended=False):
     old=PARSER.parse(b).root_node
     if old.has_error:return None,'parser',Counter()
     edits={}
@@ -66,6 +66,12 @@ def clean(c,name,b):
             edits[(target.start_byte,target.end_byte)]='test'
         elif node.type=='inner_attribute_item' and re.fullmatch(
                 rb'#!\[doc\(html_root_url\s*=\s*"https?://[^"\r\n]+"\)\]',node.text):
+            edits[span]='doc_attribute'
+        elif extended and node.type in ('inner_attribute_item','attribute_item') and (
+                re.fullmatch(rb'#\s*!?\s*\[\s*doc\s*=\s*include_str!\s*\([^;]*\)\s*\]',node.text,re.S)
+                or re.fullmatch(rb'#\s*!?\s*\[\s*doc\s*\(\s*html_root_url\s*=\s*[^;\n]*\)\s*\]',node.text)
+                or (re.fullmatch(rb'#\s*!?\s*\[\s*doc\s*=\s*"(?:[^"\\]|\\.)*"\s*\]',node.text,re.S)
+                    and (policy.URL.search(node.text.decode()) or marker(node.text.decode(),c)))):
             edits[span]='doc_attribute'
         elif node.type in COMMENTS:
             raw=node.text
@@ -102,7 +108,11 @@ def clean(c,name,b):
         return None,'context',counts
     if policy.TEST.search(text) or policy.GATE.search(text) or re.search(r'#\s*\[\s*[\w:]+::test\b',text):
         return None,'test_scope',counts
-    if policy.INCLUDE.search(text) or re.search(r'#\s*!?\s*\[\s*doc\s*=',text):
+    check_text=text
+    if extended:
+        # Allow only literal in-source documentation without expressions or external text.
+        check_text=re.sub(r'#\s*!?\s*\[\s*doc\s*=\s*"(?:[^"\\]|\\.)*"\s*\]','',text)
+    if policy.INCLUDE.search(text) or re.search(r'#\s*!?\s*\[\s*doc\s*=',check_text):
         return None,'document_inclusion',counts
     if Path(name).name in ('test.rs','tests.rs'):return None,'file_scope',counts
     return buf,'verified',counts

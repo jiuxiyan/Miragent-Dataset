@@ -77,6 +77,13 @@ def run(item,extra,material,turn):
         root=Path(d).resolve()
         tree=extract(path,base['archive'],root/'subject')
         require((root/'subject/Cargo.toml').read_bytes()==item['subject'],'wrong package manifest')
+        local_tree=None
+        if 'replacement' in item:
+            name,local_hash=item['replacement']
+            require(name=='once_cell-1.21.3.crate' and item['i']=='A-085','unknown replacement')
+            local=root/name
+            local.write_bytes(dep.p4.blob(STORE,local_hash))
+            local_tree=extract(local,local_hash,root/'patch/subject')
         overlay(item,root/'cargo',extra,material)
         case=root/'client'
         (case/'src/bin').mkdir(parents=True)
@@ -102,6 +109,11 @@ def run(item,extra,material,turn):
                 ==set(targets.values()),'wrong client')
         require(sum(Path(p['manifest_path'])==root/'subject/Cargo.toml' for p in pkgs.values())==1,'subject drift')
         record=dict(**base,metadata=metadata,results={},tree=fingerprint(tree))
+        if local_tree:
+            require(sum(Path(p['manifest_path'])==root/'patch/subject/Cargo.toml' and p['source'] is None
+                        and (p['name'],p['version'])==('once_cell','1.21.3') for p in pkgs.values())==1,
+                    'replacement not selected')
+            record['replacement_tree']=fingerprint(local_tree)
         for k in ROLES:
             (dest/(k+'.rs')).write_bytes(clients[k])
             args=['--quiet','--bin','control_'+k]
@@ -110,6 +122,16 @@ def run(item,extra,material,turn):
             record['results'][k]=row
         require(all(p.read_bytes()==b for p,b in paths.items()) and all(
                 sha((root/'subject'/rel).read_bytes())==h for rel,h in tree.items()),'changed inputs')
+        if local_tree:
+            from readset import read_inputs
+            info,=(case/'target/debug/deps').glob('once_cell-*.d')
+            used,generated=read_inputs(case,root/'patch/subject',[info],local_tree,'lib'+info.stem+'.rmeta')
+            require('src/lib.rs' in used and not generated and
+                    all(sha((root/'patch/subject'/n).read_bytes())==h for n,h in local_tree.items()),
+                    'replacement read check')
+            record['replacement_inputs']=used
+            (dest/'replacement.d').write_bytes(info.read_bytes())
+            record['replacement_receipt']=sha(info.read_bytes())
         (dest/'result.json').write_bytes(encoded(record))
         print(turn,item['i'],item['side'],[(v['check']['code'],v.get('miri',{}).get('code')) for v in
                                             record['results'].values()],flush=True)
