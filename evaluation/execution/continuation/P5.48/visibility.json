@@ -1,0 +1,29 @@
+{
+  "cases": 25,
+  "cases_observed": 16,
+  "cases_only_unobserved": [
+    "A-025",
+    "A-087",
+    "A-109"
+  ],
+  "cases_unknown": 6,
+  "changed_eligibility": 0,
+  "files": 70,
+  "issues": {
+    "context": 9,
+    "document_inclusion": 20,
+    "empty": 1,
+    "file_scope": 5,
+    "identifier": 4,
+    "second_parser": 9,
+    "test_scope": 13,
+    "tests_or_examples": 9
+  },
+  "old": {
+    "read": 40,
+    "unknown": 23,
+    "unobserved": 7
+  },
+  "reference_same_path": 39,
+  "released": 0
+}

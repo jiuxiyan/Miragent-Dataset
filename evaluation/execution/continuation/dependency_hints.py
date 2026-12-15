@@ -44,7 +44,7 @@ def packages(online):
         adjusted,n=re.subn(r'(\bpath\s*=\s*)"'+re.escape(old)+'"',r'\1"'+new+'"',adjusted)
         require(n==1,'path occurrence mismatch')
     require(tomllib.loads(adjusted)==doc,'changed non-path metadata')
-    material,locations=deps.dep.archive_catalog(registry,Path.home()/'.cargo/registry/cache'/deps.INDEX.name,STORE)
+    material,locations=deps.dep.archive_catalog(registry,Path.home()/'.cargo/registry/cache'/deps.registry_index().name,STORE)
     prior=deps.SAVED
     try:
         deps.SAVED=LOC/'packages'

@@ -10,7 +10,7 @@ from catalog import HERE,PRIVATE,STORE,compare,encoded,endpoints,fingerprint,loa
 from history_links import inspect_project
 from provenance import blob
 import original_checks as checks
-from locked import dep,INDEX,CACHE,REGISTRY,relocate
+from locked import dep,registry_index,CACHE,REGISTRY,relocate
 from projects import tomllib
 
 OUT=HERE/'batches/P5.36'
@@ -19,7 +19,7 @@ PATCH='42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d'
 
 def archived():
     items,extra,material=checks.prepare(['A-031','A-060'])
-    data,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/INDEX.name,STORE)
+    data,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/registry_index().name,STORE)
     material.update(data)
     for i in ['A-012','A-021','A-035','A-085']:
         task=endpoints()[i]
@@ -50,7 +50,7 @@ def archived():
                         list(origins['crates-io']['once_cell'])==['path'],'replacement scope')
                 pin=dict(crate='once_cell',version='1.21.3',sha256=PATCH)
                 require(PATCH in names.values() and sha(blob(PATCH))==PATCH and
-                        dep.read_sparse(INDEX,pin)[0] and dep.read_sparse(CACHE/'registry/index'/INDEX.name,pin)[0],
+                        dep.read_sparse(registry_index(),pin)[0] and dep.read_sparse(CACHE/'registry/index'/registry_index().name,pin)[0],
                         'unverified local override')
                 dep_path=doc['dependencies'][task['crate']].pop('path')
                 require(dep.p4.clean_manifest(doc) and dep.p4.clean_manifest(tomllib.loads(obj['subject'].decode())),

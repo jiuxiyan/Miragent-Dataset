@@ -1,5 +1,6 @@
 """Recover Cargo-selected inputs for the previously blocked direct historical locks, without compiling."""
 import argparse
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -18,10 +19,17 @@ registry_module=module_from_spec(spec)
 spec.loader.exec_module(registry_module)
 REGISTRY=keyed(dep.BASE/'dependencies.csv','sha256')
 OLD=keyed(EX/'bulk/deps/views.csv','view')
-INDEX,=(Path.home()/'.cargo/registry/index').glob('index.crates.io-*')
 BINS=Path.home()/'.rustup/toolchains/nightly-aarch64-apple-darwin/bin'
 SAVED=PRIVATE/'historical-deps'
 OUT=HERE/'dependencies'
+
+
+@lru_cache(maxsize=1)
+def registry_index():
+    # Public receipt checks never need a local Cargo installation.
+    candidates=list((Path.home()/'.cargo/registry/index').glob('index.crates.io-*'))
+    require(len(candidates)==1 and candidates[0].is_dir(),'controlled rebuild requires a unique Cargo index')
+    return candidates[0]
 
 
 def filename(h):
@@ -34,7 +42,7 @@ def filename(h):
 def get(h,material,online):
     p=REGISTRY[h]
     if h in material:return material[h]
-    for base in (SAVED,CACHE/'registry/cache'/INDEX.name):
+    for base in (SAVED,CACHE/'registry/cache'/registry_index().name):
         f=base/filename(h)
         if f.is_file():
             require(not f.is_symlink() and sha(f.read_bytes())==h,'archive checksum changed')
@@ -52,10 +60,10 @@ def get(h,material,online):
 
 
 def overlay(item,home,extra,material):
-    out=home/'registry/index'/INDEX.name
+    out=home/'registry/index'/registry_index().name
     out.mkdir(parents=True)
-    shutil.copyfile(INDEX/'config.json',out/'config.json')
-    dest=home/'registry/cache'/INDEX.name
+    shutil.copyfile(registry_index()/'config.json',out/'config.json')
+    dest=home/'registry/cache'/registry_index().name
     dest.mkdir(parents=True)
     for h in sorted(item['pins']):
         p=REGISTRY[h]
@@ -63,10 +71,10 @@ def overlay(item,home,extra,material):
         f=out/relative
         if not f.exists():
             f.parent.mkdir(parents=True,exist_ok=True)
-            origin=next((z/relative for z in [INDEX,CACHE/'registry/index'/INDEX.name] if (z/relative).is_file()),None)
+            origin=next((z/relative for z in [registry_index(),CACHE/'registry/index'/registry_index().name] if (z/relative).is_file()),None)
             f.write_bytes(origin.read_bytes() if origin else b'\x03\x02\x00\x00\x00etag: "offline"\x00')
         if not dep.read_sparse(out,p)[0]:
-            other,_=dep.read_sparse(CACHE/'registry/index'/INDEX.name,p)
+            other,_=dep.read_sparse(CACHE/'registry/index'/registry_index().name,p)
             require((h in extra or other) and f.read_bytes().endswith(b'\0'),'unavailable registry metadata')
             line=extra[h]['line'] if h in extra else json.dumps(other,separators=(',',':'))
             with f.open('ab') as stream:
@@ -140,7 +148,7 @@ def examine(item,extra,material,online):
             if not p['source']:continue
             pair=(p['name'],p['version'])
             h=pins[pair]
-            f=home/'registry/src'/INDEX.name/(filename(h)[:-6])/'Cargo.toml'
+            f=home/'registry/src'/registry_index().name/(filename(h)[:-6])/'Cargo.toml'
             b=(cache/filename(h)).read_bytes()
             require(p['source']==dep.p4.REGISTRY and sha(b)==h and Path(p['manifest_path'])==f and
                     dep.p4.manifest(b,*pair)==f.read_bytes(),'dependency identity')
@@ -158,7 +166,7 @@ def examine(item,extra,material,online):
 def collect(online):
     require(probe()==load(HERE/'environment.json'),'wrong host')
     extra=registry_module.supplements(keyed(registry_module.UNION,'sha256'))
-    material,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/INDEX.name,STORE)
+    material,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/registry_index().name,STORE)
     rows=[]
     selected=set()
     queried=set()

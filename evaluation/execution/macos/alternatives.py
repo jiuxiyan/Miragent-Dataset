@@ -61,7 +61,7 @@ def examine(online):
                 any(x['registered'] and x['side']=='old' for x in groups.values()),'candidate and original needed')
         items.extend(groups.values())
     extra=dep.registry_module.supplements(union)
-    material,_=dep.dep.archive_catalog(dep.REGISTRY,Path.home()/'.cargo/registry/cache'/dep.INDEX.name,STORE)
+    material,_=dep.dep.archive_catalog(dep.REGISTRY,Path.home()/'.cargo/registry/cache'/dep.registry_index().name,STORE)
     projects=[]
     for item in items:
         require(not any(b'feature' in b for b in normal.collect(item['i']).values()),'client adaptation not captured')

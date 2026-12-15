@@ -76,7 +76,7 @@ def read():
 def prepare(online):
     items,union=read()
     extra=deps.registry_module.supplements(union)
-    material,_=deps.dep.archive_catalog(deps.REGISTRY,deps.Path.home()/'.cargo/registry/cache'/deps.INDEX.name,STORE)
+    material,_=deps.dep.archive_catalog(deps.REGISTRY,deps.Path.home()/'.cargo/registry/cache'/deps.registry_index().name,STORE)
     pin_rows=[]
     proofs=[]
     for item in items:

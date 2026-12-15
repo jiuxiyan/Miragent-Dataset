@@ -51,7 +51,7 @@ def selected():
 def registered_hash(name,version):
     import locked as deps
     hashes=set()
-    for loc in (deps.INDEX,CACHE/'registry/index'/deps.INDEX.name):
+    for loc in (deps.registry_index(),CACHE/'registry/index'/deps.registry_index().name):
         path=loc/'.cache'/deps.dep.index_key(name)
         if path.is_file():
             require(path.resolve()==path and path.stat().st_size<30000000,'non-local package index')
@@ -67,7 +67,7 @@ def pin(name,version,digest,registry):
     item=dict(crate=name,version=version,sha256=digest,origin='missing')
     deps.dep.index_key(name)
     require(any(deps.dep.read_sparse(base,item)[0] for base in
-                 (deps.INDEX,CACHE/'registry/index'/deps.INDEX.name)),'unverified registry identity')
+                 (deps.registry_index(),CACHE/'registry/index'/deps.registry_index().name)),'unverified registry identity')
     require(registry.setdefault(digest,item)==item,'package checksum collision')
     orig=deps.REGISTRY.setdefault(digest,item)
     require(orig['crate']==name and orig['version']==version,'multiple identities for pin')
@@ -151,10 +151,10 @@ def catalog():
     return items,registry
 
 def archive_material(registry):
-    material,sources=deps.dep.archive_catalog(registry,Path.home()/'.cargo/registry/cache'/deps.INDEX.name,STORE)
+    material,sources=deps.dep.archive_catalog(registry,Path.home()/'.cargo/registry/cache'/deps.registry_index().name,STORE)
     for h in registry:
         if h in material:continue
-        for base in [deps.SAVED,CACHE/'registry/cache'/deps.INDEX.name,CONTROL/'selected-pins']:
+        for base in [deps.SAVED,CACHE/'registry/cache'/deps.registry_index().name,CONTROL/'selected-pins']:
             path=base/deps.filename(h)
             if path.is_file():
                 require(path.resolve()==path and sha(path.read_bytes())==h,'changed package cache')
@@ -209,7 +209,7 @@ def graph(o,root,item):
         if r['source']:
             require(r['source']==REG,'unexpected resolved registry')
             h=item['pin_map'][r['name'],r['version']]
-            expected=root/'cargo/registry/src'/deps.INDEX.name/deps.filename(h)[:-6]/'Cargo.toml'
+            expected=root/'cargo/registry/src'/deps.registry_index().name/deps.filename(h)[:-6]/'Cargo.toml'
             require(Path(r['manifest_path'])==expected,'indirect metadata package')
             pins.add(h)
         else:
@@ -252,7 +252,7 @@ def resolve(item,material,online):
             require(h in material and sha(material[h])==h,'unverified selected dependency')
             pkg=deps.REGISTRY[h]
             expected=deps.dep.p4.manifest(material[h],pkg['crate'],pkg['version'])
-            require((root/'cargo/registry/src'/deps.INDEX.name/deps.filename(h)[:-6]/'Cargo.toml').read_bytes()==expected,
+            require((root/'cargo/registry/src'/deps.registry_index().name/deps.filename(h)[:-6]/'Cargo.toml').read_bytes()==expected,
                 'changed dependency manifest')
         return result
 

@@ -11,7 +11,7 @@ from catalog import (EX,HERE,HOST,PRIVATE,STORE,archives,compare,encoded,endpoin
 from projects import environment,extract
 from normal import ROLES,collect,isolated
 from observations import phase_result
-from locked import INDEX,REGISTRY,dep,filename,get,overlay,registry_module,relocate
+from locked import registry_index,REGISTRY,dep,filename,get,overlay,registry_module,relocate
 
 ROOT=PRIVATE/'direct'
 RECOVERED=['A-032','A-066','A-067','A-091','A-094']
@@ -21,7 +21,7 @@ SCOPES={'P5.32':RECOVERED,
 
 
 def prepare(ids):
-    data,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/INDEX.name,STORE)
+    data,_=dep.archive_catalog(REGISTRY,Path.home()/'.cargo/registry/cache'/registry_index().name,STORE)
     extra=registry_module.supplements(keyed(registry_module.UNION,'sha256'))
     views=keyed(EX.parent/'data/recovered/project-views.csv','view_sha256')
     selected=[]
