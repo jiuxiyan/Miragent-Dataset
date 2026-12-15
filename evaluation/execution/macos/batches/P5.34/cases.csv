@@ -1,0 +1,13 @@
+﻿a_id,batch,track,isolation_group,v4_status,old_active,reference_active,public,private,adapted,compat,assessment,next_step,prior_evidence
+A-078,M10,compile,A-061,待复核,11,11,compile_blocked,compile_blocked,False,,独立新锁失败。原锁复建后正常检查通过，两项静态类型契约和两类正常检查完成三组校准,G1–G5 程序预检通过，与 A-061、094 联查用途并独立核准维护范围,bulk/q6/findings.csv#A-078
+A-082,M10,compile,A-082,阻塞,35,42,matched,matched,False,,两端正常检查按当前设置通过，仅一项既有库契约完成三轮双端静态检查,另一个历史入口未执行，仍缺完整同配置契约、独立行为依据和单题校准,bulk/q7/findings.csv#A-082
+A-052,R13,runtime,A-052,阻塞,4,4,matched,matched,False,,矩形转置及不同尺寸的二次转置结果一致,需独立核验原始工程和阶段记录,bulk/q7/findings.csv#A-052
+A-079,R13,runtime,A-079,阻塞,1,1,matched,matched,False,,相同键复用和不同键的新增状态一致,对齐原参考工程与诊断归属,bulk/q7/findings.csv#A-079
+A-081,R13,runtime,A-081,阻塞,1,1,matched,matched,False,,只检查标记类型约束和区分，原两份视图存在来源冲突,先确认各端实际锁后端和原工程，不外推锁行为,bulk/q7/findings.csv#A-081
+A-086,R13,runtime,A-086,阻塞,0,0,matched,matched,True,,按两个返回类型适配后，顺序读取和写后结果一致,两场景的原工程、结果与适配范围分开复核,bulk/q7/findings.csv#A-086
+A-088,R13,runtime,A-088,阻塞,0,0,matched,matched,False,,对齐对象更新及退出后的计数一致,另核变体和异常清理约定，正常完成不证明恢复路径,bulk/q7/findings.csv#A-088
+A-098,R14,runtime,A-098,阻塞,1,0,matched,matched,False,,头尾值序和移出、作用域结束后的计数一致,补原参考工程和控制覆盖判据,bulk/q7/findings.csv#A-098
+A-103,R14,runtime,A-103,阻塞,1,1,matched,matched,False,,队列顺序及装满后槽位复用一致,核原控制重叠和可见说明，不替换原目标,bulk/q7/findings.csv#A-103
+A-104,R14,runtime,A-104,阻塞,15,16,miri_failed,miri_failed,False,,普通编译通过，解释器编译阶段受阻，独立本机合法数据往返均通过,单列本机观察，仍需对应解释器证据和参考工程,bulk/q7/findings.csv#A-104
+A-115,R14,runtime,A-115,阻塞,10,9,miri_failed,matched,False,,按两端共有接口修正类型化切片调用，旧端仍有诊断，另一类回归匹配,保留诊断，补本地依赖读取和适用契约,bulk/q7/findings.csv#A-115
+A-120,R14,runtime,A-120,阻塞,2,2,matched,matched,False,,消息显示、上下文与原始原因区分一致,另核原始工程及诊断脱敏边界,bulk/q7/findings.csv#A-120

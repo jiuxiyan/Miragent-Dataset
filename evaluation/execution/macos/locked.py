@@ -88,7 +88,7 @@ def relocate(item):
 def examine(item,extra,material,online):
     v=item['v']
     tag=v['view_sha256'][:12]
-    old=OLD[tag]
+    old=item['baseline'] if 'baseline' in item else OLD[tag]
     require(old['a_id']==v['a_id'] and old['lock_sha256']==sha(item['lock']) and
             v['layout']=='direct' and v['binding'] in ('old','reference'),'bad historical selection')
     pins={(REGISTRY[h]['crate'],REGISTRY[h]['version']):h for h in item['pins']}

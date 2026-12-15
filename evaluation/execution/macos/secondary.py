@@ -15,6 +15,10 @@ from normal import collect, copy_cache, isolated
 # These two test-only clients parse short, valid JSON arrays. This is not a target runner.
 JSON_CLIENTS={'public':'becb3f378cdbf165c11b69555ebf29a19186ffeded47d9cbc56c7fdf50dfb5b5',
               'private':'8ff44f5e9f1cfc9739e08cc46a95f831485cd6b4763004e83cf7474c17d3db15'}
+# Only a normal round trip of locally generated typed data. No external byte input.
+NATIVE={'A-022':JSON_CLIENTS,'A-104':{
+    'private':'e9b9502faf5bd6a468ccefdb36dbc319b272dccc588ece73ace9d1d39da8e6b7',
+    'public':'2f0b46d082068d5ef843bf77b215016feac7f6871afb39e096afec2bec1a8df9'}}
 OUT=PRIVATE/'secondary'
 
 
@@ -47,7 +51,7 @@ def locked_registry(root,t,path,h,spec,lock,graph):
 
 def run(t,side,path,h,id_run):
     i=t['a_id']
-    native=i=='A-022'
+    native=i in NATIVE
     d=OUT/id_run/i/side
     if (d/'receipt.json').exists():return load(d/'receipt.json')
     d.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -56,7 +60,7 @@ def run(t,side,path,h,id_run):
     graph=load(conf/'graph.json')
     codes=collect(i)
     require(spec['archive']==h and fingerprint(graph)==spec['graph'],'wrong release')
-    if native:require({r:sha(b) for r,b in codes.items()}==JSON_CLIENTS,'unaudited native source')
+    if native:require({r:sha(b) for r,b in codes.items()}==NATIVE[i],'unaudited native source')
     with tempfile.TemporaryDirectory() as td:
         root=Path(td).resolve()
         lib=root/'client'
@@ -104,7 +108,7 @@ def run(t,side,path,h,id_run):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--ids',nargs='+',choices=['A-072','A-097','A-022'],required=True)
+    p.add_argument('--ids',nargs='+',choices=['A-072','A-097','A-022','A-104'],required=True)
     p.add_argument('--series',required=True)
     args=p.parse_args()
     require(probe()==load(HERE/'environment.json') and re.fullmatch('[a-z0-9_-]+',args.series),'wrong suite')

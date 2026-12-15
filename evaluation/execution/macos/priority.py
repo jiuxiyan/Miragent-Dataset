@@ -32,17 +32,17 @@ def first():
     return table(rows)
 
 
-def supplementary():
+def supplementary(ids=('A-022','A-072','A-097'),series='aux30'):
     rows=[]
-    for i in ['A-022','A-072','A-097']:
-        for attempt in ('aux30a','aux30b'):
+    for i in ids:
+        for attempt in (series+'a',series+'b'):
             for side in ['old','reference']:
                 d=PRIVATE/'secondary'/attempt/i/side
                 r=load(d/'receipt.json')
                 require((r['a_id'],r['side'],r['run'])==(i,side,attempt),'scope')
                 require(sha((d/'Cargo.lock').read_bytes())==r['lock'] and
                         r['archive']==load(PRIVATE/'projects'/i/side/'result.json')['archive'],'source')
-                require(r['mode']==('native_legal_only' if i=='A-022' else 'registry_legal_miri'),'mode')
+                require(r['mode']==('native_legal_only' if i in ['A-022','A-104'] else 'registry_legal_miri'),'mode')
                 for role,b in collect(i).items():
                     c=r['results'][role]
                     require(c['client']==sha(b) and c['compile']==0,'wrong client')
