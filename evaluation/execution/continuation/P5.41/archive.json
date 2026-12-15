@@ -1,0 +1,34 @@
+{
+  "by_marker": {
+    "cargo_metadata": 9,
+    "explicit_host": 0,
+    "host_mention": 9,
+    "linux_mention": 3189,
+    "profile_digest": 0,
+    "receipt_shape": 0,
+    "rustc_digest": 0,
+    "rustc_revision": 0,
+    "scope_id": 0
+  },
+  "host_mention_cases": [
+    "A-038",
+    "A-081",
+    "A-082"
+  ],
+  "local_records": {
+    "index": "726a04f1085cfa4fb9c978f00b2a0ab7becd9fcb54c4828272b224ee196ca652",
+    "runtime_target_reports": 0,
+    "sets": {
+      "compile_cases": 135,
+      "normal": 472,
+      "original_project": 142,
+      "pilot_reports": 6,
+      "supplement": 16
+    }
+  },
+  "nonempty_indexed": 8709,
+  "profile": "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda",
+  "storage": 8762,
+  "store_digest": "ac054613c25e6a5477aec3897c125c88eaa9454d61249701f0c4b4a2a260f8fd",
+  "unassigned_or_empty": 53
+}
