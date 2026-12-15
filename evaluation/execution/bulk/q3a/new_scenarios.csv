@@ -1,0 +1,11 @@
+﻿a_id,scenario_id,role,configurations,observations,evidence
+A-011,A-011-H517-01,target,SB,archived old_runtime_flag / reference_normal,history.csv
+A-037,A-037-H517-01,target,TB,archived old_runtime_flag / reference_normal,history.csv
+A-056,A-056-H517-01,target,TB,archived old_runtime_flag / reference_normal,history.csv
+A-077,A-077-H517-01,target,TB,archived old_runtime_flag / reference_normal,history.csv
+A-113,A-113-H517-01,target,SB,archived old_runtime_flag / reference_normal,history.csv
+A-014,A-014-H517-01,target,TB,archived old_runtime_flag / reference_normal,history.csv
+A-017,A-017-H517-01,target,SB,archived old_runtime_flag / reference_normal,history.csv
+A-038,A-038-H517-01,target,SB,archived old_runtime_flag / reference_normal,history.csv
+A-043,A-043-H517-01,target,SB,archived old_runtime_flag / reference_normal,history.csv
+A-064,A-064-H517-01,target,TB,archived old_runtime_flag / reference_normal,history.csv
