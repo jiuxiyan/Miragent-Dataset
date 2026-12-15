@@ -1,0 +1,48 @@
+{
+  "actions": {
+    "archive_only": 2,
+    "check_mac_scope": 53,
+    "require_mac_pair": 68,
+    "review_outcome": 6,
+    "separate": 5
+  },
+  "batches": 29,
+  "cases": 120,
+  "environment": "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda",
+  "git_base": "6826485963a96777d9848b94bc05deb2680b1b4e",
+  "groups": 109,
+  "historical": "v1-candidate.4",
+  "inherited_approvals": 0,
+  "input_sha256": {
+    "data/endpoints.csv": "3a176ec829a8d0058382536123f491536f3ce87cc88691cbad47545b685ede33",
+    "data/recovered/cases.csv": "1cdd1f6379fc0661ce0ebae76262e142453c58e3ba150ec93fe74566bd836063",
+    "execution/P5-MACOS-GROUPS.csv": "07680dfb88eda1fbd65baa7b9e84cf2fea3a45ece0726822e8a99ccf128c74e1",
+    "execution/P5-MACOS-QUEUE.csv": "840274d8196a668f98a83f9cb2fef04cdda1ea861918f566ddbb519fc72e7540",
+    "execution/admission/review/configurations.csv": "b3e26e040e0f487a5b5bb046d7451dfc8dbec507c37ff140933766b4d93490a6",
+    "execution/bulk/private_check/receipt.json": "661ce674d86016d24ac78eea07e4543589547e9e189d9debda70c1c1d62aba81",
+    "execution/bulk/v1-candidate.4/decisions.csv": "58104d52c6883e3f1d5a609d7158778573d5ff27150d2b113164859c7bcd88cf",
+    "execution/bulk/v1-candidate.4/scenarios.csv": "91fdb26c4e3b85775f36d5df452556ed607adf2bacc2e0d950c8f088f5ca4d60",
+    "execution/bulk/v1-candidate.4/summary.json": "d7925aab28c16d632b3785bb9d9a62124449c5a485fade8c37710beb2219d3ae",
+    "execution/bulk/v1-candidate.4/tasks.csv": "def07ea1f14e99e8b20be5d75b37f649bc3ca8289bb7bb1ca1e3af155d46421f"
+  },
+  "output_sha256": {
+    "environment.json": "5f06378a50962c30a5b0f8122c9a32a13edd3edd5fd6bb0ea461e183b81f65fa",
+    "probe.json": "b7cfee15a316860cb45d67c903daee23e2143afb3c8abebc022fe94884a47f30",
+    "roster.csv": "f778e15088b8d6f9d833764a9aa6d035f6839f517cb06ea2221a737e8343dce5",
+    "scope.csv": "71f99f61e4fd0c91d845c50339c51ff56f0d87ef940dd53908958fd301f0a556"
+  },
+  "pilot_pairs": 23,
+  "roles": {
+    "compile_target": 7,
+    "legal_control": 38,
+    "private_regression": 23,
+    "profile_probe": 1,
+    "supplemental": 4,
+    "target": 61
+  },
+  "scope": "a120-macos-1",
+  "statuses": {
+    "待复核": 70,
+    "阻塞": 50
+  }
+}
