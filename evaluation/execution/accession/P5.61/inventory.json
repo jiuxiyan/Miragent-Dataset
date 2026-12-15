@@ -1,0 +1,29 @@
+{
+  "alias_keys": 116,
+  "areas": {
+    "additional": 6800,
+    "artifact": 272,
+    "base": 1711,
+    "manifests": 147,
+    "research": 439,
+    "runs": 14551
+  },
+  "audit_cases": 65,
+  "commit_keys": 121,
+  "comparable_normalized": 479,
+  "identity_digest": "91295e783dd26a2412b701ed329859c09031bdf0ca58160523920aa1dde2b7fa",
+  "inventory": {
+    "additional": "36f206a5e8bb0233d2ae8977ad494ee1775501e23b989827505740dacddb329e",
+    "artifact": "b25c5f313701ab52e675856179410a9d58beec44aa5f5555770c39bcc7fa6f5a",
+    "base": "6b394c69bec22459919798cdfa7787298f4dcb6284b8f5ce04d6fc84bae56386",
+    "manifests": "22821d92b0b383c3f6633f59caf236a220404e3294695290baf96900c1dc7670",
+    "research": "a1384b32b07eace97c11ffa3e4f74ecf117119d963063df35791866e7f54dc31",
+    "runs": "37209752159bec82dea8d5ef3a2eb63ce0f223923d80eaafbc6fe36aa0b68b29"
+  },
+  "legacy_cases": 62,
+  "prompt_keys": 9,
+  "restricted_inputs": 497,
+  "structured_pairs": 232,
+  "study_cases": 10,
+  "unique_files": 10550
+}
