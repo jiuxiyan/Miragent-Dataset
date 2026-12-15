@@ -1,0 +1,4 @@
+﻿a_id,configuration,target_scenarios,public,private,recorded_field_differences,comparable,reason
+A-119,baseline,1,A-119-P52-01,A-119-P52-02,recorded_host rustc cargo_record miri_record profile dependencies check,no,平台和工具链不同，不能合并为同配置证据
+A-062,debug,2,A-062-P1,A-062-P2,recorded_host rustc cargo_record miri_record profile features dependencies check,no,平台和工具链不同，不能合并为同配置证据
+A-062,release,2,A-062-P1,A-062-P2,recorded_host rustc cargo_record miri_record features dependencies check,no,平台和工具链不同，不能合并为同配置证据
