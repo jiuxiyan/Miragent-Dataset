@@ -48,7 +48,10 @@ def check(private=False,methods=None,downloads=None,include_history=True,final=T
     call('method_links',*(['--methods',methods]if private else []))
     for name in ['worklists','transitions']:call(name,*controlled)
     for name in ('test_records','test_tree_evidence','test_transitions'):call(name)
-    if final:call('closing',*controlled)
+    if final:
+        call('closing',*controlled)
+        call('historic_roles',*(['--methods',methods]if private else []))
+        call('test_roles')
     print('verified admission record',('controlled'if private else 'public'),flush=True)
 
 if __name__=='__main__':
