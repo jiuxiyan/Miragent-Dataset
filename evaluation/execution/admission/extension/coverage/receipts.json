@@ -1,0 +1,450 @@
+{
+  "approved": false,
+  "flags": [],
+  "offline": true,
+  "profile": "dev",
+  "role": "private_regression",
+  "rows": [
+    {
+      "a_id": "A-092",
+      "archive_sha256": "7f5610398bbf405be68c4daeadee379d4dca31226cdf9076746a875bc58a69e3",
+      "case_id": "MRG-CRATES-CIRCULARBUFFER-0001",
+      "control_sha256": "98cc35ba917e4cdd02eba99a2e2b367aea1cca0e43b52855a86d42439d88adb8",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "lib_sha256": "659459ea64cfc4cc1fbc671672c4a83df86e90b405b9c6feab5c8dc479c03f89",
+      "lock_sha256": "aab644803a16cdf64a8cd23b65a482f6e2b041f341e6e13dbd004130445737f7",
+      "manifest_sha256": "568b6664d7c533270db9a6ae0e179bb46250c5b2baa73d8ea406a1eca44c1968",
+      "matched": true,
+      "normalized_sha256": "5e9abec4b86d81e2b215e0d6d8a0410425b56b2f8aae507ae3a1eb39cf31d680",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "547ed055c8dd773efd91148423e692221e32ffaebd0dc7a9e0e41a9569f58de8",
+          "timing_ms": [
+            58,
+            231,
+            401
+          ]
+        },
+        {
+          "sha256": "523ee8d4bd336c58bc1e46efce411dbd64e28d1c0787c4f93110f3befb38127a",
+          "timing_ms": [
+            55,
+            218,
+            384
+          ]
+        }
+      ],
+      "scenario_id": "A-092-P59-R",
+      "side": "old",
+      "subject_sha256": "83aba3a6c283ceeb225791c260c64d4d496a984095fef665ff1433dc571d1d1c",
+      "version": "2.0.0"
+    },
+    {
+      "a_id": "A-092",
+      "archive_sha256": "662f6b21c6e889ee4e3f449e197c40f03603472fcd40c709093d386e3dca07cf",
+      "case_id": "MRG-CRATES-CIRCULARBUFFER-0001",
+      "control_sha256": "98cc35ba917e4cdd02eba99a2e2b367aea1cca0e43b52855a86d42439d88adb8",
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "lib_sha256": "0216298600ef3a5788ab89539cc41021f8e5ac200085382dfc1bcd3ef605e67b",
+      "lock_sha256": "1b7887b5525edf94186dac4cf46829819e2326521154822801713200120753fb",
+      "manifest_sha256": "568b6664d7c533270db9a6ae0e179bb46250c5b2baa73d8ea406a1eca44c1968",
+      "matched": true,
+      "normalized_sha256": "771113c7541dff2bacbc74c64eb48cd10960a849dd058b3cf2d13dee7ca34666",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "9135845f2ca5fb6d73795074ba7f903943486899edf29d594164331842dd25d4",
+          "timing_ms": [
+            58,
+            220,
+            402
+          ]
+        },
+        {
+          "sha256": "d0a47d5ad970179e29e354d3c4f78575728985aa028ef919c77199d51acc4a25",
+          "timing_ms": [
+            59,
+            218,
+            405
+          ]
+        }
+      ],
+      "scenario_id": "A-092-P59-R",
+      "side": "reference",
+      "subject_sha256": "e18f7ab1243117c94684dba4a62709608553879428411ae0ae10ec4ce67af315",
+      "version": "2.0.1"
+    },
+    {
+      "a_id": "A-100",
+      "archive_sha256": "9dc7fa5d371dd640cd4da68820a00552dc9c3404cdf600067126575b19a91daf",
+      "case_id": "MRG-CRATES-ONCECELL-0001",
+      "control_sha256": "7962de7bd230fbd500eaf410b4f55f57885953fe746c0fd22238096f59419e28",
+      "features": [
+        "default",
+        "std"
+      ],
+      "lib_sha256": "e67beed7fcaf6c15419f7ceddbfbe3db294722096e70f8291f3a751d15db4ee6",
+      "lock_sha256": "be3b983f8f64a0405e1953a8c21ff465aa75fa1c37901d1085165a7410edd666",
+      "manifest_sha256": "e279accad9e4c5a622e9954340214a600bcebb46b5c0b22e76b5a5e183b6a771",
+      "matched": true,
+      "normalized_sha256": "3c724c0ce1a3b1e7406929b63778ec08ee7339175d3fce873032f70dcacc6e8a",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 2
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 2
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "de69bd4bbe8d4cfb7c749c22968591ca80a3b74a6b5a23ee8e34d999fea89f0a",
+          "timing_ms": [
+            56,
+            147,
+            344
+          ]
+        },
+        {
+          "sha256": "244a857503ac008ad8359bc9ad3469ae2bd45c889751f0d231d3ab7d063a9dc5",
+          "timing_ms": [
+            58,
+            170,
+            349
+          ]
+        }
+      ],
+      "scenario_id": "A-100-P59-R",
+      "side": "old",
+      "subject_sha256": "89f11ac1b786386933bd55128d7379600daa87a28a994c72bccdafc7a72210d0",
+      "version": "1.0.0"
+    },
+    {
+      "a_id": "A-100",
+      "archive_sha256": "c9192c5a4c3b5488dae8d3886ef9df6b5eb246d36323dc7a5078595a154e7771",
+      "case_id": "MRG-CRATES-ONCECELL-0001",
+      "control_sha256": "7962de7bd230fbd500eaf410b4f55f57885953fe746c0fd22238096f59419e28",
+      "features": [
+        "default",
+        "std"
+      ],
+      "lib_sha256": "79c4e0db048c890f8354b08973c503d0e318221ae5287da1292173a439ba4b68",
+      "lock_sha256": "a7efc4047f7f351f4e869a610f240cae354ae22e0d74184f4c159ae4a9759506",
+      "manifest_sha256": "e279accad9e4c5a622e9954340214a600bcebb46b5c0b22e76b5a5e183b6a771",
+      "matched": true,
+      "normalized_sha256": "d2846c13787ad53d00b49dbe3d5510e23c9670ca5501efc1a15400663e26597d",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 2
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 2
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "0903077f3f8799acc4f65ec0614d15af3ad443888602564d4bcffadf68a08c1a",
+          "timing_ms": [
+            50,
+            137,
+            308
+          ]
+        },
+        {
+          "sha256": "54dd6206e5a20e2efbd528584963a9659a9efd5ba102698d3b76e3dd5e3c82ed",
+          "timing_ms": [
+            57,
+            161,
+            318
+          ]
+        }
+      ],
+      "scenario_id": "A-100-P59-R",
+      "side": "reference",
+      "subject_sha256": "08d341f006741b89aca9c243d8f6a2cd46ffd99ba683c7aec527d6dd41ecbfb1",
+      "version": "1.0.1"
+    },
+    {
+      "a_id": "A-110",
+      "archive_sha256": "6dac7bc0f7d0d44329b200020effbc25a534d89fa142af95e3ddf76113412a5e",
+      "case_id": "MRG-CRATES-STABLEVEC-0001",
+      "control_sha256": "cf3edc1999171bdab40a8cf760a7b8e9b71c8413c36c114fd068d39430ff0004",
+      "features": [],
+      "lib_sha256": "2a0f54e3936744da1b5a78bc6a8f78b0f9bca7b6febbbedd1532fbdeb250db95",
+      "lock_sha256": "aa3549839c577c83cf7e3b1ce88c93ec932941f6be533e316e3346ee1d10899b",
+      "manifest_sha256": "303adc50fc510fdc2b42fad1dbe38aa8ef6f44a6377ea9d902c803ec46b215af",
+      "matched": true,
+      "normalized_sha256": "966d359d2e48f284496053fe76b5d334a43c8f06f48c911072826d7c4b7f5501",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "b63ab69f1e86c97870a6537420ef85287235a08eb0e278856ebb44c6e49a1111",
+          "timing_ms": [
+            50,
+            168,
+            343
+          ]
+        },
+        {
+          "sha256": "2f8ed5409b3c0878adb8dc498bd88d9de7f6afcd6f6043d8aca23c576db9cc4d",
+          "timing_ms": [
+            48,
+            158,
+            341
+          ]
+        }
+      ],
+      "scenario_id": "A-110-P59-R",
+      "side": "old",
+      "subject_sha256": "ad0f0fe1e49018974a3cdbe58b3fa6906b7d469430c9e7bd8d546df9b266520e",
+      "version": "0.4.2"
+    },
+    {
+      "a_id": "A-110",
+      "archive_sha256": "047720fbc1c4cc7daa75c925adba9ce3fa8e1f7b039337c281b142d4ecc6d86b",
+      "case_id": "MRG-CRATES-STABLEVEC-0001",
+      "control_sha256": "cf3edc1999171bdab40a8cf760a7b8e9b71c8413c36c114fd068d39430ff0004",
+      "features": [],
+      "lib_sha256": "b5c2265bf2d890aaf0eb5d61e60d929f8a27d5485ce6ff224227cad5a4cbd1f9",
+      "lock_sha256": "9f97965cc13b8ed4e8d2ccb5be5ce4075371e6166e678498e97d71632633188a",
+      "manifest_sha256": "303adc50fc510fdc2b42fad1dbe38aa8ef6f44a6377ea9d902c803ec46b215af",
+      "matched": true,
+      "normalized_sha256": "f25fc8c2869e9271f91c22679e8da183542828fbb403ab3315c78396ace30468",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "a7928bb746a07d541fd4c29ff152b822c8783e72895a6078fc90698af92e19f8",
+          "timing_ms": [
+            52,
+            168,
+            350
+          ]
+        },
+        {
+          "sha256": "129adda1c3d8b4eff3626a482c90ccaf0db8e9151ae5af545ca01b65d27ed4c4",
+          "timing_ms": [
+            52,
+            180,
+            371
+          ]
+        }
+      ],
+      "scenario_id": "A-110-P59-R",
+      "side": "reference",
+      "subject_sha256": "58bbb75ebc5d62abcd31cdc82d96051685f0c672eff496510d5674df632cf4b5",
+      "version": "0.4.3"
+    },
+    {
+      "a_id": "A-112",
+      "archive_sha256": "da322882471314edc77fa5232c587bcb87c9df52bfd0d7d4826f8868ead61899",
+      "case_id": "MRG-CRATES-THINVEC-0001",
+      "control_sha256": "bacf20e587c76b8a5c675093730621015ad6c3cefc454bb97396e26040d3f530",
+      "features": [
+        "default",
+        "std"
+      ],
+      "lib_sha256": "e7839b98c5dc518af1c98acf1570bc970b21f335f891f3cc536b25117b007f33",
+      "lock_sha256": "2e5f35e5312423d5a62b2dc16be1bb7975c93a70f390e5dd063fde4d4d93da92",
+      "manifest_sha256": "0fe339212dd2da26cbfb1aab91727a90bf7471ddf9c4c23e32421ccbd60cd497",
+      "matched": true,
+      "normalized_sha256": "e79a4044b354b996195777fba6d83c46758b2e5a3dbdf0fd937667a6abc70f4c",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "e44d7903e17a5dc166046925e5ec6d6f4f26508e3f332a21e60fc463998e2b27",
+          "timing_ms": [
+            51,
+            187,
+            380
+          ]
+        },
+        {
+          "sha256": "853b64dbdc2ff6cfaa1a8d65b40cf75c702be092b84771a3e8f02205fbab6496",
+          "timing_ms": [
+            53,
+            190,
+            334
+          ]
+        }
+      ],
+      "scenario_id": "A-112-P59-R",
+      "side": "old",
+      "subject_sha256": "2c7698476f3f5c4987683fbbed2c07add98bf76320247f9c1ca7bc4582d74047",
+      "version": "0.2.15"
+    },
+    {
+      "a_id": "A-112",
+      "archive_sha256": "259cdf8ed4e4aca6f1e9d011e10bd53f524a2d0637d7b28450f6c64ac298c4c6",
+      "case_id": "MRG-CRATES-THINVEC-0001",
+      "control_sha256": "bacf20e587c76b8a5c675093730621015ad6c3cefc454bb97396e26040d3f530",
+      "features": [
+        "default",
+        "std"
+      ],
+      "lib_sha256": "cfedc82e73a39e5ea07c1dfabc4aad9ef6461f2ce9c65d625f59ba099e446cc3",
+      "lock_sha256": "ad396eed153bce8fe386bd2e7ee95ed2ff38aae7f4d40fb3f9d3c20113cbeda7",
+      "manifest_sha256": "0fe339212dd2da26cbfb1aab91727a90bf7471ddf9c4c23e32421ccbd60cd497",
+      "matched": true,
+      "normalized_sha256": "ef3f6b3dfaa2daae318b39f014687c725db459c1fe1c1971a7130bc6c6105efc",
+      "phases": [
+        {
+          "exit_code": 0,
+          "stage": "metadata",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "check",
+          "warnings": 0
+        },
+        {
+          "exit_code": 0,
+          "stage": "miri",
+          "warnings": 0
+        }
+      ],
+      "runs": [
+        {
+          "sha256": "e25cef62e65b4f837429c4d8e74da73ff9be3ff3aab2b685dc2c85180b22c67d",
+          "timing_ms": [
+            54,
+            188,
+            347
+          ]
+        },
+        {
+          "sha256": "6a18c1718f56eb4ad7958aea4be45de117157aa38c1b03aa4eca1c5cdd9ed790",
+          "timing_ms": [
+            53,
+            175,
+            372
+          ]
+        }
+      ],
+      "scenario_id": "A-112-P59-R",
+      "side": "reference",
+      "subject_sha256": "ba42a46aabcb9215ce43b8c920294772cf5d3a8b42bc164cd9fa4847755975dd",
+      "version": "0.2.16"
+    }
+  ],
+  "runner_sha256": "290036ad7ed9d337518edba6ebf6ca351ae979a17484d7464e820d84ac5f1aa9",
+  "scope": "ordinary single-thread client only",
+  "seed": "default",
+  "target_runs": 0,
+  "tools": {
+    "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+    "miri": "miri 0.1.0 (4f14395c37 2025-12-22)",
+    "rustc": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)\nbinary: rustc\ncommit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22\ncommit-date: 2025-12-22\nhost: aarch64-apple-darwin\nrelease: 1.94.0-nightly\nLLVM version: 21.1.8"
+  },
+  "trial_files": [
+    "7285812555ac72f01bc76edbd3f4a0b86313beb0a4b7b6a35c5a019f32442fb4",
+    "c6c1a789d8e7b8e93657e13cb63f853e5ae04d541b1f0d6c71885b6c0ecbfd11"
+  ]
+}

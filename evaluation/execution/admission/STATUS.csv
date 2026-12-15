@@ -5,7 +5,7 @@ A-003,runtime,A-003,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv
 A-004,runtime,A-004,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-004,沿用第二候选版逐题恢复条件。
 A-005,runtime,A-005,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-005,沿用第二候选版逐题恢复条件。
 A-006,runtime,A-006,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-006,沿用第二候选版逐题恢复条件。
-A-007,runtime,A-007,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-007,沿用第二候选版逐题恢复条件。
+A-007,runtime,A-007,待复核,P5.9,hold,未签认,extension/index.csv#A-007,确认主场景的预期输出与合法解码后置状态，另补同环境记录及审核。
 A-008,runtime,A-008,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-008,沿用第二候选版逐题恢复条件。
 A-009,runtime,A-009,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-009,沿用第二候选版逐题恢复条件。
 A-010,runtime,A-010,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-010,沿用第二候选版逐题恢复条件。
@@ -17,7 +17,7 @@ A-015,runtime,A-015,待复核,基线,hold,未签认,../next/v1-candidate.2/held.
 A-016,runtime,A-016,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-016,沿用第二候选版逐题恢复条件。
 A-017,runtime,A-017,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-017,沿用第二候选版逐题恢复条件。
 A-018,runtime,A-018,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-018,沿用第二候选版逐题恢复条件。
-A-019,runtime,A-019,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-019,沿用第二候选版逐题恢复条件。
+A-019,runtime,A-019,待复核,P5.9,hold,未签认,extension/index.csv#A-019,确认拒绝的诊断归属和合法客户端应保留的接口，补同环境记录及审核。
 A-020,runtime,A-020,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-020,沿用第二候选版逐题恢复条件。
 A-021,runtime,A-021,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-021,沿用第二候选版逐题恢复条件。
 A-022,runtime,A-022,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-022,沿用第二候选版逐题恢复条件。
@@ -27,14 +27,14 @@ A-025,runtime,A-025,待复核,基线,hold,未签认,../next/v1-candidate.2/held.
 A-026,runtime,A-026,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-026,沿用第二候选版逐题恢复条件。
 A-027,runtime,A-027,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-027,沿用第二候选版逐题恢复条件。
 A-028,runtime,A-028,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-028,沿用第二候选版逐题恢复条件。
-A-029,runtime,A-029,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-029,沿用第二候选版逐题恢复条件。
+A-029,runtime,A-029,待复核,P5.9,hold,未签认,extension/index.csv#A-029,核实另一组的任务边界、受支持的合法接口、生成源归属与原目录实际依赖。
 A-030,runtime,A-010,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-030,沿用第二候选版逐题恢复条件。
 A-031,runtime,A-031,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-031,沿用第二候选版逐题恢复条件。
 A-032,runtime,A-032,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-032,沿用第二候选版逐题恢复条件。
 A-033,runtime,A-033,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-033,沿用第二候选版逐题恢复条件。
 A-034,runtime,A-034,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-034,沿用第二候选版逐题恢复条件。
 A-035,runtime,A-035,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-035,沿用第二候选版逐题恢复条件。
-A-036,runtime,A-036,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-036,沿用第二候选版逐题恢复条件。
+A-036,runtime,A-036,阻塞,P5.9,hold,未签认,extension/index.csv#A-036,先由独立人员确认接口适配、时效语义和观察范围，保留新旧结果，暂不将争议对照用于计分。
 A-037,runtime,A-037,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-037,沿用第二候选版逐题恢复条件。
 A-038,runtime,A-038,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-038,沿用第二候选版逐题恢复条件。
 A-039,runtime,A-039,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-039,沿用第二候选版逐题恢复条件。
@@ -65,7 +65,7 @@ A-063,runtime,A-063,待复核,基线,hold,未签认,../next/v1-candidate.2/held.
 A-064,runtime,A-064,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-064,沿用第二候选版逐题恢复条件。
 A-065,runtime,A-065,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-065,沿用第二候选版逐题恢复条件。
 A-066,runtime,A-066,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-066,沿用第二候选版逐题恢复条件。
-A-067,runtime,A-067,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-067,沿用第二候选版逐题恢复条件。
+A-067,runtime,A-067,待复核,P5.9,hold,未签认,extension/index.csv#A-067,按各端实际日志契约核查副作用，分开记录客户端依赖和库行为。完整锁补件及工作树证据仍需核查。
 A-068,runtime,A-068,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-068,沿用第二候选版逐题恢复条件。
 A-069,runtime,A-069,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-069,沿用第二候选版逐题恢复条件。
 A-070,runtime,A-070,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-070,沿用第二候选版逐题恢复条件。
@@ -74,31 +74,31 @@ A-072,runtime,A-072,待复核,基线,hold,未签认,../next/v1-candidate.2/held.
 A-073,runtime,A-073,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-073,沿用第二候选版逐题恢复条件。
 A-074,runtime,A-074,待复核,P5.8,hold,未签认,review/outcomes.csv#A-074,分别裁定派生 01、03 的双端异常，核准主场景拒绝归因与合法接口，复核异常记录能否排除。
 A-075,compile,A-075,待复核,P5.8,hold,未签认,review/outcomes.csv#A-075,核实本地依赖的原进程读取证明。明确单线程合法观察的边界和两场景的一题计分单位。
-A-076,runtime,A-076,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-076,沿用第二候选版逐题恢复条件。
+A-076,runtime,A-076,待复核,P5.9,hold,未签认,extension/index.csv#A-076,单独补缺失的进程证据，审查三场景的共同任务边界和并发语义覆盖。
 A-077,runtime,A-077,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-077,沿用第二候选版逐题恢复条件。
-A-078,compile,A-061,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-078,沿用第二候选版逐题恢复条件。
+A-078,compile,A-061,待复核,P5.9,hold,未签认,extension/index.csv#A-078,先补 0.1.1 索引及准确发行包，再按两端各自原锁区分其他同系列依赖。
 A-079,runtime,A-079,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-079,沿用第二候选版逐题恢复条件。
 A-080,runtime,A-080,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-080,沿用第二候选版逐题恢复条件。
 A-081,runtime,A-081,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-081,沿用第二候选版逐题恢复条件。
-A-082,compile,A-082,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-082,沿用第二候选版逐题恢复条件。
+A-082,compile,A-082,阻塞,P5.9,hold,未签认,extension/index.csv#A-082,核对剩余直接依赖的原包与实际平台选择，独立审阅历史宽松语义检查及有效配置。
 A-083,runtime,A-083,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-083,沿用第二候选版逐题恢复条件。
 A-084,runtime,A-084,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-084,沿用第二候选版逐题恢复条件。
 A-085,runtime,A-085,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-085,沿用第二候选版逐题恢复条件。
 A-086,runtime,A-086,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-086,沿用第二候选版逐题恢复条件。
 A-087,runtime,A-025,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-087,沿用第二候选版逐题恢复条件。
 A-088,runtime,A-088,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-088,沿用第二候选版逐题恢复条件。
-A-089,runtime,A-089,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-089,沿用第二候选版逐题恢复条件。
+A-089,runtime,A-089,阻塞,P5.9,hold,未签认,extension/index.csv#A-089,须有可归属同一正常客户端和同一配置的原始行为记录，才能核清判断依据。
 A-090,runtime,A-090,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-090,沿用第二候选版逐题恢复条件。
 A-091,runtime,A-091,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-091,沿用第二候选版逐题恢复条件。
-A-092,runtime,A-092,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-092,沿用第二候选版逐题恢复条件。
+A-092,runtime,A-092,待复核,P5.9,hold,未签认,extension/index.csv#A-092,复核原工程入口角色和参考视图，确认新回归相对公开正常对照的额外语义。
 A-093,runtime,A-093,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-093,沿用第二候选版逐题恢复条件。
-A-094,runtime,A-061,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-094,沿用第二候选版逐题恢复条件。
+A-094,runtime,A-061,阻塞,P5.9,hold,未签认,extension/index.csv#A-094,补准确索引与原包后复核参考端。旧端另缺 futures-core 与 futures-task 0.3.30。
 A-095,runtime,A-015,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-095,沿用第二候选版逐题恢复条件。
 A-096,runtime,A-096,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-096,沿用第二候选版逐题恢复条件。
 A-097,runtime,A-097,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-097,沿用第二候选版逐题恢复条件。
 A-098,runtime,A-098,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-098,沿用第二候选版逐题恢复条件。
 A-099,runtime,A-063,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-099,沿用第二候选版逐题恢复条件。
-A-100,runtime,A-100,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-100,沿用第二候选版逐题恢复条件。
+A-100,runtime,A-100,待复核,P5.9,hold,未签认,extension/index.csv#A-100,复核两份旧工程视图、参考端来源和补充正常回归的独立性。
 A-101,runtime,A-101,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-101,沿用第二候选版逐题恢复条件。
 A-102,runtime,A-102,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-102,沿用第二候选版逐题恢复条件。
 A-103,runtime,A-103,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-103,沿用第二候选版逐题恢复条件。
@@ -108,9 +108,9 @@ A-106,runtime,A-106,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv
 A-107,runtime,A-107,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-107,沿用第二候选版逐题恢复条件。
 A-108,runtime,A-108,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-108,沿用第二候选版逐题恢复条件。
 A-109,runtime,A-109,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-109,沿用第二候选版逐题恢复条件。
-A-110,runtime,A-110,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-110,沿用第二候选版逐题恢复条件。
+A-110,runtime,A-110,待复核,P5.9,hold,未签认,extension/index.csv#A-110,核准实际实现范围、控制归属以及新回归相对公开检查的覆盖。
 A-111,runtime,A-111,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-111,沿用第二候选版逐题恢复条件。
-A-112,runtime,A-112,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-112,沿用第二候选版逐题恢复条件。
+A-112,runtime,A-112,阻塞,P5.9,hold,未签认,extension/index.csv#A-112,补原参考工程，分别确认两个历史场景及正常回归的适用范围。
 A-113,runtime,A-113,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-113,沿用第二候选版逐题恢复条件。
 A-114,runtime,A-009,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-114,沿用第二候选版逐题恢复条件。
 A-115,runtime,A-115,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-115,沿用第二候选版逐题恢复条件。
