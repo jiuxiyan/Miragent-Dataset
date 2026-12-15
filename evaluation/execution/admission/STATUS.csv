@@ -60,7 +60,7 @@ A-058,runtime,A-010,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv
 A-059,runtime,A-059,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-059,沿用第二候选版逐题恢复条件。
 A-060,runtime,A-060,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-060,沿用第二候选版逐题恢复条件。
 A-061,runtime,A-061,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-061,沿用第二候选版逐题恢复条件。
-A-062,runtime,A-062,待复核,P5.7,hold,未签认,evidence/cases.csv#A-062,复核屏蔽视图、主场景同配置证据及私有补充观察的独立性，保留配置探针单独判定。补真实候选补丁绑定和正式复核。 审查脱敏源码与最终诊断的对应关系，单独判断公开对照与私有回归的语义交集。
+A-062,runtime,A-062,待复核,P5.8,hold,未签认,review/outcomes.csv#A-062,核准两个主目标与配置探针的边界，核实屏蔽视图及检索、诊断。两种配置不能合并。
 A-063,runtime,A-063,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-063,沿用第二候选版逐题恢复条件。
 A-064,runtime,A-064,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-064,沿用第二候选版逐题恢复条件。
 A-065,runtime,A-065,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-065,沿用第二候选版逐题恢复条件。
@@ -72,8 +72,8 @@ A-070,runtime,A-070,待复核,基线,hold,未签认,../next/v1-candidate.2/held.
 A-071,runtime,A-071,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-071,沿用第二候选版逐题恢复条件。
 A-072,runtime,A-072,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-072,沿用第二候选版逐题恢复条件。
 A-073,runtime,A-073,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-073,沿用第二候选版逐题恢复条件。
-A-074,runtime,A-074,待复核,P5.7,hold,未签认,evidence/cases.csv#A-074,逐一确认两项争议范围、预期拒绝和兼容性约束，核实同配置目标及独立补充观察。补真实候选补丁绑定和正式复核。 核实最终诊断、接口可见范围以及正常使用时的状态和资源语义，另行裁定争议派生场景。
-A-075,compile,A-075,待复核,P5.7,hold,未签认,evidence/cases.csv#A-075,核对原始编译进程实际读取的依赖和工具链，另核拟必过检查的同环境证据、真实候选补丁绑定及独立复核。 确认生产边界与文档保留范围，核实补充观察是否符合单线程或更广的任务契约。
+A-074,runtime,A-074,待复核,P5.8,hold,未签认,review/outcomes.csv#A-074,分别裁定派生 01、03 的双端异常，核准主场景拒绝归因与合法接口，复核异常记录能否排除。
+A-075,compile,A-075,待复核,P5.8,hold,未签认,review/outcomes.csv#A-075,核实本地依赖的原进程读取证明。明确单线程合法观察的边界和两场景的一题计分单位。
 A-076,runtime,A-076,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-076,沿用第二候选版逐题恢复条件。
 A-077,runtime,A-077,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-077,沿用第二候选版逐题恢复条件。
 A-078,compile,A-061,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-078,沿用第二候选版逐题恢复条件。
@@ -117,5 +117,5 @@ A-115,runtime,A-115,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv
 A-116,runtime,A-116,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-116,沿用第二候选版逐题恢复条件。
 A-117,runtime,A-117,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-117,沿用第二候选版逐题恢复条件。
 A-118,runtime,A-067,待复核,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-118,沿用第二候选版逐题恢复条件。
-A-119,compile,A-119,待复核,P5.7,hold,未签认,evidence/cases.csv#A-119,补原目标、拟必过正常客户端和私有回归在同一配置下的可比记录，独立审核文档、特性和变更范围，核准实际候选补丁绑定。 核对去链接后的说明是否仍完整，确认正常输入下不同处理方向能否独立揭示行为退化。
+A-119,compile,A-119,待复核,P5.8,hold,未签认,review/outcomes.csv#A-119,确认关闭默认特性的 C01 合同和文档语境，独立判断补充观察。可选配置未并入基线。
 A-120,runtime,A-120,阻塞,基线,hold,未签认,../next/v1-candidate.2/held.csv#A-120,沿用第二候选版逐题恢复条件。
