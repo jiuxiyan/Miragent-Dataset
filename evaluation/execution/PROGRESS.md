@@ -1,17 +1,17 @@
 # Miragent A120 进度与续执行记录
 
-[执行计划](README.md) · [P5.1–P5.5 计划](P5-NEXT.md) · [P5.6–P5.10 准入计划](P5-ADMISSION.md) · [P5.11–P5.24 批量准入计划](P5-BULK.md) · [历史台账](cases.csv) · [第一候选版](p5/README.md) · [第二候选版](next/release/README.md) · [六项复核](admission/v1-candidate.3/gates.csv) · [逐题恢复条件](admission/v1-candidate.3/held.csv) · [P5 隔离组](p5/lineage/groups.csv) · [第二版台账](next/STATUS.csv) · [本轮台账](admission/STATUS.csv) · [第三候选版](admission/release/README.md)
+[执行计划](README.md) · [P5.1–P5.5 计划](P5-NEXT.md) · [P5.6–P5.10 准入计划](P5-ADMISSION.md) · [P5.11–P5.24 批量准入计划](P5-BULK.md) · [历史台账](cases.csv) · [第一候选版](p5/README.md) · [第二候选版](next/release/README.md) · [六项复核](admission/v1-candidate.3/gates.csv) · [逐题恢复条件](admission/v1-candidate.3/held.csv) · [P5 隔离组](p5/lineage/groups.csv) · [第二版台账](next/STATUS.csv) · [本轮台账](admission/STATUS.csv) · [第三候选版](admission/release/README.md) · [执行台账](bulk/STATUS.csv) · [组用途核查](bulk/groups.csv)
 
 ## 当前接续点
 
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-15，北京时间 |
-| 工作阶段 | P5.10 已完成。P5.11–P5.24 已登记，尚未启动。第三候选版暂不冻结 |
-| 本次结果 | 120 题、109 个隔离组，83 个场景涉及 26 题。两次复建各 9 份产物逐字节一致。 |
-| 剩余条件 | 可送审、已送审、获准和已冻结均为 0。正式分母和修复率留空。 |
-| 下一项 | P5.11 从 A-119、A-062 起，按[组表](bulk/group-review.csv)核主攻 40 组及 44 个编号的用途依据。同步准备未签预检。 |
-| 版本边界 | 保留历史快照。维持 109 个隔离组，正式冻结前不启动 P6。 |
+| 工作阶段 | P5.11 · 固定名单与历史用途核查 |
+| 本次结果 | 核对计划提交的 393 份评测文件，120 题、109 组与上版相符。主攻 40 组联查 44 题，其中 30 题有 71 份可唯一归属的审计材料。 |
+| 剩余条件 | 109 组历史用途均待确认，未取得独立授权或签认，两轨获准均为 0。 |
+| 下一项 | P5.12 校验未签预检、独立决定与撤回。 |
+| 版本边界 | 技术核查与独立签认分列。正式冻结前不启动 P6。 |
 
 ## 阶段总表
 
@@ -22,7 +22,7 @@
 | P3 第二批与并行核验 | 已完成 | [首 8 题等共 19 题已处置](p3/README.md) |
 | P4 扩展与处置 | 已完成 | [全表处置及分组完成](p4/README.md) |
 | P5 独立复核与首版冻结 | 第三候选版已交付，正式冻结暂缓 | [P5.1–5.5](next/README.md) · [P5.6–5.10](admission/README.md) · [最新版](admission/release/README.md) |
-| P5.11–P5.24 批量准入 | 已排期，尚未执行 | [计划](P5-BULK.md) · [30 个批次](bulk/batches.csv) · [120 题排期](bulk/queue.csv) · [复核交接](bulk/REVIEW.md) |
+| P5.11–P5.24 批量准入 | P5.11 已核，未冻结 | [计划](P5-BULK.md) · [执行台账](bulk/STATUS.csv) · [复核交接](bulk/REVIEW.md) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
 ## 启动基线
@@ -39,7 +39,7 @@
 
 ## 更新约定
 
-当前读取[第三版台账](admission/STATUS.csv)和[逐题变更](admission/release/changes.csv)。P5.1–P5.5 的记录见[第二版台账](next/STATUS.csv)和[上轮变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
+本次查看[执行台账](bulk/STATUS.csv)和[用途依据](bulk/history/README.md)。上版读取[第三版台账](admission/STATUS.csv)和[逐题变更](admission/release/changes.csv)。P5.1–P5.5 的记录见[第二版台账](next/STATUS.csv)和[上轮变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
 
 P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、隔离组和处置。后续变更另存版本，历史回执按对应提交复核。
 
@@ -70,3 +70,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-15 | [P5.9](admission/extension/README.md) | 复核 14 题，补认 6 个历史目标，新增 4 个私有正常回归，两轮各 8/8。核对 109 组。 | 新增可送审、签认、解除阻塞均为 0。A-036、089 分歧保留。 | P5.10 重新核查签认、生成第三候选版并复建。 |
 | 2026-12-15 | [P5.10](admission/release/README.md) | 120 题、109 个隔离组，83 个场景涉及 26 题。两次复建各 9 份产物逐字节一致。 | 可送审、已送审、获准和已冻结均为 0。正式分母和修复率留空。 | 先补 A-119 和 A-062 的同配置证据与独立审核条件，并行处理 A-075 和 A-074。 |
 | 2026-12-15 | [P5.11–P5.24 计划登记](P5-BULK.md) | 主攻 40 个编号、补充 8、储备 22、阻塞恢复 50。以获准 30 个独立计分任务为目标，争取 40 个。 | 仅排期，未产生新决定或正式分母。用途待核，签认仍为 0。 | P5.11 分工和用途核查，按 109 个隔离组联查。 |
+| 2026-12-15 | [P5.11](bulk/history/README.md) 固定名单与历史用途核查 | 核对计划提交的 393 份评测文件，120 题、109 组与上版相符。主攻 40 组联查 44 题，其中 30 题有 71 份可唯一归属的审计材料。  [计划基线 93a05201](https://github.com/jiuxiyan/Miragent-Dataset/commit/93a0520191f76d3c94fd9d6c68b15dda6be94267) | 109 组历史用途均待确认，未取得独立授权或签认，两轨获准均为 0。 | P5.12 校验未签预检、独立决定与撤回。 |
