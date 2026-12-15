@@ -1,0 +1,25 @@
+﻿a_id,batch,original,prior,primary,primary_pass,compatibility_pass,compatibility_total,native_control_pass,prior_project_control_pass,new_checks,primary_read_linked,historical_lock_read_linked,review,visibility_left,conclusion,next_check,technical,handoff,frozen
+A-094,43A,阻塞,unregistered,compile_blocked,4,4,8,0,8,4,0,0,prior,,历史清单和原锁的正常控制可编译，核主配置与原依赖差异,核原锁及实际选择的依赖，与 A-061、078 联核,incomplete,none,False
+A-026,43A,待复核,target_only,compile_blocked,0,8,8,0,0,0,0,0,prior,,主配置构建受阻，兼容工具链的正常观察单列,核历史特性和适用工具链，不把多工程计为多个任务,incomplete,none,False
+A-091,43A,待复核,target_only,compile_blocked,0,0,0,0,8,4,0,1,prior,,历史清单和原锁的正常控制可编译，核主配置与原依赖差异,两目标仍需逐项核对配置、角色和单题维护改动,incomplete,none,False
+A-066,43A,阻塞,unregistered,compile_blocked,4,0,0,0,8,4,0,0,prior,,历史清单和原锁的正常控制可编译，核主配置与原依赖差异,补核宏的实际读取和行为范围,incomplete,none,False
+A-110,43B,待复核,three_kinds,matched,8,0,0,0,0,0,0,0,additional,,核当前目标和单题维护工作树,分别审查其他实现和适用配置，不能按实现计多个任务,incomplete,none,False
+A-029,43B,待复核,three_kinds,matched,8,0,0,0,0,0,0,0,hold,document_inclusion,核当前目标和单题维护工作树,核任务级改动来源及生成代码边界,incomplete,none,False
+A-118,43B,待复核,three_kinds,matched,8,0,0,0,0,0,0,0,additional,,核当前目标和单题维护工作树,与 A-067 联查用途，分别核定任务边界,incomplete,none,False
+A-067,43B,待复核,unregistered,matched,8,0,0,0,8,0,0,0,hold,tests_or_examples,核当前目标和单题维护工作树,日志副作用待核，和 A-118 联查用途,incomplete,none,False
+A-024,43C,阻塞,unregistered,compile_blocked,0,8,8,0,0,0,0,0,hold,document_inclusion,主配置构建受阻，兼容工具链的正常观察单列,工具链兼容性和原历史预期变更分开复核，不以兼容结果替代主配置,incomplete,none,False
+A-022,43C,待复核,unregistered,miri_unsupported,0,0,0,8,0,0,0,0,hold,document_inclusion,解释器不支持，普通本机的合法观察单列,保留解释器缺口和配置要求,incomplete,none,False
+A-025,43D,待复核,unregistered,matched,8,0,0,0,0,0,0,0,hold,file_scope tests_or_examples,核当前目标和单题维护工作树,核正常客户的独立性、两轨阶段语义及 A-087 的版本关系,incomplete,none,False
+A-087,43D,待复核,unregistered,matched,8,0,0,0,0,0,0,0,hold,file_scope tests_or_examples,核当前目标和单题维护工作树,与 A-025 联查，当前顺序观察不替代并发结论,incomplete,none,False
+A-010,43D,阻塞,unregistered,matched,8,0,0,0,0,0,0,0,hold,identifier,核当前目标和单题维护工作树,与 A-030、058 联核用途，区分包与版本,incomplete,none,False
+A-030,43D,待复核,target_only,matched,8,0,0,0,0,0,0,0,additional,,核当前目标和单题维护工作树,与 A-010、058 同组核用途，逐题区分版本和判据,incomplete,none,False
+A-055,43E,待复核,unregistered,matched,8,0,0,0,0,0,1,0,hold,identifier,核当前目标和单题维护工作树,复核行为范围、诊断和任务改动绑定,incomplete,none,False
+A-056,43E,待复核,target_only,matched,8,0,0,0,0,0,0,0,additional,,核当前目标和单题维护工作树,另核跨场景可比性与资源释放条件,incomplete,none,False
+A-017,43E,待复核,target_only,matched,8,0,0,0,0,0,0,0,additional,,核当前目标和单题维护工作树,核两端跨版本文档，保留首轮预期差异,incomplete,none,False
+A-038,43E,待复核,target_only,matched,8,0,0,0,0,0,0,0,hold,context,核当前目标和单题维护工作树,核可见输入及边界值的独立性,incomplete,none,False
+A-106,43E,阻塞,unregistered,matched,8,0,0,0,0,0,1,0,additional,,核当前目标和单题维护工作树,核原件可见范围、读入源码和新对照来源,incomplete,none,False
+A-109,43F,阻塞,unregistered,matched,8,0,0,0,0,0,11,0,hold,document_inclusion,核当前目标和单题维护工作树,保留默认方式受限，复核固定种子的适用性,incomplete,none,False
+A-111,43F,阻塞,unregistered,matched,8,0,0,0,0,0,0,0,hold,document_inclusion,核当前目标和单题维护工作树,独立核原工程两端与回执绑定,incomplete,none,False
+A-049,43F,待复核,unregistered,matched,8,0,0,0,8,0,1,0,additional,,核当前目标和单题维护工作树,核原始工程和实际依赖配置,incomplete,none,False
+A-031,43F,待复核,unregistered,matched,8,0,0,0,8,0,1,0,hold,context identifier,核当前目标和单题维护工作树,功能标记与原执行用途分开复审,incomplete,none,False
+A-060,43F,阻塞,unregistered,matched,8,0,0,0,8,0,0,0,hold,context document_inclusion,核当前目标和单题维护工作树,核原工程实际过程、允许结果和读入范围,incomplete,none,False

@@ -1,0 +1,18 @@
+{
+  "cases": 95,
+  "current_by_parser": {
+    "rustc": 1,
+    "syn": 1526
+  },
+  "formal_change": 0,
+  "incremental": 19,
+  "model_ready": 0,
+  "previous_unverified_files": 4,
+  "revised": [
+    "A-044",
+    "A-090",
+    "A-098",
+    "A-116"
+  ],
+  "withheld_files": 1527
+}
