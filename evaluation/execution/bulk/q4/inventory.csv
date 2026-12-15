@@ -1,0 +1,9 @@
+﻿a_id,functional_rows,entry_overlap,separate_rows,distinct_objects,repeated_rows,with_assert_marker,without_assert_marker,with_unsafe_marker,reference_role_objects
+A-013,3,0,3,1,2,1,0,1,0
+A-047,148,1,74,1,73,1,0,0,0
+A-054,21,0,21,7,14,1,6,0,7
+A-116,6,0,6,2,4,2,0,2,0
+A-049,148,1,74,1,73,1,0,0,0
+A-063,20,0,20,2,18,1,1,0,1
+A-099,148,1,74,1,73,1,0,0,0
+A-114,148,1,74,1,73,1,0,0,0
