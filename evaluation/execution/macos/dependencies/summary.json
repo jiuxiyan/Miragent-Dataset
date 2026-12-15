@@ -1,0 +1,17 @@
+{
+  "cases": 120,
+  "distinct_registry_archives": 367,
+  "endpoint_checks": 240,
+  "label": "Independent current-platform client locks. No archived lock was overwritten.",
+  "metadata_only_refs": 61,
+  "original_targets_run": 0,
+  "profiles": {
+    "historical_direct_features": 176,
+    "new_default_probe": 40,
+    "selected_profile": 24
+  },
+  "selected_digest": "26ed162eb34e7ab08e2eabd069039ceeb043a2fb1a78871534e0cbfcdfb70333",
+  "selected_previously_missing": 30,
+  "side_pairs_with_equal_dependency_sets": 100,
+  "target": "aarch64-apple-darwin"
+}
