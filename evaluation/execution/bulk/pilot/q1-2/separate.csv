@@ -1,0 +1,7 @@
+﻿a_id,scenario_id,role,observations,disposition,action,formal_use
+A-074,A-074-BASE,legal_control,matched,历史或既有对照,保留来源及配置记录，核查是否与拟必过项重复,withheld
+A-074,A-074-H-legal_control-01,legal_control,debug normal/normal x2 | release normal/normal x2,历史或既有对照,保留来源及配置记录，核查是否与拟必过项重复,withheld
+A-074,A-074-H-supplemental-01,supplemental,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,争议待裁定,两端均有异常，先审核适用范围及参考端预期，不默认排除,withheld
+A-074,A-074-H-supplemental-02,supplemental,debug runtime_ub/compile_rejection x1 | release runtime_ub/compile_rejection x1,补充观察,核准与主目标的关系，避免重复计分,withheld
+A-074,A-074-H-supplemental-03,supplemental,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,争议待裁定,两端均有异常，先审核适用范围及参考端预期，不默认排除,withheld
+A-074,A-074-H-supplemental-04,supplemental,debug normal/normal x1 | release normal/normal x1,低区分度观察,保留历史结果，核对能否提供额外证据,withheld
