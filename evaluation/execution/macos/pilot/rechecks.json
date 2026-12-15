@@ -1,0 +1,16 @@
+{
+  "new_contract_observations": 63,
+  "production_views": 3,
+  "repeated_legacy_normal_observations": {
+    "A-062": 24,
+    "A-074": 24,
+    "A-075": 8,
+    "A-119": 8
+  },
+  "runtime_target_executions": 0,
+  "scope": "M01 and early A-074 normal controls",
+  "technical_only": [
+    "A-075",
+    "A-119"
+  ]
+}

@@ -1,0 +1,8 @@
+﻿a_id,scenario_id,role,profile,old,reference,source_only,agreement,compiler_only,source_changes,changed_files_read,old_lock_preserved,human_review
+A-119,A-119-C01,compile_target,baseline,3,3,3,yes,yes,1,1,yes,pending
+A-119,A-119-P52-01,legal_control,baseline,3,3,3,yes,no,1,1,yes,pending
+A-119,A-119-P52-02,private_regression,baseline,3,3,3,yes,no,1,1,yes,pending
+A-075,A-075-C01,compile_target,baseline,3,3,3,yes,yes,2,2,yes,pending
+A-075,A-075-C02,compile_target,baseline,3,3,3,yes,yes,2,2,yes,pending
+A-075,A-075-P52-01,legal_control,baseline,3,3,3,yes,no,2,2,yes,pending
+A-075,A-075-P52-02,private_regression,baseline,3,3,3,yes,no,2,2,yes,pending
