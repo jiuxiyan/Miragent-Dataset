@@ -1,0 +1,16 @@
+{
+  "A059_root_conflicts": 2,
+  "A091_original_lock_only": 1,
+  "execution_identity_verified": 0,
+  "formal_credit": 0,
+  "same_artifact_joints": {
+    "A-048": {
+      "old": 0,
+      "reference": 0
+    },
+    "A-061": {
+      "old": 6,
+      "reference": 4
+    }
+  }
+}
