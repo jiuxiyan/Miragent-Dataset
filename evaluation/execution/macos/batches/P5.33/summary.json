@@ -1,0 +1,16 @@
+{
+  "cases": 13,
+  "checks": 72,
+  "client_pairs": 9,
+  "compatibility_checks": 0,
+  "compatibility_miri": {},
+  "compile": {
+    "pass": 72
+  },
+  "matching_both": 9,
+  "miri": {
+    "pass": 72
+  },
+  "phase": "P5.33",
+  "source_sha256": "87fcb3e725c488058d611d057ed460cd16e612444d75c935104089e8f4543456"
+}
