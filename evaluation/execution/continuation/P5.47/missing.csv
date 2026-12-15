@@ -1,0 +1,7 @@
+﻿a_id,source_batch,repeated_records,delivery_rows,release_digests,other_queries,empty_hash_referenced,other_whole_hits,package_files,environment_files,original_projects,original_entrypoints,original_binding,inline_metadata_only,formal_credit
+A-002,B20261016-086,12,1,2,3,0,0,1,1,0,0,missing,0,0
+A-004,B20261017-087,12,1,2,3,0,0,1,1,0,0,missing,1,0
+A-028,B20261014-081,12,1,2,0,0,0,1,2,0,0,missing,1,0
+A-039,B20261014-082,12,1,2,0,1,0,1,2,0,0,missing,0,0
+A-040,B20261015-083,12,1,2,0,1,0,1,2,0,0,missing,0,0
+A-041,B20261015-084,12,1,2,1,1,0,1,2,0,0,missing,0,0
