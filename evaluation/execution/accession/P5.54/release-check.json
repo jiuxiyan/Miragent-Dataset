@@ -1,0 +1,15 @@
+{
+  "calibrated": 0,
+  "cases": 33,
+  "classes": {
+    "no_exact": 33
+  },
+  "exact_cases": [],
+  "exact_files": 0,
+  "executions": 0,
+  "generated_code": 0,
+  "matching_input_cases": [],
+  "paired_read_files": 0,
+  "phase": "P5.54",
+  "same_record_full": []
+}
