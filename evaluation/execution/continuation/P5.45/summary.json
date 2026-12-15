@@ -1,0 +1,29 @@
+{
+  "approved": 0,
+  "cases": 15,
+  "comparisons": 56,
+  "complete": 0,
+  "frozen": 0,
+  "new_runs": 0,
+  "observations": 112,
+  "per_class": {
+    "assertion_difference": 2,
+    "compile_blocked": 13,
+    "interpreter_diagnostic": 29,
+    "pass": 57,
+    "supplemental_diagnostic": 8,
+    "unexpected_termination": 3
+  },
+  "per_comparison": {
+    "both_nonpassing": 14,
+    "both_pass": 21,
+    "compile_incomplete": 7,
+    "one_side_only": 14
+  },
+  "per_sequence": {
+    "earlier": 56,
+    "primary": 48,
+    "supplement": 8
+  },
+  "unresolved": 15
+}

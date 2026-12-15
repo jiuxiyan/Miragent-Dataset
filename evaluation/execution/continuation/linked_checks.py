@@ -49,6 +49,7 @@ def selected():
     return projects
 
 def registered_hash(name,version):
+    import locked as deps
     hashes=set()
     for loc in (deps.INDEX,CACHE/'registry/index'/deps.INDEX.name):
         path=loc/'.cache'/deps.dep.index_key(name)
