@@ -1,0 +1,43 @@
+{
+  "applied_authority": null,
+  "authorized_tasks": 0,
+  "cases": 120,
+  "catalog": "561cbe4aa4af7726830dfd5f4203435fe6f2d2e51844af5884321e0dd3ae9404",
+  "changes": {},
+  "environment": "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda",
+  "frozen_tasks": 0,
+  "gap_to_114": 114,
+  "gap_to_120": 120,
+  "groups": 109,
+  "net_change": null,
+  "repair_rate": null,
+  "scope": "a120-macos-1",
+  "state": "candidate_only",
+  "track_counts": {
+    "compile": {
+      "admitted": 0,
+      "candidates": 4,
+      "frozen": 0,
+      "official_denominator": null,
+      "ready_awaiting_handoff": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "submitted_awaiting_decision": 0,
+      "technical": 4
+    },
+    "runtime": {
+      "admitted": 0,
+      "candidates": 116,
+      "frozen": 0,
+      "official_denominator": null,
+      "ready_awaiting_handoff": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "submitted_awaiting_decision": 0,
+      "technical": 0
+    }
+  },
+  "version": "v1-candidate.5"
+}

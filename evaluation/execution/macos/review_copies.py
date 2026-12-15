@@ -7,13 +7,13 @@ import subprocess
 import sys
 
 from catalog import EX,HERE,PRIVATE,STORE,compare,encoded,fingerprint,keyed,load,queue,require,sha,table
-from visibility import PARSER,PROJECTED,PREV,SOURCES,clean,policy,nodes,verify
 
 OUT=HERE/'provenance'
 RECOVERED=PRIVATE/'supplemental-review'
 
 
 def test_only(name,files,reads):
+    from visibility import PARSER,nodes
     p=Path(name)
     if p.name not in ('tests.rs','test.rs') or not reads or name in reads:return False
     dirs=[p.parent/'mod.rs']
@@ -38,6 +38,7 @@ def test_only(name,files,reads):
 
 
 def inspect(i,first,legacy,create):
+    from visibility import PROJECTED,PREV,SOURCES,clean,policy
     def result(source,tree,excluded=0,issues=None):
         return dict(a_id=i,prior=first['preflight'],method=source,original_files=first['original'],
                     review_files=len(tree),excluded_test_files=excluded,blocked_by=' '.join(sorted(issues or [])),
