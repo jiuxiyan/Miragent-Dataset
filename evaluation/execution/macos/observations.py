@@ -25,12 +25,12 @@ def phase_result(d,row,phase):
     return 'failed'
 
 
-def inspect(i,run,side,env):
+def inspect(i,run,side,env,work=WORK):
     require(re.fullmatch('[A-Za-z0-9_-]+',run),'invalid run')
     d=OUT/run/i/side
     require(d.resolve()==d,'nonlocal output')
     result=load(d/'result.json')
-    config=load(WORK/i/side/'result.json')
+    config=load(work/i/side/'result.json')
     require(result['profile_sha256']==env and result['profile']=='dev' and
             all(result[x]==config[y] for x,y in [('side','side'),('a_id','a_id'),('graph','graph'),
             ('tree','tree'),('archive','archive'),('lock','locked'),('host','host')]), 'out-of-profile record')

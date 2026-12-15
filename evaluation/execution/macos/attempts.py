@@ -12,7 +12,7 @@ def prior(phase,private,create=False):
     candidates=spec.get('prior',{})
     pairs={(i,v) for i,vs in candidates.items() for v in vs}
     require(spec['phase']==phase and not chosen.intersection(pairs) and
-            set(candidates)<=set(spec['checks']),'unexpected discarded observation')
+            set(candidates)<={i for i,r in queue().items() if r['phase']==phase},'unexpected discarded observation')
     if private:
         cfg=load(HERE/'baseline.json')['environment']
         seen={(folder.name,run.name) for run in OUT.glob('b'+phase[3:]+'*') for folder in run.glob('A-*')}

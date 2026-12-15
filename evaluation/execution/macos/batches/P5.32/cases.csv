@@ -1,0 +1,19 @@
+﻿a_id,batch,track,isolation_group,v4_status,old_active,reference_active,public,private,adapted,compat,assessment,next_step,prior_evidence
+A-026,M07,runtime,A-026,待复核,0,0,compile_blocked,compile_blocked,False,public=matched private=matched,4 个原视图同题核查，主环境库编译失败，兼容工具链两类正常行为一致,核历史特性和适用工具链，不把多工程计为多个任务,bulk/q3b/findings.csv#A-026
+A-027,M07,runtime,A-027,待复核,0,0,matched,matched,False,,切片、拆分、追加和持有内容一致,新工程不代替原适配，逐项核对读取范围,bulk/q3b/findings.csv#A-027
+A-034,M07,runtime,A-034,待复核,0,0,matched,matched,False,,可精确表示数值及部分解析长度一致,原工程、当前锁及允许数值范围待独立核定,bulk/q3b/findings.csv#A-034
+A-057,M07,runtime,A-057,待复核,15,15,matched,matched,False,,声道顺序和批量添加后位置一致,正常行为通过不确定目标允许的参考结果,bulk/q3b/findings.csv#A-057
+A-093,M07,runtime,A-093,待复核,10,10,compile_blocked,compile_blocked,False,,两端均依赖已移除的编译器特性,保留直接和内联差异，需证实可用历史工具链和允许的终止条件,bulk/q3b/findings.csv#A-093
+A-030,M08,runtime,A-010,待复核,6,6,matched,matched,False,,普通所有权容器及可用标记往返一致,与 A-010、058 同组核用途，逐题区分版本和判据,bulk/q3b/findings.csv#A-030
+A-091,M08,runtime,A-091,待复核,8,8,compile_blocked,compile_blocked,False,,新锁选用不兼容接口，两端原锁下两轮 8 项正常检查通过,两目标仍需逐项核对配置、角色和单题维护改动,bulk/q3b/findings.csv#A-091
+A-095,M08,runtime,A-015,待复核,3,3,matched,matched,False,,覆盖键值和移除后状态一致,与 A-015 联核用途及独立任务边界,bulk/q3b/findings.csv#A-095
+A-105,M08,runtime,A-105,待复核,38,38,compile_blocked,compile_blocked,False,,两端库均因历史语法停在编译阶段,需证实兼容历史工具链和实际工程，不推断运行结果,bulk/q3b/findings.csv#A-105
+A-107,M08,runtime,A-107,待复核,4,4,compile_blocked,compile_blocked,False,,两端库均未通过当前编译检查,保留原检查，三目标分别核资源和配置独立性,bulk/q3b/findings.csv#A-107
+A-059,R09,runtime,A-059,阻塞,9,8,matched,matched,False,,新工程的插入、覆盖和移除一致，两份旧清单根名与锁不符,两套原件分别核实根包映射，未对原锁改名,bulk/q7/findings.csv#A-059
+A-066,R09,runtime,A-066,阻塞,11,12,compile_blocked,compile_blocked,False,,旧端新锁宏组合失败，两端原锁下 8 项通过,补核宏的实际读取和行为范围,bulk/q7/findings.csv#A-066
+A-032,R09,runtime,A-032,阻塞,29,22,matched,matched,False,,两端独立新锁和旧端原锁的分组关系一致，缺原参考工程,另核参考端清单、读取源码及适用性,bulk/q7/findings.csv#A-032
+A-053,R09,runtime,A-053,阻塞,1,1,matched,matched,False,,三份旧端内联、三份变体，当前仅测无可选特性下的枚举,未覆盖文件处理，先核特性和原视图等价性,bulk/q7/findings.csv#A-053
+A-069,R09,runtime,A-069,阻塞,36,36,compile_blocked,compile_blocked,False,,两端新锁宏依赖要求更高编译器，改用各自发行锁的对应宏版本另测持久级别,核保留测试、内联旧工程与新工程的差异，非完整行为验证,bulk/q7/findings.csv#A-069
+A-080,R10,runtime,A-080,阻塞,0,0,matched,matched,False,,只验证安全构造及独立实例，未验证赋值后的状态,需合法前提和初始化后独立可观察值,bulk/q7/findings.csv#A-080
+A-083,R10,runtime,A-083,阻塞,1,1,separate,separate,False,,首轮两端出现解释器诊断，单独留存，未纳入双轮匹配,请独立裁定合法用法、替换范围和资源状态,bulk/q7/findings.csv#A-083
+A-101,R10,runtime,A-101,阻塞,2,2,matched,matched,False,,有限数值的排序、求和和包装结果一致,核合法数值范围、构建副作用及回归增益,bulk/q7/findings.csv#A-101
