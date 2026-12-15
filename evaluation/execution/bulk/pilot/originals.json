@@ -1,0 +1,74 @@
+{
+  "archives": 52,
+  "cases": [
+    {
+      "a_id": "A-119",
+      "archives": 6,
+      "distinct_objects": 73,
+      "index_sha256": "7cd29c61a03716670d44aa3cd4d5be8c361c7b8a865fbf3095c6a590c6617fe5",
+      "members": 91
+    },
+    {
+      "a_id": "A-062",
+      "archives": 2,
+      "distinct_objects": 50,
+      "index_sha256": "c81d088c7946ab0c53d573ab1f43d2af4652e2e24603edeb4c1f59c88d249539",
+      "members": 62
+    },
+    {
+      "a_id": "A-075",
+      "archives": 24,
+      "distinct_objects": 118,
+      "index_sha256": "54f17655fc08e60056a71ca8d4295be86a16b1066aa2742c44ea19ab26129633",
+      "members": 315
+    },
+    {
+      "a_id": "A-074",
+      "archives": 3,
+      "distinct_objects": 80,
+      "index_sha256": "349a07c8e6af25496127f635b7ff8301f87cdfb40b0b1b2c951b7466d3418683",
+      "members": 108
+    },
+    {
+      "a_id": "A-007",
+      "archives": 2,
+      "distinct_objects": 17,
+      "index_sha256": "87ce06d76714cbeb45189ab8ffd680a52d8dd1a1b948f3cb5884846885921f0e",
+      "members": 18
+    },
+    {
+      "a_id": "A-019",
+      "archives": 2,
+      "distinct_objects": 16,
+      "index_sha256": "92b77dc719b1db8029081d3a2d977b9dec8a92691d25eb0919b3f59c35024ae2",
+      "members": 16
+    },
+    {
+      "a_id": "A-029",
+      "archives": 37,
+      "distinct_objects": 106,
+      "index_sha256": "425015eb390831e3af49694dd733c341b8558f6096898350e7e17419c9afe7bd",
+      "members": 700
+    },
+    {
+      "a_id": "A-076",
+      "archives": 32,
+      "distinct_objects": 91,
+      "index_sha256": "beb088b691aaa428ab0411f268f0f7651d484f374afb93171ab68eefee6b3928",
+      "members": 409
+    }
+  ],
+  "containing_volumes": 16,
+  "distinct_archive_members": 1710,
+  "distinct_objects": 538,
+  "member_references": 1719,
+  "process_review": {
+    "a_id": "A-076",
+    "complete_exit_timeout_records": 0,
+    "matching_objects": 3,
+    "old_profile": "SB",
+    "scenario_id": "A-076-H59-01",
+    "unique_json_files": 22,
+    "usable_as_process_evidence": false
+  }
+}
