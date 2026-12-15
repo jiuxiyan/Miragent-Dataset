@@ -1,0 +1,15 @@
+﻿isolation_group,first,second,same_package,first_pair,second_pair,common_release_bytes,harness_entry,functional_test,raw_run_log,audit_or_receipt,combined_score
+A-039,A-039,A-040,True,0.6.1 / 0.6.2,0.6.1 / 0.6.2,2,0,0,0,0,undecided
+A-039,A-039,A-041,True,0.6.1 / 0.6.2,0.6.1 / 0.6.2,2,0,0,0,0,undecided
+A-039,A-040,A-041,True,0.6.1 / 0.6.2,0.6.1 / 0.6.2,2,0,0,0,0,undecided
+A-067,A-067,A-118,False,0.9.2 / 0.9.3,0.4.0 / 0.4.2,0,0,0,0,0,undecided
+A-009,A-009,A-114,True,0.9.0 / 0.10.0,0.9.0 / 0.10.0,2,0,0,0,0,undecided
+A-015,A-015,A-095,True,0.16.1 / 0.17.0,0.16.1 / 0.17.0,2,0,0,0,0,undecided
+A-025,A-025,A-087,True,1.15.0 / 1.16.0,1.44.1 / 1.44.2,0,0,0,0,13,undecided
+A-010,A-010,A-030,False,0.2.1 / 0.2.3,0.9.4 / 0.9.5,0,0,0,0,0,undecided
+A-010,A-010,A-058,False,0.2.1 / 0.2.3,0.9.19 / 0.9.20,0,0,0,0,0,undecided
+A-010,A-030,A-058,True,0.9.4 / 0.9.5,0.9.19 / 0.9.20,0,0,0,0,0,undecided
+A-061,A-061,A-078,False,0.3.5 / 0.3.6,0.3.6 / 0.3.7,0,0,0,0,5,undecided
+A-061,A-061,A-094,False,0.3.5 / 0.3.6,0.3.30 / 0.3.31,0,0,0,0,0,undecided
+A-061,A-078,A-094,True,0.3.6 / 0.3.7,0.3.30 / 0.3.31,0,0,0,0,0,undecided
+A-063,A-063,A-099,True,0.7.0 / 0.7.1,0.18.1 / 0.18.2,0,0,0,0,0,undecided

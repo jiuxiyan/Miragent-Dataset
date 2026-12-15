@@ -15,7 +15,9 @@ from locked import INDEX,REGISTRY,dep,filename,get,overlay,registry_module,reloc
 
 ROOT=PRIVATE/'direct'
 RECOVERED=['A-032','A-066','A-067','A-091','A-094']
-SCOPES={'P5.32':RECOVERED,'P5.36':['A-060']}
+SCOPES={'P5.32':RECOVERED,
+        'P5.35':['A-013','A-047','A-054','A-116','A-049','A-099','A-114','A-006'],
+        'P5.36':['A-060']}
 
 
 def prepare(ids):
