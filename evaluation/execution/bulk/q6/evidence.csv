@@ -1,0 +1,9 @@
+﻿a_id,artifact_count,member_rows,verified_objects,old_views,reference_views,other_views,instances,entry_ids,same_entry_across_sides,different_controls,overlapping_controls,p4_receipt_objects,extra_manifest_sets,extra_ref_direct,extra_ref_inline,extra_ref_with_lock,extra_ref_hint,entry_matches,both_linked,same_artifact,same_indexed_rs,distinct_manifest_pairs,exact_manifest_pairs,unique_projection
+A-078,41,179,71,3,0,0,3,3,0,1,0,0,4,3,0,3,0,3,3,3,3,3,3,3
+A-067,2,97,76,1,1,0,3,3,3,4,0,0,2,0,1,1,0,0,0,0,0,0,0,0
+A-045,10,71,28,0,0,0,0,1,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0
+A-012,16,237,86,1,0,0,1,1,0,3,0,1,5,1,1,2,0,1,1,1,1,1,1,1
+A-021,36,590,237,1,0,0,2,2,0,4,0,1,5,1,1,1,0,1,1,1,1,1,1,1
+A-035,14,247,146,1,0,0,2,3,0,0,0,6,5,1,1,2,0,1,1,1,1,1,1,1
+A-085,35,505,121,1,0,0,1,1,0,2,0,1,9,1,1,1,0,1,1,1,1,1,1,1
+A-096,27,418,144,1,0,1,4,6,0,0,0,0,3,0,2,2,0,0,0,0,0,0,0,0
