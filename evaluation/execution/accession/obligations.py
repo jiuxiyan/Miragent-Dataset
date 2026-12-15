@@ -37,7 +37,6 @@ def assess(phase):
                      G4=t['G4_review'],G5='not_calibrated',G6='unknown',release_match=metadata['archival_scope'],
                      read_pairs=int(metadata['read_on_both']),dispute=t['independent_clarification'],
                      scope_at_cut=t['scope_at_cut'],technical=False,actual_handoff='none',signed=False,formal_credit=0))
-    values=load(OUT/'P5.41/sources.csv')
     total=lambda k:sum(r[k]for r in checked)
     info=dict(**blocked(phase,cohort(phase)),source_batches=len({r['source']for r in checked}),
           cases_with_target=sum(r['historical_targets']>0 for r in checked),

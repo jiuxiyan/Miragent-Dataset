@@ -4,7 +4,6 @@ from intake import gate
 from catalog import archives
 from change_links import manifest,unique,oid,HEADER,INDEX,FROM
 from pathlib import PurePosixPath
-from functools import lru_cache
 import tarfile
 PRIOR_LINKS=keyed([r for phase in (41,42,43)for r in load(OUT/f'P5.{phase}/changes.csv')],ids=set(IDS)-set(cohort(50)))
 RANGE=re.compile(rb'^@@ -(\d{1,9})(?:,(\d{1,9}))? \+(\d{1,9})(?:,(\d{1,9}))? @@(?:[^\\\n]*)\n?$')
@@ -50,7 +49,9 @@ def identical_outside(a,b,segment):
                 right+=1
             edits+=int(tag!=b' ')
         if left!=x+l or right!=y+r:return False
-    if any(s.startswith(b'@@') for s in segment[pos:]):return False
+    trailer=[s.rstrip(b'\n') for s in segment[pos:] if s.strip()]
+    if trailer and not (trailer[0]==b'-- ' and len(trailer)<=2 and
+                         (len(trailer)==1 or re.fullmatch(rb'[0-9][0-9A-Za-z.()+_-]*',trailer[1]))):return False
     return parts>0 and edits>0 and aa[left:]==bb[right:] and a!=b
 
 def segments(data,tags):
