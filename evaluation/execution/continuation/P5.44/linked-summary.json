@@ -1,0 +1,27 @@
+{
+  "aligned": 120,
+  "approved": 0,
+  "cases": 21,
+  "checks": {
+    "failed": 4,
+    "pass": 192
+  },
+  "metadata_only_cases": 4,
+  "miri": {
+    "not_run": 4,
+    "pass": 192
+  },
+  "new_normal_contexts": 49,
+  "new_views": 32,
+  "normal_cases": 17,
+  "normal_observations": 196,
+  "resolved_views": 59,
+  "results": {
+    "compile_blocked": 1,
+    "disputed": 4,
+    "metadata_only": 4,
+    "paired_normal": 12
+  },
+  "source_confirmed": 0,
+  "technical": 0
+}

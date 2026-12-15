@@ -1,0 +1,19 @@
+{
+  "cases": {
+    "incomplete": 1,
+    "matched_program_output": 16,
+    "metadata_only": 4
+  },
+  "dataset_probe_runs": 0,
+  "prefix_only_cases": [
+    "A-005",
+    "A-007",
+    "A-100",
+    "A-110"
+  ],
+  "raw_status": {
+    "exact": 120,
+    "exact_after_verified_prefix": 72,
+    "no_output": 4
+  }
+}
