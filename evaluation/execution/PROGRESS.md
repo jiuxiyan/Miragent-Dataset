@@ -1,16 +1,16 @@
 # Miragent A120 进度与续执行记录
 
-[执行计划](README.md) · [P5.1–P5.5 计划](P5-NEXT.md) · [P5.6–P5.10 准入计划](P5-ADMISSION.md) · [历史台账](cases.csv) · [第一候选版](p5/README.md) · [第二候选版](next/release/README.md) · [六项复核](next/v1-candidate.2/gates.csv) · [逐题恢复条件](next/v1-candidate.2/held.csv) · [P5 隔离组](p5/lineage/groups.csv) · [第二版台账](next/STATUS.csv) · [本轮台账](admission/STATUS.csv)
+[执行计划](README.md) · [P5.1–P5.5 计划](P5-NEXT.md) · [P5.6–P5.10 准入计划](P5-ADMISSION.md) · [历史台账](cases.csv) · [第一候选版](p5/README.md) · [第二候选版](next/release/README.md) · [六项复核](admission/v1-candidate.3/gates.csv) · [逐题恢复条件](admission/v1-candidate.3/held.csv) · [P5 隔离组](p5/lineage/groups.csv) · [第二版台账](next/STATUS.csv) · [本轮台账](admission/STATUS.csv) · [第三候选版](admission/release/README.md)
 
 ## 当前接续点
 
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-15，北京时间 |
-| 工作阶段 | P5.9 · 扩展复核和全量来源核对完成 |
-| 本次结果 | 复核 14 题，补认 6 个历史目标，新增 4 个私有正常回归，两轮各 8/8。核对 109 组。 |
-| 剩余条件 | 新增可送审、签认、解除阻塞均为 0。A-036、089 分歧保留。 |
-| 下一项 | P5.10 重新核查签认、生成第三候选版并复建。 |
+| 工作阶段 | P5.10 · 第三候选版已复建，正式冻结暂缓 |
+| 本次结果 | 120 题、109 个隔离组，83 个场景涉及 26 题。两次复建各 9 份产物逐字节一致。 |
+| 剩余条件 | 可送审、已送审、获准和已冻结均为 0。正式分母和修复率留空。 |
+| 下一项 | 先补 A-119 和 A-062 的同配置证据与独立审核条件，并行处理 A-075 和 A-074。 |
 | 版本边界 | 保留历史快照。维持 109 个隔离组，正式冻结前不启动 P6。 |
 
 ## 阶段总表
@@ -21,7 +21,7 @@
 | P2 校准与复核 | 已完成 | [两题复核完成，准入暂缓](p2/README.md) |
 | P3 第二批与并行核验 | 已完成 | [首 8 题等共 19 题已处置](p3/README.md) |
 | P4 扩展与处置 | 已完成 | [全表处置及分组完成](p4/README.md) |
-| P5 独立复核与首版冻结 | 第二候选版已交付，正式冻结暂缓 | [P5.1–5.5 汇总](next/README.md) · [独立复核](next/release/independent/receipt.json) · [两次复建](next/release/rebuild-receipt.json) |
+| P5 独立复核与首版冻结 | 第三候选版已交付，正式冻结暂缓 | [P5.1–5.5](next/README.md) · [P5.6–5.10](admission/README.md) · [最新版](admission/release/README.md) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
 ## 启动基线
@@ -38,7 +38,7 @@
 
 ## 更新约定
 
-P5.1 起请读取[当前台账](next/STATUS.csv)和[逐题变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
+当前读取[第三版台账](admission/STATUS.csv)和[逐题变更](admission/release/changes.csv)。P5.1–P5.5 的记录见[第二版台账](next/STATUS.csv)和[上轮变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
 
 P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、隔离组和处置。后续变更另存版本，历史回执按对应提交复核。
 
@@ -67,3 +67,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-15 | [P5.7](admission/evidence/README.md) | 两轮各 32 份正常观察均通过。4 个发行变更可重建参考树，24 份私有审阅视图已隔离。 | 可正式送审 0。未执行新目标或模型补丁，两轨准入仍为 0。 | P5.8，逐配置登记未决依据并核查独立决定。 |
 | 2026-12-15 | [P5.8](admission/review/README.md) | 四题拟必过 15 项，按配置分列为 23 项。核查 120 个目录，可送审 0、已送审 0、已签认 0。 | 四题均有具体缺件，未作自动批准。 | P5.9 处理分歧、依赖和正常行为补证。 |
 | 2026-12-15 | [P5.9](admission/extension/README.md) | 复核 14 题，补认 6 个历史目标，新增 4 个私有正常回归，两轮各 8/8。核对 109 组。 | 新增可送审、签认、解除阻塞均为 0。A-036、089 分歧保留。 | P5.10 重新核查签认、生成第三候选版并复建。 |
+| 2026-12-15 | [P5.10](admission/release/README.md) | 120 题、109 个隔离组，83 个场景涉及 26 题。两次复建各 9 份产物逐字节一致。 | 可送审、已送审、获准和已冻结均为 0。正式分母和修复率留空。 | 先补 A-119 和 A-062 的同配置证据与独立审核条件，并行处理 A-075 和 A-074。 |
