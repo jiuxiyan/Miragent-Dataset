@@ -52,6 +52,8 @@ def check(private=False,methods=None,downloads=None,include_history=True,final=T
         call('closing',*controlled)
         call('historic_roles',*(['--methods',methods]if private else []))
         call('test_roles')
+        call('capacity',*controlled)
+        call('test_capacity')
     print('verified admission record',('controlled'if private else 'public'),flush=True)
 
 if __name__=='__main__':

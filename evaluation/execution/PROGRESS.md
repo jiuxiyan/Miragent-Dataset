@@ -6,18 +6,18 @@
 
 **[P5.48 准入结果](continuation/P5.48/README.md) · [中文逐题状态](continuation/P5.48/status.zh.csv) · [首批四组](continuation/P5.48/first-groups.csv) · [优先运行题](continuation/P5.48/runtime-priority.csv)**
 
-**[准入办理记录](accession/README.md) · [本轮逐题表](accession/P5.64/status.zh.csv) · [离线补件页](accession/P5.62/index.html) · [已核 33 批排程](P5.49-P5.58-QUEUE.csv)**
+**[P5.66 结果](accession/P5.66/README.md) · [准入办理记录](accession/README.md) · [本轮逐题表](accession/P5.66/status.zh.csv) · [离线补件页](accession/P5.66/index.html) · [已核 33 批排程](P5.49-P5.58-QUEUE.csv)**
 
 ## 当前接续点
 
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-16，北京时间 |
-| 工作阶段 | P5.65 · 逐项追溯五题既往实验关联 |
-| 本次结果 | 6 份历史汇总的 30 行中 23 行记录迭代，108 条语义评测明细逐项复核，五题仍待用途核实，正式净增 0 [记录](accession/P5.65/README.md) |
-| 剩余条件 | 早期标识与 A120 实际输入及调优之间的关系未认证，109 组用途仍未知 |
+| 工作阶段 | P5.66 · 核清准入条件、角色和可恢复范围 |
+| 本次结果 | 原 120 题中 103 题兼有入口和完整受控副本，编译技术包 4 份、运行完整包 0。实际交接、独立获准和有效冻结均为 0，距 114、120 各差 114、120 [记录](accession/P5.66/README.md) |
+| 剩余条件 | 109 组待用途和授权。运行轨缺逐项同配置回执和单题校准，6 题缺原始入口。条件上限 114 |
 | 本轮计划 | [后续计划](accession/NEXT.md)接续 P5.58。正式目标仍为至少 114 题，争取 120 题。 |
-| 下一项 | P5.66 复核最新收件，按原编号与组边界核算条件上限并验收交付 |
+| 下一项 | P5.67–P5.69 启动条件已查，凭真实材料分组恢复。优先 A-119、A-075、A-082，有合格代表即独立复建 |
 | 版本边界 | 技术核查与独立签认分列。正式冻结前不启动 P6。 |
 
 ## 阶段总表
@@ -33,7 +33,8 @@
 | P5.25–P5.38 全量滚动准入 | 已完成本轮可执行核查，正式冻结待签认 | [macOS 计划](P5-MACOS.md) · [29 批逐题排程](P5-MACOS-QUEUE.csv) · [用途核查排程](P5-MACOS-GROUPS.csv) · [第五候选版](macos/v1-candidate.5/summary.json) · [实际决定](macos/v1-candidate.5/decisions.csv) |
 | P5.39–P5.48 增量准入 | 已复算本轮可核材料，正式目标未达 | [已确认计划](P5.39-P5.48.md) · [逐题排程](P5.39-P5.48-QUEUE.csv) · [逐阶段结果](continuation/README.md) |
 | P5.49–P5.58 正式准入 | 已复核现有材料，正式准入待外部依据 | [计划](P5.49-P5.58.md) · [逐题排程](P5.49-P5.58-QUEUE.csv) · [分批补件](P5.49-P5.58-SOURCES.csv) · [办理记录](accession/README.md) |
-| P5.59 起继续推进 | [后续计划](accession/NEXT.md) | [逐阶段办理情况](accession/README.md) |
+| P5.59–P5.66 接续核证 | 实收材料已核，正式冻结待外部依据 | [当前结果](accession/P5.66/README.md) · [逐题状态](accession/P5.66/status.zh.csv) · [办理情况](accession/README.md) |
+| P5.67–P5.69 真实收件与增量冻结 | 启动条件已查，待实收 | [接续计划](accession/NEXT.md) · [按角色查编号](accession/P5.66/roles.zh.csv) · [首组材料](accession/P5.66/INTAKE.md) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
 ## 启动基线
@@ -50,7 +51,7 @@
 
 ## 更新约定
 
-当前截面以[准入办理记录](accession/README.md)和[逐题状态](accession/P5.64/status.zh.csv)为准，早期[执行台账](bulk/STATUS.csv)和[用途依据](bulk/history/README.md)保留原有范围。上版读取[第三版台账](admission/STATUS.csv)和[逐题变更](admission/release/changes.csv)。P5.1–P5.5 的记录见[第二版台账](next/STATUS.csv)和[上轮变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
+当前截面以[准入办理记录](accession/README.md)和[逐题状态](accession/P5.66/status.zh.csv)为准，早期[执行台账](bulk/STATUS.csv)和[用途依据](bulk/history/README.md)保留原有范围。上版读取[第三版台账](admission/STATUS.csv)和[逐题变更](admission/release/changes.csv)。P5.1–P5.5 的记录见[第二版台账](next/STATUS.csv)和[上轮变更](next/release/changes.csv)。旧台账保留第一候选版复建所用的全部字段，以下记录属于历史快照。
 
 P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、隔离组和处置。后续变更另存版本，历史回执按对应提交复核。
 
@@ -136,3 +137,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-16 | [P5.63](accession/P5.63/README.md) 核增量收件与撤回影响 | 14 项隔离测试通过。120 个审核范围摘要均未变，已签和可批准代表仍为 0 | 尚无认证授权或逐题签认，当前候选版保持不变 | P5.64 独立复算并验证逐题交付与本地 Git 历史 |
 | 2026-12-16 | [P5.64](accession/P5.64/README.md) 复建现行代表并核对 120 题补件 | 120 题、33 批和 109 组逐项核齐，103 题同时有入口与审阅副本，编译预检 4、运行完整包 0，正式累计 0 | 用途、授权与独立决定无新增，6 题缺原始入口。对 5 题留出集和日志的同时命中需继续核实 | P5.65 追溯 5 题已定位的实验关联，再按新增证据合并核验 |
 | 2026-12-16 | [P5.65](accession/P5.65/README.md) 逐项追溯五题既往实验关联 | 6 份历史汇总的 30 行中 23 行记录迭代，108 条语义评测明细逐项复核，五题仍待用途核实，正式净增 0 | 早期标识与 A120 实际输入及调优之间的关系未认证，109 组用途仍未知 | P5.66 复核最新收件，按原编号与组边界核算条件上限并验收交付 |
+| 2026-12-16 | [P5.66](accession/P5.66/README.md) 核清准入条件、角色和可恢复范围 | 原 120 题中 103 题兼有入口和完整受控副本，编译技术包 4 份、运行完整包 0。实际交接、独立获准和有效冻结均为 0，距 114、120 各差 114、120 | 109 组待用途和授权。运行轨缺逐项同配置回执和单题校准，6 题缺原始入口。条件上限 114 | P5.67–P5.69 启动条件已查，凭真实材料分组恢复。优先 A-119、A-075、A-082，有合格代表即独立复建 |
