@@ -1,0 +1,20 @@
+﻿a_id,batch,track,isolation_group,v4_status,old_active,reference_active,public,private,adapted,compat,assessment,next_step,prior_evidence
+A-011,M05,runtime,A-011,待复核,13,11,matched,matched,False,,固定与自动判别分隔符时的列数及分隔结果一致,界定小样本推断规则与私有例的额外价值,bulk/q3a/findings.csv#A-011
+A-037,M05,runtime,A-037,待复核,5,2,matched,matched,False,,首轮解码有诊断和接口差异，改查枚举显示及集合去重，覆盖有限,保留首轮诊断，需独立确认正常契约和原用途,bulk/q3a/findings.csv#A-037
+A-056,M05,runtime,A-056,待复核,0,0,matched,matched,False,,存储后读值、旧引用及交换后的资源持有一致,另核跨场景可比性与资源释放条件,bulk/q3a/findings.csv#A-056
+A-077,M05,runtime,A-077,待复核,2,2,matched,matched,False,,同线程取回、更新及引用退出一致,不外推跨线程或异常行为，核对适用契约,bulk/q3a/findings.csv#A-077
+A-113,M05,runtime,A-113,待复核,9,9,matched,matched,False,,单个及多个就绪任务的消费、计数和集合一致,核未就绪与回调的适用边界,bulk/q3a/findings.csv#A-113
+A-014,M06,runtime,A-014,待复核,2,2,matched,matched,False,,定长切片复制与变更后原数组一致,再核类型及长度覆盖,bulk/q3a/findings.csv#A-014
+A-017,M06,runtime,A-017,待复核,14,0,matched,matched,False,,显示形式假设有误，改查字段标识原值及重复子字段计数,核两端跨版本文档，保留首轮预期差异,bulk/q3a/findings.csv#A-017
+A-038,M06,runtime,A-038,待复核,33,33,matched,matched,False,,小图两种阈值处理的像素和尺寸一致,核可见输入及边界值的独立性,bulk/q3a/findings.csv#A-038
+A-043,M06,runtime,A-043,待复核,22,22,matched,matched,False,,保留早期不完整格式和后续读取分歧，元数据复制检查一致,需独立裁定读取语义，元数据通过不覆盖读取,bulk/q3a/findings.csv#A-043
+A-064,M06,runtime,A-064,待复核,0,0,matched,matched,False,,分配、遍历及缩短容器后的索引状态一致,核跨阶段适用范围与独立判据,bulk/q3a/findings.csv#A-064
+A-102,R07,runtime,A-102,待复核,1,1,matched,matched,False,,追加及增长后的内容、清空后的资源计数一致,核退化识别能力和任务级维护改动,bulk/q5/findings.csv#A-102
+A-044,R07,runtime,A-044,阻塞,0,0,matched,matched,False,,部分排序前缀、逆序及元素守恒一致,需补同工程目标、原始阶段回执,bulk/q7/findings.csv#A-044
+A-106,R07,runtime,A-106,阻塞,0,0,matched,matched,False,,队列顺序、耗尽、装满后的重新利用一致,核原件可见范围、读入源码和新对照来源,bulk/q7/findings.csv#A-106
+A-109,R07,runtime,A-109,阻塞,7,7,matched,matched,False,,默认随机源受限，固定生成器后插入、查询和移出一致,保留默认方式受限，复核固定种子的适用性,bulk/q7/findings.csv#A-109
+A-111,R07,runtime,A-111,阻塞,0,0,matched,matched,False,,按实际返回类型校正弹出断言，保留和清空行为一致,独立核原工程两端与回执绑定,bulk/q7/findings.csv#A-111
+A-010,R08,runtime,A-010,阻塞,4,5,matched,matched,False,,有界队列正常顺序与回绕一致,与 A-030、058 联核用途，区分包与版本,bulk/q7/findings.csv#A-010
+A-058,R08,runtime,A-010,阻塞,1,1,matched,matched,False,,初次注册操作出现诊断，缩小至对象转换及持有结束后计数,两场景仍需独立核验，与 A-010、030 联核,bulk/q7/findings.csv#A-058
+A-061,R08,runtime,A-061,阻塞,0,0,matched,matched,False,,唤醒计数与句柄复制、消费后资源释放一致,与 A-078、094 同组联核，不跨轨移用结果,bulk/q7/findings.csv#A-061
+A-094,R08,runtime,A-061,阻塞,6,6,compile_blocked,compile_blocked,False,public=compile_blocked private=compile_blocked,旧端库编译在两套工具链均受阻，参考端正常,核原锁及实际选择的依赖，与 A-061、078 联核,bulk/q7/findings.csv#A-094
