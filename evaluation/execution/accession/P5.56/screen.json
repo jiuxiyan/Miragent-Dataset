@@ -1,0 +1,31 @@
+{
+  "changed_incomplete_only": 10,
+  "completed_here": [
+    "A-067",
+    "A-109",
+    "A-111",
+    "A-096",
+    "A-092",
+    "A-104",
+    "A-097",
+    "A-051",
+    "A-107"
+  ],
+  "current_complete": 104,
+  "extra_views_files": 353,
+  "file_outcomes": {
+    "held": 32,
+    "parent_test_gate_read": 1,
+    "parent_test_gate_static": 2,
+    "syntax_verified": 34,
+    "whole_file_test_gate": 1
+  },
+  "model_release": 0,
+  "new_technical": 0,
+  "newly_admitted": 0,
+  "prior_complete": 95,
+  "prior_issue_files": 70,
+  "review_files": 1880,
+  "still_held": 16,
+  "unresolved_files": 32
+}
