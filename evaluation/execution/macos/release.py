@@ -65,6 +65,11 @@ def validate(report):
     require(rebuilt==report['scores'] and fingerprint(rebuilt)==audit['score_sha256'] and
             sorted(members)==audit['tasks'] and len(groups)==audit['groups'] and len(ids)==audit['cases'],
             'independent roster mismatch')
+    require(report['summary']==audit['summary'] and
+            audit['summary']['signed']==sum(bool(r['signed']) for r in ids.values()) and
+            audit['summary']['ready']==sum(bool(r['ready']) for r in ids.values()) and
+            audit['summary']['held']==sum(r['decision']=='hold' for r in ids.values()) and
+            audit['required_pairs']==sum(len(s['required']) for s in rebuilt),'independent state mismatch')
     for track in TRACKS:
         require(sum(x['track']==track for x in rebuilt)==audit['summary'][track],'track mismatch')
     require(fingerprint([[i,r['decision'],r['signed'],r['task_id']] for i,r in sorted(ids.items())])

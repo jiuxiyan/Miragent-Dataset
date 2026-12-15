@@ -1,0 +1,4 @@
+﻿goal,actual_gap,maximum_unscored,minimum_runtime,minimum_originally_blocked,minimum_without_historical_target,minimum_unregistered,minimum_missing_originals_to_restore,ceiling_six_absent,gap_if_one_more_lost
+110,110,10,106,40,70,65,0,114,0
+114,114,6,110,44,74,69,0,114,1
+120,120,0,116,50,80,75,6,114,7
