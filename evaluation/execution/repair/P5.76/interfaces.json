@@ -1,0 +1,29 @@
+[
+  {
+    "cases": 4,
+    "interface": "workspace",
+    "last_success": 2,
+    "model_digest": "2d1eecd9f895199f559259d1765a6f2e2ba7d0d0c9e3907f67ad83b362e70e48",
+    "no_trials_counted": true,
+    "preserves_masked_bytes": true,
+    "serialization_agrees": true
+  },
+  {
+    "cases": 4,
+    "interface": "paper",
+    "last_success": 2,
+    "model_digest": "e1d36f2b6030d79c8541cb09933946f0c8942c610e3a82797fc878ea6ed9ae61",
+    "no_trials_counted": true,
+    "preserves_masked_bytes": true,
+    "serialization_agrees": true
+  },
+  {
+    "cases": 4,
+    "interface": "artifact",
+    "last_success": 2,
+    "model_digest": "e023db2d514ed763b9e20b158eab775cd3f8014d8bf05ba4b9e6be0e4de77b72",
+    "no_trials_counted": true,
+    "preserves_masked_bytes": true,
+    "serialization_agrees": true
+  }
+]

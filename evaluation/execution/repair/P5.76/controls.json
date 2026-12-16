@@ -1,0 +1,10 @@
+{
+  "a_id": "A-062",
+  "calibrated": true,
+  "contract": "e27a9c6c9eaafa23bcacc3b5ba5ecbe9fe348ab961929462cd9db685c44054b7",
+  "evidence": "0858bd494b22e93920c1229ed69e574074085ea3a678b3e335af2ba475974e0f",
+  "original": "failed_target",
+  "reference": "pass",
+  "target_profiles": 4,
+  "targets": 2
+}
