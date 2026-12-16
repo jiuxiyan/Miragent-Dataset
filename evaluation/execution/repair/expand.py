@@ -68,6 +68,10 @@ def generate(n,create):
     if n==81:
         funcs=individual_family()
         scope=[q['a_id']for q in pending if q['family']=='individual']
+    elif n==82:
+        from checkpoints import collect82
+        funcs=[collect82]
+        scope=[q['a_id']for q in pending if q['family']=='collection']
     else:raise ValueError('unrecognized evidence family')
     return packet(n,funcs,scope,create)
 if __name__=='__main__':

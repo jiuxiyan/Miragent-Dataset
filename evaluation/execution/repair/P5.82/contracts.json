@@ -1,0 +1,633 @@
+[
+  {
+    "a_id": "A-006",
+    "group": "A-006",
+    "id": "69ddf160ae38cde82cf2ca7fa47a0db16765ee2e7a290334852c43dfe4469065",
+    "input": "9223060248076eb72a423217c1a645c8575cc6bba96a3704a932be952cc50db3",
+    "old": "41335fcec6de1cfbdc3a60243220314e6ca0b3aee8ab287e4ea23bba1992c923",
+    "reference": "8e660ba2d0f57f5de848ac3432145394a9d0fe6e7564b0da969eef5eb8058ccf",
+    "requirements": [
+      {
+        "binding": "690ae592b2c517432b82d1c2ecaeee5b1b6e72be5f69fc93a4c36d23db085df1",
+        "kind": "target",
+        "slot": "A-006-H82M-01/dev-SB"
+      },
+      {
+        "binding": "5aaf6930c08d894675639caddafbe4532c1d463ac07d0dc2a49a0f523bad16b5",
+        "kind": "target",
+        "slot": "A-006-H82M-01/dev-TB"
+      },
+      {
+        "binding": "5b8421012c434697a9dd465abbb1e032694baa347a6a39db0953a9159db470bd",
+        "kind": "target",
+        "slot": "A-006-H82M-01/release-SB"
+      },
+      {
+        "binding": "20001df10ea4b505959ff38dc5026554b02e19a306067dab79c6d2d6c1b03bc8",
+        "kind": "target",
+        "slot": "A-006-H82M-01/release-TB"
+      },
+      {
+        "binding": "21a3004e5681a63eb24f3abbd8e0903fd186f5c0c486cfb5c2e1fef61b9e7d3e",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-012",
+    "group": "A-012",
+    "id": "ae39a00cf0ee3cd09387459a353aec9e2d46f649729defb284d9de03dde499ee",
+    "input": "05ae237d0957cec427820953f43a91934e40186a9d7530dedbedefa302bceef7",
+    "old": "6ab74ae240dba9a88eda096105bf776fd447f4fe59f3beb5204cdf1ff730790a",
+    "reference": "c1a217863b8ec7dd7c985b71f7d3c07ff2ebd3dd1cdec3f3adcac725584d5cd0",
+    "requirements": [
+      {
+        "binding": "9ecdf431c19b2103c92510da7e210f6018fc82e373aed6aff68320c09ed5d605",
+        "kind": "target",
+        "slot": "A-012-H82Z-01/dev-SB-seed1"
+      },
+      {
+        "binding": "d0979e53c4d8f7ddf651831f65f188405f06453cdc6ddec8a03df8e9d81c82c7",
+        "kind": "target",
+        "slot": "A-012-H82Z-01/dev-TB-seed1"
+      },
+      {
+        "binding": "5b35754d1103526eaf5683469c81f18a594e166688ad81ea08a3838bddff85d5",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-021",
+    "group": "A-021",
+    "id": "3d8ae2c6ca24e6f4043300dec4ddffd6abfaa13932dfd3328a57c496fb99bd2a",
+    "input": "dd35724d4a60efc580b08afc8994a1f1e2cabba80578b5b03b47ca14bfb5f4d7",
+    "old": "84686f749e3e193b9b3d3fc62184d0b7a1b43c21123db1f0694491f0935e5db0",
+    "reference": "50be4ebba8f7b19c9eb3842a587f660808cb333d8421960185b5ec817a577241",
+    "requirements": [
+      {
+        "binding": "f85ef39e87ca1ba525cb6c1bb9c3dd112746808116a90972a52079f378cecee0",
+        "kind": "target",
+        "slot": "A-021-H82C-01/dev-SB"
+      },
+      {
+        "binding": "5e07d71fb976ecb0e36f5ee2855e942d52dcb263af15b1ecc9ef8389c4a006f5",
+        "kind": "target",
+        "slot": "A-021-H82C-01/dev-TB"
+      },
+      {
+        "binding": "744a5789695d55cfb52f0ca796c3a15c3d57d55c33a1359eba947a13d2d0f37b",
+        "kind": "target",
+        "slot": "A-021-H82C-02/dev-SB"
+      },
+      {
+        "binding": "466043b72cbf5e15120c9a3d08f9570f6556712cfd5cb68cfeb4011b6267acfb",
+        "kind": "target",
+        "slot": "A-021-H82C-02/dev-TB"
+      },
+      {
+        "binding": "9c20b1e84dcf1d4459ad528f0d93ac477b815a1e26f011b17f3edd0d423c5bf4",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-024",
+    "group": "A-024",
+    "id": "307b11e3bdcbef65d02778c30a2c26a177ecbcfef223a1f1fcbae3320b5a953c",
+    "input": "a90ab8a27584971366684fcc47aa418cc675026ff6daec03f7025ab8f27d0f39",
+    "old": "49fcecaddce2946a7639731a306aee7c94fc064d49c6c6fbedbf0765c3735e7d",
+    "reference": "1f3df5912f60b37e83455b8f2f696f07fe04c00ce863b62a087a4cb8b3e80222",
+    "requirements": [
+      {
+        "binding": "7ec80ec5969592b6811dd630fa98a731e1061207d84dad2f2df681716afcdb12",
+        "kind": "target",
+        "slot": "A-024-H82P-01/release-SB"
+      },
+      {
+        "binding": "69edcb238aae1680941298a5d3b92238c12bdff370d7a9907b583966f1dfe1a0",
+        "kind": "target",
+        "slot": "A-024-H82P-01/release-TB"
+      },
+      {
+        "binding": "41adcb1ca015548ba8cb5e8b5259668ce45d7bc97894b836fcc1403e7e40bb49",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-031",
+    "group": "A-031",
+    "id": "0cd2eff1ea6ee40ab583ff27e54b6b82e38cf68efa2b4d7d7fcae3d6a4d27c17",
+    "input": "7c631763966f2cb60eb6cc0b1ad3bc7fe3c954c24603e3e7af10ed8c507ab6fd",
+    "old": "f377168e53f2edf6dab2ea5a9be7ab2e0599a87339322ed060c2e86d9158db30",
+    "reference": "5b576f32d57ecdd59cfe1233f68ce5b9f425c263873d57bb7484066b4ffb516e",
+    "requirements": [
+      {
+        "binding": "32c3431cabb39a99b345754c272131e9111ad7d4925d2a1926caa75cdfc2ddd0",
+        "kind": "target",
+        "slot": "A-031-H82M-01/dev-SB"
+      },
+      {
+        "binding": "cd09f1209d4ba0e306c2ae922e817ed4987a1789708397c2916c82825dee3558",
+        "kind": "target",
+        "slot": "A-031-H82M-01/dev-TB"
+      },
+      {
+        "binding": "bad85ff48c2c14dc5c70ab35bc49b761dc5c0390807aaf7448d13d334be0ef07",
+        "kind": "target",
+        "slot": "A-031-H82M-01/release-SB"
+      },
+      {
+        "binding": "8d386b1e9d7121859431fc69e1de20533c8f9278ee3b5f7ab19c854e0dab6d0d",
+        "kind": "target",
+        "slot": "A-031-H82M-01/release-TB"
+      },
+      {
+        "binding": "283a9b6ee67b29d4c2a775085a95eeea750c868e6e5219c956539eb5fd304228",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-035",
+    "group": "A-035",
+    "id": "c865b69fb8a4c568610866a22b933e6e9ebeec18e2fe6f337a6bbf973541cc5a",
+    "input": "56dcfcd96a110ec671c6694e9a49a6fd6c1a4ed5f444711ba7f993962aa15db9",
+    "old": "4e0a969019cad190b84f3dfa3afdad70cb61ccc53345546746d1b0714bad3fb7",
+    "reference": "267b3e1a47f694940f2cacb7648be0d4c565171782102d4148e42da47fce7243",
+    "requirements": [
+      {
+        "binding": "76f233fa44f592afd6fc471082be7122622f48cb14b517d54b068f5399760953",
+        "kind": "target",
+        "slot": "A-035-H82Z-01/release-SB-seed20260115"
+      },
+      {
+        "binding": "d817b83d8f61d66bf02ce6b7230c9bf060206e93b5806da99390046791e76994",
+        "kind": "target",
+        "slot": "A-035-H82Z-01/release-TB-seed20260115"
+      },
+      {
+        "binding": "fed6aebe68322e337db5a933c754ac889aa0a39b5ffd0bb4d4fba8a7ea30f561",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-044",
+    "group": "A-044",
+    "id": "92dfae3fb640881f7fcc63d1e73c8291395ba8612b0ed550b8fc02ff25e787ab",
+    "input": "fd26493b96c459386cbcea532ea65e3dbbdf199865d79f93db8cc7680d0d54c2",
+    "old": "dd27c6bfc9e0d016e1b4524b49b77fbf77411e51061adfb6520eb5fdb7cfa13b",
+    "reference": "1b48c7e9aefcccb91eef22346e4b7cdb05238645287bef155c806a12a58a9010",
+    "requirements": [
+      {
+        "binding": "958865728e8fd41fa2ea2073fd749fb565902d1c14fbbc13f113b38b773a5527",
+        "kind": "target",
+        "slot": "A-044-H82Z-01/release-SB"
+      },
+      {
+        "binding": "0ecd183ef1c18f25204b02b48ce776af77eb7628393c2f4bafe9bc436fb4f1cb",
+        "kind": "target",
+        "slot": "A-044-H82Z-01/release-TB"
+      },
+      {
+        "binding": "ede9d96076f32311d89d68edaae6581a0cfad6ebc8e72e3be79b8b7ecf12406e",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-047",
+    "group": "A-047",
+    "id": "d06b0a13a283be3f8366694faee12c0a0cde15a29999afa122c1ed7763f72699",
+    "input": "7aa734d62104f1e7033e482a52ef9e8bdf1943f2934f528ef18dfe6308c9c9f6",
+    "old": "fff908753aa1c7d93892bea7d15334006cc131f485e83935e5a91f3493c54660",
+    "reference": "0b3fe1e7e9d275a8e52a022be54afc706d9245b84dbd3b763adaddeb779a0bcb",
+    "requirements": [
+      {
+        "binding": "5aaf4c72044bb1bf3809a85d5c3579a8ea435abb38b39b55546aba20922c31de",
+        "kind": "target",
+        "slot": "A-047-H82T-01/dev-TB"
+      },
+      {
+        "binding": "f7e53a2f972f99e4077310c2ea3aa491942788e09ed65861e7dccadcdca846ef",
+        "kind": "target",
+        "slot": "A-047-H82T-01/dev-default"
+      },
+      {
+        "binding": "6da35a14004266dd7eb5b408718252d28b0041edee20bca172612e3eeac6985d",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-049",
+    "group": "A-049",
+    "id": "f6d049e6561944284cd89adc230d191ecf06e1cf511e2633c4466ce647310df1",
+    "input": "fda609930586ffbaa6b2e01aff73d43683da904d69cbde0b13bbb15589b1b569",
+    "old": "6e034b0b0ac4c938e1f83a64e856e1ce402e1b078e7a82a4d0ebd253ef17f021",
+    "reference": "8680f6252dba012c73bebca0c01fdecfaf9f4e0c9774060bb8b0148234c41ca0",
+    "requirements": [
+      {
+        "binding": "91af1eec530c1124aaa279028098c5ec22d3501aa6e123c1251cb0b33b404fe9",
+        "kind": "target",
+        "slot": "A-049-H82T-01/dev-TB"
+      },
+      {
+        "binding": "20e9b2103555e7bcd463ce3883f64f425ec4b987d01ef9f4e25212031d62f9ce",
+        "kind": "target",
+        "slot": "A-049-H82T-01/dev-default"
+      },
+      {
+        "binding": "6d56ac08f256d9e63adfc65994e719a5af547905462eb99c1888762f2d1ee1d5",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-055",
+    "group": "A-055",
+    "id": "8e24fef18454fae2fe4c41e33a39e294e5dc924a31f32807654dba3cf919d9fb",
+    "input": "d39222933c193f1e321d09e16118412a96a0bd330957bb2a8c8e56050312e8cb",
+    "old": "b46c95bc13e63cf4e0381b35ee42485492748efb3743a14c990245191ec50780",
+    "reference": "25495b6e6bfbe500e4b4d65ad6b868592381990efefe528a2f3f173d89b0421b",
+    "requirements": [
+      {
+        "binding": "1d7500f502174a354c98f98e2466e1c1b8d20bfb51a60e6511907bcfc88e46fa",
+        "kind": "target",
+        "slot": "A-055-H82P-01/dev-SB"
+      },
+      {
+        "binding": "10c79437a117511220a845cdcf437a2c6a16a0b7f4022004742bacdb1ea96950",
+        "kind": "target",
+        "slot": "A-055-H82P-01/dev-TB"
+      },
+      {
+        "binding": "737375beee00c8acfcd8aea18839de54853efcf46d33e49cf5150a79e891b437",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-071",
+    "group": "A-071",
+    "id": "a12182461fe6b6acd68273dee9bb0c6daca478b019f003022f2e6097259d43ea",
+    "input": "3e2e833e7b153bc98e2373bd51c475442eed4cbd30ace12e3abe898cb1c44f56",
+    "old": "61bb8e119c89e3d694c7963b30862a88489f8c327b848e6832c39ea10d895cbc",
+    "reference": "612bc7f9ce8f8ce504b06a5293df718fa07d6c883607bc34221f972b70b317b0",
+    "requirements": [
+      {
+        "binding": "a1f559982a987c3fdca1e9db249f68dfef7b544f9abace61b4850b1038e6b2ab",
+        "kind": "target",
+        "slot": "A-071-H82M-01/dev-SB-features"
+      },
+      {
+        "binding": "4226c5da72bebef5574b47753eb79c175a48c5968ded98da00e0c57f6e07eeb3",
+        "kind": "target",
+        "slot": "A-071-H82M-01/dev-TB-features"
+      },
+      {
+        "binding": "a8702b2bc72b69c884fb7392ed99d4943cb545ef370c47f1f2182e41bcf23b88",
+        "kind": "target",
+        "slot": "A-071-H82M-01/release-SB-default"
+      },
+      {
+        "binding": "6b80306652f81b842f2e6769869c7323e7665c39be2b00922762489654a5c95c",
+        "kind": "target",
+        "slot": "A-071-H82M-01/release-SB-features"
+      },
+      {
+        "binding": "48334a2788625894988c68e297fcfea999d0c8f9712449ca1cd4f2a31ac36fb1",
+        "kind": "target",
+        "slot": "A-071-H82M-01/release-TB-default"
+      },
+      {
+        "binding": "6e4d7a6eccd7e4889cb29bfa83dadeaeddc26fe402efb8274773deb0305d1a3e",
+        "kind": "target",
+        "slot": "A-071-H82M-01/release-TB-features"
+      },
+      {
+        "binding": "48dabe7e8d5fc894c6ba692985fbde4bf4bed96bfcdb28576933acbc47752c76",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-085",
+    "group": "A-085",
+    "id": "bdc374f364753a6c8e460d3534641221a517193cac497bdd196ce78cfeb16836",
+    "input": "7d3f077c22e300f2c0cd2c3b55dbfe245947d09d5b7400129ddafd16c14910ef",
+    "old": "09c19465c3a102b1f197915aec3d6b9de88872722ee47128ec81f149deaa778c",
+    "reference": "7afaf88ecc3fa01b000d0b5ba4c088ce542139d83939a9f63ecd44c9d978ffa1",
+    "requirements": [
+      {
+        "binding": "52bffc257bb2b65681a45d7bcf5bd9a07b345d007f3f591e41004f1c0f9827e5",
+        "kind": "target",
+        "slot": "A-085-H82C-01/dev-SB-seed0"
+      },
+      {
+        "binding": "3034d8715e595dca64bb16b219b3d4d4e02f2abe7ea664d6ecac92a2fddb6bf8",
+        "kind": "target",
+        "slot": "A-085-H82C-01/dev-SB-seed1"
+      },
+      {
+        "binding": "9556b811ba712598fa7349c483f8738b902a7cbbeccc5c4e583cea9a4d2bfe91",
+        "kind": "target",
+        "slot": "A-085-H82C-01/dev-TB-seed0"
+      },
+      {
+        "binding": "d410b1f19d7751d6f2b6df5cf2f1f4cc3b43ab4fe836b876e5300f29ca855ddd",
+        "kind": "target",
+        "slot": "A-085-H82C-01/dev-TB-seed1"
+      },
+      {
+        "binding": "d456e39dc21fe00afa4144ed6f8e310e5b6f4639e33010431c33252ab73af8a0",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-089",
+    "group": "A-089",
+    "id": "44d4575bd9136981ffc69d512f3b2c9f97314d1efb97cb433c57d2bb8aab281b",
+    "input": "1c7484be6e09bfaa93bd02fb8aba14392aea79a170c6ec5ed2355d42ea67ee02",
+    "old": "575a1131da9406e5104868dabbe087ce85573c254a9353a2a60a4170f7555139",
+    "reference": "d4b069508d28e02344b42176dd2c6e7478d321d97184b1f90c7f18c2b7b3247b",
+    "requirements": [
+      {
+        "binding": "70345260edbcc9647356f151727268296a051ea230a83d6df180012c60561209",
+        "kind": "target",
+        "slot": "A-089-H82P-01/dev-SB"
+      },
+      {
+        "binding": "62258ccb2cff4942364c0aa87a602b32388664b2d0c2bda2b9398e1feee79231",
+        "kind": "target",
+        "slot": "A-089-H82P-01/dev-TB"
+      },
+      {
+        "binding": "90b92862a89f3c2837eb51a16485ceadef15ddf18059440e925055530e2e1f88",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-097",
+    "group": "A-097",
+    "id": "a3d6f72717c5b7db5c2b4c7b038fda604052cfb6e017cb706b5a5d0d0992107c",
+    "input": "ec66183fcc60ba72fa6c631c50825c82d7d30310618c179a8e6c7e126f727f4f",
+    "old": "0ba8b650b116ea806af6a77e183bcefb011cbfa2d9e23b760a5dcb5ed770f1e8",
+    "reference": "e6f221f05822405b5322382172d892d8781e31ac38e3e5044afedb50a120b198",
+    "requirements": [
+      {
+        "binding": "717aefd614b7e2f8761ab44f753a6f7e9d40f796388c177cdce1dbd3dd5da114",
+        "kind": "target",
+        "slot": "A-097-H82M-01/dev-SB"
+      },
+      {
+        "binding": "f9d729746929c2c042621be883809c9a2507f4443be9f4f825a4c0660c83c9e3",
+        "kind": "target",
+        "slot": "A-097-H82M-01/dev-TB"
+      },
+      {
+        "binding": "5078e84161b21081e19a05d57289fdc4f99800f0a8a02e8e951e1bbd56766203",
+        "kind": "target",
+        "slot": "A-097-H82M-01/release-SB"
+      },
+      {
+        "binding": "3195f84d525988e0f903997928577f689c2d0d34f9f1366b0b872fc4ca7d00df",
+        "kind": "target",
+        "slot": "A-097-H82M-01/release-TB"
+      },
+      {
+        "binding": "6ed417f4c99aa76deaea991119f337cd0855613cc0e540506b0a408d63b4db7a",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-099",
+    "group": "A-063",
+    "id": "3678094268976648209d72a8c803a55e01b53f08dc6bdf71289fe5e480ba85a4",
+    "input": "d3b8dc58ca29d229cec50fe72d1166de4df7a50ba58e68591653aff0591700b2",
+    "old": "0de1143c12bcfcd0441ab2ff8ad63279bc89ca3a99d846e4979972e877d91a6e",
+    "reference": "1ca61a39107a6f4911b941014a398d3e2ebaaf6af946c1de370a0c4e63633a26",
+    "requirements": [
+      {
+        "binding": "0e62f6e97c1f2a0829bf69fa8563a5ba70c737bcd01bee84f5d75caf0d6c1373",
+        "kind": "target",
+        "slot": "A-099-H82T-01/dev-TB"
+      },
+      {
+        "binding": "e9479f2e42894d65495bbd7790af9e5f66b05f16520fcf6221900aa112743bbc",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-106",
+    "group": "A-106",
+    "id": "618da72388ecf79d8ca189df533f3cd31e32715fd7c6220133e5b6fae0c9da6c",
+    "input": "f0ae8b0fc5a6512010c83239552ed0387ab4654b4a847a143bcac40383511a9a",
+    "old": "5c908129f5f08840953f8e75bc0cda14ffa1367ee8bd7e89810c7db470bcdea4",
+    "reference": "e6ed74d19aa0d4d1fd68ed6c31d669dabf58bb917197900942b308066527e2b6",
+    "requirements": [
+      {
+        "binding": "7e1ee26228da13cddc6d4dd97fe79b5fd9398191d606ed772654631d5896a911",
+        "kind": "target",
+        "slot": "A-106-H82M-01/dev-SB"
+      },
+      {
+        "binding": "ea983b7ebe29ceb8ff004914d65cda8862a001e9f3f84158dbfdd9c599c94ebc",
+        "kind": "target",
+        "slot": "A-106-H82M-01/dev-TB"
+      },
+      {
+        "binding": "bb41968f4231a655315c3091520f8b976f307cc8c6e4737cd2e0850971f85273",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-108",
+    "group": "A-108",
+    "id": "b9a4e6607e929562ba62a07210e443afa82a6aed8293664a68678b3d662a3f7e",
+    "input": "922c502e6eb9c69cb7b3cf14972f82cba74aeaa77ece8317624939cf43f4a132",
+    "old": "1940100e4c9a7f0de3b5e54c337e654024528d988ec50ea13a8da1221eef9769",
+    "reference": "0d8e78be3fc9bf0a3adcf12b7259f37bf75232b55d7a59a5afa3c39d7d9e28c4",
+    "requirements": [
+      {
+        "binding": "df4dcfe7c84acc3466a9a7216682cac4c5121b80a6a9e6eb41d2946c596d780b",
+        "kind": "target",
+        "slot": "A-108-H82M-01/dev-SB"
+      },
+      {
+        "binding": "681109f4101e9185924eb924e8f5eb9560605ccf0135428a489124490652eb9e",
+        "kind": "target",
+        "slot": "A-108-H82M-01/dev-TB"
+      },
+      {
+        "binding": "f10a739354763a77a0821fff05532b08f6b3e7cd804d3cd73b17f2d2154c0fc7",
+        "kind": "target",
+        "slot": "A-108-H82M-01/release-SB"
+      },
+      {
+        "binding": "6904b89717a041525dfde2eb0d2272c52ec9abc01eb25eb865a8e71f63ae28ce",
+        "kind": "target",
+        "slot": "A-108-H82M-01/release-TB"
+      },
+      {
+        "binding": "2247b2a792baa2009c1f291dfaddcee2e40901436b733c61256f16dba315616a",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-109",
+    "group": "A-109",
+    "id": "1f4c998e4b5aa76220f0e868b03fc1239d9b96b76a3200f36fd9148bfc64caad",
+    "input": "92965e020dac6c613490461c5172b580e22d5a833986b18d8a7f87812b97c28c",
+    "old": "dd1aaf867dd9298eb8c5b0155ebc16136e532e31f8fdd1bbd4d4c2627b74d1f5",
+    "reference": "e73afd914e336b27d93efd3f8c39dad9cad2867d74759d724b9ce24403495bde",
+    "requirements": [
+      {
+        "binding": "0c4880470ab777d7ae5204e57afab98ae0f7513c0c3821f3761bddebc914ad01",
+        "kind": "target",
+        "slot": "A-109-H82M-01/dev-SB"
+      },
+      {
+        "binding": "0f1f2d17ee37754c2128f7eab918622ca9fef8ad948d5b927cecb01812825bf4",
+        "kind": "target",
+        "slot": "A-109-H82M-01/dev-TB"
+      },
+      {
+        "binding": "44cc4ca18e19cfd52b2581c49f88c50adf71c8a331054ca491492bca81569e38",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-111",
+    "group": "A-111",
+    "id": "b9e72e21d36d9417363a5b6a31440d761e057c9a10ccd5b050c268368c799941",
+    "input": "2412c59fff24d24e4f3c40f8bdd97203d293013987842da7d42a919d3f525d86",
+    "old": "7d33c9147d31342d2da857a8c706f608011e65e12e0aee3c41614734f34d790c",
+    "reference": "af0a10b2dc380883decc78de050e68dd1444215f6272a39eec605530565fe132",
+    "requirements": [
+      {
+        "binding": "931aa103ceb72f063585d3ac9d01599cb0c900ea3ccdbdfd59317e1d0f01d618",
+        "kind": "target",
+        "slot": "A-111-H82Z-01/release-SB"
+      },
+      {
+        "binding": "67834c68e5c3ecf2c340fef310a3de0072b032c2ddd1c8f80cdf8fdfb1ee898b",
+        "kind": "target",
+        "slot": "A-111-H82Z-01/release-TB"
+      },
+      {
+        "binding": "4b131809d01ddb541151440d2657720cfcfa59652d008e1cba2cf554e09e1d45",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-112",
+    "group": "A-112",
+    "id": "41974d8487e9925a90c730dc2e943334c2133a04c3ba273ffa55c009d6a17b08",
+    "input": "b1ecbd9e6fea4f92bd07f6f13db1b99bc6cd2cc6e67328a4a657f2f59e81790a",
+    "old": "430913ca0fe5c16dbe1c23a39e44a972e56f5df27354c9efb91974e8dcd15a69",
+    "reference": "300e42cb9ff22d6f67027fc57602b8967ef9d82e0b5ca006998ea295a5facf24",
+    "requirements": [
+      {
+        "binding": "dc0a75d6a37b72c9940dc35cab4ea6d1cf248e379228e298a711031ceec2b75a",
+        "kind": "target",
+        "slot": "A-112-H82P-01/release-SB"
+      },
+      {
+        "binding": "9d24779ab3239eea4c80cc6df397543a752153c3cd3f5145c34e1b60ae06b495",
+        "kind": "target",
+        "slot": "A-112-H82P-01/release-TB"
+      },
+      {
+        "binding": "d63462c2773d2058d72cca7cb188317ddc2791a014981a06883912321540ede3",
+        "kind": "target",
+        "slot": "A-112-H82P-02/release-SB"
+      },
+      {
+        "binding": "4b977e696496268034498b128786c5d2917a2583f5587ab818be5f59095b8a4a",
+        "kind": "target",
+        "slot": "A-112-H82P-02/release-TB"
+      },
+      {
+        "binding": "93a30d61eb5333242c4b28f9847d11564a856e8a3ad24021407c9bad34eb4357",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-114",
+    "group": "A-009",
+    "id": "92da4e15898db66bf7a116465b31be05a90cf801d1a3ee0600473c2b9dc84f2e",
+    "input": "3eee90bb4763945df654fa7b12038685b6d643b83292a192e5507e41d1c2bfa9",
+    "old": "7fd3e3f11bf5d006c803b87114407f0b056e5382e709c0be6c85a940219489a4",
+    "reference": "f93247030fb2ff59b2dad66f8c7726844a93e8e66177e56a416bcb087f18225a",
+    "requirements": [
+      {
+        "binding": "ca8590ef219e9ac7ac72b37a918cbed8cac9d2399f20c0659340bcbef5078a75",
+        "kind": "target",
+        "slot": "A-114-H82T-01/dev-SB"
+      },
+      {
+        "binding": "3931333d8c0cdf765ecfaf99943dd4ae7e18809d3a206622213c3249f944ffd6",
+        "kind": "target",
+        "slot": "A-114-H82T-01/dev-TB"
+      },
+      {
+        "binding": "63b37cd93736a5e5b70bc2b9806f9178ca74dc411cf5f23a8306162dc88f50db",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  }
+]

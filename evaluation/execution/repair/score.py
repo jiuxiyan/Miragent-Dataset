@@ -9,10 +9,12 @@ from source_records import PINS
 from calibration import visibility, endpoints
 RELEASE='010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435'
 MAX=128*1024**2
-EXPANSIONS={81:'52dafb940d3613e76e1603060d281495c4cf2b42f5abd7bd1e1d037ffd8d6bc5'}
+EXPANSIONS={81:'52dafb940d3613e76e1603060d281495c4cf2b42f5abd7bd1e1d037ffd8d6bc5',
+            82:'181c006787e6bc1765897217d8e210f63bb9662e23c49b0702de1a10f03012c4'}
 RELEASES={'fr-1':(80,RELEASE),
-          'fr-2':(81,'a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07')}
-ACTIVE='fr-2'
+          'fr-2':(81,'a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07'),
+          'fr-3':(82,'eed801d2ad2d838d88c33b0223e6438f95f4b8f64eb74a71c38d2d745f019964')}
+ACTIVE='fr-3'
 GOALS='1d5e5b943920dd0eef291f889daf3ab8a9ffe716c0db6dff4d2dc96bf4cf0faf'
 @lru_cache(maxsize=1)
 def goal_map():
