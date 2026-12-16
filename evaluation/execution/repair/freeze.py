@@ -24,7 +24,7 @@ def backlog():
     return sorted(out,key=lambda x:(x['family'],not x['endpoint_projects'],x['a_id']))
 def snapshot(private=False,create=False):
     require(not create or private,'needs current archive evidence')
-    tasks=score.suite()
+    tasks=score.suite('fr-1')
     items=backlog()if private else get(80,'pending.csv')
     require(set(keyed(items))==RUNTIME-set(keyed(tasks)),'different population')
     pending=[dict(v,endpoint_projects=flag(v['endpoint_projects']))for v in items]

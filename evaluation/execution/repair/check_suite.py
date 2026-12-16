@@ -7,7 +7,7 @@ import method_bridge as mb
 from calibration import compare_pair,registered,visibility,endpoints,control
 from semantic import BASE as HIDDEN,config,verify_arm
 
-def validate_suite(tasks,items,goals):
+def validate_suite(tasks,items,goals,paired=True):
     rows=[]
     for t in tasks:
         i=t['a_id']
@@ -31,7 +31,11 @@ def validate_suite(tasks,items,goals):
         tree[name]=sha(b'\n'.join(lines))
         require(fr.mark(tree)==v['source']and v['state']=='delivered'and
                 fr.decide(t,v,[])['credit']is None,'failed to preserve original package')
-        require(t==compare_pair(i,items[i])[0],'wrong contract')
+        if paired:
+            require(t==compare_pair(i,items[i])[0],'wrong contract')
+        else:
+            from scope84 import task as original_task,negative
+            require(t==original_task(i,items[i]),'wrong failing control')
         arms={}
         for s in SIDES:
             e=endpoints()[i,s]
@@ -41,7 +45,12 @@ def validate_suite(tasks,items,goals):
             raw=controlled(HIDDEN/'runs'/e['revision']/i/s/'run.stdout')
             if s=='old':require(sc.semantic_match(t,r,raw),'different semantic definition')
             else:require(sha(raw)==hidden['expected'],'reference semantic regression')
-            actual,results=control(t,items[i],s)
+            if not paired:
+                if s=='reference':
+                    arms[s]='no_positive_control'
+                    continue
+                actual,results,_=negative(t,items[i])
+            else:actual,results=control(t,items[i],s)
             decision=fr.decide(t,actual,results)
             require(decision['credit']is (s=='reference'),'inverted original and repair')
             arms[s]=decision['outcome']
@@ -53,7 +62,7 @@ def validate_suite(tasks,items,goals):
     return rows
 
 def verify(create=False):
-    tasks=sc.suite()
+    tasks=sc.suite('fr-1')
     proof=sc.goal_map()
     extra={**get(77,'added.json'),**get(78,'added.json')}
     inputs={t['a_id']:extra.get(t['a_id'])or registered(t['a_id'])for t in tasks}

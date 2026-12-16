@@ -118,6 +118,7 @@ class Importer(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.store=Path(self.tmp.name).resolve()
         (self.store/'objects').mkdir()
+        self.doc['observations'][0]['measurement']['stderr']=self.object(b'cargo-miri runner unit-test')
     def object(self,b):
         (self.store/'objects'/sha(b)).write_bytes(b)
         return sha(b)
@@ -198,14 +199,14 @@ class Importer(unittest.TestCase):
 
 class ActiveSuite(unittest.TestCase):
     def test_empty(self):
-        tasks=sc.suite()
+        tasks=sc.suite('fr-1')
         record=dict(schema=fr.SCHEMA,suite=sc.RELEASE,run=TEST_RUN,submissions=[])
         doc=sc.score(tasks,record)
         self.assertIsNone(doc['rate'])
         self.assertEqual(doc['denominator'],len(tasks))
         self.assertEqual(doc['unresolved'],sorted(t['a_id']for t in tasks))
     def test_accounting(self):
-        tasks=sc.suite()
+        tasks=sc.suite('fr-1')
         record=dict(schema=fr.SCHEMA,suite=sc.RELEASE,run=TEST_RUN,submissions=[dict(
             a_id=t['a_id'],state='no_patch',method_receipt=fr.mark(['test',t['id']]))for t in tasks])
         doc=sc.score(tasks,record)

@@ -111,6 +111,6 @@ if __name__=='__main__':
     from score import suite
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--create',action='store_true')
-    rows=build_initial(suite(),p.parse_args().create)
+    rows=build_initial(suite('fr-1'),p.parse_args().create)
     print(len(rows),len({(q['a_id'],q['slot'].split('/')[0])for q in rows}),
         len({q['client']for q in rows}),sha(encoded(rows)))
