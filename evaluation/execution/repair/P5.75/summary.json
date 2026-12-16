@@ -1,0 +1,29 @@
+{
+  "clients": {
+    "heldout_limited": 6,
+    "heldout_standard": 8,
+    "previous_private": 96
+  },
+  "endpoints": 220,
+  "feature_variants": 5,
+  "files": 2596,
+  "fr": null,
+  "isolation": {
+    "empty_locked": 1,
+    "locked_macro": 2,
+    "protected_ranges": 16
+  },
+  "method_runs": 0,
+  "model_exposures": 0,
+  "observations": {
+    "check_blocked": 1,
+    "match": 221
+  },
+  "pair_count": 110,
+  "prior_variance": 17,
+  "scope": "miragent-repair-fr-1",
+  "source_additions": 11,
+  "trials": 222,
+  "unique_hidden_clients": 110,
+  "with_edits": 2593
+}
