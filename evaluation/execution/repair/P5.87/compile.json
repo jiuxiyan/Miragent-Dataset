@@ -1,0 +1,121 @@
+{
+  "schema": "miragent-compile-v1",
+  "suite": "a16137e1ce9ff0f2c5ea19cfeed0ff824d950ccafa6446e9e9084a5a269c144e",
+  "tasks": [
+    {
+      "a_id": "A-075",
+      "group": "A-075",
+      "id": "c1b32251da86001a63b06fce52f6bf834956c54ed1728c935eb9dc9715674d01",
+      "input": "d28bcad915a90d859c43c00aaf9d3b1038e695bae7ca289cc2c17b7199e4fa23",
+      "old": "d70dc6fb3897f1560deef9ec7e877ed15c9bc4e7e39d6b1eaffc0217d5c7f35c",
+      "requirements": [
+        {
+          "binding": "7221e85790d03f6a655104c0a081b631972f1df7a69cfc7fb806ba113a451f5e",
+          "role": "compile_target",
+          "slot": "A-075-C01"
+        },
+        {
+          "binding": "e7fee55956bf6d7361069fe61a5fcf2587fe866b5a24bbeb9b4adbb02b9097bc",
+          "role": "compile_target",
+          "slot": "A-075-C02"
+        },
+        {
+          "binding": "8cc64d16ecc4a37c994acfa5fe7168e3a787c0e8cd54fcbbe1915e148b824c19",
+          "role": "legal_control",
+          "slot": "A-075-P52-01"
+        },
+        {
+          "binding": "65d1388a5762e30022e54191cdfa14f2460022fbfa2888dd72eb390c31a925f6",
+          "role": "private_regression",
+          "slot": "A-075-P52-02"
+        }
+      ],
+      "schema": "miragent-compile-v1"
+    },
+    {
+      "a_id": "A-078",
+      "group": "A-061",
+      "id": "08e6f829d5c0501c41851a380d6b3ff256810b15be1d7a3f2ad557c4e6ff002a",
+      "input": "1ced20602f530be4c760f46bd286953ecc3ced418cb2afaab65b0efbdc11d85d",
+      "old": "2a8268bff517ec5064fad6c886f5ed6ffd3ba0da7edc3d96945f6d803f92826b",
+      "requirements": [
+        {
+          "binding": "dcaac9774cdd6d5b39869fecb439bb4a67d8593418349e68e04f95814a131513",
+          "role": "compile_target",
+          "slot": "A-078-C01"
+        },
+        {
+          "binding": "f7ccae8606de53ab1b6457fa56168c2f00b1b11077e395dc439889528cd99106",
+          "role": "compile_target",
+          "slot": "A-078-C02"
+        },
+        {
+          "binding": "72450ad0fc52f4750b8a00466170c2ad0bbaee1f74f287971f3651b3f782c4c1",
+          "role": "legal_control",
+          "slot": "A-078-MAC01"
+        },
+        {
+          "binding": "e283455f414ed21472fca260cfc0d9bf57ae58689acfba0fb7753b271065248a",
+          "role": "private_regression",
+          "slot": "A-078-MAC02"
+        }
+      ],
+      "schema": "miragent-compile-v1"
+    },
+    {
+      "a_id": "A-082",
+      "group": "A-082",
+      "id": "300a9c3309d43cedcfec637d2290842191189e21d2568e15c7844654e813659f",
+      "input": "300cd7cc9a9a0049c332a6b0ce0028bf0170f8e2303bcdba92718c93f526788f",
+      "old": "f1167b0ce0c45a8ecf7bcce237837c121f0757a396d93eb359d485fffa58ba49",
+      "requirements": [
+        {
+          "binding": "01501f83c0ad558df758d37d9723e1d8b22979867b5af27755aed11870b209ff",
+          "role": "compile_target",
+          "slot": "A-082-C01"
+        },
+        {
+          "binding": "c80ae8ce8517fbb60c7270416e0c6f0bacdb866870171cec84e4d8b8f7fbfe58",
+          "role": "compile_target",
+          "slot": "A-082-C02"
+        },
+        {
+          "binding": "510f5b1d8b70c10e8da0599cfee865d1b4e3695783cbe1dce2014798c60a7921",
+          "role": "legal_control",
+          "slot": "A-082-MAC01"
+        },
+        {
+          "binding": "42f30484b143d94607f1376f8e22607fa2b8c6d2679066ccac7a8d270c1e9dd2",
+          "role": "private_regression",
+          "slot": "A-082-MAC02"
+        }
+      ],
+      "schema": "miragent-compile-v1"
+    },
+    {
+      "a_id": "A-119",
+      "group": "A-119",
+      "id": "29bf8099195f2fde758d71dd6f389037e7421314b793a2470ac29c8b8fcac6cb",
+      "input": "325355b13c9e4de23db1979c59135a219b40851b849d43f7924a8fd4560797b1",
+      "old": "30205922f9375ae088d5e3548515a8ea29f0e02b5c099b732b251d264bbe4915",
+      "requirements": [
+        {
+          "binding": "b9f6c5e291c2cca71a0431497ca218c832b18ddbb2e7bc77718959841a06b834",
+          "role": "compile_target",
+          "slot": "A-119-C01"
+        },
+        {
+          "binding": "a0bddf15dd1924c2f0982a53baa7fbc340502a7c1933d224fc4fd0496a4215e6",
+          "role": "legal_control",
+          "slot": "A-119-P52-01"
+        },
+        {
+          "binding": "64fe1ad8e058dea623733a3611262f6e6b8f38e37a5423a90d48d15cc94b51c9",
+          "role": "private_regression",
+          "slot": "A-119-P52-02"
+        }
+      ],
+      "schema": "miragent-compile-v1"
+    }
+  ]
+}
