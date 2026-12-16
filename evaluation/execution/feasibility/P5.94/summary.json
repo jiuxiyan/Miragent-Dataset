@@ -1,0 +1,27 @@
+{
+  "by_task": {
+    "diagnostic_hold": 6,
+    "matched": 103,
+    "profile_flag": 1
+  },
+  "cases": 110,
+  "method_runs": 0,
+  "observations": 226,
+  "old_targets_rerun": 0,
+  "paired_only": {
+    "diagnostic_hold": 3,
+    "matched": 72,
+    "profile_flag": 1
+  },
+  "reference_targets_rerun": 0,
+  "sessions": 116,
+  "states": {
+    "api_not_available": 4,
+    "diagnostic_hold": 6,
+    "linker": 4,
+    "matched": 207,
+    "platform": 2,
+    "profile_flag": 1,
+    "unsupported": 2
+  }
+}
