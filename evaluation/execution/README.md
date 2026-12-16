@@ -1,5 +1,11 @@
 # Miragent Real-world Dataset 执行计划
 
+## 110 道运行题交接 · 2026-12-17 · P5.108
+
+[交接要求](regression_review/P5.108/README.md) · [接手提示词](regression_review/P5.108/PROMPT.md) · [正式 76 题](feasibility/P5.95/admitted.jsonl) · [待办 34 题](regression_review/P5.108/queue-34.csv) · [110 题总表](regression_review/P5.108/cases.jsonl) · [进度表](PROGRESS.md)
+
+**冻结正式基线为 76/110。** 另有 34 题待处理，其中 9 题已有全配置成功的候选，18 题编译受阻，6 题中止，1 题仍有 UB 诊断。请从 [维护分支](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/a110-maintainer-handoff) 接手。仅需数据索引时使用 [清单分支](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/a110-regression-verification)。未运行 Miragent。以下各节为历史快照，沿用各自的证据范围和计数规则。
+
 ## 120 题的评测范围 · 2026-12-16 · P5.103
 
 [逐题查阅](reference_fixes/P5.103/index.html) · [中文表](reference_fixes/P5.102/scope.zh.csv) · [三版运行期分母](reference_fixes/P5.102/README.md) · [37 份本地补丁的检查记录](reference_fixes/P5.101/README.md) · [交付说明](reference_fixes/README.md)
