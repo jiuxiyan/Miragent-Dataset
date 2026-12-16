@@ -1,0 +1,40 @@
+diff --git a/src/constant.rs b/src/constant.rs
+--- a/src/constant.rs
++++ b/src/constant.rs
+@@ -20,8 +20,9 @@
+ 
+ //! Helper type for generated Struct and List constants.
+ //!
+-//! `constant::Reader` does not do bounds-checking, so it is unsafe to
+-//! manually construct one of these.
++//! `constant::Reader` can be built from any word slice, so `get()` first
++//! traverses the value with full bounds checking against exactly those words.
++//! A malformed constant produces an error instead of an out-of-bounds read.
+ 
+ use core::marker::PhantomData;
+ 
+@@ -44,9 +45,23 @@ where
+     T: Owned,
+ {
+     /// Retrieve the value.
++    ///
++    /// The constant is first read through a bounds-checked single-segment reader
++    /// covering its own words. Only a value that passes this check is then read
++    /// without a traversal limiter, for the lifetime of the constant.
+     pub fn get(&self) -> Result<<T as Owned>::Reader<'static>> {
++        let bytes = crate::Word::words_to_bytes(self.words);
++        let segments: &[&[u8]] = &[bytes];
++        let checked = crate::message::Reader::new(
++            segments,
++            crate::message::ReaderOptions {
++                traversal_limit_in_words: None,
++                nesting_limit: i32::MAX,
++            },
++        );
++        checked.get_root::<<T as Owned>::Reader<'_>>()?;
+         any_pointer::Reader::new(unsafe {
+-            PointerReader::get_root_unchecked(self.words.as_ptr() as *const u8)
++            PointerReader::get_root_unchecked(bytes.as_ptr() as *const u8)
+         })
+         .get_as()
+     }

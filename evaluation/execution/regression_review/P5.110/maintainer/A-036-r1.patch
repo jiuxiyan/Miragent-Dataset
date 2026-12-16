@@ -1,0 +1,38 @@
+--- a/src/tree.rs
++++ b/src/tree.rs
+@@ -59,17 +59,28 @@
+         index == EMPTY_REF || self.node(index).color == Color::Black
+     }
+ 
++    /// Node stored at `index`. Every index is checked: a value outside the node
++    /// buffer (including `EMPTY_REF`) refers to the tree's sentinel node instead
++    /// of reading past the buffer.
+     #[inline(always)]
+     pub fn node(&self, index: u32) -> &Node<T> {
+-        unsafe {
+-            self.store.buffer.get_unchecked(index as usize)
+-        }
+-    }
+-
++        let i = index as usize;
++        if i < self.store.buffer.len() {
++            &self.store.buffer[i]
++        } else {
++            &self.store.buffer[self.nil_index as usize]
++        }
++    }
++
++    /// Mutable node stored at `index`. Out-of-range indices refer to the sentinel node.
+     #[inline(always)]
+     pub fn mut_node(&mut self, index: u32) -> &mut Node<T> {
+-        unsafe {
+-            self.store.buffer.get_unchecked_mut(index as usize)
++        let i = index as usize;
++        let nil = self.nil_index as usize;
++        if i < self.store.buffer.len() {
++            &mut self.store.buffer[i]
++        } else {
++            &mut self.store.buffer[nil]
+         }
+     }
+ 
