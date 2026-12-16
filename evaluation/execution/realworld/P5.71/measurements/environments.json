@@ -1,0 +1,17 @@
+{
+  "dated": "8257f25160ff4d36c724e6d72d72b96ae26b189d8aacf30934fcc57fb0be8606",
+  "dated_binary_hashes": {
+    "cargo": "5bbfd87966cbdbeccd164acbc1954ff1aae5276ae64308b444b116d8a71e9af6",
+    "rustc": "77ba0cd62a9beea5af5b3f95b90d8dc4d3e519bdf880a821c5bddf9c2aea5da3",
+    "rustdoc": "417a05a4abb28b85204a061325f08103715170f243f0a38fdb11890ab8c01e12"
+  },
+  "dated_dependency_cut": "2021-03-01",
+  "dated_llvm": "43dd792bb793e2fbe4bb819f0de5e038afa76cdab0cb941dec7791249f999356",
+  "earlier_compiler": "c69788b6e859ba34b32f337c60ddd9bebcf1e11eebca8d2aa9bdcf8b99f933b3",
+  "host": "aarch64-apple-darwin",
+  "linkers": {
+    "gcc-ld/ld64.lld": "be5deded8cb8319aec83b635a71c7b28f1bc3696a2bcad7101007948fcfe7d3f",
+    "rust-lld": "fd6959f2a3149d7aafea19014e4164a03429a9c4e0593e8b1a38f1efa0e73a1f"
+  },
+  "main": "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda"
+}

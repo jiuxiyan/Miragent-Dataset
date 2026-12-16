@@ -1,0 +1,24 @@
+{
+  "additional_repair_credit": 0,
+  "cases": 114,
+  "joint": {
+    "all_four": 53,
+    "diagnosis_and_fixed_arm": 59,
+    "diagnosis_and_functional_test": 75,
+    "diagnosis_and_log": 84
+  },
+  "sum_of_within_case_counts": {
+    "audit_records": 2050,
+    "diagnostic_reports": 732,
+    "fixed_arm_records": 1047,
+    "functional_tests": 158,
+    "run_logs": 3943
+  },
+  "with_role": {
+    "audit_records": 95,
+    "diagnostic_reports": 84,
+    "fixed_arm_records": 62,
+    "functional_tests": 90,
+    "run_logs": 94
+  }
+}
