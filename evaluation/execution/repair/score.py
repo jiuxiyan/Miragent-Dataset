@@ -9,6 +9,10 @@ from source_records import PINS
 from calibration import visibility, endpoints
 RELEASE='010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435'
 MAX=128*1024**2
+EXPANSIONS={81:'52dafb940d3613e76e1603060d281495c4cf2b42f5abd7bd1e1d037ffd8d6bc5'}
+RELEASES={'fr-1':(80,RELEASE),
+          'fr-2':(81,'a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07')}
+ACTIVE='fr-2'
 GOALS='1d5e5b943920dd0eef291f889daf3ab8a9ffe716c0db6dff4d2dc96bf4cf0faf'
 @lru_cache(maxsize=1)
 def goal_map():
@@ -16,9 +20,19 @@ def goal_map():
     require(sha(raw)==GOALS,'target registry drift')
     return keyed(read_json(raw),'binding')
 
+@lru_cache(maxsize=8)
+def expanded_map(n):
+    raw=controlled(SEALED/'checks'/f'batch-{n}.json')
+    require(sha(raw)==EXPANSIONS[n],'goal registry changed')
+    return keyed(read_json(raw),'binding')
+
 def target_match(t,q,meta):
     k=q['binding']
     row=goal_map().get(k)
+    for n in sorted(EXPANSIONS):
+        if row is not None:break
+        if t['a_id']in {x['a_id']for x in get(n,'contracts.json')}:
+            row=expanded_map(n).get(k)
     require(row and row['task']==t['id'] and row['a_id']==t['a_id'] and row['slot']==q['slot']
            and all(row[s]==meta[s]for s in ('profile','client','selector')),
            'not the selected original test or configuration')
@@ -42,9 +56,12 @@ def allowed_suite(tasks,pin):
     for t in tasks:fr.validate(t)
     require(tasks and len(keyed(tasks))==len(tasks)and fr.mark(sorted(t['id']for t in tasks))==pin,'changed suite')
     return tasks
-def suite():
-    out=sorted(get(77,'contracts.json')+get(78,'contracts.json'),key=lambda t:t['a_id'])
-    return allowed_suite(out,RELEASE)
+def suite(version='fr-1'):
+    cutoff,pin=RELEASES[version]
+    out=get(77,'contracts.json')+get(78,'contracts.json')
+    for n in sorted(EXPANSIONS):
+        if n<=cutoff:out.extend(get(n,'contracts.json'))
+    return allowed_suite(sorted(out,key=lambda t:t['a_id']),pin)
 def submit(tasks,histories):
     fr.fields(histories,'schema suite run submissions')
     stamp=fr.mark(sorted(t['id']for t in tasks))
@@ -202,15 +219,16 @@ def main():
     os.umask(0o077)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=['suite','prepare','score'])
+    p.add_argument('--release',choices=tuple(RELEASES),default=ACTIVE)
     p.add_argument('--histories',type=Path)
     p.add_argument('--evaluator',type=Path)
     p.add_argument('--pin')
     p.add_argument('--out',type=Path)
     a=p.parse_args()
-    tasks=suite()
+    tasks=suite(a.release)
     if a.command=='suite':
         require(not a.histories and not a.evaluator and not a.pin,'unexpected inputs')
-        return save(dict(schema=fr.SCHEMA,suite=RELEASE,tasks=tasks),a.out)
+        return save(dict(schema=fr.SCHEMA,suite=RELEASES[a.release][1],tasks=tasks),a.out)
     require(a.histories is not None,'history file required')
     records=read_json(input_bytes(a.histories))
     if a.command=='prepare':
