@@ -1,5 +1,11 @@
 # A120 原包基线与核验记录
 
+## 运行题准入 · 2026-12-16 · P5.95
+
+[核验结果](execution/feasibility/README.md) · [逐题页](execution/feasibility/P5.95/index.html) · [双端证据 76 题](execution/feasibility/P5.95/admitted.jsonl) · [建议使用 73 题](execution/feasibility/P5.95/recommended.jsonl) · [待补 34 题](execution/feasibility/P5.95/pending.zh.csv) · [执行计划](execution/feasibility/PLAN.md)
+
+按原版在已记录环境下触发 UB 且参考修复通过原始目标计算，**历史准入 76/110，尚缺 34 题**。本轮对参考版独立普通功能进行实测，76 题中有 3 题需复核。没有重新运行原始故障目标或调用修复模型。以下较早版本的计数采用各自的统计范围。
+
 ## A120 · 修复评测 fr-6
 
 [离线核对 120 题](execution/repair/P5.89/index.html) · [逐题清单](execution/repair/P5.89/status.zh.csv) · [运行期判分](execution/repair/SCORING.md) · [编译差分](execution/repair/COMPILE.md) · [复核说明](execution/repair/P5.89/README.md)

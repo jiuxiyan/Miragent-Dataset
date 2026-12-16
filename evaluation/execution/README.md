@@ -1,6 +1,12 @@
 # Miragent Real-world Dataset 执行计划
 
-**当前版本 · [fr-6 修复评测](repair/README.md) · [120 题核对页](repair/P5.89/index.html) · [逐题表](repair/P5.89/status.zh.csv) · [评测说明](repair/P5.89/README.md)**
+## 运行题准入 · 2026-12-16 · P5.95
+
+[核验结果](feasibility/README.md) · [逐题页](feasibility/P5.95/index.html) · [双端证据 76 题](feasibility/P5.95/admitted.jsonl) · [建议使用 73 题](feasibility/P5.95/recommended.jsonl) · [待补 34 题](feasibility/P5.95/pending.zh.csv) · [执行计划](feasibility/PLAN.md)
+
+按原版在已记录环境下触发 UB 且参考修复通过原始目标计算，**历史准入 76/110，尚缺 34 题**。本轮对参考版独立普通功能进行实测，76 题中有 3 题需复核。没有重新运行原始故障目标或调用修复模型。以下较早版本的计数采用各自的统计范围。
+
+**回执判分版 · [fr-6 修复评测](repair/README.md) · [120 题核对页](repair/P5.89/index.html) · [逐题表](repair/P5.89/status.zh.csv) · [评测说明](repair/P5.89/README.md)**
 
 运行题 110 道可导入独立评测结果，其中 76 道有双端校准、31 道缺成功对照、3 道只有原始汇总。编译差分 4 道单列，另 6 道缺入口。尚未测量真实模型修复率。
 

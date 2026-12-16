@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "exact_source_found": 166,
+    "goals": 166,
+    "no_direct_binding": 61,
+    "old": 139,
+    "other_or_multiple": 0,
+    "reference": 133
+  },
+  "scan": {
+    "archives": 298,
+    "duplicates": 856,
+    "original_catalogs": 3,
+    "primary": 431,
+    "rust_source_positions": 308687,
+    "suffix_only": 1
+  },
+  "unique_inputs": 163,
+  "unique_matched_inputs": 163
+}

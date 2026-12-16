@@ -49,12 +49,16 @@ MAGIC = {
 }
 
 
-def objects(stats):
+def objects(stats, index_member=None):
     catalog = archives_index()
     seen = set()
+    inspected = TEXT | EXTS | ({".rs", ".toml", ".lock"} if index_member else set())
 
-    def visit(name, b, depth=0):
+    def visit(name, b, depth=0, parent=None):
         ext = PurePosixPath(name).suffix.lower()
+        if index_member is not None and ext in {".rs", ".toml", ".lock"}:
+            index_member(parent, name, b)
+            return
         if ext in TEXT:
             yield name, b
             return
@@ -100,20 +104,20 @@ def objects(stats):
                     if (
                         not m.is_dir()
                         and m.file_size
-                        and PurePosixPath(m.filename).suffix.lower() in TEXT | EXTS
+                        and PurePosixPath(m.filename).suffix.lower() in inspected
                     ):
-                        yield from visit(m.filename, z.read(m), depth + 1)
+                        yield from visit(m.filename, z.read(m), depth + 1, h)
         elif ext == ".tar":
             with tarfile.open(fileobj=io.BytesIO(b), mode="r:") as tf:
                 for m in tf:
                     if (
                         not m.isfile()
                         or not m.size
-                        or PurePosixPath(m.name).suffix.lower() not in TEXT | EXTS
+                        or PurePosixPath(m.name).suffix.lower() not in inspected
                     ):
                         continue
                     check(m.size <= 512 * SIZE, "tar member size")
-                    yield from visit(m.name, tf.extractfile(m).read(), depth + 1)
+                    yield from visit(m.name, tf.extractfile(m).read(), depth + 1, h)
         else:
             raise ValueError("unsupported nested format")
 

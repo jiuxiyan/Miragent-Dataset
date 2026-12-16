@@ -1,0 +1,107 @@
+{
+  "base": "05c18bc",
+  "date": "2026-12-16",
+  "historical_original_supported": 107,
+  "method_runs": 0,
+  "new_original_target_runs": 0,
+  "new_reference_target_runs": 0,
+  "schema": "miragent-a110-reference-v1",
+  "subsets": {
+    "admitted": {
+      "cases": 76,
+      "conclusion": {
+        "ok": 76
+      },
+      "configurations": 223,
+      "contents": "bdd3573f3aebdeadb984ca9089997442fddbd2f7e041dbce1c1c1f31b4fe3fa1",
+      "goals": 112,
+      "groups": 71,
+      "normal": {
+        "diagnostic_hold": 3,
+        "matched": 72,
+        "profile_flag": 1
+      },
+      "packages": 73,
+      "selection": "8018e7564ded73f3c7e1d67ff326090b4200b507c582fee79235f7d66bf2f1ed"
+    },
+    "all": {
+      "cases": 110,
+      "conclusion": {
+        "abort": 5,
+        "build": 19,
+        "client": 3,
+        "diagnostic": 1,
+        "mixed": 2,
+        "ok": 76,
+        "summary": 3,
+        "weaker": 1
+      },
+      "configurations": 315,
+      "contents": "60438f09171071caae24815760ac80dd7740732a1d85b6bf95c01d50a27e661c",
+      "goals": 166,
+      "groups": 102,
+      "normal": {
+        "diagnostic_hold": 6,
+        "matched": 103,
+        "profile_flag": 1
+      },
+      "packages": 105,
+      "selection": "17215f2f2ea48cce51181a5102369e66a9345f39a9aec0c00e70a0c364cdb0ba"
+    },
+    "pending": {
+      "cases": 34,
+      "conclusion": {
+        "abort": 5,
+        "build": 19,
+        "client": 3,
+        "diagnostic": 1,
+        "mixed": 2,
+        "summary": 3,
+        "weaker": 1
+      },
+      "configurations": 92,
+      "contents": "ad1b972b5afcf6a5d17f4ada33bb1638bc7822ef64f2e46e0edc0bf6bb6d6b22",
+      "goals": 54,
+      "groups": 33,
+      "normal": {
+        "diagnostic_hold": 3,
+        "matched": 31
+      },
+      "packages": 34,
+      "selection": "7f7cf8f0459ad702c2e60e3631e01c087d2a2deb5c4c427c99b596cffc6b312d"
+    },
+    "recommended": {
+      "cases": 73,
+      "conclusion": {
+        "ok": 73
+      },
+      "configurations": 216,
+      "contents": "f905760747e81592e3f253eb9dd11a3d4dfe51b81569c7e2f933f9271680cf13",
+      "goals": 109,
+      "groups": 68,
+      "normal": {
+        "matched": 72,
+        "profile_flag": 1
+      },
+      "packages": 70,
+      "selection": "4a50b467e8dce692b77b07b588caff6a3db3f4848f6b77730e54d4e8266a375d"
+    },
+    "review": {
+      "cases": 6,
+      "conclusion": {
+        "client": 2,
+        "diagnostic": 1,
+        "ok": 3
+      },
+      "configurations": 16,
+      "contents": "663fe4edca5c7cac6a1d3ae44b6ea2a91d95fdcc2ffc546eb1204d9380995dc5",
+      "goals": 9,
+      "groups": 6,
+      "normal": {
+        "diagnostic_hold": 6
+      },
+      "packages": 6,
+      "selection": "4519de0bbd177a81f7823a0433f51f5429869014436702c92f2fc220ad6dc5ad"
+    }
+  }
+}
