@@ -1,0 +1,299 @@
+{
+  "A-019": [
+    {
+      "a_id": "A-019",
+      "configurations": "debug release",
+      "goal": "A-019-H59-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "p59_history",
+      "receipt": "a7ad904a721491e85572973b11699220dfb4cb90f246719aee4cc15129915dff",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    }
+  ],
+  "A-020": [
+    {
+      "a_id": "A-020",
+      "configurations": "debug release",
+      "goal": "A-020-H516-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "p516_history",
+      "receipt": "2edf66fbd937218b03f18d82c47650a488f968d9aad249ed070fca6fc9e742f4",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    }
+  ],
+  "A-029": [
+    {
+      "a_id": "A-029",
+      "configurations": "SB TB",
+      "goal": "A-029-H59-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "p59_history",
+      "receipt": "08eb4bf31787a3edd162578f62a8aa89c8129f627f0d2ff3e2ec95c32cd1b189",
+      "reference": "compile_rejection",
+      "reference_records": 1
+    }
+  ],
+  "A-033": [
+    {
+      "a_id": "A-033",
+      "caught_panic": false,
+      "configurations": "debug",
+      "goal": "A-033-H78-01",
+      "missing_process": 0,
+      "old_records": 1,
+      "origin": "H78",
+      "other_profiles": {},
+      "receipt": "2248ee4c0ca386ba4442cf0d69d5acc69d3a17a2864e3ec2f7ca7ba9879557f3",
+      "reference": "defined_abort",
+      "reference_records": 1
+    }
+  ],
+  "A-052": [
+    {
+      "a_id": "A-052",
+      "caught_panic": false,
+      "configurations": "release",
+      "goal": "A-052-H78-01",
+      "missing_process": 0,
+      "old_records": 1,
+      "origin": "H78",
+      "other_profiles": {
+        "old_debug": "program_abort",
+        "reference_debug": "program_abort"
+      },
+      "receipt": "9bee6e280ee768db9bcff7fa2ac4286e30bbfff47d370e3602eca3b1c49e6660",
+      "reference": "defined_abort",
+      "reference_records": 1
+    }
+  ],
+  "A-057": [
+    {
+      "a_id": "A-057",
+      "configurations": "SB",
+      "goal": "A-057-H518-01",
+      "missing_process": 0,
+      "old_records": 3,
+      "origin": "p518_history",
+      "receipt": "a63efb046e5e433f2772800075a02771fbe9d8024c60c9696b8f7fcca6013d68",
+      "reference": "compile_rejection",
+      "reference_records": 1
+    }
+  ],
+  "A-065": [
+    {
+      "a_id": "A-065",
+      "configurations": "debug release",
+      "goal": "A-065-H516-01",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "p516_history",
+      "receipt": "fc7c392ad046be9ef943dd7ac5a1f6d5f8b267da37b3c57d8bde2b40a2f1a67a",
+      "reference": "compile_rejection",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-065",
+      "configurations": "debug release",
+      "goal": "A-065-H516-02",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "p516_history",
+      "receipt": "0e69bfe8b54333fe3e83fc4bee9677868f93da928913069ad1ff97ba96a8b85c",
+      "reference": "compile_rejection",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-065",
+      "configurations": "debug release",
+      "goal": "A-065-H516-03",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "p516_history",
+      "receipt": "80637809fa138aeab58c35d079ce19bf875acff97f60545445a406994b8ec946",
+      "reference": "compile_rejection",
+      "reference_records": 4
+    }
+  ],
+  "A-068": [
+    {
+      "a_id": "A-068",
+      "configurations": "debug release",
+      "goal": "A-068-H516-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "p516_history",
+      "receipt": "9e5ae8636c1f024457b2f15fa2b4d2cac1190d85cc239e6e5e3462f672d67073",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    },
+    {
+      "a_id": "A-068",
+      "configurations": "debug release",
+      "goal": "A-068-H516-02",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "p516_history",
+      "receipt": "8293c179368391da9a0afc6d4e18bd798d6e3d58a0f2c02753e5823d4abb0cad",
+      "reference": "diagnostic_unresolved",
+      "reference_records": 2
+    }
+  ],
+  "A-073": [
+    {
+      "a_id": "A-073",
+      "configurations": "debug release",
+      "goal": "A-073-H83B-01",
+      "historical_lock": false,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H83B",
+      "receipt": "8142c623dafaaf0eee92aa12a758d0940dadd3c9ba1eb08af2abeb2a19a0c3fb",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    }
+  ],
+  "A-074": [
+    {
+      "a_id": "A-074",
+      "configurations": "debug release",
+      "goal": "A-074-H-target-01",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "p2_history",
+      "receipt": "810222623e0dceb0544eecd8613630a25b07837e94f44b3e83b7ac228684a13b",
+      "reference": "compile_rejection",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-074",
+      "configurations": "debug release",
+      "goal": "A-074-H-target-02",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "p2_history",
+      "receipt": "1321706dc71e59fd2b5b609df60e76a50e580c2bc2c41fda45b3d6eecfda61aa",
+      "reference": "compile_rejection",
+      "reference_records": 4
+    }
+  ],
+  "A-086": [
+    {
+      "a_id": "A-086",
+      "configurations": "debug release",
+      "goal": "A-086-H83B-01",
+      "historical_lock": true,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H83B",
+      "receipt": "a4ada75eb3edbca38b4dfa53acf4b73daf0608702a0c45a55485c5650de80136",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    },
+    {
+      "a_id": "A-086",
+      "configurations": "debug release",
+      "goal": "A-086-H83B-02",
+      "historical_lock": true,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H83B",
+      "receipt": "f48a520911311e085e996b7e12c0ceb9a89f5fa9085caef1bd7d2c4b86138a32",
+      "reference": "compile_rejection",
+      "reference_records": 2
+    }
+  ],
+  "A-093": [
+    {
+      "a_id": "A-093",
+      "configurations": "SB",
+      "goal": "A-093-H518-01",
+      "missing_process": 0,
+      "old_records": 5,
+      "origin": "p518_history",
+      "receipt": "d92309c514892cc821d36ef74dadc970698ee198d1914ea9ec531ffe19c898cb",
+      "reference": "defined_abort",
+      "reference_records": 5
+    }
+  ],
+  "A-101": [
+    {
+      "a_id": "A-101",
+      "configurations": "debug release",
+      "goal": "A-101-H83R-01",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H83R",
+      "receipt": "8c0fd5e8c8e0a578d56ffc52c6589eb78267563d04d1909875f23b85d3b444c1",
+      "reference": "normal",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-101",
+      "configurations": "debug release",
+      "goal": "A-101-H83R-02",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H83R",
+      "receipt": "9a779872e3a0129d69c78d68bbe56df70effd9650c9c416974dd88a756b1073c",
+      "reference": "normal",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-101",
+      "configurations": "debug release",
+      "goal": "A-101-H83R-03",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H83R",
+      "receipt": "5033aa8d15337f845317d0c8d6078ef506ac864b138929aa01e62a5ae627cff4",
+      "reference": "normal",
+      "reference_records": 4
+    }
+  ],
+  "A-116": [
+    {
+      "a_id": "A-116",
+      "configurations": "debug release",
+      "goal": "A-116-H83R-01",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H83R",
+      "receipt": "e44e03fff73bbb94299b9dc3d844ee0f73d4db30e8272c375c96fad4a450c59d",
+      "reference": "normal",
+      "reference_records": 6
+    },
+    {
+      "a_id": "A-116",
+      "configurations": "debug release",
+      "goal": "A-116-H83R-02",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H83R",
+      "receipt": "41e4d377cf99bfdec6b31f11758d9c2a0c14656fa398e1f937fa233192f28660",
+      "reference": "normal",
+      "reference_records": 4
+    },
+    {
+      "a_id": "A-116",
+      "configurations": "debug release",
+      "goal": "A-116-H83R-03",
+      "manifest_relocation_verified": true,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H83R",
+      "receipt": "a9f393002e868e741e9fce27f4ded8fb1bc28f0a5c2c68d3ce5be33dc9567768",
+      "reference": "normal",
+      "reference_records": 4
+    }
+  ]
+}

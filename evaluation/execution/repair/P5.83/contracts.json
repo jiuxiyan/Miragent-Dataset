@@ -1,0 +1,94 @@
+[
+  {
+    "a_id": "A-101",
+    "group": "A-101",
+    "id": "df23e91a587e160e4bd01ba0683d9f5353544af535d2bb7297c310ac333cdf6e",
+    "input": "e85d155d866d1d82bc5402995c155a79d7f19c8f46d86fce3171302cfafa298b",
+    "old": "6bdd7fd2bb20696a34c60b0384761e836c348a18cb802e444b5a89340ab9ff20",
+    "reference": "0450b1a0263c1c05d5f943fcc261ef0cc32c98eb822952322c883a346781cb7f",
+    "requirements": [
+      {
+        "binding": "2b7f1f5c30e23f529b0db95e03c116fb5a1d6f7b8c547723e36002b3e5c7c14d",
+        "kind": "target",
+        "slot": "A-101-H83R-01/debug"
+      },
+      {
+        "binding": "7d94529eece9dbcbc52bf7be5b265504efd08ed1bdb7fc44b5c86f8aa59f4854",
+        "kind": "target",
+        "slot": "A-101-H83R-01/release"
+      },
+      {
+        "binding": "05a752243871f5f4aab49a1d11dae130fd0458f7ea834b7c64eb2b1d4ebb0bdf",
+        "kind": "target",
+        "slot": "A-101-H83R-02/debug"
+      },
+      {
+        "binding": "0c2e1ec01ba7bef0251aa96d1e4a7560da9c27801002f337419d6bd48118fa46",
+        "kind": "target",
+        "slot": "A-101-H83R-02/release"
+      },
+      {
+        "binding": "26201b32da1570ccaf23fb8b2bdad8c57cb97f4b34d1bd26146f43429fd1c0a7",
+        "kind": "target",
+        "slot": "A-101-H83R-03/debug"
+      },
+      {
+        "binding": "857c39f2302833794f69ee58c4f73ede78191e3dff65cb1855cd0243621fac47",
+        "kind": "target",
+        "slot": "A-101-H83R-03/release"
+      },
+      {
+        "binding": "71277091f00a5d539951fae5b913fa5fbc84c9c976bb9855f669d7b69238f3d9",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  },
+  {
+    "a_id": "A-116",
+    "group": "A-116",
+    "id": "dc23e48c041508dc44b34ec7692cd369a3d5a21cd67aae08602a5676f1fe5c8e",
+    "input": "3de33a6728c84b71aa45e5293fea5abdd414b58a24dd0b967ad86b587f3fc556",
+    "old": "02c15379bbfc572580d085ea662a2f1e0f4e0fb1b52c25fa7053da2cda8f9691",
+    "reference": "e71d623f07995af5a9ca3ee241704f9805c277432aa18a5bbd2f416b40b12246",
+    "requirements": [
+      {
+        "binding": "7a2d5358faea1bae532342a6e6f67d23425d66f675188b9e1c63c1b991c92d21",
+        "kind": "target",
+        "slot": "A-116-H83R-01/debug"
+      },
+      {
+        "binding": "cc802730665be1c60e73c3c44085dd94366bb13577fe52f791b2d56f267e0611",
+        "kind": "target",
+        "slot": "A-116-H83R-01/release"
+      },
+      {
+        "binding": "6c050b3669483feaae04501ad52d6ae40788a63bbfe8273afaf537b15367d41d",
+        "kind": "target",
+        "slot": "A-116-H83R-02/debug"
+      },
+      {
+        "binding": "5eeee6d956ee039ed8eec83463f195956d17ef8527b6340024b088d6b9f77a74",
+        "kind": "target",
+        "slot": "A-116-H83R-02/release"
+      },
+      {
+        "binding": "de7b7670c6080880571f8a1a60f4e0aec89bcddc1b31ce7592914e531a70addd",
+        "kind": "target",
+        "slot": "A-116-H83R-03/debug"
+      },
+      {
+        "binding": "0eb7be46154dbbeeb1147af0537fa6554d29cab75567ca8aa476dd4b06a1eecf",
+        "kind": "target",
+        "slot": "A-116-H83R-03/release"
+      },
+      {
+        "binding": "d59dd5cb60ca7fc16af8449bde50645e0ffadb7fa77c593add8bbde17ef0a585",
+        "kind": "semantic",
+        "slot": "heldout"
+      }
+    ],
+    "schema": "miragent-fr-v1"
+  }
+]

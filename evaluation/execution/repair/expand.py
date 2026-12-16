@@ -72,6 +72,10 @@ def generate(n,create):
         from checkpoints import collect82
         funcs=[collect82]
         scope=[q['a_id']for q in pending if q['family']=='collection']
+    elif n==83:
+        from old_endpoints import collect83
+        funcs=[collect83]
+        scope=[q['a_id']for q in pending if q['family']in ('early','outcome')]
     else:raise ValueError('unrecognized evidence family')
     return packet(n,funcs,scope,create)
 if __name__=='__main__':
