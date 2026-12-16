@@ -9,6 +9,12 @@ CASE='A-045'
 PATCH='83f7ac2e4f8cc4669846e4e1cae7e5bb31d5cc03210f7a5d388f2a1a6154a4fd'
 FIXED='a8ef351073c938387b119c911275462d78b23e5513319fd1cff7a34b068739e2'
 DEST=SEALED/'maintenance'/CASE
+VERIFIED={
+ CASE:(FIXED,PATCH),
+ 'A-035':('da5c6d03fc8cd83597953e8960bd664bd78dce2cda4015821472f47c08d55ab6',
+          'a3e384d45a5b3267f7f708df41a1566ca3eb78ed5c8ce197093cbe033f53e4f6'),
+ 'A-100':('6edb6f9e149323c2a2d50635f357414060a8bf6bb427a633eee420e834f8444f',
+          'b3dbf6e309def58e7f60671b50adeaacd9f6230392011dd2d59429960dc31e05')}
 def records():
     i=CASE
     t=TASKS[i]
@@ -94,21 +100,32 @@ def apply_fixed(tree):
     require(bridge.overlay(row,b,old,b''.join(view))==tree[name],'fixed source cannot pass the editable boundary')
     return name,updated
 
-def run_approved(tree,create):
-    i=CASE
-    n,updated=apply_fixed(tree)
+def run_approved(tree,create,*,case=CASE,edit=None):
+    from population import original as origin_index
+    i=case
+    fixed,patch=VERIFIED[i]
+    destroot=SEALED/'maintenance'/i
+    require(fingerprint(tree)==fixed,'unrecognized maintained release')
+    if i==CASE:n,updated=apply_fixed(tree)
+    else:
+        n,updated=edit
+        before,_=bridge.package(i,[])
+        require(set(before)==set(tree)and [k for k in tree if tree[k]!=before[k]]==[n]
+                and n.endswith('.rs')and sha(updated)==tree[n]and
+                patch in {m['sha256']for m in origin_index(i)['members']if 'reference_fix_patch'in m['roles']},
+                'not the approved edit')
     revision=visibility()[i]['revision']
     c=sem.config(revision)[i]
     raw=sem.source(i,revision,c)
     original=sem.verify_arm(i,'old',revision,c)
     require(original['environment']==sem.ENV and sem.normal.ALT is None and
-            DEST.resolve()==DEST and SEALED in DEST.parents,'unexpected execution context')
+            destroot.resolve()==destroot and SEALED in destroot.parents,'unexpected execution context')
     if create:
-        require(not DEST.exists()and sem.probe()==load(MAC/'environment.json'),'invalid environment')
+        require(not destroot.exists()and sem.probe()==load(MAC/'environment.json'),'invalid environment')
         arm,path,h=sem.archives(TASKS[i])[0]
         require(arm=='old','unexpected package')
-        DEST.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
-        with tempfile.TemporaryDirectory()as tmp,tempfile.TemporaryDirectory(dir=DEST.parent)as work:
+        destroot.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory()as tmp,tempfile.TemporaryDirectory(dir=destroot.parent)as work:
             folder=Path(tmp).resolve()
             out=Path(work)/'record'
             out.mkdir(mode=0o700)
@@ -132,23 +149,23 @@ def run_approved(tree,create):
             code,_=sem.f.runstep(folder,out,'run',['run','--quiet'],log)
             require(identity()==tree and all(original_bytes(folder/'client'/k)==v for k,v in inputs.items()),
                 'changed inputs after observation')
-            data=dict(edited_tree=FIXED,registry=original['contract'],parent=original['receipt'],
+            data=dict(edited_tree=fixed,registry=original['contract'],parent=original['receipt'],
                 profile=original['profile'],environment=original['environment'],client=sha(raw),
                 graph=original['graph'],lock=original['lock'],manifest=original['manifest'],logs=log,
                 result=sem.status(log,original['expected']),
                 at=sem.datetime.datetime.now(sem.datetime.timezone.utc).isoformat(timespec='seconds'))
             (out/'receipt.json').write_bytes(encoded(data))
-            require(not DEST.exists(),'previous result')
-            out.rename(DEST)
-    proof=controlled(DEST/'receipt.json')
+            require(not destroot.exists(),'previous result')
+            out.rename(destroot)
+    proof=controlled(destroot/'receipt.json')
     d=json.loads(proof)
-    require(d['parent']==original['receipt']and d['edited_tree']==FIXED and d['client']==sha(raw)and
+    require(d['parent']==original['receipt']and d['edited_tree']==fixed and d['client']==sha(raw)and
             d['registry']==original['contract']and
             all(d[k]==original[k]for k in ('profile','environment','graph','lock','manifest')),'evidence drift')
     require(d['result']==sem.status(d['logs'],original['expected']),'inconsistent result')
     for k in ('metadata','check','run'):
         for stream in ('stdout','stderr'):
-            require(sha(controlled(DEST/(k+'.'+stream)))==d['logs'][k][stream],'different stream')
+            require(sha(controlled(destroot/(k+'.'+stream)))==d['logs'][k][stream],'different stream')
     return sha(proof),d['result']
 
 def maintained(create=False):

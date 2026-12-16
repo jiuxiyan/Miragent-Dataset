@@ -36,10 +36,12 @@ def validate(t):
 
 def trial(t,role,run,source,selection,state='delivered'):
     validate(t)
-    check(role in ('original','reference','method') and valid(run) and valid(selection),'invalid evaluation')
+    check(role in ('original','reference','maintenance','method') and valid(run) and valid(selection),'invalid evaluation')
     if role=='method':
         check(state in NO_RESULT|{'delivered'} and
               (valid(source) and source!=t['old'] if state=='delivered' else source is None),'invalid patch')
+    elif role=='maintenance':
+        check(state=='delivered'and valid(source) and source not in (t['reference'],t['old']),'invalid control')
     else:
         check(state=='delivered' and source==t['old'if role=='original'else 'reference'],'not a calibration arm')
     return seal(dict(task=t['id'],role=role,run=run,source=source,selection=selection,state=state))
