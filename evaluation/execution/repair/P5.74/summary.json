@@ -1,0 +1,36 @@
+{
+  "FR": null,
+  "archive_count": 158,
+  "by_case": {
+    "compile_rejection": 7,
+    "diagnosis_only": 18,
+    "mixed_lead": 5,
+    "no_bound_ub_log": 25,
+    "pair_lead": 8,
+    "partial_lead": 18,
+    "reference_other": 2,
+    "registered_normal": 27
+  },
+  "cases_with_raw_ub": 81,
+  "diagnostic_logs": 1169,
+  "distinct_logs": 7555,
+  "document_instances": 121963,
+  "log_locations": {
+    "historical_path_only": 12,
+    "not_recovered": 15,
+    "recovered_case_bound": 37731,
+    "recovered_unbound_member": 40062
+  },
+  "method_trials": 0,
+  "outcomes": {
+    "compile_rejection": 13,
+    "defined_abort": 1,
+    "diagnostic_unresolved": 1,
+    "normal": 46
+  },
+  "parse_errors": {},
+  "profiles": 93,
+  "registered_goals": 61,
+  "source": "5bd0641f235f9a6d68940559671e57e768d5379b1d220a9d02309a7197e7bc7d",
+  "unique_process_rows": 9824
+}
