@@ -1,5 +1,11 @@
 # Miragent Real-world Dataset 执行计划
 
+## 120 题的评测范围 · 2026-12-16 · P5.103
+
+[逐题查阅](reference_fixes/P5.103/index.html) · [中文表](reference_fixes/P5.102/scope.zh.csv) · [三版运行期分母](reference_fixes/P5.102/README.md) · [37 份本地补丁的检查记录](reference_fixes/P5.101/README.md) · [交付说明](reference_fixes/README.md)
+
+正式运行期 76 题，其中 73 题优先。扩展到 110 题时另含 31 题缺成功对照、3 题仅有历史汇总。独立编译差分 4 题，缺入口 6 题。所有 34 道待补题本轮都有候选补丁，尚无新增原始目标成功回执。未运行模型。
+
 ## 运行题准入 · 2026-12-16 · P5.95
 
 [核验结果](feasibility/README.md) · [逐题页](feasibility/P5.95/index.html) · [双端证据 76 题](feasibility/P5.95/admitted.jsonl) · [建议使用 73 题](feasibility/P5.95/recommended.jsonl) · [待补 34 题](feasibility/P5.95/pending.zh.csv) · [执行计划](feasibility/PLAN.md)
