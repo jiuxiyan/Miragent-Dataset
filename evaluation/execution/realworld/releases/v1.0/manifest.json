@@ -1,0 +1,58 @@
+{
+  "admitted": 114,
+  "files": {
+    "acceptance.csv": "0ba0cdc90dcdd67cac3837e5e5be31d0cbc4bee7319035ddeb187a37271f1164",
+    "admitted.jsonl": "e1227ed02fb6851cc892494bd6a5ea487cddc248b3312f909f0e2441a7a253f3",
+    "attempts.csv": "9a035b6e0f309c1d904cb2d220671ceb08e1c9af633859727956a233164aa435",
+    "endpoints.csv": "e32288505f32d61e44239870af72e7273e5962c85b79c2beced8ce504f7c3056",
+    "feedback.csv": "b97a846bb41d368461880951da358e062c7c2aa49f13c9e453ecfd60cca46c4b",
+    "groups.csv": "a8c072ebeb7297789ee82c5c4c209935fb5385c73589a245c1fed7bafa0afcdf",
+    "history.csv": "b1b1fd111e3fad07fc849ff5e970e5323bd8e0de84d9817813b2b4137fc31261",
+    "hold.csv": "f360213dfd3901c950fb5f2c7364a3d68eb0acedea47440536ec8136db76bca9",
+    "internal_technical.csv": "c86e4920efa4fb16b4eb50e3a93579db97b5c4cfb9787830202a9cd786cec440",
+    "normal.csv": "b3a809d34ae022f4438ada20bd00d6e1616f85ea491285c24a40788e078ca533",
+    "status.zh.csv": "d8f9fe6efc44e9971244705aab1fe07c58b26aa29dc50dbdd15c6389665c4664",
+    "summary.json": "013c8894097cd3a50cbc649ddb80469cbca10508af771c0c01708da70aae6db8"
+  },
+  "hold": 6,
+  "last_acceptance_utc": "2026-12-16T02:17:09+00:00",
+  "net": 114,
+  "original_ids": 120,
+  "policy_digest": "b86306a703d58e39463f3db90644239c3c131fb21b445e041fa0aa927e9b580c",
+  "schema": "miragent-positive-release-1",
+  "scope": "miragent-realworld-1",
+  "source_snapshot": "e5376c5d2627ed0f72e7e8c363545da3ab3c7a2b",
+  "stages": [
+    {
+      "active_hash": "af83767dc2c4455d6c1f41a1e9ce37bb433e63e434ec78cd974b0474b1bb0892",
+      "added": 4,
+      "removed": 0,
+      "step": 4
+    },
+    {
+      "active_hash": "6be2db68b5c3542a37f5b09ed5bc723b3af91932c6468c501d6b32fa527f2072",
+      "added": 26,
+      "removed": 0,
+      "step": 30
+    },
+    {
+      "active_hash": "740dfea89b286723f77be36d9ff3f6ef724735b1e1049373512a070d1fdd1f0c",
+      "added": 30,
+      "removed": 0,
+      "step": 60
+    },
+    {
+      "active_hash": "ed1582ca27e844a634a4cfb8aaa40a2a6ce8c101e0606e7c8702da06d0c3f209",
+      "added": 30,
+      "removed": 0,
+      "step": 90
+    },
+    {
+      "active_hash": "4dbc48432cee0594518c3496ab1619af430ff7385adfd3e51ff6bf2c39c912b8",
+      "added": 24,
+      "removed": 0,
+      "step": 114
+    }
+  ],
+  "version": "v1.0"
+}

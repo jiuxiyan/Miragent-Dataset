@@ -1,6 +1,12 @@
 # A120 原包基线与核验记录
 
-**当前进度请看[全量恢复报告](RECOVERY.md)及[新进度表](data/recovered/cases.csv)。** 下文保留补录前的历史口径。
+## A120 · Real-world v1.0
+
+[离线筛选](execution/realworld/P5.72/index.html) · [114 条正式数据](execution/realworld/releases/v1.0/admitted.jsonl) · [120 题状态](execution/realworld/releases/v1.0/status.zh.csv) · [运行与限制](execution/realworld/P5.72/README.md) · [读取器和使用说明](execution/realworld/GUIDE.md)
+
+2026-12-16 正式收录 114/120 题，覆盖 105 个隔离组。正常使用回归在旧版和参考版共 228 个端点复跑匹配。4 题具备内部修复计分条件，独立批准 0 题。未执行修复方法。下文保留早期恢复快照。
+
+**早期恢复记录见[全量恢复报告](RECOVERY.md)及[新进度表](data/recovered/cases.csv)。** 下文保留补录前的历史口径。
 
 **2026-12-14 更新**　[父清单核对结果](PARENT.md)和[120 条版本对校验表](data/endpoints.csv)已补充。父清单覆盖全部 69 条缺工程记录，11 条补到证据目录。以下为 12 月 13 日的基线记录。
 

@@ -1,0 +1,52 @@
+{
+  "acceptance_matches": 228,
+  "adapters": 5,
+  "admitted": 114,
+  "behavior_review": 17,
+  "distinct_crates": 108,
+  "distinct_release_pairs": 112,
+  "four_roles": 53,
+  "independent_approved": 0,
+  "initial_build_blocked": 11,
+  "internal_technical": 4,
+  "limited": 16,
+  "material_cases": {
+    "audit_records": 95,
+    "diagnostic_reports": 84,
+    "fixed_arm_records": 62,
+    "functional_tests": 90,
+    "run_logs": 94
+  },
+  "method_runs": 0,
+  "model_released": 0,
+  "normal_pairs": 114,
+  "original_pool": 120,
+  "origins": {
+    "builder_only": 1,
+    "project": 113
+  },
+  "profiles": {
+    "adjusted_lock": 1,
+    "earlier_compiler": 2,
+    "historical_llvm": 1,
+    "historical_llvm_box": 1,
+    "main": 93,
+    "narrow_control": 6,
+    "original_lock": 4,
+    "prior_native": 2,
+    "public_control": 1,
+    "registry_release": 3
+  },
+  "raw_equality": 107,
+  "repair_rate": null,
+  "scope": "miragent-realworld-1",
+  "tracks": {
+    "compile": 4,
+    "runtime": 110
+  },
+  "unique_groups": 105,
+  "verified_original_entries": 341,
+  "verified_prefix": 7,
+  "version": "v1.0",
+  "visibility_complete": 103
+}

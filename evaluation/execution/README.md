@@ -1,8 +1,10 @@
 # Miragent Real-world Dataset 执行计划
 
-**2026-12-16 最新执行线**　[正式数据准入](realworld/README.md) · [按实测反馈迭代的规则](realworld/PLAN.md)。下文原六项要求继续适用于独立评测，数据集收录和内部技术计分按新规则执行。
+**2026-12-16 · [Real-world v1.0](realworld/README.md) 已收录 114/120 题。114 对正常用法完成全量复跑，内部修复计分条件齐备 4 题，独立评测批准 0 题。**
 
-[当前进度与下一步](PROGRESS.md) · [当前逐题状态](accession/P5.66/status.zh.csv) · [离线补件页](accession/P5.66/index.html) · [早期逐题跟踪表](cases.csv) · [原始六阶段计划](../PLAN.md) · [历史材料核验](../RECOVERY.md)
+[筛选原编号](realworld/P5.72/index.html) · [全部题目状态](realworld/releases/v1.0/status.zh.csv) · [正式数据](realworld/releases/v1.0/admitted.jsonl) · [使用与撤回](realworld/GUIDE.md) · [准入规则](realworld/PLAN.md)。下文原六项要求继续适用于独立评测。
+
+[当前进度与下一步](PROGRESS.md) · [前一独立评测快照](accession/P5.66/status.zh.csv) · [离线补件页](accession/P5.66/index.html) · [早期逐题跟踪表](cases.csv) · [原始六阶段计划](../PLAN.md) · [历史材料核验](../RECOVERY.md)
 
 **目标是让每个计入修复率的任务都有可信的故障证据、可验证的行为要求以及独立复核记录。** 保留 A-001 至 A-120 的完整候选台账。正式评测集按实际通过审核的任务冻结，运行期与编译期分别统计。
 
@@ -10,7 +12,7 @@
 
 ## 每次从哪里继续
 
-1. 在 `dataset/a120-evaluation-v2` 分支读取 [PROGRESS.md](PROGRESS.md) 的当前阶段、上次证据和下一项。先核对分支是否有更新，再按[最新准入办理记录](accession/README.md)核对现行版本和对应行。早期 cases.csv 保留原快照。
+1. 在 `dataset/a120-evaluation-v2` 分支读取 [PROGRESS.md](PROGRESS.md) 的当前阶段、上次证据和下一项。先核对分支是否有更新，再按[实测准入](realworld/README.md)和[原独立评测流程](accession/README.md)分别核对现行版本和对应行。早期 cases.csv 保留原快照。
 2. 优先续做未完成的任务。遇到单题缺件，登记缺什么、已查范围和恢复条件，再做同阶段可独立推进的条目。若发现共用评测器误判，暂停受影响的准入，先修正并复核历史结果。
 3. 每次结束更新逐题状态、进度页和追加日志，注明实际执行范围、证据、失败或未运行项，以及下次的第一个动作。保留历史快照和已冻结版本，私有材料只记脱敏索引。
 

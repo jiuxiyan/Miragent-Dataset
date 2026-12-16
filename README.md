@@ -1,6 +1,12 @@
 # Miragent-Dataset
 
-## A120 评测准备进度
+## A120 · Real-world v1.0
+
+[离线筛选](evaluation/execution/realworld/P5.72/index.html) · [114 条正式数据](evaluation/execution/realworld/releases/v1.0/admitted.jsonl) · [120 题状态](evaluation/execution/realworld/releases/v1.0/status.zh.csv) · [运行与限制](evaluation/execution/realworld/P5.72/README.md) · [读取器和使用说明](evaluation/execution/realworld/GUIDE.md)
+
+2026-12-16 正式收录 114/120 题，覆盖 105 个隔离组。正常使用回归在旧版和参考版共 228 个端点复跑匹配。4 题具备内部修复计分条件，独立批准 0 题。未执行修复方法。下文保留早期恢复快照。
+
+## 早期 A120 评测准备进度
 
 [逐题评审说明与首批复核](evaluation/adjudication/README.md) · [全量材料对照](evaluation/adjudication/material-map.csv) · [120 条复核分工](evaluation/adjudication/routing.csv) · [53 条判据草案](evaluation/adjudication/review.jsonl)
 

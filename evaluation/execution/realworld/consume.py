@@ -8,6 +8,7 @@ import legacy_build as vintage
 import reader, measure
 from projects import check_graph
 from field_probe import probe,normal,environment,extract,OBS
+import dataset
 
 RUNS=STORE_ROOT/'consumer'
 TBL=measure.STORE_RESULTS
@@ -132,7 +133,8 @@ def launch(ids,run,jobs):
     selection=dict(run=run,ids=ids,protocol=PROTOCOL,selection=fingerprint([ACCESS[i]for i in ids]))
     plan=base/'index.json'
     compare({plan:encoded(selection)},not plan.exists())
-    profiles=f.historical_profiles() if set(ids)&set(f.ORIGINAL) else {}
+    pending={i for i in ids if any(not (base/i/s/'result.json').is_file() for s in SIDES)}
+    profiles=f.historical_profiles() if pending&set(f.ORIGINAL) else {}
     env_groups=defaultdict(list)
     for i in ids:
         env_groups[TRIALS[i,'old']['environment']].append(i)
@@ -169,7 +171,26 @@ if __name__=='__main__':
     case.add_argument('--id',nargs='+',choices=sorted(ACCESS))
     case.add_argument('--all',action='store_true')
     p.add_argument('--jobs',type=int,default=3,choices=(1,2,3,4))
+    p.add_argument('--events',type=Path,help='use the same local incident log as dataset.py')
+    p.add_argument('--observations',type=Path,help='new destination for the non-source CSV')
     a=p.parse_args()
-    stats=launch(ordered() if a.all else a.id,a.run,a.jobs)
+    active,_=dataset.active_rows(ledger=a.events)
+    allowed={r['a_id']:r for r in active}
+    chosen=list(allowed) if a.all else a.id
+    require(chosen and set(chosen)<=set(allowed),'withdrawn or unavailable case')
+    for i in chosen:
+        z=allowed[i]['normal']
+        require(z['pair_proof']==ACCESS[i]['pair_proof'] and
+                all(z['endpoints'][s]['selected']==TRIALS[i,s]['receipt']for s in SIDES),
+                'different ordinary profile')
+    if a.observations is not None:
+        require(a.observations.suffix=='.csv' and not a.observations.exists() and
+                (ROOT/'releases')not in a.observations.resolve().parents,'choose a new CSV outside the release')
+    stats=launch(chosen,a.run,a.jobs)
+    if a.observations is not None:
+        value=original_bytes(RUNS/a.run/'observations.csv')
+        report=dataset.compare_observations([allowed[i]for i in chosen],dataset.parse_table(value))
+        require(report['matching_pairs']==stats['matching_pairs'],'unexpected comparison result')
+        dataset.output_new(a.observations,lambda dest:dest.write_bytes(value))
     print(json.dumps(stats,sort_keys=True))
     sys.exit(0 if stats['matching_pairs']==stats['cases'] else 2)
