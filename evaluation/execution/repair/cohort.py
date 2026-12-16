@@ -23,7 +23,10 @@ def sources_for(stage,private):
             additional=get(77,'added.json')
             check=get(77,'sources.json')
         return additional,check
-    return {},[]
+    if private:
+        from more_profiles import detail
+        return detail()
+    return get(78,'added.json'),get(78,'sources.json')
 
 def phase(stage,private,create):
     require(stage in (77,78)and (not create or private),'invalid phase')
@@ -44,6 +47,7 @@ def phase(stage,private,create):
             spec,row=compare_pair(i,items)
             if private:bound_source(i,spec)
             comparisons.append(row)
+            if not row['calibrated']and i in additional:state='reference_other'
             if row['calibrated']:
                 if any(g.get('historical_manifest_differs',False)for g in items):
                     state='manifest_conflict'
@@ -65,7 +69,7 @@ def phase(stage,private,create):
     require(len(ids)==(52 if stage==77 else 58)and len(keyed(rows))==len(ids),'changed cohort')
     files={'summary.json':encoded(summary),'cases.csv':table(rows),'controls.csv':table(comparisons),
            'contracts.json':encoded(contracts)}
-    if stage==77:files.update({'added.json':encoded(additional),'sources.json':encoded(notes)})
+    files.update({'added.json':encoded(additional),'sources.json':encoded(notes)})
     publish(stage,files,create)
     return summary
 if __name__=='__main__':

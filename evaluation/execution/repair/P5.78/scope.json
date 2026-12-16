@@ -1,0 +1,22 @@
+{
+  "compile": 4,
+  "compile_checks": 15,
+  "compile_receipts": 135,
+  "entries": 120,
+  "goals": 58,
+  "groups": 34,
+  "legacy_method_FR": null,
+  "missing": [
+    "A-002",
+    "A-004",
+    "A-028",
+    "A-039",
+    "A-040",
+    "A-041"
+  ],
+  "paired": 36,
+  "profiles": 86,
+  "release": "010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435",
+  "runtime": 110,
+  "unpaired": 74
+}

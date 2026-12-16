@@ -36,7 +36,7 @@ def status(z,n):
     found=[p for p in options if p in z.index]
     if len(found)!=1:return None
     raw=read(z,found[0])
-    text=raw.strip().removeprefix(b'rc=')
+    text=re.sub(rb'^(?:rc|exit)=',b'',raw.strip(),flags=re.I)
     if not re.fullmatch(rb'-?\d{1,4}',text):return None
     return int(text),sha(raw)
 def compare_projects(i,z,roots,allow_unlocked=False):
