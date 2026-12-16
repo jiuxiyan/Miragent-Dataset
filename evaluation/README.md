@@ -1,5 +1,11 @@
 # A120 原包基线与核验记录
 
+## 维护办理结果 · 2026-12-17 · P5.111
+
+[最终总表与冲突证据](execution/regression_review/P5.111/README.md) · [正式 90 题](execution/regression_review/P5.111/formal.jsonl) · [冲突 20 题](execution/regression_review/P5.111/pending.jsonl) · [110 题台账](execution/regression_review/P5.111/ledger.zh.csv) · [统计清单](execution/regression_review/P5.111/summary.json) · [进度表](execution/PROGRESS.md)
+
+**正式评测集为 90/110。** P5.109 复核并准入 9 题，P5.110 修复并准入 5 题。其余 20 题为接口契约冲突：原测试体本身是不健全的 API 用法，任何健全修复都只能使其无法编译或中止，按准入标准不能计为通过；逐题证据与处理建议见 [P5.111](execution/regression_review/P5.111/README.md)。未运行 Miragent 修复模型，未测量修复率。以下各节为历史快照，沿用各自的证据范围和计数规则。
+
 ## 110 道运行题交接 · 2026-12-17 · P5.108
 
 [交接要求](execution/regression_review/P5.108/README.md) · [接手提示词](execution/regression_review/P5.108/PROMPT.md) · [正式 76 题](execution/feasibility/P5.95/admitted.jsonl) · [待办 34 题](execution/regression_review/P5.108/queue-34.csv) · [110 题总表](execution/regression_review/P5.108/cases.jsonl) · [进度表](execution/PROGRESS.md)
