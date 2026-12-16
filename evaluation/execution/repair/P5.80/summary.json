@@ -1,0 +1,23 @@
+{
+  "calibrated": 36,
+  "compile_separate": 4,
+  "goal_map": "1d5e5b943920dd0eef291f889daf3ab8a9ffe716c0db6dff4d2dc96bf4cf0faf",
+  "historical_target_configurations": 86,
+  "isolation_groups": 34,
+  "next": {
+    "collection": 24,
+    "early": 5,
+    "individual": 32,
+    "outcome": 13
+  },
+  "no_primary": 6,
+  "rate": null,
+  "real_method_trials": 0,
+  "requires_external_evaluator": true,
+  "runtime_pending": 74,
+  "runtime_target": 110,
+  "scope": "miragent-repair-fr-1",
+  "suite": "010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435",
+  "version": "fr-1",
+  "with_heldout": 36
+}
