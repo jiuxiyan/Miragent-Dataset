@@ -1,0 +1,20 @@
+{
+  "carryover_from_normal": 0,
+  "method_FR": null,
+  "parent": "8ff7a58379acebb750ab9feda2870b197c973b2f",
+  "population": 120,
+  "provisional_compile_technical": 4,
+  "queue": {
+    "compile": 4,
+    "first": 52,
+    "missing": 6,
+    "remaining": 58
+  },
+  "review_complete": 99,
+  "runtime": 110,
+  "runtime_targets": 61,
+  "runtime_with_registered_target": 36,
+  "scope": "miragent-repair-fr-1",
+  "source": "5bd0641f235f9a6d68940559671e57e768d5379b1d220a9d02309a7197e7bc7d",
+  "usage_signature_required_for_internal_FR": false
+}

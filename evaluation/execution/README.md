@@ -1,5 +1,7 @@
 # Miragent Real-world Dataset 执行计划
 
+**当前目标 · [Miragent 修复率准入](repair/README.md) · [执行计划](repair/PLAN.md)**　下方 v1.0 的 114 是正常数据收录量。当前只统计能用于实际修复评测的任务。
+
 **2026-12-16 · [Real-world v1.0](realworld/README.md) 已收录 114/120 题。114 对正常用法完成全量复跑，内部修复计分条件齐备 4 题，独立评测批准 0 题。**
 
 [筛选原编号](realworld/P5.72/index.html) · [全部题目状态](realworld/releases/v1.0/status.zh.csv) · [正式数据](realworld/releases/v1.0/admitted.jsonl) · [使用与撤回](realworld/GUIDE.md) · [准入规则](realworld/PLAN.md)。下文原六项要求继续适用于独立评测。
