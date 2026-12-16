@@ -6,6 +6,9 @@ from fr_tests import TEST_RUN
 from calibration import registered
 
 def verify(version,create=False):
+    if version=='fr-6':
+        from full_evaluation import verify_all
+        return verify_all(create)
     if version=='fr-5':
         from candidate_suite import verify_expanded
         return verify_expanded(create)

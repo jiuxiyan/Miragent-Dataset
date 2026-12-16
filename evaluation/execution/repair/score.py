@@ -12,13 +12,15 @@ MAX=128*1024**2
 EXPANSIONS={81:'52dafb940d3613e76e1603060d281495c4cf2b42f5abd7bd1e1d037ffd8d6bc5',
             82:'181c006787e6bc1765897217d8e210f63bb9662e23c49b0702de1a10f03012c4',
             83:'27dbc052883372ba8d202ec7a83ea3485b69012a5bb8d6e76d19019fc73f32e1',
-            84:'0c1bca0feafe0b1446efbb85d47a568b90cd1c94aceacdd841e5ae3d2bbb1caa'}
+            84:'0c1bca0feafe0b1446efbb85d47a568b90cd1c94aceacdd841e5ae3d2bbb1caa',
+            88:'efd956e4512765ff551a6b1525354c63aa3363b3ad5ec193ab47273f6b94238f'}
 RELEASES={'fr-1':(80,RELEASE),
           'fr-2':(81,'a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07'),
           'fr-3':(82,'eed801d2ad2d838d88c33b0223e6438f95f4b8f64eb74a71c38d2d745f019964'),
           'fr-4':(83,'b8511fa816f3ebe14cb57fae703b9e427367903f8ed94d8098bbb1c9ec6cb422'),
-          'fr-5':(85,'3da66fc90b88a3a84b800ed0e97edc8059d83590acafd9c9154b77bd1aca6485')}
-ACTIVE='fr-5'
+          'fr-5':(85,'3da66fc90b88a3a84b800ed0e97edc8059d83590acafd9c9154b77bd1aca6485'),
+          'fr-6':(88,'733ad45f56db6df1357b6f0e86bf19e3ea2c5cbb53f0a429072ff7d75f7242dc')}
+ACTIVE='fr-6'
 GOALS='1d5e5b943920dd0eef291f889daf3ab8a9ffe716c0db6dff4d2dc96bf4cf0faf'
 @lru_cache(maxsize=1)
 def goal_map():
@@ -220,11 +222,15 @@ def score(tasks,histories,storage=None,pin=None):
     observed=ingest(tasks,request,bound,storage,pin)if storage is not None else {}
     aggregate=fr.aggregate(tasks,[(v,observed.get(i,[]))for i,v in bound.items()],run)
     result=grouped(tasks,aggregate)
-    if aggregate['suite']==RELEASES['fr-5'][1]:
+    if aggregate['suite']in {RELEASES[n][1]for n in ('fr-5','fr-6')}:
         priors={x['id']for x in suite('fr-4')}
+        primary={x['id']for x in suite('fr-5')}
+        parts={'paired':priors,'original_only':primary-priors}
+        if aggregate['suite']==RELEASES['fr-6'][1]:
+            parts['archived_summary']={t['id']for t in tasks}-primary
         result['by_calibration']={}
-        for label,has_example in [('paired',True),('original_only',False)]:
-            part=[t for t in tasks if (t['id']in priors)==has_example]
+        for label,subset in parts.items():
+            part=[t for t in tasks if t['id']in subset]
             present=[(bound[t['a_id']],observed.get(t['a_id'],[]))for t in part if t['a_id']in bound]
             state=grouped(part,fr.aggregate(part,present,run))
             result['by_calibration'][label]={k:state[k]for k in ('suite','denominator','fixed','failed',
