@@ -1,5 +1,7 @@
 # Miragent Real-world Dataset 执行计划
 
+**2026-12-16 最新执行线**　[正式数据准入](realworld/README.md) · [按实测反馈迭代的规则](realworld/PLAN.md)。下文原六项要求继续适用于独立评测，数据集收录和内部技术计分按新规则执行。
+
 [当前进度与下一步](PROGRESS.md) · [当前逐题状态](accession/P5.66/status.zh.csv) · [离线补件页](accession/P5.66/index.html) · [早期逐题跟踪表](cases.csv) · [原始六阶段计划](../PLAN.md) · [历史材料核验](../RECOVERY.md)
 
 **目标是让每个计入修复率的任务都有可信的故障证据、可验证的行为要求以及独立复核记录。** 保留 A-001 至 A-120 的完整候选台账。正式评测集按实际通过审核的任务冻结，运行期与编译期分别统计。
