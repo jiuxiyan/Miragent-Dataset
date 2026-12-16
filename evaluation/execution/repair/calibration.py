@@ -56,7 +56,7 @@ def control(t,items,side):
             goal,profile=q['slot'].rsplit('/',1)
             g=lookup[goal]
             require(profile in g['configurations'].split(),'wrong profile')
-            verdict='miri_error' if side=='old'else REF[g['reference']]
+            verdict=('program_abort'if profile in g.get('old_panic_profiles',[])else 'miri_error') if side=='old'else REF[g['reference']]
             proof=fr.mark(dict(summary=g['receipt'],goal=goal,configuration=profile,endpoint=side,source=t[side]))
         obs.append(fr.observation(t,trial,q,verdict,proof))
     return trial,obs

@@ -1,0 +1,37 @@
+{
+  "by_case": {
+    "compile_rejection": 5,
+    "diagnosis_only": 12,
+    "manifest_conflict": 2,
+    "missing_process": 1,
+    "mixed_lead": 4,
+    "no_bound_ub_log": 1,
+    "pair_calibrated": 11,
+    "pair_lead": 3,
+    "partial_lead": 12,
+    "reference_other": 1
+  },
+  "calibration_matches": 13,
+  "comparisons": 19,
+  "contracts": 11,
+  "goals": 27,
+  "groups": 10,
+  "ids": 52,
+  "method_FR": null,
+  "model_runs": 0,
+  "phase": 77,
+  "profiles": 46,
+  "selected": [
+    "A-005",
+    "A-007",
+    "A-010",
+    "A-018",
+    "A-050",
+    "A-062",
+    "A-067",
+    "A-092",
+    "A-115",
+    "A-117",
+    "A-118"
+  ]
+}
