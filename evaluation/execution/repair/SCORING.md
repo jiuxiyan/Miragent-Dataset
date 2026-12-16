@@ -63,3 +63,15 @@ fr-5 的结果额外包含 by_calibration。paired 固定为 fr-4 的 76 题，o
 受控评测时，最初 36 题的原目标身份在受控的 checks/initial.json，后续分批为 checks/batch-81.json、batch-82.json、batch-83.json、batch-84.json、batch-88.json。按完整 binding 唯一定位，并同时核对 task、a_id、slot、client、profile 和 selector。留出在语义登记表按 P5.75 的版本取原端。严禁把这些登记表、留出、已知修复、候选试验评分或含这些信息的结果包用于方法输入。提交方只接触对应的可见投影和授权输入。
 
 受控复验可用 `python3 -B repair/release_check.py --release fr-6` 和 `python3 -B repair/interface_run.py --methods "$WORKSPACE"`。第二条命令以 3 个本地方法数据类做空格改动测试，不生成模型答案。
+
+## 评测端交接
+
+在受控评测进程里，使用刚刚导入的同一份提交和 prepare 生成的请求。可先做一次只读核验。
+
+```sh
+python3 -B repair/handoff.py --release fr-6 --submissions "$HISTORIES" --request "$REQUEST" --out "$HANDOFF_AUDIT"
+```
+
+编译轨使用 `--release compile` 和编译轨自己的提交及请求。该命令只保存候选和要求的摘要。Python 交接函数 `handoff.changed_cases(envelope, request, version)` 逐题返回两项。第一项为已核对的原包摘要、候选、检查项与交接身份，第二项为改动过的原包相对路径到还原后文件字节的映射。还原结果只在评测进程内存中使用。其余文件沿用匹配的原包。不要将改动视为可信代码，也不要将它或评测索引传回方法端。
+
+评分工具不启动修复模型或执行提交。只有受控端在现有隔离环境完成实际测量后，才可按上述回执格式计分。如果没有提供候选或受控结果，导出的请求和覆盖核对都不代表已经修复。

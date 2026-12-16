@@ -1,6 +1,12 @@
 # Miragent-Dataset
 
-## A120 · Real-world v1.0
+## A120 · 修复评测 fr-6
+
+[离线核对 120 题](evaluation/execution/repair/P5.89/index.html) · [逐题清单](evaluation/execution/repair/P5.89/status.zh.csv) · [运行期判分](evaluation/execution/repair/SCORING.md) · [编译差分](evaluation/execution/repair/COMPILE.md) · [复核说明](evaluation/execution/repair/P5.89/README.md)
+
+2026-12-16 · **110 道运行题按可信评测回执计分，另有 4 道编译差分题单独计分，6 道缺原入口。** 运行题中有 76 道双端校准、31 道缺成功对照、3 道的历史结果仅有具名汇总。修复率尚未测量。方法试验需要受控端的独立结果。下文保留正常回归与早期工作快照。
+
+## A120 · 正常回归 Real-world v1.0
 
 [离线筛选](evaluation/execution/realworld/P5.72/index.html) · [114 条正式数据](evaluation/execution/realworld/releases/v1.0/admitted.jsonl) · [120 题状态](evaluation/execution/realworld/releases/v1.0/status.zh.csv) · [运行与限制](evaluation/execution/realworld/P5.72/README.md) · [读取器和使用说明](evaluation/execution/realworld/GUIDE.md)
 

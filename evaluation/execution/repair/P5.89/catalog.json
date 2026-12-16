@@ -1,0 +1,131 @@
+{
+  "compile": {
+    "changed": 5,
+    "compile_cases": 4,
+    "files": 186,
+    "method_trials": 0,
+    "observations": 135,
+    "rate": null,
+    "registry": "3a68c2391c30817ec24146f0b5d3dc8b26e58742de0a9a32fbe72ec35e9f339a",
+    "roles": {
+      "compile_target": 7,
+      "legal_control": 4,
+      "private_regression": 4
+    },
+    "runtime_FR_credit": 0,
+    "schema": "miragent-compile-v1",
+    "suite": "a16137e1ce9ff0f2c5ea19cfeed0ff824d950ccafa6446e9e9084a5a269c144e"
+  },
+  "compile_rate": null,
+  "levels": {
+    "archived_summary": 3,
+    "compile": 4,
+    "missing": 6,
+    "original_only": 31,
+    "paired": 76
+  },
+  "maintenance": {
+    "actual_method_trials": 0,
+    "controls": 3,
+    "heldout_dependency_proof": "lockfile",
+    "maintenance_passed": 3,
+    "new_maintenance_semantic_checks": 2,
+    "old_rejected": 3,
+    "prior_maintenance_semantic_checks": 1,
+    "rate": null,
+    "raw_measurements_imported": 18,
+    "target_dependency_proof": "archived_resolution",
+    "target_processes_reviewed": 18,
+    "trees_matched": 49
+  },
+  "method_results": 0,
+  "register": "795764e97d6e17afd2ca5258faca69a67bbcc8d9973394cb320200810b4a6d71",
+  "releases": [
+    {
+      "checks": 86,
+      "goals": 58,
+      "groups": 34,
+      "suite": "010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435",
+      "tasks": 36,
+      "version": "fr-1"
+    },
+    {
+      "checks": 152,
+      "goals": 83,
+      "groups": 49,
+      "suite": "a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07",
+      "tasks": 53,
+      "version": "fr-2"
+    },
+    {
+      "checks": 211,
+      "goals": 106,
+      "groups": 69,
+      "suite": "eed801d2ad2d838d88c33b0223e6438f95f4b8f64eb74a71c38d2d745f019964",
+      "tasks": 74,
+      "version": "fr-3"
+    },
+    {
+      "checks": 223,
+      "goals": 112,
+      "groups": 71,
+      "suite": "b8511fa816f3ebe14cb57fae703b9e427367903f8ed94d8098bbb1c9ec6cb422",
+      "tasks": 76,
+      "version": "fr-4"
+    },
+    {
+      "checks": 305,
+      "goals": 161,
+      "groups": 99,
+      "suite": "3da66fc90b88a3a84b800ed0e97edc8059d83590acafd9c9154b77bd1aca6485",
+      "tasks": 107,
+      "version": "fr-5"
+    },
+    {
+      "checks": 315,
+      "goals": 166,
+      "groups": 102,
+      "suite": "733ad45f56db6df1357b6f0e86bf19e3ea2c5cbb53f0a429072ff7d75f7242dc",
+      "tasks": 110,
+      "version": "fr-6"
+    }
+  ],
+  "runtime": {
+    "calibration": {
+      "archived_summary": 3,
+      "original_only": 31,
+      "paired": 76
+    },
+    "goals": 166,
+    "groups": 102,
+    "historical_behavior_differences": 17,
+    "method_trials": 0,
+    "missing": [
+      "A-002",
+      "A-004",
+      "A-028",
+      "A-039",
+      "A-040",
+      "A-041"
+    ],
+    "population": 120,
+    "private_types": {
+      "heldout_limited": 6,
+      "heldout_standard": 8,
+      "previous_private": 96
+    },
+    "rate": null,
+    "release": "fr-6",
+    "requires_controlled_evaluator": true,
+    "runtime_and_compile_groups": 105,
+    "semantic_controls": 110,
+    "separate_compilation": 4,
+    "suite": "733ad45f56db6df1357b6f0e86bf19e3ea2c5cbb53f0a429072ff7d75f7242dc",
+    "target_configurations": 315,
+    "target_inputs": 163,
+    "tasks": 110
+  },
+  "runtime_rate": null,
+  "total": 120,
+  "version": "fr-6"
+}

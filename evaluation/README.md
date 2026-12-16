@@ -1,6 +1,12 @@
 # A120 原包基线与核验记录
 
-## A120 · Real-world v1.0
+## A120 · 修复评测 fr-6
+
+[离线核对 120 题](execution/repair/P5.89/index.html) · [逐题清单](execution/repair/P5.89/status.zh.csv) · [运行期判分](execution/repair/SCORING.md) · [编译差分](execution/repair/COMPILE.md) · [复核说明](execution/repair/P5.89/README.md)
+
+2026-12-16 · **110 道运行题按可信评测回执计分，另有 4 道编译差分题单独计分，6 道缺原入口。** 运行题中有 76 道双端校准、31 道缺成功对照、3 道的历史结果仅有具名汇总。修复率尚未测量。方法试验需要受控端的独立结果。下文保留正常回归与早期工作快照。
+
+## A120 · 正常回归 Real-world v1.0
 
 [离线筛选](execution/realworld/P5.72/index.html) · [114 条正式数据](execution/realworld/releases/v1.0/admitted.jsonl) · [120 题状态](execution/realworld/releases/v1.0/status.zh.csv) · [运行与限制](execution/realworld/P5.72/README.md) · [读取器和使用说明](execution/realworld/GUIDE.md)
 

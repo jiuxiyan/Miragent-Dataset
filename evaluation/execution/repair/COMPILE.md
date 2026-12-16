@@ -23,3 +23,5 @@ python3 -B repair/compile_score.py score --submissions "$SUBMISSIONS" --evaluato
 - 缺测与基础设施失败使用 state 和 report，report 为可核对的故障记录对象摘要。宿主提交的可信清单需与候选分离。方法不能指定评测清单的可信摘要。
 
 只有完整交付时才计算四题的 compile_rate。缺项会得到 null。无法读取文件、表头不符、擅换绑定等情况拒绝导入。校准工具中的维护改动不作为模型提交。
+
+受控交接可使用 `python3 -B repair/handoff.py --release compile --submissions "$SUBMISSIONS" --request "$REQUEST"`。返回的审计摘要不含源码和隐藏测试。更多说明见[运行题协议](SCORING.md)的评测端交接一节。

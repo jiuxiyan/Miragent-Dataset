@@ -1,6 +1,10 @@
 # Miragent Real-world Dataset 执行计划
 
-**当前目标 · [Miragent 修复率准入](repair/README.md) · [执行计划](repair/PLAN.md)**　下方 v1.0 的 114 是正常数据收录量。当前只统计能用于实际修复评测的任务。
+**当前版本 · [fr-6 修复评测](repair/README.md) · [120 题核对页](repair/P5.89/index.html) · [逐题表](repair/P5.89/status.zh.csv) · [评测说明](repair/P5.89/README.md)**
+
+运行题 110 道可导入独立评测结果，其中 76 道有双端校准、31 道缺成功对照、3 道只有原始汇总。编译差分 4 道单列，另 6 道缺入口。尚未测量真实模型修复率。
+
+## 早期正常回归版本
 
 **2026-12-16 · [Real-world v1.0](realworld/README.md) 已收录 114/120 题。114 对正常用法完成全量复跑，内部修复计分条件齐备 4 题，独立评测批准 0 题。**
 
