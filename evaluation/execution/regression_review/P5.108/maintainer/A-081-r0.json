@@ -1,0 +1,27 @@
+{
+  "a_id": "A-081",
+  "after": "78eeb4af94720f4a8e7c245ddafa8bca94805a4449266fac3184f7a342aa96b2",
+  "archive": "28247cc5a5be2f05fbcd76dd0cf2c7d3b5400cb978a28042abcd4fa0b3f8261c",
+  "base": "0.4.1",
+  "before": "3050c53df8a2ec4f7b633431e54458a4f094860c4b2378dec39d2b40c14f369e",
+  "consulted": "0.4.2",
+  "consulted_tree": "f1bbfc510b48fef8c35c7295d934b43172e44fe35ae4f7ea092261b0ae96cb10",
+  "crate": "lock_api",
+  "files": {
+    "src/mutex.rs": {
+      "after": "db7f0dcb09fc5aaab2b04d6eac7b80b799da8fdb669fa43ddbb7007663760782",
+      "before": "eaff7ee683e87dad533abbfdf42a18e93b6811b724586084e29caf0001453af0",
+      "minus": 1,
+      "plus": 1
+    },
+    "src/rwlock.rs": {
+      "after": "3f16b7564a81a658f03b1b76f90d77b41f9e90226cea4e6f1809b92aa23576a4",
+      "before": "c9fea399f386ef818cc69b3269976ca656cd8787edbe84d45d40596a83acba13",
+      "minus": 2,
+      "plus": 2
+    }
+  },
+  "origin": "backport",
+  "patch": "d1312a0e476e64dc1f866882096650d117908fc286e214580604d95febefddd7",
+  "purpose": "Constrain mapped guards according to whether they confer exclusive or shared access."
+}

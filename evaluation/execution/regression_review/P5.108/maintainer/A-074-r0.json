@@ -1,0 +1,21 @@
+{
+  "a_id": "A-074",
+  "after": "cad45f8984bf9c19af7b3361b40e64e105c7d73c5231713035e15972b47a9a02",
+  "archive": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+  "base": "0.3.5",
+  "before": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+  "consulted": "0.3.6",
+  "consulted_tree": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+  "crate": "atom",
+  "files": {
+    "src/lib.rs": {
+      "after": "8eba49e5b9893f463badf477e40592a40a2bb1638920e67812c72847888d91c2",
+      "before": "7a682b15762ad81e2cbc87add0d7538bc9627ddee5eb60af4d34b7276df0b974",
+      "minus": 4,
+      "plus": 5
+    }
+  },
+  "origin": "adapted",
+  "patch": "f0e58a0e4e8e028eabc7560d67aad96e1cb6a0e885b930c1987d70f35631eab3",
+  "purpose": "Require transferable owners and account for shared borrows from AtomSetOnce."
+}

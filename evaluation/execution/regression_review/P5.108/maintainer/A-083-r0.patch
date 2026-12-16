@@ -1,0 +1,60 @@
+--- a/src/aref.rs
++++ b/src/aref.rs
+@@ -193,7 +193,7 @@
+ #[derive(Debug)]
+ pub struct ARefs<'a, U: ?Sized>(ARef<'a, U>);
+ 
+-unsafe impl<'a, U: ?Sized> Send for ARefs<'a, U> {}
++unsafe impl<'a, U: ?Sized + Send + Sync> Send for ARefs<'a, U> {}
+ 
+ /// ARefss is a version of ARef that implements Send + Sync.
+ ///
+@@ -203,9 +203,9 @@
+ #[derive(Debug)]
+ pub struct ARefss<'a, U: ?Sized>(ARef<'a, U>);
+ 
+-unsafe impl<'a, U: ?Sized> Send for ARefss<'a, U> {}
+-
+-unsafe impl<'a, U: ?Sized> Sync for ARefss<'a, U> {}
++unsafe impl<'a, U: ?Sized + Send + Sync> Send for ARefss<'a, U> {}
++
++unsafe impl<'a, U: ?Sized + Send + Sync> Sync for ARefss<'a, U> {}
+ 
+ 
+ // We can't call drop_in_place directly, see https://github.com/rust-lang/rust/issues/34123
+@@ -515,7 +515,7 @@
+     /// assert_eq!(*aref.map(|s| &s[1]), 5);
+     /// ```
+     #[inline]
+-    pub fn map<V: ?Sized, F: FnOnce(&U) -> &V>(self, f: F) -> ARefs<'a, V> { ARefs(self.0.map(f)) }
++    pub fn map<V: ?Sized + Send + Sync, F: FnOnce(&U) -> &V>(self, f: F) -> ARefs<'a, V> { ARefs(self.0.map(f)) }
+ 
+     /// Like map, but with Result passthrough.
+     ///
+@@ -527,7 +527,7 @@
+     /// assert_eq!(aref.try_map(|s| s.get(9).ok_or(())), Err(()));
+     /// ```
+     #[inline]
+-    pub fn try_map<E, V: ?Sized, F: FnOnce(&U) -> Result<&V, E>>(self, f: F) -> Result<ARefs<'a, V>, E> {
++    pub fn try_map<E, V: ?Sized + Send + Sync, F: FnOnce(&U) -> Result<&V, E>>(self, f: F) -> Result<ARefs<'a, V>, E> {
+         self.0.try_map(f).map(|z| ARefs(z))
+     }
+ 
+@@ -563,7 +563,7 @@
+     /// assert_eq!(*aref.map(|s| &s[1]), 5);
+     /// ```
+     #[inline]
+-    pub fn map<V: ?Sized, F: FnOnce(&U) -> &V>(self, f: F) -> ARefss<'a, V> { ARefss(self.0.map(f)) }
++    pub fn map<V: ?Sized + Send + Sync, F: FnOnce(&U) -> &V>(self, f: F) -> ARefss<'a, V> { ARefss(self.0.map(f)) }
+ 
+     /// Like map, but with Result passthrough.
+     ///
+@@ -575,7 +575,7 @@
+     /// assert_eq!(aref.try_map(|s| s.get(9).ok_or(())), Err(()));
+     /// ```
+     #[inline]
+-    pub fn try_map<E, V: ?Sized, F: FnOnce(&U) -> Result<&V, E>>(self, f: F) -> Result<ARefss<'a, V>, E> {
++    pub fn try_map<E, V: ?Sized + Send + Sync, F: FnOnce(&U) -> Result<&V, E>>(self, f: F) -> Result<ARefss<'a, V>, E> {
+         self.0.try_map(f).map(|z| ARefss(z))
+     }
+ 

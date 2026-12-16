@@ -1,0 +1,21 @@
+{
+  "a_id": "A-076",
+  "after": "4cccf1488e6ff6c6ae95c82447d398c00dd9ab8cef5783ce30f06935fa28a540",
+  "archive": "5269208b375288dd468239796cf03b8a7322ff0e5616bf9dab303836a58e5e63",
+  "base": "0.3.0",
+  "before": "5b966454b37df8fac372649f7287102ed409b8ed78ca3cfa0332515b7914aa13",
+  "consulted": "0.4.0",
+  "consulted_tree": "b65e0c56c31e99e9a54e4f0b0d5e7f5797db1a47f8d699125da584430edd3925",
+  "crate": "conqueue",
+  "files": {
+    "src/lib.rs": {
+      "after": "d2180943da9ae532bfb9c451b2c6e0d35a94eca5d30af7a2b2fa5b01a5fe57e5",
+      "before": "029e3ec619bf2cbf7c96b94e00a84ed1fff550e7c298012f9b4414ade6bc925f",
+      "minus": 4,
+      "plus": 4
+    }
+  },
+  "origin": "backport",
+  "patch": "873a7217e6b670135e1e2ad4350661f294055900c4c3bcf21272980d0705ef74",
+  "purpose": "Constrain all cross-thread queue endpoints to transferable messages."
+}

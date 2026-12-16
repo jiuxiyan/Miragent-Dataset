@@ -1,0 +1,39 @@
+{
+  "a_id": "A-020",
+  "after": "17cc74aacee2f382061bbc6ebe94a668cf0857048743ed3a0fdd52ecd2ad4c11",
+  "archive": "6714061b32e0b0527005d5874c28a57d905559fecfacd361462ad0b01e701996",
+  "base": "0.8.18",
+  "before": "e039b86acdd2afda99934513e281583e719f7978f400508c8272d048718b06e1",
+  "consulted": "0.8.20",
+  "consulted_tree": "795833f7aa2c87ad905a4b001d2f26703e9f49353e46f155b2840b65d6214899",
+  "crate": "rgb",
+  "files": {
+    "src/alt.rs": {
+      "after": "09ce48c5c3faa3b8907b85257dace8e349ac9c3f49bb8ce48d6a64ae5d94b769",
+      "before": "ee2ed698aca1f177ef5edb3a6f8dc12a14ff2f8098148614e7e0585267b1bc4c",
+      "minus": 14,
+      "plus": 12
+    },
+    "src/internal/pixel.rs": {
+      "after": "6ccd4e58d48c25d67e76d15965c1719361787f6192cc06e9ed133bbb11aeb93c",
+      "before": "beea9004592dafb06b1a8adb86a01587c9380a6b2777ef4eceda6b6a0d8634cf",
+      "minus": 5,
+      "plus": 18
+    },
+    "src/internal/rgb.rs": {
+      "after": "0d83f6d364e6561b51e2773461d6a6123d1661857bdb175920f9ca94b45c77f2",
+      "before": "7bb425956f71bd808de95e42910f131e6d6751d0392e24c6622d450d22a73c76",
+      "minus": 7,
+      "plus": 6
+    },
+    "src/internal/rgba.rs": {
+      "after": "ae2bd7448914245f07e1c2ef94f430b3f126055f894aaa9ae9a0a560820147a9",
+      "before": "609980a5978c8d3a4c3426c5d3785ee539e49ebf171f5900fd7e4332b67df64d",
+      "minus": 7,
+      "plus": 6
+    }
+  },
+  "origin": "authored",
+  "patch": "55d4d308756af2b8020da637fee2cf7200ed3e6c6f3132b592195436fc31a0f2",
+  "purpose": "Seal byte views to primitive numeric components. Compute lengths first and derive every mutable byte or component view from a unique slice."
+}

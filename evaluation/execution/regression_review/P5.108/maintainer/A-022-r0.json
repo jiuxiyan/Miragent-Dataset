@@ -1,0 +1,21 @@
+{
+  "a_id": "A-022",
+  "after": "b25ed540a42cccd1f7a10a59e9d2bf3bda85f3937aa432d996db32b7a5cbe33d",
+  "archive": "df5a9b46a57ed621190ffbe9873398fcc32b81a85b1fed4bb1ac50488a2d19d5",
+  "base": "0.11.0",
+  "before": "7ceaa0b093300130ca74b64c538d7971e0a9725f0476054900d9ab08eb01845e",
+  "consulted": "0.12.0",
+  "consulted_tree": "b115d178c1475528935daa90f02bf3eaced2c1a87cee807399550a2165faa647",
+  "crate": "simd-json-derive",
+  "files": {
+    "src/impls/collections.rs": {
+      "after": "327d5680847adcd4c9d8e9bae8c9cf8df3c448470ed66d9034949795d05213e4",
+      "before": "08bdb08255d68c15b64ad45df3d7c88edc846956c40db8b570c4bde5f2700dd0",
+      "minus": 12,
+      "plus": 2
+    }
+  },
+  "origin": "authored",
+  "patch": "8582f698560e2ade674269d7e5cbc2f5b6e25d65538d272487b6071581f66273",
+  "purpose": "Append each decoded value only after successful conversion. Vec owns every fully decoded prefix."
+}

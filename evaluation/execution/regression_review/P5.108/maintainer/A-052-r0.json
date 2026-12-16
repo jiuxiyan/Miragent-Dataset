@@ -1,0 +1,27 @@
+{
+  "a_id": "A-052",
+  "after": "8c4d2b4c1310155f47ad9549ab4f5b31e8f6dbb1a117a5f10a51c5813edb0f06",
+  "archive": "e6522d49d03727ffb138ae4cbc1283d3774f0d10aa7f9bf52e6784c45daf9b23",
+  "base": "0.2.2",
+  "before": "7fa9d4799d57c335c40911bde3b4084546bf06783a0670b3db5a12f247a3955e",
+  "consulted": "0.2.3",
+  "consulted_tree": "06eccb00dc7ede074012b515ec6350c997ac1bd76f4588d7a953345a86716ad1",
+  "crate": "transpose",
+  "files": {
+    "src/in_place.rs": {
+      "after": "3bba1d97e0a652a2412e4f7632a211d14f1fd6b0e6c099da4e2ec1c547322679",
+      "before": "8cd6b6bafefa4e7137d86ed8a19958193b435cc573c36dc089b2ddcf75ea47f6",
+      "minus": 1,
+      "plus": 2
+    },
+    "src/out_of_place.rs": {
+      "after": "fc7588a825319dcf03e1311eb31eec7afca732726618d6700015f58bc8fd602b",
+      "before": "306476933ec99fd09f322db767fc6c1b26a15059136112d89d218632336276fb",
+      "minus": 2,
+      "plus": 3
+    }
+  },
+  "origin": "adapted",
+  "patch": "839802bf8e4c23b2b16f5cc14da3010649cc1be0fc7f8ee368f3c1fa5a0b30da",
+  "purpose": "Check both dimension products before transposition, enforce output and scratch lengths, and handle empty matrices."
+}

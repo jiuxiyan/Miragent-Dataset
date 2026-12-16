@@ -1,0 +1,20 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -217,7 +217,6 @@
+ use std::collections::HashMap;
+ use std::fmt;
+ use std::hash::{Hash, Hasher};
+-use std::marker::{Send, Sync};
+ use std::ops::Deref;
+ use std::sync::{Arc, RwLock, Weak};
+ 
+@@ -351,9 +350,6 @@
+     }
+ }
+ 
+-unsafe impl<T> Sync for HConsed<T> {}
+-unsafe impl<T> Send for HConsed<T> {}
+-
+ impl<T: fmt::Display> fmt::Display for HConsed<T> {
+     #[inline]
+     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {

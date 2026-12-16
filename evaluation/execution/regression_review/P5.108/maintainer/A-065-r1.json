@@ -1,0 +1,21 @@
+{
+  "a_id": "A-065",
+  "after": "e0bf4d5293c40d7d0581067cff44f8009cdbb5e9b36e22f4352e521d62d45852",
+  "archive": "02e9763cb29f123419ae7ec2a81b9e270b25ecf5ffd3744b6823680d73073fb7",
+  "base": "0.6.0",
+  "before": "fe9cc354b11de5f9e876553aa071160a8922ea209b3e5a41b20abd358345123c",
+  "consulted": "0.6.1",
+  "consulted_tree": "7bfb09235e49f353fc1c1006c5478b08beadf87a461e326ab3cd0d2c94afb8a0",
+  "crate": "nanorand",
+  "files": {
+    "src/tls.rs": {
+      "after": "2b28997608eea4b7320f29a1f8cbd8b10313fed9627f444f8a5c7729d215c143",
+      "before": "e3a0e1fead4fe5bbdd77a81b9e01fd99c6796b3d9ee19a0af4cfb9b913a9d14e",
+      "minus": 20,
+      "plus": 16
+    }
+  },
+  "origin": "original_api_review",
+  "patch": "7c5f5c7c37dfc65d0a3eb0ad0cb259aa85334d98c4c9bbc72aa09dc7fbc96bf3",
+  "purpose": "Give each handle an owned generator seeded from a short thread-local borrow. Preserve thread affinity and DerefMut. Streams no longer share reseeding."
+}

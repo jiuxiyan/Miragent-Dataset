@@ -1,0 +1,21 @@
+{
+  "a_id": "A-086",
+  "after": "25a40b9e6990611c8354617d57722e7a1027e20b01d3fe694498fa0ae0127936",
+  "archive": "fec238b81c1f54ce27586b8f38f8a9ae390f51e7f9f8e57fb0a40508d35b6c4d",
+  "base": "0.2.0",
+  "before": "72dea42d128b9a1b0481f2c029df989cbe6d952fcf50554bf8edc1d27180d320",
+  "consulted": "0.3.0",
+  "consulted_tree": "285e01d9f87d72028108bd85d605d17ebbc67e5b8ba09f2e1291ac50d36039fe",
+  "crate": "ticketed_lock",
+  "files": {
+    "src/lib.rs": {
+      "after": "55dc2d478c33b2638293e29c5ed41845badf9d28f1b9d8eb933fc40fe297524a",
+      "before": "769380ee58118f7d240c74e2c8b27ba08309dc11eb75aedaaeff2e79d0f2cff4",
+      "minus": 4,
+      "plus": 4
+    }
+  },
+  "origin": "adapted",
+  "patch": "8ad37565edc3d68b6d24ad21d2fe399f8cbdd05b135452f89eafeff9cad294aa",
+  "purpose": "Constrain tickets as well as shared ownership of the lock while preserving the original wait API."
+}

@@ -1,0 +1,21 @@
+{
+  "a_id": "A-065",
+  "after": "6384fd021211f3055a7f6fa49a9844aa24301870802591949cffd10681dd2fe9",
+  "archive": "02e9763cb29f123419ae7ec2a81b9e270b25ecf5ffd3744b6823680d73073fb7",
+  "base": "0.6.0",
+  "before": "fe9cc354b11de5f9e876553aa071160a8922ea209b3e5a41b20abd358345123c",
+  "consulted": "0.6.1",
+  "consulted_tree": "7bfb09235e49f353fc1c1006c5478b08beadf87a461e326ab3cd0d2c94afb8a0",
+  "crate": "nanorand",
+  "files": {
+    "src/tls.rs": {
+      "after": "8d7d597db1b3a7c5c9b1f417e300d536bf479cab4acddbb18a1c0408d737dd1b",
+      "before": "e3a0e1fead4fe5bbdd77a81b9e01fd99c6796b3d9ee19a0af4cfb9b913a9d14e",
+      "minus": 20,
+      "plus": 15
+    }
+  },
+  "origin": "backport",
+  "patch": "7e6616818026e95d5f41c82545775316502c6e454f5f13eed1373871390f066d",
+  "purpose": "Use dynamically checked thread-local borrows with a scoped Rng implementation."
+}

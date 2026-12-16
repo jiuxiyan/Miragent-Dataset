@@ -1,0 +1,33 @@
+{
+  "a_id": "A-072",
+  "after": "9a132c714802a86ae07f1029d8066d11b42695540832f8d3e7cc7ee673d01c6b",
+  "archive": "306dca4455518f1f31635ec308b6b3e4eb1b11758cefafc782827d0aa7acb5c7",
+  "base": "0.7.30",
+  "before": "ab6bd30c9700ef84188d02ad98b432f575d861329ef04fbb3b9ed552ea841a5e",
+  "consulted": "0.7.31",
+  "consulted_tree": "1d1107cc4d09a731697edfde7227f1f9926466fc7901ad0214cb8fb275e2f0ce",
+  "crate": "zerocopy",
+  "files": {
+    "src/lib.rs": {
+      "after": "0e0233137563accf5f46ad086df3b1c2c9c4624b8fc4be44274cf900d1148958",
+      "before": "4ef66d37a47bede3c000845d4ef1248c9f52fe8533996379aa2e6e6a6f55a8e4",
+      "minus": 27,
+      "plus": 32
+    },
+    "src/util.rs": {
+      "after": "acc17477145a55dab0fca8ef9f8a8674d2118ea9415f5166828e77347a137117",
+      "before": "8bf8c2c12bba9596d38018f90da90a9aa310d9c1c677f318ecec40b1811885aa",
+      "minus": 1,
+      "plus": 2
+    },
+    "src/wrappers.rs": {
+      "after": "53648beaef9926efb8348a1b3956526b9f9dad725dca7051f2033a833957b3b3",
+      "before": "598520c9f56a1c6dff65f615cb386b95a02b131de72afd8b70dcdb2eabe993f1",
+      "minus": 2,
+      "plus": 2
+    }
+  },
+  "origin": "authored",
+  "patch": "051e6b06121af09e2bbb6b50ad3be06df4861ef6a2fdd53786d3ab84db58cd29",
+  "purpose": "Limit consuming views to true slice borrows via a sealed marker. Apply the compiler spelling fixes for strict local path builds."
+}

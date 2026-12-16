@@ -1,0 +1,21 @@
+{
+  "a_id": "A-080",
+  "after": "2a26dcdd2f487a069166782e2059fffc6c48744d98ceb99d5bf998f62ef19a9c",
+  "archive": "fa0fc01ae4c505cff39f8bf927b37a4799ef3309bb865f8cffad2fa3250439c2",
+  "base": "0.3.0",
+  "before": "6552394981957cfd9c114953978e8930dafd56a523faafd968d38b6e766f5c8d",
+  "consulted": "0.4.0",
+  "consulted_tree": "f1aa66b49a76d44ede553adf69346bd7515ab3097c42a58fa5a33736f948677d",
+  "crate": "late-static",
+  "files": {
+    "src/lib.rs": {
+      "after": "69e0ed7baf789a50c8eadf4816390f4bf64a5ec53484c842986cfd542f59c65f",
+      "before": "09d903980836ef083d2a91ba4d7ca51f067cb62587d94397bebb044ece7d61ab",
+      "minus": 1,
+      "plus": 1
+    }
+  },
+  "origin": "backport",
+  "patch": "cda6989ab37d58a9c96352615e55de2b412b32a4e180516f49fca20ad92e54fc",
+  "purpose": "Tie shared access through Deref to Sync on the payload."
+}

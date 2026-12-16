@@ -1,0 +1,27 @@
+{
+  "a_id": "A-016",
+  "after": "c128e55d779bad78d9bbf280225682bccc8c01ccc0e13aae6dc27ea1b38fb247",
+  "archive": "17e5be0eb77da2184c83107a92e19f0e1881214ac3b4776f8db2823411300d00",
+  "base": "0.3.1",
+  "before": "9b83ccadc7833df59b2ce1c84d89359473f1181e0d32e0de4353961c5280b69e",
+  "consulted": "0.3.2",
+  "consulted_tree": "3a453f74566438e7acef9a77614c076b211637445b22a7a3522282c9746e6c03",
+  "crate": "lzf",
+  "files": {
+    "src/compress.rs": {
+      "after": "49302dd761f47ec800d757cacf26e6ac4db2f778115c02e8918eeaa94bb014d2",
+      "before": "eaf199f1b344f21f5f3af63f5e55a97bbcbf424caec8f524cc8914acf31a05eb",
+      "minus": 48,
+      "plus": 42
+    },
+    "src/decompress.rs": {
+      "after": "8aae224ffe70b19ae52a69da6dd0f480ab37e26963b46e0d85c97f172f3c4ffd",
+      "before": "bab2baa859dab2042a3e11725480f2b2efe9944d01e315fe12479daddeef355b",
+      "minus": 21,
+      "plus": 20
+    }
+  },
+  "origin": "adapted",
+  "patch": "2d216e7fe148e581d21ded579d0a89106c4b102dc4d997b23038ada5bb3aa2d3",
+  "purpose": "Adopt the corrected codec loops with initialized buffers and use safe truncation on both outputs."
+}
