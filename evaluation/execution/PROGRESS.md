@@ -19,11 +19,11 @@
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-17，北京时间 |
-| 工作阶段 | P5.112 已完成，P5.113–P5.115 修订三题参考实现 |
-| 本次结果 | [原快照](regression_review/P5.111/README.md)收录 90/110。[P5.112](regression_review/P5.112/README.md)已纠正 7 项跨修订构建引用和普通回执关联，315 项配置逐绑定可追溯，数量不变。[独立复核](regression_review/P5.111-review/evidence/README.md)建议暂时冻结 87 题，A-029、A-033、A-036 的参考实现另行复核 |
-| 剩余条件 | [23 题工作表](regression_review/P5.111-review/evidence/worklist-23.zh.csv)含上述 3 题和原待办 20 题，后者为 17 道编译差分候选和 3 道特殊题 |
+| 工作阶段 | P5.113 已完成（A-029 参考实现修订 r2），P5.114–P5.115 修订另两题参考实现 |
+| 本次结果 | [原快照](regression_review/P5.111/README.md)收录 90/110。[P5.112](regression_review/P5.112/README.md)已纠正 7 项跨修订构建引用和普通回执关联，315 项配置逐绑定可追溯，数量不变。[P5.113](regression_review/P5.113/README.md)把 A-029 的参考实现改为 r2 并重新受控验证，A-029 恢复建议冻结，建议冻结 88 题。[独立复核](regression_review/P5.111-review/evidence/README.md)暂缓的 A-033、A-036 仍待 P5.114、P5.115 |
+| 剩余条件 | [23 题工作表](regression_review/P5.111-review/evidence/worklist-23.zh.csv)含上述 2 题和原待办 20 题，后者为 17 道编译差分候选和 3 道特殊题 |
 | 本轮计划 | [P5.112–P5.120](regression_review/P5.111-review/PLAN.md) · [交接提示词](regression_review/P5.111-review/PROMPT.md) · [公开校验](regression_review/P5.111-review/README.md) |
-| 下一项 | P5.113 修订 A-029 的常量读取边界，随后 P5.114（A-033）和 P5.115（A-036）；[逐绑定链接表](regression_review/P5.112/links.jsonl)是后续阶段的核对基线 |
+| 下一项 | P5.114 修订 A-033 fast-able 的可选线程调度分支，随后 P5.115（A-036）；[逐绑定链接表](regression_review/P5.113/links.jsonl)是后续阶段的核对基线 |
 | 版本边界 | 不用回执评分工具可接收的题量代替原目标双端通过数。4 道编译差分与 6 道缺原件的题不在 110 题内 |
 
 ## 阶段总表
@@ -52,6 +52,7 @@
 | P5.111 最终总表与冲突证据 | 正式 90/110，冲突 20 题，315 项配置全部归类 | [版本](regression_review/P5.111/README.md) · [冲突记录](regression_review/P5.111/conflicts.jsonl) |
 | P5.111 独立复核与交接 | 已核对 33 项新增运行和 43 份补丁，另做 40 项普通功能检查。未改变正式数量 | [复核材料](regression_review/P5.111-review/README.md) · [后续计划](regression_review/P5.111-review/PLAN.md) |
 | P5.112 修正证据关联 | 7 项跨修订构建引用与 4 项普通回执已纠正，回执索引 280 份，正式仍为 90/110，建议冻结 87 | [版本](regression_review/P5.112/README.md) · [变更清单](regression_review/P5.112/changes.zh.csv) · [台账](regression_review/P5.112/ledger.zh.csv) |
+| P5.113 A-029 参考实现修订 | r2 通过原题 SB、TB 两项与普通回归，补充程序 40 项检查在 5 种运行下输出一致；r1 与原版库的对照运行读出边界。正式仍为 90/110，A-029 恢复建议冻结，建议冻结 88 | [版本](regression_review/P5.113/README.md) · [修订补丁](regression_review/P5.113/maintainer/A-029-r2.patch) · [补充程序运行表](regression_review/P5.113/supplementary.jsonl) · [台账](regression_review/P5.113/ledger.zh.csv) |
 | P5.90–P5.95 运行题可行性 | 原目标历史准入 76/110，34 题待补 | [计划](feasibility/PLAN.md) · [版本](feasibility/P5.95/README.md) · [新实测](feasibility/P5.94/README.md) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
@@ -203,3 +204,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-17 | [P5.111](regression_review/P5.111/README.md) 最终总表与冲突证据 | 正式 90 题（84 组、132 个目标、256 项配置），20 题接口契约冲突逐题绑定受控回执，315 项配置全部归类 | 未能达到 110/110：20 题的原测试体本身不健全，编译拒绝与中止不计为通过。未运行模型 | 由维护者决定冲突题的处理方式 |
 | 2026-12-17 | [P5.111 独立复核与交接](regression_review/P5.111-review/README.md) | 收录 90，建议暂冻 87。7 条构建引用需按修订纠正，受控证据可追溯 | 3 题参考实现待复核，17 道编译差分候选，3 题另行处理 | [从 P5.112 开始](regression_review/P5.111-review/PLAN.md) |
 | 2026-12-17 | [P5.112](regression_review/P5.112/README.md) 修正证据关联 | A-065、A-090 共 7 项 r1 运行改指向 4 份 r1 成功构建，4 项普通回执主记录改为 r1，A-008 兼容配对改为内嵌记录；回执索引补 35 份至 280 份，68 条补丁路径改为仓库根目录相对。315 项配置逐绑定由受控回执推导并与阶段表核对，新校验器在隔离副本上拒绝 10 类错误 | 正式仍为 90/110，建议冻结 87。223 项基线配置与 305 项原版 UB 依据沿用历史记录；A-065 的通过来自历史 Linux 目标 | P5.113 修订 A-029 的读取边界 |
+| 2026-12-17 | [P5.113](regression_review/P5.113/README.md) A-029 参考实现修订 | r2 让常量的返回读取器始终经过只覆盖自身 words 的有界 arena，far 落点与内联列表标签先经 arena 解析再运算；受控原题 2 项通过，普通回归 dev、release 匹配，补充程序 5 次运行 40 项检查输出一致，r1 与原版库的对照运行触发 Miri 未定义行为；回执索引补 12 份至 292 份，r1 记录保留为历史 | 正式仍为 90/110，A-029 恢复建议冻结，建议冻结 88。A-033、A-036 待修订 | P5.114 修订 A-033 的可选调度分支 |
