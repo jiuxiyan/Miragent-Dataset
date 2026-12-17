@@ -1,0 +1,33 @@
+{
+  "a_id": "A-108",
+  "after": "a5b40085e5fcd65a33d19f0c0be33a0cb08e53074f20794692af63c05db9fa27",
+  "archive": "1ec31ceca5644fa6d444cc77548b88b67f46db6f7c71683b0f9336e671830d2f",
+  "base": "0.6.2",
+  "before": "1940100e4c9a7f0de3b5e54c337e654024528d988ec50ea13a8da1221eef9769",
+  "consulted": "0.6.3",
+  "consulted_tree": "0d8e78be3fc9bf0a3adcf12b7259f37bf75232b55d7a59a5afa3c39d7d9e28c4",
+  "crate": "sized-chunks",
+  "files": {
+    "src/inline_array/mod.rs": {
+      "after": "85d92f93fbf5352bc34e953a93ecf082c67b37bc6be683f4f839c6c57530baa8",
+      "before": "6de291f9171b10744a077d044f63f892e8b777084cf4f9e1dde3ab9fda3e6a63",
+      "minus": 15,
+      "plus": 144
+    },
+    "src/ring_buffer/mod.rs": {
+      "after": "7e5879de26ccc4db8d3b967c2c01603b3dba691063dd5c79fe4c828ce9c92172",
+      "before": "9c9587e455406f78f5ffd915bfa4a428dce636efe3f6fde1c6e92e7fef20d243",
+      "minus": 3,
+      "plus": 35
+    },
+    "src/sized_chunk/mod.rs": {
+      "after": "17c468bcf8862bc6a8e3bc78301a06c1d5daa107537763071f31eb993dcfe726",
+      "before": "96f7481f8954a233d71d2d774c62a3b72f643caa234ad70c959f1db5b901d702",
+      "minus": 18,
+      "plus": 243
+    }
+  },
+  "origin": "adapted",
+  "patch": "518a0a18bd0f1563273f884ca56385d171d18da3da990c129098b85b86ef3af3",
+  "purpose": "Take the library sources of the reference release and derive every raw pointer of a copy or a shift from a single borrow of the storage. Chunk::force_copy took the shared pointer before the mutable one, and InlineArray::insert and InlineArray::remove kept a data pointer across a later borrow of the length; under Stacked Borrows the earlier pointer is dead by the time it is used. Values, capacities, panics and the public interface are unchanged."
+}
