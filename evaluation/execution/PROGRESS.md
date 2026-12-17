@@ -19,11 +19,11 @@
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-17，北京时间 |
-| 工作阶段 | P5.111 · 维护办理收口 |
-| 本次结果 | 正式评测集 90/110：P5.95 基线 76，P5.109 复核准入 9，P5.110 修复后准入 5。见 [P5.111](regression_review/P5.111/README.md) 与 [110 题总表](regression_review/P5.111/ledger.zh.csv) |
-| 剩余条件 | 20 题为接口契约冲突，任何健全修复都无法让原测试正常完成。逐题证据见 [conflicts.jsonl](regression_review/P5.111/conflicts.jsonl)，处理建议需维护者决定 |
-| 本轮计划 | 已完成：复核准入、新修订修复、受控复验、冲突证据、总表与统计清单 |
-| 下一项 | 由维护者决定 20 道冲突题的处理方式（改按编译差分计分，或调整测试与范围） |
+| 工作阶段 | P5.111 独立复核已交接，P5.112 待执行 |
+| 本次结果 | [原快照](regression_review/P5.111/README.md)收录 90/110。[独立复核](regression_review/P5.111-review/evidence/README.md)建议暂时冻结 87 题，A-029、A-033、A-036 的参考实现另行复核 |
+| 剩余条件 | [23 题工作表](regression_review/P5.111-review/evidence/worklist-23.zh.csv)含上述 3 题和原待办 20 题，后者为 17 道编译差分候选和 3 道特殊题 |
+| 本轮计划 | [P5.112–P5.120](regression_review/P5.111-review/PLAN.md) · [交接提示词](regression_review/P5.111-review/PROMPT.md) · [公开校验](regression_review/P5.111-review/README.md) |
+| 下一项 | P5.112 先按 [7 项纠正表](regression_review/P5.111-review/evidence/fix-links-7.csv)核实 A-065、A-090 的 r1 构建引用，保留原始失败记录 |
 | 版本边界 | 不用回执评分工具可接收的题量代替原目标双端通过数。4 道编译差分与 6 道缺原件的题不在 110 题内 |
 
 ## 阶段总表
@@ -50,6 +50,7 @@
 | P5.109 维护准入 | 复核并准入 9 题，正式 85/110，待办 25 | [版本](regression_review/P5.109/README.md) · [台账](regression_review/P5.109/ledger.zh.csv) |
 | P5.110 维护修复与准入 | 5 题新修订通过原测试并准入，正式 90/110，待办 20 | [版本](regression_review/P5.110/README.md) · [台账](regression_review/P5.110/ledger.zh.csv) |
 | P5.111 最终总表与冲突证据 | 正式 90/110，冲突 20 题，315 项配置全部归类 | [版本](regression_review/P5.111/README.md) · [冲突记录](regression_review/P5.111/conflicts.jsonl) |
+| P5.111 独立复核与交接 | 已核对 33 项新增运行和 43 份补丁，另做 40 项普通功能检查。未改变正式数量 | [复核材料](regression_review/P5.111-review/README.md) · [后续计划](regression_review/P5.111-review/PLAN.md) |
 | P5.90–P5.95 运行题可行性 | 原目标历史准入 76/110，34 题待补 | [计划](feasibility/PLAN.md) · [版本](feasibility/P5.95/README.md) · [新实测](feasibility/P5.94/README.md) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
@@ -199,3 +200,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-17 | [P5.109](regression_review/P5.109/README.md) 复核并准入 9 道候选 | A-001、008、013、016、025、065、090、094、102 沿用 P5.105–P5.107 受控回执，普通回归均匹配；正式 85/110 | 25 题待办：18 题编译拒绝、6 题中止、1 题仍有诊断，A-046 通过 2/4。未重新执行原题，未运行模型 | P5.110 处理中止题与可兼容修复的编译拒绝题 |
 | 2026-12-17 | [P5.110](regression_review/P5.110/README.md) 修复并准入 5 道题 | A-019、A-029、A-033、A-036、A-052 以新修订在本机受控环境通过全部 10 项配置，普通回归原生与 Miri 均匹配；正式 90/110 | 20 题为接口契约冲突，原测试无法在健全修复下完成。未运行模型 | P5.111 出具逐题冲突证据 |
 | 2026-12-17 | [P5.111](regression_review/P5.111/README.md) 最终总表与冲突证据 | 正式 90 题（84 组、132 个目标、256 项配置），20 题接口契约冲突逐题绑定受控回执，315 项配置全部归类 | 未能达到 110/110：20 题的原测试体本身不健全，编译拒绝与中止不计为通过。未运行模型 | 由维护者决定冲突题的处理方式 |
+| 2026-12-17 | [P5.111 独立复核与交接](regression_review/P5.111-review/README.md) | 收录 90，建议暂冻 87。7 条构建引用需按修订纠正，受控证据可追溯 | 3 题参考实现待复核，17 道编译差分候选，3 题另行处理 | [从 P5.112 开始](regression_review/P5.111-review/PLAN.md) |
