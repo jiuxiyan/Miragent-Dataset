@@ -1,0 +1,22 @@
+编号,对象,类型,原值,现值,说明
+A-022,,index_addition,,0068b56f5a47e084d3a5226a2f343e762c9cc7e5890dd39d7e393ebb2b6e2785,补入回执索引：special_run，独立普通回归，r0 加依赖修订。
+A-093,,index_addition,,03a62d2825166e5e1be0d14cdaf3621f47b8c28cc9e7978d464f62408766aa98,补入回执索引：special_run，原目标，参考版经变体适配层。
+A-046,,index_addition,,0932e6033850ca2486bb82ee46904dd9190234ff50cfd771c45e9bcf92cb75d2,补入回执索引：special_run，原目标，参考版 0.3.3。
+A-046,,index_addition,,0e9c7da749e5008fa12f756be20c66d437be42c4378d68bc1f410ee94cf40b7f,补入回执索引：special_run，原目标，参考版 0.3.3。
+A-022,,index_addition,,117d1c0680806b4836ecde64d9bb9eec1e43ba4523e1afbc0f2f95ba395cc5bc,补入回执索引：special_run，原目标，原门面加依赖修订。
+A-093,,index_addition,,161b4265a2bcec2c42c4da882967988c0c0361997426195885b4f3f54abba9d7,补入回执索引：special_run，原目标，原版经变体适配层。
+A-022,,index_addition,,1c1366e740da5b9dec12e868277204e6ecb5d2074ecfe530bc2eb944bf85fb5a,补入回执索引：special_run，行为程序，r0 加依赖修订。
+A-022,,index_addition,,214dad8c61b9f61f555aa408ac4b9b19d07b30fadc05f4624ddc7d1a49d94158,补入回执索引：special_run，独立普通回归，原版。
+A-022,,index_addition,,25258671a2f037c60b92fea3cc8c73ac351752fa25b1882dcb4e7b04c57b82c2,补入回执索引：special_run，原目标，r0 加依赖修订。
+A-093,,index_addition,,3d3cea715110b1c986f18ce613396476cd279d105774d94a9ddfe3ed66ba6ea9,补入回执索引：special_run，原目标，参考版 0.9.11 经原适配层。
+A-022,,index_addition,,44c5b6cbfc28ee2072daf2a6cbe7272ac293e9e00b8aaf75b5d01409b774779c,补入回执索引：special_run，行为程序，原版。
+A-093,,index_addition,,4cea034c5d8404c7ba03ff0a637084247f4e1774fcd7a326835f3a4ba5d9e2d7,补入回执索引：special_run，原目标，r1 经变体适配层。
+A-022,,index_addition,,8293b791ad0522e3d52980db5a31184498b35a0205efcfe8cefcd0ed5568e655,补入回执索引：special_run，原目标，r0 加依赖修订。
+A-022,,index_addition,,915f0f2679952b3384d6f68d09a87875d939bca1b6e75b961715df2f4be8d372,补入回执索引：special_run，独立普通回归，原门面加依赖修订。
+A-022,,index_addition,,9385b26a02fc8d8d9755e38116434cf6ec995d393e7926ea9d777f8f604d43af,补入回执索引：special_run，独立普通回归，原版。
+A-046,,index_addition,,b07ac5aa7a04b6563b358838841116f8734c608d996971a3eeff0c6f8cd3cb9d,补入回执索引：special_run，原目标，参考版 0.3.3。
+A-022,,index_addition,,d0b6e13da7a07d4b761c55311fd50cbb6f736dbc8b5348ea2681e8fb616ad63c,补入回执索引：special_run，独立普通回归，r0 加依赖修订。
+A-046,,index_addition,,e2560462b30e8459ceaa0a3d9d7fd7779b0ee5338b486a7f5d1473a34a586af7,补入回执索引：special_run，原目标，参考版 0.3.3。
+A-022,,index_addition,,eda0e444c4c06545439da26662d7fe63598f3dcdd7b053cc37ae693caa62bde0,补入回执索引：special_run，行为程序，原门面加依赖修订。
+A-022,,index_addition,,f4cfcf53211397488a12b3d3be8072c0c778f562010fc8ba16e35f873a1c44fd,补入回执索引：special_run，原目标，原门面加依赖修订。
+A-022,,index_addition,,f6add985b91a849c997b0dfbe957a75609b4397524f6a99c8eb47e65219e8118,补入回执索引：special_run，独立普通回归，原门面加依赖修订。
