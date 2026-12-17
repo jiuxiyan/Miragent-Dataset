@@ -19,11 +19,11 @@
 | 项目 | 记录 |
 |---|---|
 | 最近更新 | 2026-12-17，北京时间 |
-| 工作阶段 | P5.114 已完成（A-033 参考实现修订 r3），P5.115 修订 A-036 参考实现 |
-| 本次结果 | [原快照](regression_review/P5.111/README.md)收录 90/110。[P5.112](regression_review/P5.112/README.md)已纠正 7 项跨修订构建引用和普通回执关联，315 项配置逐绑定可追溯，数量不变。[P5.113](regression_review/P5.113/README.md)把 A-029 的参考实现改为 r2 并重新受控验证，A-029 恢复建议冻结，建议冻结 88 题。[P5.114](regression_review/P5.114/README.md)把 A-033 的参考实现改为 r3 并重新受控验证，A-033 恢复建议冻结，建议冻结 89 题。[独立复核](regression_review/P5.111-review/evidence/README.md)暂缓的 A-036 仍待 P5.115 |
-| 剩余条件 | [23 题工作表](regression_review/P5.111-review/evidence/worklist-23.zh.csv)含上述 1 题和原待办 20 题，后者为 17 道编译差分候选和 3 道特殊题 |
+| 工作阶段 | P5.115 已完成（A-036 参考实现修订 r2），三题参考实现修订全部完成，转入 P5.116 检查接受项的适用范围 |
+| 本次结果 | [原快照](regression_review/P5.111/README.md)收录 90/110。[P5.112](regression_review/P5.112/README.md)已纠正 7 项跨修订构建引用和普通回执关联，315 项配置逐绑定可追溯，数量不变。[P5.113](regression_review/P5.113/README.md)把 A-029 的参考实现改为 r2 并重新受控验证，A-029 恢复建议冻结，建议冻结 88 题。[P5.114](regression_review/P5.114/README.md)把 A-033 的参考实现改为 r3 并重新受控验证，A-033 恢复建议冻结，建议冻结 89 题。[P5.115](regression_review/P5.115/README.md)把 A-036 的参考实现改为 r2 并重新受控验证，A-036 恢复建议冻结，建议冻结 90 题，与正式集重合。[独立复核](regression_review/P5.111-review/evidence/README.md)暂缓的三题已全部恢复 |
+| 剩余条件 | [23 题工作表](regression_review/P5.111-review/evidence/worklist-23.zh.csv)里的原待办 20 题：17 道编译差分候选和 3 道特殊题 |
 | 本轮计划 | [P5.112–P5.120](regression_review/P5.111-review/PLAN.md) · [交接提示词](regression_review/P5.111-review/PROMPT.md) · [公开校验](regression_review/P5.111-review/README.md) |
-| 下一项 | P5.115 修订 A-036 i_tree 的缺失下标语义；[逐绑定链接表](regression_review/P5.114/links.jsonl)是后续阶段的核对基线 |
+| 下一项 | P5.116 检查接受项的适用范围：A-019、A-052 的约定保留，A-016、A-052 等维护补丁与评分接口允许的编辑范围；[逐绑定链接表](regression_review/P5.115/links.jsonl)是后续阶段的核对基线 |
 | 版本边界 | 不用回执评分工具可接收的题量代替原目标双端通过数。4 道编译差分与 6 道缺原件的题不在 110 题内 |
 
 ## 阶段总表
@@ -54,6 +54,7 @@
 | P5.112 修正证据关联 | 7 项跨修订构建引用与 4 项普通回执已纠正，回执索引 280 份，正式仍为 90/110，建议冻结 87 | [版本](regression_review/P5.112/README.md) · [变更清单](regression_review/P5.112/changes.zh.csv) · [台账](regression_review/P5.112/ledger.zh.csv) |
 | P5.113 A-029 参考实现修订 | r2 通过原题 SB、TB 两项与普通回归，补充程序 40 项检查在 5 种运行下输出一致；r1 与原版库的对照运行读出边界。正式仍为 90/110，A-029 恢复建议冻结，建议冻结 88 | [版本](regression_review/P5.113/README.md) · [修订补丁](regression_review/P5.113/maintainer/A-029-r2.patch) · [补充程序运行表](regression_review/P5.113/supplementary.jsonl) · [台账](regression_review/P5.113/ledger.zh.csv) |
 | P5.114 A-033 参考实现修订 | r3 只沿用仍然存在且负载合格的快速线程槽位，其它情况走既有回退；迭代器在两个元素之间不持锁。受控原题 1 项通过，普通回归 dev、release 匹配；补充程序 28 项与 8 项检查在默认及 thread_dispatch 两种特性下通过，线程池只能原生运行；r2 的对照运行在失效槽位处 panic。正式仍为 90/110，A-033 恢复建议冻结，建议冻结 89 | [版本](regression_review/P5.114/README.md) · [修订补丁](regression_review/P5.114/maintainer/A-033-r3.patch) · [补充程序运行表](regression_review/P5.114/supplementary.jsonl) · [台账](regression_review/P5.114/ledger.zh.csv) |
+| P5.115 A-036 参考实现修订 | r2 让越界下标指向树内独立的备用节点，树的逻辑不读写它；新增 contains_index。受控原题 4 项通过，普通回归 dev、release 匹配；补充程序 30 项与 2 项检查通过，r1 的对照运行中越界写改写了哨兵节点，原库在 Miri 下被前置条件检查中止。正式仍为 90/110，A-036 恢复建议冻结，建议冻结 90 | [版本](regression_review/P5.115/README.md) · [修订补丁](regression_review/P5.115/maintainer/A-036-r2.patch) · [补充程序运行表](regression_review/P5.115/supplementary.jsonl) · [台账](regression_review/P5.115/ledger.zh.csv) |
 | P6 使用与维护 | 待冻结 | 统一版本交接和后续变更记录 |
 
 ## 启动基线
@@ -206,3 +207,4 @@ P4 的原 21 列可按父提交重算。P5 新增列单独记录候选版本、�
 | 2026-12-17 | [P5.112](regression_review/P5.112/README.md) 修正证据关联 | A-065、A-090 共 7 项 r1 运行改指向 4 份 r1 成功构建，4 项普通回执主记录改为 r1，A-008 兼容配对改为内嵌记录；回执索引补 35 份至 280 份，68 条补丁路径改为仓库根目录相对。315 项配置逐绑定由受控回执推导并与阶段表核对，新校验器在隔离副本上拒绝 10 类错误 | 正式仍为 90/110，建议冻结 87。223 项基线配置与 305 项原版 UB 依据沿用历史记录；A-065 的通过来自历史 Linux 目标 | P5.113 修订 A-029 的读取边界 |
 | 2026-12-17 | [P5.113](regression_review/P5.113/README.md) A-029 参考实现修订 | r2 让常量的返回读取器始终经过只覆盖自身 words 的有界 arena，far 落点与内联列表标签先经 arena 解析再运算；受控原题 2 项通过，普通回归 dev、release 匹配，补充程序 5 次运行 40 项检查输出一致，r1 与原版库的对照运行触发 Miri 未定义行为；回执索引补 12 份至 292 份，r1 记录保留为历史 | 正式仍为 90/110，A-029 恢复建议冻结，建议冻结 88。A-033、A-036 待修订 | P5.114 修订 A-033 的可选调度分支 |
 | 2026-12-17 | [P5.114](regression_review/P5.114/README.md) A-033 参考实现修订 | r3 让 `spawn_fast` 只沿用仍然存在（thread_dispatch 下还要负载未超限）的已记忆槽位，其它情况走既有回退；迭代器按创建时的长度逐个取元素，两个元素之间不持锁。受控原题 1 项通过，普通回归 dev、release 匹配；补充程序 13 次运行，r3 在默认与 thread_dispatch 两种特性下通过，线程池只能原生运行；r2 的 3 次对照运行在失效槽位处 panic、迭代器阻塞写入者；回执索引补 17 份至 309 份，r2 记录保留为历史。另做特性组合编译检查，并去掉阶段总表里重复的一行 | 正式仍为 90/110，A-033 恢复建议冻结，建议冻结 89。A-036 待修订 | P5.115 修订 A-036 的缺失下标语义 |
+| 2026-12-17 | [P5.115](regression_review/P5.115/README.md) A-036 参考实现修订 | r2 让 `node`、`mut_node` 对每个下标做边界检查，越界下标（含 EMPTY_REF）指向树内一个独立的备用节点：它保存空值，没有链接指向它，树的插入、删除、查找、清空都不读写它；越界读得到空值，越界写只改动备用节点；新增 `contains_index`。原测试要求访问器继续返回引用并在越界写后读回同一处，所以缺失不能改成 `Option`，也不能以 panic 结束。受控原题 4 项通过，普通回归 dev、release 匹配；补充程序 10 次运行，r2 的 7 次通过，r1 的对照中越界写改写了哨兵节点，原库的对照在 Miri 下被 `get_unchecked_mut` 的前置条件检查中止；回执索引补 18 份至 327 份，r1 记录保留为历史。原库的根节点变红与 `delete` 的 debug 断言属既有行为，未改动 | 正式仍为 90/110，A-036 恢复建议冻结，建议冻结 90，与正式集重合。原待办 20 题不变 | P5.116 检查接受项的适用范围 |
