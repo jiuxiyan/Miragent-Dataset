@@ -1,0 +1,13 @@
+{"a_id":"A-072","kind":"index_addition","now":"d08e885882b1cbe2cb5e57a037e90246b9ad282fbd7fee097ab3072d42d3205b","reason":"补入回执索引：build，build 配置的 maintenance 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"2866909e23666d2d3a4fed9c1462425ca328f2d3ea498972fe24a64e171418b3","reason":"补入回执索引：build，build 配置的 old 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"0cc438e06370dd30e2af1fcae47e145cc8441ca58e1499698d3cd222ca07f528","reason":"补入回执索引：build，build 配置的 reference 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"339cfa06cac7c3eaad8810c4ae7a20fe5a60ab163a279b6dccca0163781d41af","reason":"补入回执索引：build，supplement/cap-2025-08-01 配置的 maintenance 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"51ab5d2818ef05a1033a5917ce9374559394f18552f736d74716e0fe44de4b73","reason":"补入回执索引：build，supplement/cap-2025-08-01 配置的 old 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"76db7d2861772943519c629ca8c8f21729961a723fe14ff055955efc25792ed0","reason":"补入回执索引：build，supplement/cap-2025-08-01 配置的 reference 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"0ffc98eee1bb0073aba0ef1b2a55927134fdc9c7ea1fe2bfce31a46d7c4fece4","reason":"补入回执索引：build，supplement/check-standard 配置的 maintenance 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"9cd8cc23bb28312e62938d6fc456e81a8d7d7ff09964353a3bb146f792f7f7e1","reason":"补入回执索引：build，supplement/check-standard 配置的 old 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"8477fea8158995a403c2019734f7edbebc0d2809b0aa980aa375df14d857263f","reason":"补入回执索引：build，supplement/check-standard 配置的 reference 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"f88d36cd1344da3b729314091f4938dcedfc7505e9f884d08d20327a126100de","reason":"补入回执索引：build，supplement/strict-2025-08-01 配置的 maintenance 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"8f7fd4c3e673354a1f066ef31149a8f1129dee560724adadd5e5e0120e8ebc52","reason":"补入回执索引：build，supplement/strict-2025-08-01 配置的 old 端。","was":""}
+{"a_id":"A-072","kind":"index_addition","now":"cc07d6323bced1be14b9bc36a26b1901d298899d553e70e901d8805cbfca4814","reason":"补入回执索引：build，supplement/strict-2025-08-01 配置的 reference 端。","was":""}
+{"a_id":"A-072","kind":"conclusion","now":"differential_mismatch","reason":"A-072 的校准结论由“参考版无法在本环境构建”改为“两端拒绝不同”：按历史记录的构建配置实测后仍不能入轨","was":"reference_unbuildable"}

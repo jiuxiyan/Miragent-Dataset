@@ -1,0 +1,583 @@
+{
+ "compile_calibration": {
+  "bindings": 34,
+  "cumulative": {
+   "calibrated": 10,
+   "differential_mismatch": 3,
+   "holdout_diagnostic": 2,
+   "maintenance_stricter": 1,
+   "reference_blocked": 1
+  },
+  "exact": [
+   "A-073",
+   "A-076",
+   "A-079",
+   "A-080",
+   "A-081"
+  ],
+  "library_line": [],
+  "questions": 8,
+  "runtime_standard_solved": [],
+  "superset": [
+   "A-074",
+   "A-083"
+  ],
+  "targets": 17,
+  "verdicts": {
+   "calibrated": 5,
+   "differential_mismatch": 1,
+   "holdout_diagnostic": 1,
+   "maintenance_stricter": 1
+  }
+ },
+ "date": "2026-12-17",
+ "delivery": {
+  "a072": {
+   "calibrated": [],
+   "configurations": [
+    "build",
+    "supplement/cap-2025-08-01",
+    "supplement/check-standard",
+    "supplement/strict-2025-08-01"
+   ],
+   "measured": {
+    "build": [
+     "pass",
+     "reject",
+     "reject"
+    ],
+    "supplement/cap-2025-08-01": [
+     "pass",
+     "reject",
+     "reject"
+    ],
+    "supplement/check-standard": [
+     "pass",
+     "pass",
+     "reject"
+    ],
+    "supplement/strict-2025-08-01": [
+     "compiler",
+     "compiler",
+     "reject"
+    ]
+   },
+   "previous": "reference_unbuildable",
+   "receipts": 12,
+   "verdict": "differential_mismatch"
+  },
+  "admitted": {
+   "baseline": 76,
+   "cases": 90,
+   "configurations": 256,
+   "evidence": {
+    "compat_inline": 2,
+    "controlled_receipt": 31,
+    "historical_record": 223
+   },
+   "flags": {
+    "limited_coverage": 5,
+    "ordinary_review": 3,
+    "prior_variance": 14,
+    "profile_flag": 1,
+    "restored": 3,
+    "reverified": 3,
+    "separate_maintenance": 3,
+    "shared_group": 13
+   },
+   "maintenance": 14,
+   "origins": {
+    "adapted": 3,
+    "authored": 9,
+    "original_api_review": 2
+   },
+   "passed": 256,
+   "repair": {
+    "maintainer": 14,
+    "reference_release": 76
+   },
+   "reverified": [
+    "A-029",
+    "A-033",
+    "A-036"
+   ],
+   "review_sources": {
+    "P5.111-review": 87,
+    "P5.113": 1,
+    "P5.114": 1,
+    "P5.115": 1
+   }
+  },
+  "backlog": {
+   "cases": 20,
+   "conclusions": {
+    "calibrated": 10,
+    "differential_mismatch": 3,
+    "holdout_diagnostic": 2,
+    "maintenance_stricter": 1,
+    "reference_blocked": 1,
+    "unsolved_abort_only": 1,
+    "unsolved_dependency_boundary": 1,
+    "unsolved_fabrication_required": 1
+   },
+   "configurations": 59,
+   "passed": 2,
+   "runtime_blockers": {
+    "authorization_scope": 1,
+    "criterion_incompatible": 19
+   },
+   "tracks": {
+    "compile_differential": 17,
+    "special": 3
+   }
+  },
+  "batches": {
+   "deferred": [],
+   "new_admitted": {
+    "P5.109": 9,
+    "P5.110": 5,
+    "P5.95": 76
+   },
+   "restored": [
+    "A-029",
+    "A-033",
+    "A-036"
+   ],
+   "rows": 14,
+   "unresolved": 20
+  },
+  "calibration": {
+   "bindings": 52,
+   "by_stage": {
+    "P5.117": {
+     "calibrated": 5,
+     "differential_mismatch": 1,
+     "holdout_diagnostic": 1,
+     "reference_blocked": 1
+    },
+    "P5.118": {
+     "calibrated": 5,
+     "differential_mismatch": 1,
+     "holdout_diagnostic": 1,
+     "maintenance_stricter": 1
+    },
+    "P5.121": {
+     "differential_mismatch": 1
+    }
+   },
+   "calibrated": [
+    "A-020",
+    "A-059",
+    "A-061",
+    "A-068",
+    "A-070",
+    "A-073",
+    "A-076",
+    "A-079",
+    "A-080",
+    "A-081"
+   ],
+   "questions": 17,
+   "runtime_standard_solved": [],
+   "targets": 29,
+   "verdicts": {
+    "calibrated": 10,
+    "differential_mismatch": 3,
+    "holdout_diagnostic": 2,
+    "maintenance_stricter": 1,
+    "reference_blocked": 1
+   }
+  },
+  "freeze": {
+   "cases": 90,
+   "left_out": [
+    "A-020",
+    "A-022",
+    "A-046",
+    "A-057",
+    "A-059",
+    "A-060",
+    "A-061",
+    "A-063",
+    "A-068",
+    "A-070",
+    "A-072",
+    "A-073",
+    "A-074",
+    "A-076",
+    "A-079",
+    "A-080",
+    "A-081",
+    "A-083",
+    "A-086",
+    "A-093"
+   ]
+  },
+  "overview": {
+   "admitted": 90,
+   "cases": 110,
+   "flagged": [
+    "A-001",
+    "A-009",
+    "A-010",
+    "A-015",
+    "A-016",
+    "A-023",
+    "A-025",
+    "A-029",
+    "A-030",
+    "A-033",
+    "A-035",
+    "A-036",
+    "A-037",
+    "A-043",
+    "A-045",
+    "A-050",
+    "A-058",
+    "A-067",
+    "A-071",
+    "A-087",
+    "A-089",
+    "A-094",
+    "A-095",
+    "A-097",
+    "A-099",
+    "A-100",
+    "A-104",
+    "A-105",
+    "A-107",
+    "A-108",
+    "A-114",
+    "A-115",
+    "A-116",
+    "A-117",
+    "A-118"
+   ],
+   "freeze": 90,
+   "pending": 20,
+   "tracks": {
+    "compile_differential": 17,
+    "runtime": 90,
+    "special": 3
+   }
+  },
+  "receipts": {
+   "by_question": {
+    "A-001": 6,
+    "A-003": 0,
+    "A-005": 0,
+    "A-006": 0,
+    "A-007": 0,
+    "A-008": 11,
+    "A-009": 0,
+    "A-010": 0,
+    "A-011": 0,
+    "A-012": 0,
+    "A-013": 6,
+    "A-014": 0,
+    "A-015": 0,
+    "A-016": 12,
+    "A-017": 0,
+    "A-018": 0,
+    "A-019": 17,
+    "A-020": 10,
+    "A-021": 0,
+    "A-022": 21,
+    "A-023": 0,
+    "A-024": 0,
+    "A-025": 4,
+    "A-026": 0,
+    "A-027": 0,
+    "A-029": 21,
+    "A-030": 0,
+    "A-031": 0,
+    "A-032": 0,
+    "A-033": 24,
+    "A-034": 0,
+    "A-035": 0,
+    "A-036": 32,
+    "A-037": 0,
+    "A-038": 0,
+    "A-042": 0,
+    "A-043": 0,
+    "A-044": 0,
+    "A-045": 0,
+    "A-046": 16,
+    "A-047": 0,
+    "A-048": 0,
+    "A-049": 0,
+    "A-050": 0,
+    "A-051": 0,
+    "A-052": 12,
+    "A-053": 0,
+    "A-054": 0,
+    "A-055": 0,
+    "A-056": 0,
+    "A-057": 9,
+    "A-058": 0,
+    "A-059": 9,
+    "A-060": 20,
+    "A-061": 9,
+    "A-062": 0,
+    "A-063": 11,
+    "A-064": 0,
+    "A-065": 29,
+    "A-066": 0,
+    "A-067": 0,
+    "A-068": 15,
+    "A-069": 0,
+    "A-070": 9,
+    "A-071": 0,
+    "A-072": 21,
+    "A-073": 10,
+    "A-074": 15,
+    "A-076": 20,
+    "A-077": 0,
+    "A-079": 15,
+    "A-080": 20,
+    "A-081": 10,
+    "A-083": 22,
+    "A-084": 0,
+    "A-085": 0,
+    "A-086": 15,
+    "A-087": 0,
+    "A-088": 0,
+    "A-089": 0,
+    "A-090": 8,
+    "A-091": 0,
+    "A-092": 0,
+    "A-093": 14,
+    "A-094": 4,
+    "A-095": 0,
+    "A-096": 0,
+    "A-097": 0,
+    "A-098": 0,
+    "A-099": 0,
+    "A-100": 0,
+    "A-101": 0,
+    "A-102": 7,
+    "A-103": 0,
+    "A-104": 0,
+    "A-105": 0,
+    "A-106": 0,
+    "A-107": 0,
+    "A-108": 0,
+    "A-109": 0,
+    "A-110": 0,
+    "A-111": 0,
+    "A-112": 0,
+    "A-113": 0,
+    "A-114": 0,
+    "A-115": 0,
+    "A-116": 0,
+    "A-117": 0,
+    "A-118": 0,
+    "A-120": 0
+   }
+  },
+  "revisions": {
+   "arm_kinds": {
+    "dependency_only": 1,
+    "independent_version": 1,
+    "original_release": 24,
+    "original_variant_adapter": 1,
+    "r1_variant_adapter": 1,
+    "reference_frozen_adapter": 1,
+    "reference_release": 18,
+    "reference_variant_adapter": 1
+   },
+   "arms": 48,
+   "maintainer": 46,
+   "origins": {
+    "adapted": 11,
+    "authored": 21,
+    "backport": 10,
+    "original_api_review": 4
+   },
+   "status": {
+    "not_buildable": 1,
+    "pending": 20,
+    "selected": 14,
+    "superseded": 11
+   }
+  },
+  "variants": {
+   "counted": [],
+   "criterion_variants": [
+    "A-046-V1"
+   ],
+   "independent_versions": [
+    "A-022-d1"
+   ],
+   "interface_variants": [
+    "A-093-V1"
+   ]
+  }
+ },
+ "environment": "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda",
+ "evidence": {
+  "formal": {
+   "compat_inline": 2,
+   "controlled_receipt": 31,
+   "historical_record": 223
+  },
+  "original": {
+   "p5.106_paired_receipt": 10,
+   "p5.95_record": 305
+  },
+  "pending": {
+   "controlled_receipt": 59
+  }
+ },
+ "formal": {
+  "cases": 90,
+  "configurations": 256,
+  "goals": 132,
+  "groups": 84,
+  "results": {
+   "historical_pass": 223,
+   "pass": 33
+  }
+ },
+ "formal_by_stage": {
+  "P5.109": 9,
+  "P5.110": 5,
+  "P5.95": 76
+ },
+ "holdout_rerun": {
+  "A-083": {
+   "P5_118": "090cf1b277262cacca6d32aa051ce8c3112d26c7c15062addf1e35c360788314",
+   "P5_118r": "c68a6c9ebc3aa08a3f97043b360de83365842709211cf2f7b87f304f3e763a5d"
+  }
+ },
+ "pending": {
+  "cases": 20,
+  "configurations": 59,
+  "goals": 34,
+  "groups": 20,
+  "results": {
+   "build": 52,
+   "diagnostic": 2,
+   "panic": 3,
+   "pass": 2
+  }
+ },
+ "pending_by_conflict_category": {
+  "aliasing_mut": 1,
+  "dangling_reference": 3,
+  "dependency_boundary": 1,
+  "fabrication_required": 1,
+  "generic_unwind": 1,
+  "guard_escape": 1,
+  "lifetime_escape": 2,
+  "raw_pointer_safe_fn": 1,
+  "send_sync": 8,
+  "uninit_read": 1
+ },
+ "previous": {
+  "formal_cases": 90,
+  "freeze": 90,
+  "pending_cases": 20
+ },
+ "receipt_index": {
+  "added": 12,
+  "by_kind": {
+   "build": 133,
+   "holdout": 4,
+   "ordinary": 98,
+   "original": 12,
+   "positive": 17,
+   "registered": 34,
+   "run": 124,
+   "special_run": 21,
+   "supplementary": 41
+  },
+  "total": 484
+ },
+ "recommended_freeze": {
+  "baseline_cases": 76,
+  "baseline_independent_ordinary_passed": 73,
+  "baseline_review_flags": [
+   "A-050",
+   "A-104",
+   "A-108"
+  ],
+  "cases": 90,
+  "configurations": 256,
+  "deferred": [],
+  "goals": 132,
+  "groups": 84,
+  "restored": [
+   "A-036"
+  ],
+  "results": {
+   "historical_pass": 223,
+   "pass": 33
+  }
+ },
+ "reverified_by_stage": {
+  "P5.113": [
+   "A-029"
+  ],
+  "P5.114": [
+   "A-033"
+  ],
+  "P5.115": [
+   "A-036"
+  ]
+ },
+ "scope": {
+  "cases": 110,
+  "configurations": 315,
+  "goals": 166,
+  "groups": 102,
+  "results": {
+   "build": 52,
+   "diagnostic": 2,
+   "historical_pass": 223,
+   "panic": 3,
+   "pass": 35
+  }
+ },
+ "shared_groups": [
+  "A-061",
+  "A-063"
+ ],
+ "special_questions": {
+  "a022": {
+   "d1": "pass",
+   "dependency_only": "pass"
+  },
+  "a046": {
+   "r0_passed": 2,
+   "reference_passed": 2,
+   "required": 4
+  },
+  "a093": {
+   "r1_variant": "pass",
+   "reference": "abort"
+  },
+  "independent_versions": [
+   "A-022"
+  ],
+  "questions": 3,
+  "runs": 33,
+  "solved": [],
+  "variants": [
+   "A-046-V1",
+   "A-093-V1"
+  ]
+ },
+ "stage": "P5.121",
+ "supplementary": {
+  "clients": {
+   "reorder_checks": "6513c87b4109af66a0611abcb0190a472bef51d2d9416aea0cefad072267ce17",
+   "transpose_checks": "9e5d6100a6cd0d840832dcae0fb3c921adf69983ca818407352b2dfd13f21567"
+  },
+  "runs": 11,
+  "statuses": {
+   "diagnostic": 1,
+   "pass": 10
+  }
+ }
+}
