@@ -1,0 +1,18 @@
+{
+  "a_id": "L-032",
+  "case_id": "CVE-2020-36210",
+  "crate": "autorand",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/autorand-0.2.2/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/autorand-0.2.2.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "679dff9f939562cb5ecb3c5fe654e5f1cf78692ac2d14c893b9af63580d4b7a8",
+  "source_tree": "source/autorand-0.2.2",
+  "source_tree_sha256": "64886824595a3e18caba921480c04d67d9edd7f3b5a8c6a4afeda9465ec63aa6",
+  "vulnerable_version": "0.2.2"
+}

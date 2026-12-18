@@ -1,0 +1,18 @@
+{
+  "a_id": "L-010",
+  "case_id": "CVE-2019-16144",
+  "crate": "generator",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/generator-0.6.17/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/generator-0.6.17.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "bf57ae2e91073ec2d381f7b6bec65bb88daab4d60d84f9c6950d3732668707eb",
+  "source_tree": "source/generator-0.6.17",
+  "source_tree_sha256": "139df81a813308d40f44fc0073c1793410324d7c23ab7f4b049a0d667f1d7b85",
+  "vulnerable_version": "0.6.17"
+}

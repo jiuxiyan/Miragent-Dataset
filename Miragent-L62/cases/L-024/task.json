@@ -1,0 +1,18 @@
+{
+  "a_id": "L-024",
+  "case_id": "CVE-2020-35888",
+  "crate": "arr",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/arr-0.6.0/Cargo.toml",
+  "selection": "last_at_disclosure",
+  "source_archive": "source/arr-0.6.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "advisory_and_package",
+  "source_sha256": "1a0d98063b0f555e321b6fd31b1b8e906b582027449acc61fab873b04903c2da",
+  "source_tree": "source/arr-0.6.0",
+  "source_tree_sha256": "ebd1f349eba5676f9fa1b9022276f2e58eb3c1bde8be3af251a0d0430bf3ca81",
+  "vulnerable_version": "0.6.0"
+}

@@ -1,0 +1,18 @@
+{
+  "a_id": "L-004",
+  "case_id": "CVE-2019-12083",
+  "crate": "rust-std",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "rust-src",
+  "manifest": "source/rust-src-1.34.1/rust-src/lib/rustlib/src/rust/src/libstd/Cargo.toml",
+  "selection": "rustsec_last_affected",
+  "source_archive": "source/rust-src-1.34.1.tar.xz",
+  "source_checksum_verified": true,
+  "source_match": "rust_distribution_range",
+  "source_sha256": "e0f09eafe246c35bd9f6779eef376cb9ab9d7aeb7b505b4c80b1499bd7ae3bad",
+  "source_tree": "source/rust-src-1.34.1",
+  "source_tree_sha256": "9223ecafeceb68c16ad08511896bf3189b771df77b10ac37ccfb4bdd10e6d34d",
+  "vulnerable_version": "1.34.1"
+}

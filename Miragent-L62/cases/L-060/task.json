@@ -1,0 +1,18 @@
+{
+  "a_id": "L-060",
+  "case_id": "CVE-2022-46149",
+  "crate": "capnp",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/capnp-0.15.1/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/capnp-0.15.1.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "f4929d71efc55aa42759793d853ecdfa6bb034419d22884e3e9871f0f593ac8d",
+  "source_tree": "source/capnp-0.15.1",
+  "source_tree_sha256": "3cf8293477221a7b542369800df593fbd224a6c34a11f0544920400bda779df8",
+  "vulnerable_version": "0.15.1"
+}

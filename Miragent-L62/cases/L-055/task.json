@@ -1,0 +1,18 @@
+{
+  "a_id": "L-055",
+  "case_id": "CVE-2021-45701",
+  "crate": "tremor-script",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/tremor-script-0.11.5/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/tremor-script-0.11.5.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "6c192b7c8cc866a6e3ff1343b59eaead6e49e5550255d866d461b8636e68fdd0",
+  "source_tree": "source/tremor-script-0.11.5",
+  "source_tree_sha256": "2744f888c4d0a804f5f4c0d20bf34cdc48e3128e8fe3a639572b534826d11f55",
+  "vulnerable_version": "0.11.5"
+}

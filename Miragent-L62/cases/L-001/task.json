@@ -1,0 +1,18 @@
+{
+  "a_id": "L-001",
+  "case_id": "CVE-2017-1000430",
+  "crate": "base64",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/base64-0.5.1/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/base64-0.5.1.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "124e5332dfc4e387b4ca058909aa175c0c3eccf03846b7c1a969b9ad067b8df2",
+  "source_tree": "source/base64-0.5.1",
+  "source_tree_sha256": "c63e61529a3c74ef297973e94e2aaeee318aed5b292ee3537e2869461af5aacc",
+  "vulnerable_version": "0.5.1"
+}

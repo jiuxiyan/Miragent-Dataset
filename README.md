@@ -1,5 +1,11 @@
 # Miragent-Dataset
 
+## Miragent Real-world Dataset · P5.127 交接快照
+
+**正式 90 题保持不变，旧 62 题新增 0 题。** 旧题中 9 题已覆盖、5 题维持排除、48 题待核验。后续从 P5.128 开始。下方 P5.111 及更早的数字与计划保留作历史记录。
+
+[当前状态与离线核验](evaluation/realworld/README.md) · [62 个工程输入](Miragent-L62/README.md) · [逐题表](evaluation/realworld/P5.127/worklist.zh.csv) · [准入要求](evaluation/realworld/P5.127/REQUIREMENTS.md) · [P5.128–P5.133 计划](evaluation/realworld/P5.127/PLAN.md) · [交接 Prompt](evaluation/realworld/P5.127/PROMPT.md)
+
 ## P5.111 独立复核 · 下一阶段 P5.112
 
 [交接入口](evaluation/execution/regression_review/P5.111-review/README.md) · [复核报告](evaluation/execution/regression_review/P5.111-review/evidence/README.md) · [P5.112–P5.120 执行计划](evaluation/execution/regression_review/P5.111-review/PLAN.md) · [完整提示词](evaluation/execution/regression_review/P5.111-review/PROMPT.md) · [23 题工作表](evaluation/execution/regression_review/P5.111-review/evidence/worklist-23.zh.csv)

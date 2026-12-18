@@ -1,0 +1,18 @@
+{
+  "a_id": "L-049",
+  "case_id": "CVE-2021-38190",
+  "crate": "nalgebra",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/nalgebra-0.25.0/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/nalgebra-0.25.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "65ff926b036b403b49a91f8a9a573fd246bcc36136a7399bfa63c0083502a2c4",
+  "source_tree": "source/nalgebra-0.25.0",
+  "source_tree_sha256": "25d6c481ecb683ab47c4f537c486a2d2971c25b881f4e806fc271226a0aba574",
+  "vulnerable_version": "0.25.0"
+}
