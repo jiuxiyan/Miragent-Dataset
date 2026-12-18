@@ -1,5 +1,11 @@
 # Miragent-Dataset
 
+## 旧集 48 题正式准入 · 当前执行入口
+
+从 P5.128 开始，按顺序处理旧 62 题中去掉 9 个已覆盖别名和 5 个排除映射后的 48 题。交接起点是原 90 题，新增数以实际通过双端核验的独立任务为准。以下为执行安排，不代表新增准入。
+
+[完整 Prompt](evaluation/realworld/plan48/PROMPT.md) · [执行计划](evaluation/realworld/plan48/PLAN.md) · [48 题逐题工作表](evaluation/realworld/plan48/queue.zh.csv) · [与原集对齐的交付格式](evaluation/realworld/plan48/FORMAT.md) · [台账检查工具](evaluation/realworld/plan48/check.py)
+
 ## Miragent Real-world Dataset · P5.127 交接快照
 
 **正式 90 题保持不变，旧 62 题新增 0 题。** 旧题中 9 题已覆盖、5 题维持排除、48 题待核验。后续从 P5.128 开始。下方 P5.111 及更早的数字与计划保留作历史记录。
