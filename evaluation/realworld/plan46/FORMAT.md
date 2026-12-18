@@ -1,4 +1,4 @@
-# 48 题如何接入现有 90 题的格式
+# 46 题如何接入现有 90 题的格式
 
 [执行计划](PLAN.md) · [逐题安排](queue.zh.csv) · [离线检查脚本](check.py) · [原始准入要求](../P5.127/REQUIREMENTS.md)
 
@@ -17,19 +17,19 @@ git status --short --branch
 git rev-parse HEAD
 rw=evaluation/realworld
 python3 -I -B "$rw/verify.py" --deep
-python3 -I -B "$rw/plan48/check.py"
+python3 -I -B "$rw/plan46/check.py"
 python3 -I -B "$rw/verify.py" --restore ../Miragent-L62-restored
-python3 -I -B "$rw/plan48/check.py" --init "$rw/P5.128"
+python3 -I -B "$rw/plan46/check.py" --init "$rw/P5.128"
 ```
 
 `--init` 只创建尚不存在的工作目录，不覆盖进展。继续已存在的阶段直接编辑该目录。举例，完成 P5.128 并进入 P5.129 时，可用以下命令。
 
 ```sh
 rw=evaluation/realworld
-python3 -I -B "$rw/plan48/check.py" --stage "$rw/P5.128"
-python3 -I -B "$rw/plan48/check.py" --init "$rw/P5.129" --previous "$rw/P5.128"
+python3 -I -B "$rw/plan46/check.py" --stage "$rw/P5.128"
+python3 -I -B "$rw/plan46/check.py" --init "$rw/P5.129" --previous "$rw/P5.128"
 # 更新 P5.129 中的表后复核
-python3 -I -B "$rw/plan48/check.py" --stage "$rw/P5.129" --previous "$rw/P5.128"
+python3 -I -B "$rw/plan46/check.py" --stage "$rw/P5.129" --previous "$rw/P5.128"
 ```
 
 初始化只生成起始表，不代表完成该阶段。`--previous` 指向最后一个已核实的阶段。省略时按最初 90 题计算差集。`--init` 接续时只复制六张累计表，受控证据继续按引用保留，不将整套原始日志复制进公开仓库。
@@ -45,7 +45,7 @@ python3 -I -B "$rw/plan48/check.py" --stage "$rw/P5.129" --previous "$rw/P5.128"
 | `formal.jsonl` | 新增采用 A-001 的 21 个基本字段，允许保留修订和复验等扩展，原 90 行一律不重排 |
 | `freeze.jsonl` | 7 字段，a_id、accepted、contract、flags、in_freeze、reason、source。只写实际冻结的成员 |
 | `requirements.csv` | 13 列，一行一项登记配置。每个 binding 唯一。旧 256 行不动 |
-| `status.jsonl` | 旧 62 个编号逐一给出去向。初始 9 个别名和 5 个排除映射固定，剩下 48 行随事实更新 |
+| `status.jsonl` | 旧 62 个编号逐一给出去向。初始 9 个别名、5 个排除映射及 2 个标准库排除项固定，剩下 46 行随事实更新 |
 
 ### 输入与工程交付
 
@@ -65,7 +65,9 @@ python3 -I -B "$rw/plan48/check.py" --stage "$rw/P5.129" --previous "$rw/P5.128"
 
 ### 状态表和阶段报告
 
-`id、case` 不变。`status` 为 review、blocked、needs_decision、admitted、duplicate_legacy、same_formal 或 same_excluded。`primary` 仅对别名与排除记录指向主编号，其余为 null。`note` 改填处理事实、限制和下一步。新收录与确认重复的行在 `evidence` 放受控证据包或判重依据的 SHA-256。尚缺依据的行使用 null。`duplicate_legacy` 指向规范 L 编号，不得自指或串接别名。
+L-002、L-004 使用锁定状态 `excluded_std`，仅作历史追溯，primary 为 null。它们不进执行队列、阻塞列表或正式集。旧版 verify.py 核对整个 P5.127 历史快照，旧统计不代表本轮范围。以 plan46/check.py 输出的 46 题为准。
+
+`id、case` 不变。其余行的 `status` 为 review、blocked、needs_decision、admitted、duplicate_legacy、same_formal 或 same_excluded。`primary` 仅对别名与排除记录指向主编号，其余为 null。`note` 改填处理事实、限制和下一步。新收录与确认重复的行在 `evidence` 放受控证据包或判重依据的 SHA-256。尚缺依据的行使用 null。`duplicate_legacy` 指向规范 L 编号，不得自指或串接别名。
 
 原版确需纠正时，不覆盖原任务包。在新状态行增加 `source_revision`，含 vulnerable_version、source_sha256、source_tree_sha256、reason、evidence。保留独立纠正包和受控变更依据。跨版本影响可比性必须先决策。校验器核对声明的绑定，不能替你判定两个版本是否等价。
 

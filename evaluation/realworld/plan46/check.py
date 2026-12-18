@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline table checks for the 48-task extension. Never runs project code or grants admission."""
+"""Offline table checks for the 46-task extension. Never runs project code or grants admission."""
 import argparse
 import csv
 import hashlib
@@ -24,6 +24,7 @@ FILES = ["input_manifest.jsonl", "admitted.jsonl", "formal.jsonl", "freeze.jsonl
 ACTIVE = {"review", "admitted", "blocked", "needs_decision", "duplicate_legacy",
           "same_formal", "same_excluded"}
 PASS = {"pass", "historical_pass"}
+EXCLUDED_STD = {"L-002", "L-004"}
 
 
 def require(test, message):
@@ -62,17 +63,24 @@ def line(obj):
 
 
 def starting_tables():
-    subprocess.run([sys.executable, "-I", "-B", str(RW / "verify.py")], check=True)
+    subprocess.run([sys.executable, "-I", "-B", str(RW / "verify.py")], check=True,
+                   stdout=subprocess.DEVNULL)
     require(hashlib.sha256(read(A_INPUT)).hexdigest() ==
             "248dbbb4723b985efc7bc82639ad87b0036b8de83b883426b3c20d8f3d747909", "A input drift")
     require(hashlib.sha256(read(QUEUE)).hexdigest() ==
-            "9477047e4241cf8e429fdd0c72876627298dddad3df20155edb7b3a02d7ec89b", "queue changed")
+            "125d412efd1dc4ca895505f3706c127d56d6e3de70ef9bde1a39f5d982b1d3ae", "queue changed")
     a = index(BASE / "admitted.jsonl")
     w = index(WORK, "id")
     tasks = index(L_INPUT)
+    # Overlay the current scope on the immutable P5.127 census.
+    require({i for i, x in w.items() if x["package"] == "rust-std"} == EXCLUDED_STD,
+            "standard library identity drift")
+    for i in EXCLUDED_STD:
+        w[i] = dict(w[i], disposition="excluded_std", covered_by=None,
+                    next_action="Rust 标准库题已按维护者决定移出本轮，不办理、不计分。")
     todo = {i for i, x in w.items() if x["disposition"] == "review"}
     queue = csv_data(QUEUE)[1]
-    require(len(queue) == len(todo) == 48 and {x["编号"] for x in queue} == todo, "48 identities")
+    require(len(queue) == len(todo) == 46 and {x["编号"] for x in queue} == todo, "46 identities")
     for n, row in enumerate(queue, 1):
         i = row["编号"]
         x = w[i]
@@ -212,7 +220,7 @@ def main():
         require(args.init or args.stage, "--previous requires --stage or --init")
         before = validate(args.previous, baseline)[0]
     if not (args.stage or args.init):
-        print("Ready: 48 unique tasks across five phases. No task executed or admitted.")
+        print("Ready: 46 unique tasks across four work phases (2 rust-std cases excluded). No task executed or admitted.")
         return
     path = args.init or args.stage
     if args.init:
