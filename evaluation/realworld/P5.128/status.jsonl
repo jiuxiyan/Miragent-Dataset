@@ -1,0 +1,62 @@
+{"case": "CVE-2017-1000430", "evidence": null, "id": "L-001", "note": "旧模型改变位宽，须核验真实平台和目标。", "primary": null, "status": "review"}
+{"case": "CVE-2018-1000657", "evidence": null, "id": "L-002", "note": "Rust 标准库题已按维护者决定移出本轮，不办理、不计分。", "primary": null, "status": "excluded_std"}
+{"case": "CVE-2018-21000", "evidence": null, "id": "L-003", "note": "已由 A-021 覆盖，保留映射，不重复计分。", "primary": "A-021", "status": "same_formal"}
+{"case": "CVE-2019-12083", "evidence": null, "id": "L-004", "note": "Rust 标准库题已按维护者决定移出本轮，不办理、不计分。", "primary": null, "status": "excluded_std"}
+{"case": "CVE-2019-15550", "evidence": null, "id": "L-005", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2019-15551", "evidence": null, "id": "L-006", "note": "与 A-049 同库，目标不同。与 L-008 共用发行包，保留独立目标依据。", "primary": null, "status": "review"}
+{"case": "CVE-2019-15552", "evidence": null, "id": "L-007", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2019-15554", "evidence": null, "id": "L-008", "note": "与 A-049 同库，目标不同。与 L-006 共用发行包，保留独立目标依据。", "primary": null, "status": "review"}
+{"case": "CVE-2019-16140", "evidence": null, "id": "L-009", "note": "使用历史包名 chttp，避免误用现代 isahc。", "primary": null, "status": "review"}
+{"case": "CVE-2019-16144", "evidence": null, "id": "L-010", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2019-16880", "evidence": null, "id": "L-011", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2019-16882", "evidence": null, "id": "L-012", "note": "B075 仅为早期工作快照，不可直接准入。", "primary": null, "status": "review"}
+{"case": "CVE-2020-25016", "evidence": null, "id": "L-013", "note": "与已丢弃的 A-020 对应，仅保留出处。", "primary": "A-020", "status": "same_excluded"}
+{"case": "CVE-2020-25573", "evidence": "f66e5e4106505b58d29c08c4fd26c5240a16026c7da409d7eab5194687ee36b8", "id": "L-014", "note": "P5.128 准入：B103 评测端测试原件（字节不变）在登记环境复核。原版 0.5.2 的非空插入与消费式迭代在 src/lib.rs:174:52、空映射消费式迭代在 src/lib.rs:1137:29 报未定义行为（SB/TB × 种子 0/1/2 共 18 份回执一致）；自写修订 r1 在 8 项登记配置全部通过，正常客户端 12 项通过，上游套件（serde 特性）原生 dev/release 与 Miri SB/TB 各 41 项通过。上游 0.5.3 在非空目标仍在 lib.rs:114:16 报 UB，只作查阅对照。heapsize 测试依赖 jemalloc 符号，macOS 上无法链接，未纳入。", "primary": null, "status": "admitted"}
+{"case": "CVE-2020-25794", "evidence": null, "id": "L-015", "note": "与 A-108 同库，目标不同。与 L-016 的操作不同，勿复用克隆题证据。", "primary": null, "status": "review"}
+{"case": "CVE-2020-25795", "evidence": null, "id": "L-016", "note": "与 A-108 同库，目标不同。与 L-015 的操作不同，勿复用克隆题证据。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35860", "evidence": null, "id": "L-017", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35861", "evidence": null, "id": "L-018", "note": "已由 A-026 覆盖，保留映射，不重复计分。", "primary": "A-026", "status": "same_formal"}
+{"case": "CVE-2020-35862", "evidence": null, "id": "L-019", "note": "待决策：两端都有先于目标的固有 UB，且没有可用的评测测试。rustc 1.94 下 bitvec 0.17.x 的宏展开代码触发 deny 级 lint invalid_reference_casting，需 --cap-lints=warn 才能构建（已按此登记配置）。上游套件 release 原生两端 294 项通过；dev 的 --lib 两端失败；Miri 下两端第一个测试就在 src/pointer.rs:725:12 报 pointer not dereferenceable（无来源的悬垂指针），与历史清单 both_endpoints_pre_target_provenance_UB 一致。上游 0.17.4 的修复是 into_boxed_bitslice 在收缩之后取地址。既有功能测试用了 0.17 不导出的 bitarr! 宏，不适用。历史记录为 C 级且未运行。", "primary": null, "status": "needs_decision"}
+{"case": "CVE-2020-35877", "evidence": null, "id": "L-020", "note": "先做组内去重，再审查可用的防御性修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35878", "evidence": null, "id": "L-021", "note": "先做组内去重，再审查可用的防御性修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35885", "evidence": null, "id": "L-022", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35887", "evidence": null, "id": "L-023", "note": "先做组内去重，再审查可用的防御性修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35888", "evidence": null, "id": "L-024", "note": "先做组内去重，再审查可用的防御性修复。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35890", "evidence": null, "id": "L-025", "note": "与 L-026 在旧模型中高度重合，独立性待证。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35891", "evidence": null, "id": "L-026", "note": "与 L-025 在旧模型中高度重合，独立性待证。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35892", "evidence": null, "id": "L-027", "note": "与已丢弃的 A-046 对应，仅保留出处。", "primary": "A-046", "status": "same_excluded"}
+{"case": "CVE-2020-35893", "evidence": null, "id": "L-028", "note": "与已丢弃的 A-046 对应，仅保留出处。", "primary": "A-046", "status": "same_excluded"}
+{"case": "CVE-2020-35895", "evidence": null, "id": "L-029", "note": "已由 A-050 覆盖，保留映射，不重复计分。", "primary": "A-050", "status": "same_formal"}
+{"case": "CVE-2020-35900", "evidence": null, "id": "L-030", "note": "与 A-001 同库，目标不同。不能使用 A-001 的不同目标作对照。", "primary": null, "status": "review"}
+{"case": "CVE-2020-35923", "evidence": null, "id": "L-031", "note": "已由 A-101 覆盖，保留映射，不重复计分。", "primary": "A-101", "status": "same_formal"}
+{"case": "CVE-2020-36210", "evidence": null, "id": "L-032", "note": "受阻：缺 B112 评测整包。历史清单 B101/ART-0265 的摘要（记录 sha da577015…，41 项作业：旧端目标 6/6 UB、修复端 12/12 通过）已核对，但 miragent-B112-autorand-provisional-B-v1.zip（sha256 100dd5c8…，43847452 字节）不在本机，评测测试 b112_autorand.rs 无法取得。已完成：原版 0.2.2 与对照 0.2.3 的四个构建上下文（客户端 25 个注册表包，与 B112 登记数一致）；上游修复只改 src/lib.rs（数组 Random 改用 [MaybeUninit<T>; N]）；既有功能测试在两端原生通过。Miri 下任何基本类型的 Random::random() 都会经 rand_os 调用 SecRandomCopyBytes（macOS 外部函数，Miri 不支持），因此功能测试无法在 Miri 下到达数组路径。", "primary": null, "status": "blocked"}
+{"case": "CVE-2021-25905", "evidence": null, "id": "L-033", "note": "已由 A-005 覆盖，保留映射，不重复计分。", "primary": "A-005", "status": "same_formal"}
+{"case": "CVE-2021-25907", "evidence": null, "id": "L-034", "note": "与已丢弃的 A-093 对应，仅保留出处。", "primary": "A-093", "status": "same_excluded"}
+{"case": "CVE-2021-25908", "evidence": null, "id": "L-035", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-26305", "evidence": null, "id": "L-036", "note": "已由 A-006 覆盖，保留映射，不重复计分。", "primary": "A-006", "status": "same_formal"}
+{"case": "CVE-2021-26951", "evidence": null, "id": "L-037", "note": "待决策：没有任何真实 crate 的评测测试。历史清单为 not_run。已恢复 0.16.2 与 0.17.0 两个发行包及四个构建上下文；上游套件的原生单元测试（2 项/4 项）在原生与 Miri SB/TB 下两端通过，文档测试两端各有 3 项失败（发行包不含其读取的工作簿文件）。漏洞路径（Sectors::get 把未初始化缓冲区交给 Read）需要有效的 CFB 工作簿输入，既有功能测试用的是更新版本的 API，对 0.16/0.17 不适用。", "primary": null, "status": "needs_decision"}
+{"case": "CVE-2021-26953", "evidence": null, "id": "L-038", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-26954", "evidence": null, "id": "L-039", "note": "已由 A-102 覆盖，保留映射，不重复计分。", "primary": "A-102", "status": "same_formal"}
+{"case": "CVE-2021-29930", "evidence": null, "id": "L-040", "note": "与 L-041 同源性高，独立性待证。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29931", "evidence": null, "id": "L-041", "note": "与 L-040 同源性高，独立性待证。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29933", "evidence": null, "id": "L-042", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29934", "evidence": null, "id": "L-043", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29935", "evidence": null, "id": "L-044", "note": "已由 A-105 覆盖，保留映射，不重复计分。", "primary": "A-105", "status": "same_formal"}
+{"case": "CVE-2021-29937", "evidence": null, "id": "L-045", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29939", "evidence": null, "id": "L-046", "note": "与 A-023 同库，目标不同。核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-29940", "evidence": null, "id": "L-047", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-30454", "evidence": null, "id": "L-048", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-38190", "evidence": null, "id": "L-049", "note": "受阻：缺 B113 评测整包，且版本待决。清单摘要（41 项作业，0.26.2→0.27.1）已核对，但 miragent-B113-nalgebra-provisional-B-v1.zip（sha256 e22113e8…，36644479 字节）不在本机。交接原版为审计指定的 0.25.0，B113 用的是 0.26.2，两者不能拼接。上游修复在 0.27.0 才落地（VecStorage 手写 Deserialize 校验 nrows*ncols==data.len()，0.25.0 与 0.26.1 仍是派生实现）。已自写回移修订 r1（补丁 dafac89e…，结果树 8932f8e6…，保留派生 Serialize 与线格式），三端带 serde-serialize 特性原生构建通过，尚无真实工程目标可验证。上游测试套件需要 debug、compare 等特性，且与当前 num-complex 不兼容（Complex::exp 缺失）；Miri 下两端都在自身的未初始化矩阵构造处报 UB（0.25.0 construction.rs:889:35，0.27.1 default_allocator.rs:53:32）。既有功能测试用的是 0.26 的 API（Dyn），对 0.25.0 不适用。", "primary": null, "status": "blocked"}
+{"case": "CVE-2021-45681", "evidence": null, "id": "L-050", "note": "0.1.2 是公告边界，实际取得的对照为 0.2.0，须核对接口。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45684", "evidence": null, "id": "L-051", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45686", "evidence": null, "id": "L-052", "note": "已由 A-011 覆盖，保留映射，不重复计分。", "primary": "A-011", "status": "same_formal"}
+{"case": "CVE-2021-45689", "evidence": null, "id": "L-053", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45694", "evidence": null, "id": "L-054", "note": "函数目标仅见前置条件中止，缺目标 UB 依据。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45701", "evidence": null, "id": "L-055", "note": "与 L-056 共包，核对两个不同操作各自的依据。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45702", "evidence": null, "id": "L-056", "note": "与 L-055 共包，核对两个不同操作各自的依据。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45703", "evidence": null, "id": "L-057", "note": "核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45709", "evidence": null, "id": "L-058", "note": "核对原工程证据并补防御性参考修复。", "primary": null, "status": "review"}
+{"case": "CVE-2021-45720", "evidence": null, "id": "L-059", "note": "与已丢弃的 A-063 对应，仅保留出处。", "primary": "A-063", "status": "same_excluded"}
+{"case": "CVE-2022-46149", "evidence": null, "id": "L-060", "note": "与 A-029 同库，目标不同。核对原版证据，审查上游对照并验证同题修复。", "primary": null, "status": "review"}
+{"case": "CVE-2023-28448", "evidence": null, "id": "L-061", "note": "受阻：缺 B116 评测整包。清单摘要（27 项 Miri 作业：6 个旧端畸形探针同一越界根因）已核对，但 miragent-B116-versionize-evidence.zip（sha256 7a2c3bd9…，17075511 字节）不在本机。已完成：四个构建上下文；上游 0.1.10 的修复是 primitives.rs 增加 FAM 头长度与元素数的一致性检查；上游随修复新增的回归测试 test_deserialize_famstructwrapper_invalid_len 以字节不变的原件对两端运行：0.1.10 通过 6/6，0.1.9 在 tests/upstream_test.rs:1347:78 断言失败（unwrap_err 遇到 Ok，构造出 len=255、0 个元素的对象），是行为差异而非 Miri UB 诊断；越界读取需要访问元素，上游测试不做这一步。上游套件原生 dev/release/doc 两端通过；Miri 下两端都在依赖 crc64 1.0.0（lib.rs:115:17 未对齐读取）的无关单元测试处停止。既有功能测试 8 项在两端 Miri 下通过。", "primary": null, "status": "blocked"}
+{"case": "CVE-2023-41051", "evidence": null, "id": "L-062", "note": "登记多个目标，须用同一修订通过全套。", "primary": null, "status": "review"}
