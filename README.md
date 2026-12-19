@@ -1,8 +1,25 @@
 # Miragent-Dataset
 
-## 旧集 46 题正式准入 · 当前执行入口
+## Miragent Real-world Dataset · P5.139 · fr-7
 
-从 P5.128 开始，按顺序处理旧 62 题中去掉 9 个已覆盖别名、5 个排除映射和 2 道 Rust 标准库题后的 46 题。交接起点是原 90 题，新增数以实际通过双端核验的独立任务为准。以下为执行安排，不代表新增准入。
+**正式集 119 题，111 个计分组，106 个 crate，172 个目标，456 项目标配置。** 每题另有一项普通功能判据。原冻结集 90 题和旧题新增 29 题全部纳入默认评分清单，未运行 Miragent，尚无模型修复率。
+
+[统一交付说明](evaluation/realworld/P5.139/README.md) · [119 题总表](evaluation/realworld/P5.139/index.zh.csv) · [离线查看页](evaluation/realworld/P5.139/index.html) · [机器清单](evaluation/realworld/P5.139/tasks.jsonl) · [逐配置表](evaluation/realworld/P5.139/requirements.csv) · [留出检查](evaluation/realworld/P5.136/) · [评分协议](evaluation/realworld/P5.137/) · [隔离映射](evaluation/realworld/P5.138/)
+
+在本分支 `codex/realworld-legacy62-handoff` 的仓库根运行以下命令。公开核验和清单导出只需要 Python 3.9+ 标准库。离线查看页可下载后直接打开。
+
+```sh
+python3 -I -B evaluation/realworld/dataset.py verify --deep
+python3 -I -B evaluation/execution/repair/score.py suite
+```
+
+数据使用者请从 [P5.139](evaluation/realworld/P5.139/) 读取现行表。方法端只使用 `dataset.py export` 产生的隔离投影。原始归档、参考、评测台账和受控资料分开保管。223 项配置沿用历史记录，未对全部原题作同环境复跑。按题统计，按组另报宏平均。
+
+[准入基线](evaluation/realworld/P5.134/) · [回执与修订更正](evaluation/realworld/P5.135/) · [旧 62 题最终去向](evaluation/realworld/P5.139/legacy62.csv)。下文保留不同口径的历史材料，P5.127 的目录说明和校验器属于签封快照。
+
+## 历史执行计划 · 旧集 46 题正式准入
+
+P5.128–P5.134 已完成旧 46 题的处置，29 题准入、1 题归并、16 题受阻关闭。以下是原执行安排。
 
 [完整 Prompt](evaluation/realworld/plan46/PROMPT.md) · [执行计划](evaluation/realworld/plan46/PLAN.md) · [46 题逐题工作表](evaluation/realworld/plan46/queue.zh.csv) · [与原集对齐的交付格式](evaluation/realworld/plan46/FORMAT.md) · [台账检查工具](evaluation/realworld/plan46/check.py)
 

@@ -1,0 +1,65 @@
+{
+  "admission": {
+    "admitted.jsonl": "80db423a3c7e8bd66812cedf6e0d34450b32991f463f9ee6b8d490967457e833",
+    "formal.jsonl": "c1b1795ef57240d8f5926f3a87e704a30449e90be3b2cc9c54f8ab2bc309015f",
+    "freeze.jsonl": "c1a2da7ce775b2bcbfbc0e5257fd16100b23de6e55ec519f54ee2c8e77e4e193",
+    "input_manifest.jsonl": "f5f6e008d4f9001df9dbd7f32815091cdd08900cb9bf56b9110b24c66cdc2946",
+    "requirements.csv": "d562d6320a8543055dd00b7b55298df3a7b5764ad43a1d3f3e6a472981d1ee66",
+    "status.jsonl": "58f489334d644f3c949c6bc746fa38cc3a33967b1333a3121fb8b6ef22062084"
+  },
+  "counts": {
+    "crate_units": 104,
+    "crates": 106,
+    "goals": 172,
+    "groups": 111,
+    "historical_cases": 90,
+    "legacy_admitted": 29,
+    "required_slots": 575,
+    "semantic_bindings": 119,
+    "semantic_components": 124,
+    "source_units": 107,
+    "target_bindings": 456,
+    "tasks": 119
+  },
+  "files": {
+    "changes": "../P5.135/revisions.jsonl",
+    "input_recipe": "../P5.137/masks.jsonl",
+    "input_source": "../P5.134/input_manifest.jsonl",
+    "isolation": "units.csv",
+    "legacy": "legacy62.csv",
+    "receipt_index": "../P5.135/receipts.csv",
+    "review": "index.zh.csv",
+    "semantic": "heldout.jsonl",
+    "suite": "suite.json",
+    "supersessions": "../P5.135/supersessions.jsonl",
+    "targets": "requirements.csv",
+    "tasks": "tasks.jsonl"
+  },
+  "method_repair_rate": null,
+  "method_trials": 0,
+  "original_prefix_sha256": {
+    "admitted.jsonl": "e1ac3421bd0dfec51760f9364d8d953b4b517cb7d879bc2c598b8e73d0b4dd50",
+    "formal.jsonl": "2c620bf2ef8f941a7e0c7cd8e5a9a0f87a154019d88ca6058960cbe9ee2a41b3",
+    "freeze.jsonl": "84725d3cb442507900ba34e94bdf1276c5dce513abcb5bfc80c8b09f4e485ea9",
+    "input_manifest.jsonl": "80e69cd6d7a51f0ca7f228cc7310a4204c596c11afaf282db58232718a63c53d",
+    "requirements.csv": "3fcaf4cc19dd4763cbd40245db923d45c6fcb65ff0290e076760a72dc8191c89"
+  },
+  "parent_commit": "63712ae5fdf3feb6d13da6d714d44e62595ef668",
+  "receipt_basis": {
+    "compat_inline": 2,
+    "controlled_receipt": 231,
+    "historical_record": 223
+  },
+  "release": "P5.139",
+  "schema": "miragent-fr-v1",
+  "scorer": "fr-7",
+  "suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0",
+  "task_status": {
+    "admitted": 29,
+    "blocked": 16,
+    "duplicate_legacy": 1,
+    "excluded_std": 2,
+    "same_excluded": 5,
+    "same_formal": 9
+  }
+}

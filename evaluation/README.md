@@ -1,6 +1,10 @@
 # A120 原包基线与核验记录
 
-## P5.111 独立复核 · 下一阶段 P5.112
+## 现行交付 · P5.139
+
+[119 题统一入口](realworld/P5.139/README.md) · [总表](realworld/P5.139/index.zh.csv) · [fr-7 评分协议](realworld/P5.137/README.md)。默认评测范围为 119 题、111 组、172 个目标、456 项配置，尚未运行模型。下列 A120 材料保留作历史记录。
+
+## 历史 P5.111 独立复核 · 下一阶段 P5.112
 
 [交接入口](execution/regression_review/P5.111-review/README.md) · [复核报告](execution/regression_review/P5.111-review/evidence/README.md) · [P5.112–P5.120 执行计划](execution/regression_review/P5.111-review/PLAN.md) · [完整提示词](execution/regression_review/P5.111-review/PROMPT.md) · [23 题工作表](execution/regression_review/P5.111-review/evidence/worklist-23.zh.csv)
 
