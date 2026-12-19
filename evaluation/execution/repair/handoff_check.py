@@ -1,6 +1,9 @@
 """Test the handoff for all 114 inputs without invoking an evaluator or a model."""
 
-from handoff import *
+from handoff import audit, prepare_envelope, sc, fr
+from population import SCORES, Path, argparse, get, methods, os, publish, require, table
+import method_bridge as mb
+import compile_score as cs
 from interface_run import probe
 from compile_check import recorded_edit
 from dataclasses import asdict

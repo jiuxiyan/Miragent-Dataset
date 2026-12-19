@@ -44,9 +44,13 @@ def sealed(x):
 def validate(t):
     fields(t, "schema id a_id group old reference input requirements")
     sealed(t)
+    legacy = isinstance(t["a_id"], str) and t["a_id"].startswith("L-")
+    if legacy:
+        import fr7
+        check(fr7.known(t), "unregistered legacy task")
     check(
         t["schema"] == SCHEMA
-        and re.fullmatch(r"A-(?:00[1-9]|0[1-9]\d|1[01]\d|120)", t["a_id"])
+        and (legacy or re.fullmatch(r"A-(?:00[1-9]|0[1-9]\d|1[01]\d|120)", t["a_id"]))
         and t["group"]
         and all(valid(t[k]) for k in ("old", "reference", "input"))
         and t["old"] != t["reference"],
@@ -60,7 +64,7 @@ def validate(t):
             q["kind"] in ("target", "semantic")
             and valid(q["binding"])
             and type(q["slot"]) is str
-            and re.fullmatch("[a-zA-Z0-9._/-]{1,148}", q["slot"]),
+            and re.fullmatch("[a-zA-Z0-9._/@-]{1,148}" if legacy else "[a-zA-Z0-9._/-]{1,148}", q["slot"]),
             "invalid requirement",
         )
     check(

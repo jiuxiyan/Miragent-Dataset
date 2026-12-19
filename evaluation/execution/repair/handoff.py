@@ -1,13 +1,15 @@
 """In-memory handoff for a trusted evaluator. No execution, source export or exposure of private tests."""
 
-from population import *
+import argparse
+from functools import lru_cache
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fr_core as fr
 import score as sc
-import method_bridge as mb
-import compile_score as cs
-from source_records import PINS
-from calibration import visibility, endpoints
-from functools import lru_cache
+from rw119.common import check as require, index as keyed, sha
 
 
 @lru_cache(maxsize=1)
@@ -20,6 +22,9 @@ def bindings():
 
 
 def evaluation_checks(t):
+    from population import SCORES
+    from calibration import visibility, endpoints
+    import compile_score as cs
     i = t["a_id"]
     out = []
     for req in t["requirements"]:
@@ -49,6 +54,8 @@ def evaluation_checks(t):
 
 
 def compile_changes(i, row, state):
+    import method_bridge as mb
+    from population import controlled
     status, tree, digests, trial = state
     require(status == "delivered", "no received patch")
     rules = sc.read_json(controlled(mb.COMPILE_INPUT / i / "boundary.json"))["files"]
@@ -67,6 +74,7 @@ def compile_changes(i, row, state):
 
 def prepare_envelope(envelope, version):
     if version == "compile":
+        import compile_score as cs
         req, states = cs.prepare(envelope)
         ts = cs.suite()["tasks"]
     else:
@@ -78,6 +86,9 @@ def prepare_envelope(envelope, version):
 
 def changed_cases(envelope, request, version):
     """Yield only changed files, never the original tests. The caller must treat returned bytes as untrusted."""
+    if version != sc.fr7.VERSION:
+        import method_bridge as mb
+        from source_records import PINS
     req, states, index = prepare_envelope(envelope, version)
     require(fr.mark(request) == fr.mark(req), "request is not the exact result of prepare")
     submissions = keyed(envelope["submissions"])
@@ -87,9 +98,14 @@ def changed_cases(envelope, request, version):
         if version == "compile":
             changes = compile_changes(i, submissions[i], states[i])
         else:
-            result, changes = mb.resolve_submission(t, req["run"], submissions[i]["histories"])
+            resolve = sc.fr7.resolve_submission if version == sc.fr7.VERSION else mb.resolve_submission
+            result, changes = resolve(t, req["run"], submissions[i]["histories"])
             require(result == states[i] and result["state"] == "delivered", "different selected output")
-        old, raw = mb.package(i, list(changes))
+        if version == sc.fr7.VERSION:
+            mask = sc.fr7.masks(i)
+            _, _, old, raw = sc.fr7.project(mask)
+        else:
+            old, raw = mb.package(i, list(changes))
         require(changes and all(raw[n] != v for n, v in changes.items()), "unexpected source delivery")
         old.update({n: sha(b) for n, b in changes.items()})
         require(fr.mark(old) == item["source"], "different candidate materialization")
@@ -98,9 +114,9 @@ def changed_cases(envelope, request, version):
             task=t["id"],
             trial=item["trial"],
             source=item["source"],
-            archive=PINS[i, "old"]["archive_sha256"],
+            archive=mask["archive"] if version == sc.fr7.VERSION else PINS[i, "old"]["archive_sha256"],
             request=fr.mark(req),
-            checks=evaluation_checks(t),
+            checks=sc.fr7.checks(t) if version == sc.fr7.VERSION else evaluation_checks(t),
             changed={fr.mark(n): sha(b) for n, b in changes.items()},
         )
         yield route, changes

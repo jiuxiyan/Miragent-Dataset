@@ -34,6 +34,9 @@ def verify(args):
     run("fr_tests.py")
     run("suite_tests.py")
     run("reader_tests.py")
+    run("test_fr7.py")
+    run("release_check.py", "--release", "fr-7")
+    run("score.py", "suite", canonical="../../realworld/P5.137/suite.json")
     run("release_data.py")
     run("explorer.py")
     run("P5.89/reader.py", "verify")
@@ -70,7 +73,8 @@ def verify(args):
                 private=args.private,
                 deep=args.deep,
                 validated=True,
-                runtime=110,
+                runtime=119,
+                legacy_fr6_runtime=110,
                 compile_separate=4,
                 model_trials=0,
             )

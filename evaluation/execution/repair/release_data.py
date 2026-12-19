@@ -51,7 +51,7 @@ def ledger():
     tasks = keyed(get(88, "checked.csv"), ids=RUNTIME)
     compiled = keyed(get(87, "compiled.csv"), ids=SCORES)
     checked = keyed(get(86, "controls.csv"))
-    versions = {label: keyed(sc.suite(label)) for label in sc.RELEASES}
+    versions = {label: keyed(sc.suite(label)) for label in sc.LEGACY_RELEASES}
     runtime = versions["fr-6"]
     static = keyed(cs.suite()["tasks"])
     siblings = defaultdict(list)
@@ -177,7 +177,7 @@ def build(create=False):
     cases = ledger()
     data = serialize(cases)
     versions = []
-    for name, (stage, pin) in sc.RELEASES.items():
+    for name, (stage, pin) in sc.LEGACY_RELEASES.items():
         ts = sc.suite(name)
         include = [r for r in cases if name in r["versions"]]
         require(sorted(keyed(ts)) == sorted(keyed(include)), "wrong denominator")

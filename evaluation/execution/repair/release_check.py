@@ -1,13 +1,27 @@
 """Reconstruct every appended candidate binding and compare every frozen denominator."""
 
-from population import *
-from check_suite import validate_suite
+import argparse
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score as sc
-from fr_tests import TEST_RUN
-from calibration import registered
 
 
 def verify(version, create=False):
+    if version == sc.fr7.VERSION:
+        from rw119.common import Snapshot
+        from rw119 import behavior, evidence, suite
+        snap = Snapshot()
+        evidence.verify(snap)
+        behavior.verify(snap)
+        suite.verify(snap)
+        tasks = sc.suite(version)
+        return dict(release=version, tasks=len(tasks), groups=len({x['group'] for x in tasks}),
+                    targets=len({r['selector'] for r in snap.reqs}), profiles=len(snap.reqs),
+                    semantic=len(tasks), method_results=0)
+    from population import RUNTIME, encoded, get, keyed, publish, require, table
+    from check_suite import validate_suite
+    from fr_tests import TEST_RUN
     if version == "fr-6":
         from full_evaluation import verify_all
 

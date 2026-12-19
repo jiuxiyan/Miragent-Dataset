@@ -22,7 +22,7 @@ def sample(version,limit=None):
     return judge(data)
 class PublicReports(unittest.TestCase):
     def test_all(self):
-        for name in [*sc.RELEASES,'compile']:
+        for name in [*sc.LEGACY_RELEASES,'compile']:
             for n in [0,7,63,110]:
                 with self.subTest(scope=name,submitted=n):
                     record=sample(name,n)

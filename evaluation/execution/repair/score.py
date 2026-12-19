@@ -1,14 +1,21 @@
 """Score Miragent candidate histories against independent, hash-pinned evaluator exports. Never runs code."""
 
-from population import *
-import fr_core as fr
-import method_bridge as bridge
+import argparse
+from collections import defaultdict
 from functools import lru_cache
-from pathlib import Path
+import json
 import math
-from source_records import PINS
-from calibration import visibility, endpoints
+import os
+from pathlib import Path
+import re
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fr_core as fr
+import fr7
+from rw119.common import REPAIR, check as require, index as keyed, load, packed as encoded, sha
+
+EMPTY = sha(b"")
 RELEASE = "010d4051cb0c4ba53bee5c4dbbc5ed6cbf849ec5c1e962f64eaa066e2a74e435"
 MAX = 128 * 1024**2
 EXPANSIONS = {
@@ -18,7 +25,7 @@ EXPANSIONS = {
     84: "0c1bca0feafe0b1446efbb85d47a568b90cd1c94aceacdd841e5ae3d2bbb1caa",
     88: "efd956e4512765ff551a6b1525354c63aa3363b3ad5ec193ab47273f6b94238f",
 }
-RELEASES = {
+LEGACY_RELEASES = {
     "fr-1": (80, RELEASE),
     "fr-2": (81, "a84db7e3d349761af8cc16bd5a1d799499555aa2407ec4321d2b06b577f4ce07"),
     "fr-3": (82, "eed801d2ad2d838d88c33b0223e6438f95f4b8f64eb74a71c38d2d745f019964"),
@@ -26,12 +33,14 @@ RELEASES = {
     "fr-5": (85, "3da66fc90b88a3a84b800ed0e97edc8059d83590acafd9c9154b77bd1aca6485"),
     "fr-6": (88, "733ad45f56db6df1357b6f0e86bf19e3ea2c5cbb53f0a429072ff7d75f7242dc"),
 }
-ACTIVE = "fr-6"
+RELEASES = {**LEGACY_RELEASES, fr7.VERSION: (137, fr7.PIN)}
+ACTIVE = fr7.VERSION
 GOALS = "1d5e5b943920dd0eef291f889daf3ab8a9ffe716c0db6dff4d2dc96bf4cf0faf"
 
 
 @lru_cache(maxsize=1)
 def goal_map():
+    from population import SEALED, controlled
     raw = controlled(SEALED / "checks/initial.json")
     require(sha(raw) == GOALS, "target registry drift")
     return keyed(read_json(raw), "binding")
@@ -39,12 +48,14 @@ def goal_map():
 
 @lru_cache(maxsize=8)
 def expanded_map(n):
+    from population import SEALED, controlled
     raw = controlled(SEALED / "checks" / f"batch-{n}.json")
     require(sha(raw) == EXPANSIONS[n], "goal registry changed")
     return keyed(read_json(raw), "binding")
 
 
 def target_match(t, q, meta):
+    from population import get
     k = q["binding"]
     row = goal_map().get(k)
     for n in sorted(EXPANSIONS):
@@ -97,10 +108,15 @@ def allowed_suite(tasks, pin):
 
 def suite(version=ACTIVE):
     cutoff, pin = RELEASES[version]
-    out = get(77, "contracts.json") + get(78, "contracts.json")
+    if version == fr7.VERSION:
+        return allowed_suite(fr7.tasks(), pin)
+    def contracts(n):
+        return load(REPAIR / f"P5.{n}" / "contracts.json")
+
+    out = contracts(77) + contracts(78)
     for n in sorted(EXPANSIONS):
         if n <= cutoff:
-            out.extend(get(n, "contracts.json"))
+            out.extend(contracts(n))
     return allowed_suite(sorted(out, key=lambda t: t["a_id"]), pin)
 
 
@@ -114,6 +130,8 @@ def submit(tasks, histories):
         and type(histories["submissions"]) is list,
         "history envelope",
     )
+    if any(t["a_id"].startswith("L-") for t in tasks):
+        require(stamp == fr7.PIN and all(fr7.known(t) for t in tasks), "incomplete or altered fr-7 suite")
     run = histories["run"]
     cases = keyed(tasks)
     rows = keyed(histories["submissions"])
@@ -123,7 +141,11 @@ def submit(tasks, histories):
         t = cases[i]
         if "histories" in r:
             fr.fields(r, "a_id histories")
-            bound[i] = bridge.consume(t, run, r["histories"])
+            if stamp == fr7.PIN:
+                bound[i] = fr7.resolve_submission(t, run, r["histories"])[0]
+            else:
+                import method_bridge as bridge
+                bound[i] = bridge.consume(t, run, r["histories"])
         else:
             fr.fields(r, "a_id state method_receipt")
             require(
@@ -193,6 +215,7 @@ def local_contract(revision):
 
 def semantic_match(t, meta, stdout):
     i = t["a_id"]
+    from calibration import visibility, endpoints
     q = visibility()[i]
     arm = endpoints()[i, "old"]
     case = local_contract(q["revision"])[i]
@@ -214,7 +237,7 @@ def raw_stream(storage, h):
     return raw
 
 
-def evidence_status(t, r, storage):
+def evidence_status(t, r, storage, current=False, part=None):
     """The tested tree and opened test must be recorded by the evaluator, never by the submitted method."""
     meta = r["measurement"]
     if meta.get("state") in fr.UNRESOLVED:
@@ -222,10 +245,13 @@ def evidence_status(t, r, storage):
         require(fr.valid(meta["report"]), "no failure record")
         raw_stream(storage, meta["report"])
         return meta["state"]
+    legacy = current and t["a_id"].startswith("L-")
+    if legacy and r["slot"] == "heldout" and part is None:
+        return fr7.semantic_result(t, r, lambda t, x, p: evidence_status(t, x, storage, True, p))
     fr.fields(
         meta,
         "state stage engine checks_intact compiled_tree after_tree check_binding code stdout stderr "
-        "profile environment client lock postcondition selector",
+        "profile environment client lock postcondition selector" + (" recipe" if legacy else ""),
     )
     target = r["slot"] != "heldout"
     require(
@@ -247,7 +273,9 @@ def evidence_status(t, r, storage):
     log = stderr + b"\n" + stdout
     code = meta["code"]
     require(0 <= code <= 255, "invalid process status")
-    if target:
+    if current:
+        matched = fr7.observed(t, r, meta, stdout, part)
+    elif target:
         target_match(t, r, meta)
     else:
         require(meta["selector"] == r["binding"], "unexpected semantic check")
@@ -269,7 +297,9 @@ def evidence_status(t, r, storage):
     if ub:
         return "miri_error" if target else "wrong_result"
     if target:
-        if not re.search(rb"(?i)cargo-miri runner|miri[_-]runner|\brunning [^\n]{0,240}miri", stderr):
+        if not re.search(rb"(?i)cargo-miri runner|miri[_-]runner|\brunning [^\n]{0,240}miri", stderr) and not (
+            legacy and fr7.old_runner(t, meta, stderr)
+        ):
             return "invalid_measurement"
         if re.search(rb"(?m)^test result: ok\. 0 passed;", stdout) and not re.search(
             rb"(?m)^test result: ok\. [1-9][0-9]* passed;", stdout
@@ -278,6 +308,8 @@ def evidence_status(t, r, storage):
     if code != 0:
         return "program_abort"
     if re.search(rb"(?m)^error(?:\[[^\]]+\])?:|test result: FAILED", log):
+        return "invalid_measurement"
+    if current and target and not matched:
         return "invalid_measurement"
     if not target and not matched:
         return "behavior_changed"
@@ -322,7 +354,7 @@ def ingest(tasks, prepared, submitted, storage, pin):
             "wrong trial, source or check",
         )
         seen.add((i, slot))
-        verdict = evidence_status(t, r, storage)
+        verdict = evidence_status(t, r, storage, prepared["suite"] == fr7.PIN)
         records[i].append(fr.observation(t, v, required[slot], verdict, fr.mark(r)))
     return records
 
@@ -337,6 +369,15 @@ def score(tasks, histories, storage=None, pin=None):
     observed = ingest(tasks, request, bound, storage, pin) if storage is not None else {}
     aggregate = fr.aggregate(tasks, [(v, observed.get(i, [])) for i, v in bound.items()], run)
     result = grouped(tasks, aggregate)
+    if aggregate["suite"] == fr7.PIN:
+        result["by_source"] = {}
+        for prefix in ("A", "L"):
+            part = [t for t in tasks if t["a_id"].startswith(prefix + "-")]
+            present = [(bound[t["a_id"]], observed.get(t["a_id"], []))
+                       for t in part if t["a_id"] in bound]
+            state = grouped(part, fr.aggregate(part, present, run))
+            result["by_source"][prefix] = {k: state[k] for k in
+                ("denominator", "fixed", "failed", "unresolved", "rate", "group_count", "group_macro_rate")}
     if aggregate["suite"] in {RELEASES[n][1] for n in ("fr-5", "fr-6")}:
         priors = {x["id"] for x in suite("fr-4")}
         primary = {x["id"] for x in suite("fr-5")}
@@ -369,7 +410,8 @@ def score(tasks, histories, storage=None, pin=None):
 def save(d, out):
     if out:
         require(out.resolve() == out and not out.exists(), "output must be a fresh absolute file path")
-        compare({out: encoded(d)}, True)
+        with out.open("xb") as f:
+            f.write(encoded(d))
     else:
         sys.stdout.buffer.write(encoded(d))
 
