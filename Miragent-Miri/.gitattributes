@@ -1,0 +1,3 @@
+# Preserve the upstream Git blobs, including the expected diagnostic line endings.
+upstream/** -text
+upstream/tests/fail/**/*.stderr whitespace=-blank-at-eof,-blank-at-eol
