@@ -68,18 +68,18 @@ M-075,B11,M-075,dangling_pointers,1,queued,,,建立契约包,
 M-076,B08,M-076,dangling_pointers,1,queued,,,建立契约包,
 M-077,B11,M-077,dangling_pointers,1,queued,,,建立契约包,
 M-078,B11,M-078,dangling_pointers,1,queued,,,建立契约包,
-M-079,B01,M-079,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,47b85a1bfbedee1c5c0f3453916bdb1ee47b1a317973c07ef24a90562951bfc8
-M-080,B02,M-080,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,0d2bd8bbb852d9d0c07357e454698ec2ac565e8d6da96f82c98c4a973bd72f2b
-M-081,B02,M-081,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,082ee0d7cdd143094c0e0b3b61351bef1989c736d54df4bdded5f7aa36d49b6b
-M-082,B02,M-082,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,ac4c0efaa7e2eba1e72c0248f0ead4d3a498432ab70b194deaa01d28593fd76f
-M-083,B02,M-083,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,f04de83959b304d86ef9578a5b0ff5377714d1c566ee694fb955e9a3b0c089e1
+M-079,B01,M-079,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1582f2c67871ee28b1a6d7d6247f30cfbc79b41bf9cdb0373cab7a250ec9055b
+M-080,B02,M-080,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,4b2ca9566861907321292c9cab45f0831733e110a1004263fd00b05d6c994ace
+M-081,B02,M-081,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,4beea26bea35eb28cd03534e345ceb775334b9fcf06aad8da1b1b674e0019ac1
+M-082,B02,M-082,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,28cc86dc2709c88ea239e6277b7a07e301e7d9b413d637d36a338e57191a87a1
+M-083,B02,M-083,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,100d95528b8b5d5e046c661368a02cf7055eb25c9969c6967d2c819aa0e4bf75
 M-084,B02,M-084,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,0d119ce4da5ef50935fe082753e1aa0d0ff8d281611769e7642d5f8e3341960e
-M-085,B02,M-085,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,f8ffb749d3f98ed8f8d30e0217dccd007872e648c1d6560f1044e544a02617a5
-M-086,B02,M-086,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,d63ebc62e94c774f5592bfb4cc7b6a5bf4a6bf93d71bcd12d617afb21239b78f
-M-087,B02,M-087,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,f76487e146492b977ffc6e5af9b36427234f6f373807c7349740ca66a4caca99
+M-085,B02,M-085,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,0444aaffd0197e70945528cbf46abf27552e3980495b7c57e91c795af333ac87
+M-086,B02,M-086,data_race,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,423793e297a52fa744217c873be934b751d9c0fac2cd963e967cf7384a5b72d5
+M-087,B02,M-087,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,475897faec04d08d9260570dd1414ab95534f7d2402fbde68ef8a36c3b7f74db
 M-088,B02,M-088,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,b6de3ee6e191e30630349a22a04ed98f81f2b3672390bee5d458b246435e530a
-M-089,B02,M-089,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,ebb42cf493851b27d11dfa713001841148a23cd50e0ae89d1fb847bc34cca749
-M-090,B02,M-090,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,23969872a5f0bdb9a5ecba3e8c33e3c9dbfeb080fa761573e1083c8eb0a7dfc1
+M-089,B02,M-089,data_race,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,066edc52c09ea9b7f2d92907ce7febbd83bbf32f11a82b2b509ba59db37d1d1d
+M-090,B02,M-090,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,1ced4d14d49f3bfc8785261000d15af9f49ddb7f0257105cfceb7b451ef0109b
 M-091,B02,M-091,data_race,1,queued,,,建立契约包,
 M-092,B08,M-092,data_race,1,queued,,,建立契约包,
 M-093,B08,M-093,data_race,1,queued,,,建立契约包,
@@ -89,9 +89,9 @@ M-096,B01,M-096,data_race,2,accepted,direct,complete,已验收；契约或工具
 M-097,B08,M-097,data_race,2,queued,,,建立契约包,
 M-098,B09,M-098,data_race,1,queued,,,建立契约包,
 M-099,B08,M-099,data_race,2,queued,,,建立契约包,
-M-100,B02,M-100,data_race,1,queued,,,建立契约包,
+M-100,B02,M-100,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,98ad9bfd20faea3ffe9955a94eb3404d84384542d450b49a60ecbd949f1167be
 M-101,B02,M-101,data_race,1,queued,,,建立契约包,
-M-102,B02,M-102,data_race,1,queued,,,建立契约包,
+M-102,B02,M-102,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,02bf36857f0f48336f080a4689f4095233da6902f4db9781f8d277c11d21f67a
 M-103,B02,M-103,data_race,1,queued,,,建立契约包,
 M-104,B02,M-104,data_race,1,queued,,,建立契约包,
 M-105,B02,M-105,data_race,1,queued,,,建立契约包,

@@ -72,13 +72,13 @@ M-079,data_race__alloc_read_race,data_race,B01,M-079,M-079.default,structural,ac
 M-080,data_race__alloc_write_race,data_race,B02,M-080,M-080.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/alloc_write_race.rs
 M-081,data_race__atomic_read_na_write_race1,data_race,B02,M-081,M-081.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race1.rs
 M-082,data_race__atomic_read_na_write_race2,data_race,B02,M-082,M-082.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race2.rs
-M-083,data_race__atomic_write_na_read_race1,data_race,B02,M-083,M-083.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race1.rs
+M-083,data_race__atomic_write_na_read_race1,data_race,B02,M-083,M-083.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race1.rs
 M-084,data_race__atomic_write_na_read_race2,data_race,B02,M-084,M-084.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race2.rs
-M-085,data_race__atomic_write_na_write_race1,data_race,B02,M-085,M-085.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race1.rs
-M-086,data_race__atomic_write_na_write_race2,data_race,B02,M-086,M-086.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race2.rs
+M-085,data_race__atomic_write_na_write_race1,data_race,B02,M-085,M-085.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race1.rs
+M-086,data_race__atomic_write_na_write_race2,data_race,B02,M-086,M-086.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race2.rs
 M-087,data_race__dangling_thread_async_race,data_race,B02,M-087,M-087.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_async_race.rs
 M-088,data_race__dangling_thread_race,data_race,B02,M-088,M-088.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_race.rs
-M-089,data_race__dealloc_read_race_stack,data_race,B02,M-089,M-089.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_read_race_stack.rs
+M-089,data_race__dealloc_read_race_stack,data_race,B02,M-089,M-089.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_read_race_stack.rs
 M-090,data_race__dealloc_write_race_stack,data_race,B02,M-090,M-090.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_write_race_stack.rs
 M-091,data_race__enable_after_join_to_main,data_race,B02,M-091,M-091.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/enable_after_join_to_main.rs
 M-092,data_race__fence_after_load,data_race,B08,M-092,M-092.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/fence_after_load.rs
@@ -89,9 +89,9 @@ M-096,data_race__mixed_size_read_read_write,data_race,B01,M-096,M-096.match_firs
 M-097,data_race__mixed_size_read_write,data_race,B08,M-097,M-097.read_write M-097.write_read,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_write.rs
 M-098,data_race__mixed_size_read_write_read,data_race,B09,M-098,M-098.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_write_read.rs
 M-099,data_race__mixed_size_write_write,data_race,B08,M-099,M-099.fst M-099.snd,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_write_write.rs
-M-100,data_race__read_write_race,data_race,B02,M-100,M-100.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/read_write_race.rs
+M-100,data_race__read_write_race,data_race,B02,M-100,M-100.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/read_write_race.rs
 M-101,data_race__read_write_race_stack,data_race,B02,M-101,M-101.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/read_write_race_stack.rs
-M-102,data_race__relax_acquire_race,data_race,B02,M-102,M-102.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/relax_acquire_race.rs
+M-102,data_race__relax_acquire_race,data_race,B02,M-102,M-102.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/relax_acquire_race.rs
 M-103,data_race__release_seq_race,data_race,B02,M-103,M-103.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/release_seq_race.rs
 M-104,data_race__release_seq_race_same_thread,data_race,B02,M-104,M-104.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/release_seq_race_same_thread.rs
 M-105,data_race__rmw_race,data_race,B02,M-105,M-105.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/rmw_race.rs
