@@ -1,21 +1,24 @@
 id,batch,category,scope,dual_end,ui,inherited,keep,observations,keep_tests,state,ui_to_checks
 M-005,B01,alloc,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-005.default→旧:default-strict 新:default-strict
 M-011,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,4,2,accepted,M-011.stack→旧:stacked-borrows 新:stacked-borrows; M-011.tree→旧:tree-borrows 新:tree-borrows
-M-012,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-012.stack→旧:stacked-borrows 新:stacked-borrows; M-012.tree→旧:tree-borrows 新:tree-borrows
-M-013,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-013.stack→旧:stacked-borrows 新:stacked-borrows; M-013.tree→旧:tree-borrows 新:tree-borrows
-M-014,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,specified,M-014.stack→旧:stacked-borrows 新:stacked-borrows; M-014.tree→旧:tree-borrows 新:tree-borrows
-M-015,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-015.stack→旧:stacked-borrows 新:stacked-borrows; M-015.tree→旧:tree-borrows 新:tree-borrows
-M-017,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,5,3,queued,M-017.stack→旧:stacked-borrows 新:stacked-borrows; M-017.tree→旧:tree-borrows 新:tree-borrows
+M-012,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-012.stack→旧:stacked-borrows 新:stacked-borrows; M-012.tree→旧:tree-borrows 新:tree-borrows
+M-013,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-013.stack→旧:stacked-borrows 新:stacked-borrows; M-013.tree→旧:tree-borrows 新:tree-borrows
+M-014,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-014.stack→旧:stacked-borrows 新:stacked-borrows; M-014.tree→旧:tree-borrows 新:tree-borrows
+M-015,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-015.stack→旧:stacked-borrows 新:stacked-borrows; M-015.tree→旧:tree-borrows 新:tree-borrows
+M-017,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,5,3,accepted,M-017.stack→旧:stacked-borrows 新:stacked-borrows; M-017.tree→旧:tree-borrows 新:tree-borrows
 M-019,B00,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-019.stack→旧:stacked-borrows 新:stacked-borrows; M-019.tree→旧:tree-borrows 新:tree-borrows
-M-023,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-023.stack→旧:stacked-borrows 新:stacked-borrows; M-023.tree→旧:tree-borrows 新:tree-borrows
-M-024,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,specified,M-024.stack→旧:stacked-borrows 新:stacked-borrows; M-024.tree→旧:tree-borrows 新:tree-borrows
-M-026,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-026.stack→旧:stacked-borrows 新:stacked-borrows; M-026.tree→旧:tree-borrows 新:tree-borrows
-M-027,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-027.stack→旧:stacked-borrows 新:stacked-borrows; M-027.tree→旧:tree-borrows 新:tree-borrows
-M-034,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-034.stack→旧:stacked-borrows 新:stacked-borrows; M-034.tree→旧:tree-borrows 新:tree-borrows
-M-035,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-035.stack→旧:stacked-borrows 新:stacked-borrows; M-035.tree→旧:tree-borrows 新:tree-borrows
+M-023,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-023.stack→旧:stacked-borrows 新:stacked-borrows; M-023.tree→旧:tree-borrows 新:tree-borrows
+M-024,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-024.stack→旧:stacked-borrows 新:stacked-borrows; M-024.tree→旧:tree-borrows 新:tree-borrows
+M-026,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-026.stack→旧:stacked-borrows 新:stacked-borrows; M-026.tree→旧:tree-borrows 新:tree-borrows
+M-027,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-027.stack→旧:stacked-borrows 新:stacked-borrows; M-027.tree→旧:tree-borrows 新:tree-borrows
+M-034,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,2,2,accepted,M-034.stack→旧:stacked-borrows 新:stacked-borrows; M-034.tree→旧:tree-borrows 新:tree-borrows
+M-035,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,4,2,accepted,M-035.stack→旧:stacked-borrows 新:stacked-borrows; M-035.tree→旧:tree-borrows 新:tree-borrows
 M-036,B01,both_borrows,structural,否（原版只有非法路径）,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,1,1,accepted,M-036.stack→旧:stacked-borrows 新:stacked-borrows; M-036.tree→旧:tree-borrows 新:tree-borrows
-M-037,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-037.stack→旧:stacked-borrows 新:stacked-borrows; M-037.tree→旧:tree-borrows 新:tree-borrows
-M-038,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-038.stack→旧:stacked-borrows 新:stacked-borrows; M-038.tree→旧:tree-borrows 新:tree-borrows
+M-037,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-037.stack→旧:stacked-borrows 新:stacked-borrows; M-037.tree→旧:tree-borrows 新:tree-borrows
+M-038,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,4,3,accepted,M-038.stack→旧:stacked-borrows 新:stacked-borrows; M-038.tree→旧:tree-borrows 新:tree-borrows
+M-039,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,2,2,accepted,M-039.stack→旧:stacked-borrows 新:stacked-borrows; M-039.tree→旧:tree-borrows 新:tree-borrows
+M-040,B04,both_borrows,direct,是,2,stacked-deterministic|tree-deterministic,stacked-deterministic|tree-deterministic,3,3,specified,M-040.stack→旧:stacked-deterministic 新:stacked-deterministic; M-040.tree→旧:tree-deterministic 新:tree-deterministic
+M-046,B04,_root,direct,是,1,official-strict-provenance|default-strict,official-strict-provenance|default-strict,4,2,specified,"M-046.default→旧:official-strict-provenance,default-strict 新:official-strict-provenance,default-strict"
 M-055,B01,concurrency,structural,否（原版只有非法路径）,1,official-no-stacked|default-strict,official-no-stacked|default-strict,1,1,accepted,"M-055.default→旧:official-no-stacked,default-strict 新:official-no-stacked,default-strict"
 M-079,B01,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-079.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-080,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-080.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
@@ -34,16 +37,29 @@ M-096,B01,data_race,direct,是,2,deterministic,deterministic,4,3,accepted,M-096.
 M-100,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-100.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-101,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-101.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-102,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic,2,2,accepted,"M-102.default→旧:official-deterministic,default-strict 新:official-deterministic"
-M-103,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,specified,"M-103.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
-M-104,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,specified,"M-104.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
+M-103,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-103.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
+M-104,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-104.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-105,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-105.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-106,B02,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-106.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-107,B03,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-107.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-108,B03,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-108.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
 M-109,B00,_root,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,2,2,accepted,"M-109.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
+M-111,B04,_root,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,3,3,specified,"M-111.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
+M-112,B04,_root,direct,是,1,default-strict,default-strict,3,3,specified,M-112.default→旧:default-strict 新:default-strict
+M-113,B04,_root,structural,否（原版只有非法路径）,1,official-weakened|default-strict,official-weakened|default-strict,0,1,queued,M-113.default→旧:official-weakened 新:official-weakened
+M-116,B05,function_calls,direct,是,2,stacked-weakened|tree-weakened,stacked-weakened|tree-weakened,0,2,queued,M-116.stack→旧:stacked-weakened 新:stacked-weakened; M-116.tree→旧:tree-weakened 新:tree-weakened
+M-117,B05,function_calls,direct,是,2,stacked-weakened|tree-weakened,stacked-weakened|tree-weakened,0,1,queued,M-117.stack→旧:stacked-weakened 新:stacked-weakened; M-117.tree→旧:tree-weakened 新:tree-weakened
+M-118,B05,function_calls,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,specified,M-118.stack→旧:stacked-borrows 新:stacked-borrows; M-118.tree→旧:tree-borrows 新:tree-borrows
+M-119,B05,function_calls,direct,是,1,default-strict,default-strict,0,1,queued,M-119.default→旧:default-strict 新:default-strict
 M-120,B00,function_calls,direct,是,3,stacked-borrows|tree-borrows|no-alias-model,stacked-borrows|tree-borrows|no-alias-model,3,3,accepted,M-120.none→旧:no-alias-model 新:no-alias-model; M-120.stack→旧:stacked-borrows 新:stacked-borrows; M-120.tree→旧:tree-borrows 新:tree-borrows
+M-122,B05,function_calls,direct,是,3,stacked-borrows|tree-borrows|no-alias-model,stacked-borrows|tree-borrows|no-alias-model,0,1,queued,M-122.none→旧:no-alias-model 新:no-alias-model; M-122.stack→旧:stacked-borrows 新:stacked-borrows; M-122.tree→旧:tree-borrows 新:tree-borrows
+M-123,B05,function_calls,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-123.stack→旧:stacked-borrows 新:stacked-borrows; M-123.tree→旧:tree-borrows 新:tree-borrows
 M-129,B03,function_pointers,structural,否（原版只有非法路径）,1,default-strict,default-strict,2,2,accepted,M-129.default→旧:default-strict 新:default-strict
 M-147,B00,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-147.default→旧:default-strict 新:default-strict
+M-148,B05,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,0,1,queued,M-148.default→旧:default-strict 新:default-strict
+M-150,B05,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,0,1,queued,M-150.default→旧:default-strict 新:default-strict
+M-151,B05,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,0,1,queued,M-151.default→旧:default-strict 新:default-strict
+M-153,B05,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,0,1,queued,M-153.default→旧:default-strict 新:default-strict
 M-155,B00,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-155.default→旧:default-strict 新:default-strict
 M-199,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-199.default→旧:default-strict 新:default-strict
 M-200,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-200.default→旧:default-strict 新:default-strict
