@@ -182,7 +182,8 @@ def collect(vault, legacy=None):
             state = verdict['state'] if verdict else 'specified'
             following = verdict['next'] if verdict else RESHUFFLED
             r1 = verdict['rounds']['r1'] if verdict else {}
-            if r1.get('stat') and r1['stat'].get('keep_tests') not in (None, keep_tests):
+            # 只有已验收题的结论依赖回执与当前契约包的绑定；作者仍在修改的包，其 r1 回执属于更早的契约版本，保持项测试数可以不同
+            if state == 'accepted' and r1.get('stat') and r1['stat'].get('keep_tests') not in (None, keep_tests):
                 raise ValueError('keep test count disagrees with the verdict for ' + ident)
             row.update(scope=proj['scope'], editable=proj['editable'], preserved_interface=proj['preserved_interface'],
                        entry=proj['entry'], reference=proj['reference'], contract=version,
@@ -483,6 +484,11 @@ def shown(item):
     """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用与解引用写法写成自然语言。"""
     if item == 'infix:as':
         return '类型转换 `x as T`（如 `f as u32`、`p as *const u8`；`use a::b as c` 的改名不算）'
+    if item.startswith('infix:as:*'):
+        return '类型转换 `x as *const T` 或 `x as *mut T`（裸指针类型；`use a::b as c` 的改名不算）'
+    if item.startswith('infix:as:'):
+        name = item[len('infix:as:'):]
+        return '类型转换 `x as T`，T 以 `%s` 开头（如 `f as %s`；`use a::b as c` 的改名不算）' % (name, name)
     if item.startswith('infix:'):
         return '中缀运算符 `%s`（含复合赋值）' % item[len('infix:'):]
     if item.startswith('method:'):
