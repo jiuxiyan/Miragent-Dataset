@@ -1,12 +1,12 @@
 {
-  "accepted": 25,
+  "accepted": 30,
   "all_match": true,
-  "compared": 25,
-  "r1_receipts": 1461,
-  "rebuild_receipts": 1347,
+  "compared": 30,
+  "r1_receipts": 1766,
+  "rebuild_receipts": 1634,
   "sandbox": "sandbox-exec (deny network*)",
   "schema": "miragent-miri-409-release/1",
-  "sealed_receipts": 1461,
+  "sealed_receipts": 1766,
   "sealed_round": "sealed",
   "tasks": [
     {
@@ -166,6 +166,19 @@
       "sealed_match": true
     },
     {
+      "id": "M-088",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 46,
+        "rebuild": 42,
+        "sealed": 46
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-089",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -200,6 +213,45 @@
         "r1": 56,
         "rebuild": 52,
         "sealed": 56
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-100",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 81,
+        "rebuild": 77,
+        "sealed": 81
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-105",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 91,
+        "rebuild": 87,
+        "sealed": 91
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-107",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 51,
+        "rebuild": 47,
+        "sealed": 51
       },
       "sealed": "calibrated",
       "sealed_match": true
@@ -252,6 +304,19 @@
         "r1": 30,
         "rebuild": 28,
         "sealed": 30
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-199",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 36,
+        "rebuild": 34,
+        "sealed": 36
       },
       "sealed": "calibrated",
       "sealed_match": true
