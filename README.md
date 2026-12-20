@@ -1,10 +1,23 @@
 # Miragent Real-world Dataset
 
-**P5.139 · fr-7 · 119 道 Rust 工程修复题**，覆盖 106 个 crate、111 个计分组和 172 个目标。每题须通过全部登记配置和普通功能检查。正式集由 90 道原冻结题和 29 道新增旧题组成。
+**119 道 Rust 工程修复题**，覆盖 106 个 crate、111 个计分组、172 个目标和 456 项目标配置。正式集由 90 道原冻结题和 29 道新增旧题组成。每题须通过全部登记配置和普通功能检查。
+
+## P5.145 语义一致性测试
+
+119 题均新增独立编写的普通功能检查。两版使用相同的方法输入、目标配置和计分分母。每题仍只有一个语义槽，该题所有子项均须通过。
+
+| 评分版本 | 入口 | 保持项 | 纠正项 | 必过语义子项 |
+|---|---|---:|---:|---:|
+| [fr-7 · 默认](evaluation/realworld/P5.139/README.md) | [dataset.py](evaluation/realworld/dataset.py) | 122 | 2 | 124 |
+| [fr-8 · 显式选用](evaluation/realworld/P5.145/README.md) | [dataset_fr8.py](evaluation/realworld/dataset_fr8.py) | 248 | 3 | 251 |
+
+[验收报告与限制](evaluation/realworld/P5.145/README.md) · [119 题变更表](evaluation/realworld/P5.145/index.zh.csv) · [172 个目标的复核表](evaluation/realworld/P5.145/coverage.zh.csv) · [离线语义查看页](evaluation/realworld/P5.145/index.html) · [fr-8 交接协议](evaluation/realworld/P5.145/PROTOCOL.zh.md)
+
+fr-8 保留原有 124 项，新增 126 个正常行为保持项和 1 个纠正项。首轮保持项校准中，756 次正常执行均通过，360 次指定错误结果替换均被检出。结果仅适用于已登记的行为。A-037 的完整解码、A-005 的失败区重试和 L-054 的复合编辑仍有限制。完整客户端和原始回执由评测端保管。
+
+## 正式题集与默认评分
 
 [119 题总表](evaluation/realworld/P5.139/index.zh.csv) · [离线查看页](evaluation/realworld/P5.139/index.html) · [使用说明](evaluation/realworld/P5.139/README.md) · [版本清单](evaluation/realworld/P5.139/manifest.json)
-
-## 读取正式集
 
 | 用途 | 文件 | 口径 |
 |---|---|---|
@@ -18,13 +31,14 @@
 
 ## 快速核验
 
-公开核验只需 Python 3.9 或更高版本的标准库。以下命令跳过约 7.3 GB 的历史 Git LFS 材料，不运行题目程序或模型。已有本地检出的读者可直接从仓库根目录执行两条 Python 命令。
+公开核验只需 Python 3.9 或更高版本的标准库。以下命令跳过约 7.3 GB 的历史 Git LFS 材料，不运行题目程序或模型。已有本地检出的读者可从仓库根目录执行 Python 命令。fr-8 的深检也会复核 fr-7 基线。
 
 ```sh
 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch main https://github.com/jiuxiyan/Miragent-Dataset.git
 cd Miragent-Dataset
 python3 -I -B evaluation/realworld/dataset.py summary
 python3 -I -B evaluation/realworld/dataset.py verify --deep
+python3 -I -B evaluation/realworld/dataset_fr8.py verify --deep
 ```
 
 方法端只使用隔离后的输入。以下命令将 119 题按编号导出到新的仓库外目录。评测清单、参考版本、日志和历史恢复包应留在评测端。
@@ -41,3 +55,4 @@ python3 -I -B evaluation/realworld/dataset.py export --out ../fr7-inputs
 - [原 A120 目录](Miragent%20A级数据集全量目录（120条）.md) · [A120 输入包](Miragent-A120/README.md) · [输入索引](Miragent-A120/index.csv) · [旧 L62 输入包](Miragent-L62/README.md) · [旧题最终去向](evaluation/realworld/P5.139/legacy62.csv)
 - [历史恢复包](Miragent-Recovered-All-Materials/README.txt) 包含 19 个独立 ZIP 分卷。需要历史原件时，使用 Git LFS 取回，并按[分卷大小与 SHA-256](Miragent-Recovered-All-Materials/MATERIAL-VOLUME-SHA256.json) 核对。
 - [早期评测记录](evaluation/README.md) 保留各阶段的筛选范围。当前分母以 [P5.139 的清单](evaluation/realworld/P5.139/) 为准。
+- [fr-8 版本清单](evaluation/realworld/P5.145/manifest.json) · [新增与继承的判据](evaluation/realworld/P5.145/heldout.jsonl) · [配置对应表](evaluation/realworld/P5.145/requirements.csv) · [受控验收摘要](evaluation/realworld/P5.145/acceptance.json) · [校验清单](evaluation/realworld/P5.145/SHA256SUMS)

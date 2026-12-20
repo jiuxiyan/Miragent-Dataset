@@ -1,0 +1,16 @@
+{
+  "assertions": 172,
+  "by_wave": {
+    "1A": 5,
+    "1B": 1,
+    "1C": 9,
+    "2A": 6,
+    "2B": 67,
+    "3": 84
+  },
+  "configurations": 456,
+  "goals": 172,
+  "plan": "d1ddfb840164eb432f9b47c158878fb610b9bbfe387408f123e086b17248a8fd",
+  "tasks": 119,
+  "trials": 0
+}

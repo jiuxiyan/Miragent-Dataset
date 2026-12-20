@@ -1,0 +1,11 @@
+{
+  "additional_ownership_builds": 2,
+  "additional_ownership_runs": 8,
+  "contrast_replays": 344,
+  "method_trials": 0,
+  "mismatches": 0,
+  "native_builds": 238,
+  "normal_replays": 238,
+  "pairs": 119,
+  "rebuild": "912ca741742f2c626f78644a199841e435cc7802f7b65a6a1606a20fa28b422b"
+}
