@@ -392,6 +392,7 @@ class Synthetic(unittest.TestCase):
         """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-store:']], helpers=[]))
         self.assertIn('经指针写入', build.requirements_text(task))
+        self.assertIn('`main` 必须正常返回', build.requirements_text(task))      # 原题末尾的哨兵 panic! 不是需要保留的功能
         self.assertNotIn('多次调用', build.requirements_text(task))
         self.assertIn('同一进程内多次调用 `main`', build.requirements_text(task, static_state=True))
         source = ('static SYNC: AtomicUsize = AtomicUsize::new(0);\n'
