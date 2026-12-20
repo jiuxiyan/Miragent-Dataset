@@ -1,6 +1,19 @@
 # Miragent-Dataset
 
-## Miragent Real-world Dataset · P5.139 · fr-7
+## Miragent Real-world Dataset · P5.145 · 119 题语义验收
+
+**119 题均增加独立编写的普通功能检查。** 默认版 fr-7 保留 124 个语义子项。显式选择 fr-8 时，另有 126 个正常行为保持项和 1 个纠正项，共 251 个必过子项。题量、111 个计分组、172 个目标、456 项目标配置与方法输入保持一致。未运行 Miragent，暂无方法修复率。
+
+[验收结果和限制](evaluation/realworld/P5.145/README.md) · [离线复核页](evaluation/realworld/P5.145/index.html) · [119 题变更](evaluation/realworld/P5.145/index.zh.csv) · [172 个目标](evaluation/realworld/P5.145/coverage.zh.csv) · [配置对应表](evaluation/realworld/P5.145/requirements.csv) · [fr-8 交接协议](evaluation/realworld/P5.145/PROTOCOL.zh.md)
+
+使用完整检出及 Python 3.9+ 可离线复核公开记录。实际测试、依赖缓存及原始回执只存放在维护端。静态核验、普通功能控制与方法成绩分别报告。
+
+~~~sh
+python3 -I -B evaluation/realworld/dataset_fr8.py verify --deep
+python3 -I -B evaluation/realworld/rw119/semantic/test_release.py
+~~~
+
+## 正式题集及默认评分 · P5.139 · fr-7
 
 **正式集 119 题，111 个计分组，106 个 crate，172 个目标，456 项目标配置。** 每题另有一项普通功能判据。原冻结集 90 题和旧题新增 29 题全部纳入默认评分清单，未运行 Miragent，尚无模型修复率。
 

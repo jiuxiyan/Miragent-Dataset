@@ -1,0 +1,87 @@
+{
+  "calibration": {
+    "by_scope": {
+      "专项补充": 8,
+      "常规观察": 163,
+      "相邻行为": 1
+    },
+    "contrast_processes": 360,
+    "detected": 360,
+    "disputed": [
+      "A-005",
+      "L-054"
+    ],
+    "false_rejections": 0,
+    "fresh_builds": 252,
+    "fresh_contrasts": 360,
+    "fresh_disagreements": 0,
+    "fresh_positives": 252,
+    "independent_human_review": false,
+    "paired_assertions": 180,
+    "positive_processes": 756,
+    "reference_only": [
+      "A-001",
+      "A-037",
+      "L-005"
+    ],
+    "registered": 172,
+    "separate_corrections": [
+      "A-089"
+    ]
+  },
+  "controlled": true,
+  "controlled_files": 10248,
+  "counts": {
+    "additional_corrections": 1,
+    "correct": 3,
+    "crate_units": 104,
+    "crates": 106,
+    "focus_observations": 8,
+    "goals": 172,
+    "groups": 111,
+    "historical_cases": 90,
+    "inherited": 124,
+    "legacy_admitted": 29,
+    "preserve": 248,
+    "primary_observations": 172,
+    "required_slots": 575,
+    "semantic_bindings": 119,
+    "semantic_components": 251,
+    "source_units": 107,
+    "supplements": 127,
+    "target_bindings": 456,
+    "tasks": 119
+  },
+  "default_scorer": "fr-7",
+  "final_reproduction": {
+    "different": 0,
+    "endpoints": 254,
+    "processes": 1124
+  },
+  "fr7_replay": {
+    "components": 124,
+    "semantic": 119,
+    "target": 200
+  },
+  "fr8_replay": {
+    "added": 127,
+    "correction_behavior_changed": 5,
+    "correction_pass": 3,
+    "empty_blocked": 127,
+    "failed_postconditions_blocked": 251,
+    "inherited": 124,
+    "joined": 119,
+    "maintenance": 14,
+    "paired_behavior_changed": 360,
+    "paired_pass": 756
+  },
+  "frozen_prefix_checks": 35,
+  "historical_verifiers": true,
+  "method_repair_rate": null,
+  "method_trials": 0,
+  "release": "P5.145",
+  "scorer": "fr-8",
+  "suite": "81de5994e9e586550a89778d883847ce0d7978a3497901782c8006d9052313d3",
+  "synthetic_decisions": 952,
+  "verified": true
+}
