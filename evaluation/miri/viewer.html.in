@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miragent · Miri 逐题索引</title>
+<style>
+:root{--ink:#18332f;--muted:#506862;--paper:#f6f7f3;--line:#d6ded8;--teal:#075e50}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1340px;margin:auto;padding:34px clamp(14px,4vw,56px) 52px}
+header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header b,code,.num{font:600 13px ui-monospace,monospace;letter-spacing:.04em}
+header b{letter-spacing:.13em}a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.25;letter-spacing:-.04em;margin:26px 0 7px}
+p{margin:6px 0;color:var(--muted)}button,select,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #bccac2;background:white;padding:8px 12px}
+button,select{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--teal);background:#edf6f2}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db8830;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}nav{justify-content:start;gap:8px;margin:22px 0}
+nav button{display:flex;align-items:baseline;gap:12px}nav b{font-size:19px;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-top:16px;align-items:end}
+label{color:var(--muted);font-size:13px;min-width:0}select,input{display:block;margin-top:4px;font-size:15px;color:var(--ink);width:100%;height:43px}
+.row{font-size:14px;color:var(--muted);margin:15px 0 10px}.panel{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:auto}
+table{border-collapse:collapse;min-width:922px;width:100%;font-size:14px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #e5ebe5}
+th{color:#3a534d;background:#e9eee9;white-space:nowrap;font-size:13px;font-weight:600}
+td:first-child{width:9%}td:nth-child(2){width:36%;max-width:420px;overflow-wrap:anywhere}
+td:last-child{text-align:right}tr:last-child td{border:0}tr:hover td{background:#fafbf8}
+td a{font:13px/1.45 ui-monospace,monospace}small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.tag{background:#e3f3ee;color:#065648;border-radius:5px;white-space:nowrap;font-size:13px;padding:3px 7px}
+.old{background:#fff0de;color:#884416}.out{background:#e9ecef;color:#4e5b63}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;margin-top:26px}
+@media(max-width:920px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters button{height:43px}nav button{flex:1;justify-content:space-between;min-width:135px}main{padding-top:18px}}
+@media(max-width:630px){table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:14px;border-bottom:1px solid var(--line)}td,td:first-child,td:nth-child(2){border:0;padding:0;width:auto;max-width:none}td:nth-child(2){grid-column:1/-1;grid-row:2}td:nth-child(3){grid-row:1;grid-column:2;text-align:right}td:nth-child(4){grid-column:1/-1}td:last-child{text-align:left}td:last-child:before{content:"留出测试 / 配置　";font-size:12px;color:var(--muted)}header b{font-size:12px}nav button{font-size:14px}}
+</style>
+<main>
+<header><b>MIRAGENT　/　MIRI　V1</b><a href="https://github.com/rust-lang/miri/tree/2cab98f640cf916892286079ba58949d71fc639b/tests/fail">官方快照 · 2cab98f ↗</a></header>
+<h1>Miri 逐题索引</h1>
+<p>每行对应一个 Rust 源文件。语义子集包含在历史集中。错误类型取自官方预期输出，留出测试仅检查选定行为。</p>
+<nav aria-label="题集范围" id="scopes"></nav>
+<div class="filters">
+<label>关键词<input type="search" id="q" placeholder="编号、路径、类别、组号或排除原因"></label>
+<label>目录分类<select id="cat"></select></label>
+<label>预期错误<select id="diag"></select></label>
+<label>上游对照 · 2026-12-19<select id="drift"></select></label>
+<button id="reset">重置</button>
+</div>
+<div class="row"><span id="count" role="status"></span><span>题名链接指向固定版本的官方源码</span></div>
+<div class="panel">
+<table><thead><tr><th>编号</th><th>题名与说明</th><th>范围</th><th>预期错误 · UI 配置</th><th>上游对照</th><th>留出测试 / 配置</th></tr></thead><tbody id="body"></tbody></table>
+</div>
+<div class="row"><span id="page"></span><div><button id="prev">上一页</button> <button id="next">下一页</button></div></div>
+<footer><b>如何解读</b>
+<p>“仅历史集”表示未纳入冻结语义清单。初筛排除的文件不分配 M 编号。目录分类沿用官方路径，_root 指顶层文件。UI 配置与私有语义检查配置各自计数。搜索输入组首题编号也会返回同组题。</p>
+<p>页面可离线筛选，源码链接需要联网。下载完整仓库后也可以在 Miragent-Miri/upstream 下按路径查看。详细数据见同目录的 index.zh.csv、cases.jsonl 与 variants.jsonl。</p>
+</footer>
+</main>
+<script>
+"use strict";
+const rows=@@ROWS@@;
+const $=id=>document.getElementById(id);
+const fields=[['cat',3],['diag',4],['drift',9]];
+const scopes=[['历史集',r=>!!r[0]],['语义子集',r=>r[2]==='语义子集'],['仅历史集',r=>r[2]==='仅历史集'],['初筛排除',r=>!r[0]],['原始文件',()=>true]];
+const limit=25;
+let active=0,page=0;
+function tag(parent,name,value,cls){
+ const elem=document.createElement(name);
+ if(value!==null)elem.textContent=value;
+ if(cls)elem.className=cls;
+ parent.append(elem);
+ return elem;
+}
+for(const [id,n] of fields){
+ $(id).add(new Option('全部',''));
+ for(const v of [...new Set(rows.map(r=>r[n]).filter(Boolean))].sort())$(id).add(new Option(v,v));
+ $(id).onchange=()=>refresh();
+}
+for(const [i,[title,test]] of scopes.entries()){
+ const btn=tag($('scopes'),'button',title);
+ tag(btn,'b',rows.filter(test).length);
+ btn.onclick=()=>{active=i;refresh()};
+}
+function refresh(reset=true){
+ if(reset)page=0;
+ Array.from($('scopes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+ const query=$('q').value.trim().toLowerCase();
+ const selected=rows.filter(r=>scopes[active][1](r)&&fields.every(([id,n])=>!$(id).value||$(id).value===r[n])&&r.join(' ').toLowerCase().includes(query));
+ const total=selected.length;
+ const npages=Math.ceil(total/limit);
+ $('count').textContent='匹配 '+total+' 条'+(total?'　·　显示 '+(page*limit+1)+'–'+Math.min(total,(page+1)*limit):'');
+ $('page').textContent=total?'第 '+(page+1)+' / '+npages+' 页':'没有匹配项，请调整筛选条件';
+ $('prev').disabled=!page;
+ $('next').disabled=page+1>=npages;
+ $('body').replaceChildren();
+ for(const r of selected.slice(page*limit,(page+1)*limit)){
+  const tr=tag($('body'),'tr',null);
+  tag(tr,'td',r[0]||'—','num');
+  const title=tag(tr,'td',null);
+  const link=tag(title,'a',r[11].slice(11));
+  link.href='https://github.com/rust-lang/miri/blob/2cab98f640cf916892286079ba58949d71fc639b/'+r[11];
+  link.target='_blank';link.rel='noopener noreferrer';link.title=r[1];
+  if(r[10])tag(title,'small',r[10]);
+  if(r[6])tag(title,'small','依赖 tests/utils');
+  if(r[13]&&r[13]!==r[0])tag(title,'small','与 '+r[13]+' 同组');
+  if(r[14]===0)tag(title,'small','4 个错误对照均未通过编译');
+  tag(tag(tr,'td',null),'span',r[2],'tag '+(!r[0]?'out':r[2]==='仅历史集'?'old':''));
+  tag(tr,'td',r[4]?r[4]+' · '+r[5]:'—');
+  tag(tr,'td',r[9]);
+  tag(tr,'td',r[7]?r[7]+' / '+r[8]:'—');
+ }
+}
+$('q').oninput=()=>refresh();
+$('reset').onclick=()=>{active=0;$('q').value='';fields.forEach(([id])=>$(id).value='');refresh()};
+function turn(n){page+=n;refresh(false);$('count').scrollIntoView({block:'start'})}
+$('prev').onclick=()=>turn(-1);
+$('next').onclick=()=>turn(1);
+refresh();
+</script>
+</html>

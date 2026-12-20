@@ -1,0 +1,16 @@
+case_id,reason,研判依据
+alloc__alloc_error_handler,termination,原入口只有分配失败处理和终止行为
+both_borrows__buggy_as_mut_slice,contract,原接口承诺从共享借用返回可变切片
+both_borrows__mixed_cell_deallocate,contract,原接口通过共享引用释放含普通字段的整个对象
+breakpoint,termination,原入口只执行断点陷阱
+c-variadic,platform,依赖 C 可变参数支持
+c-variadic-mismatch,platform,依赖 C 可变参数调用约定
+c-variadic-mismatch-count,platform,依赖 C 可变参数调用约定
+erroneous_const,termination,常量求值特意触发 panic
+function_calls__check_callback_abi,no_success_path,目标回调没有正常返回路径
+function_calls__simd_feature_flag_difference,platform,依赖特定架构的 SIMD 调用约定
+function_calls__target_feature,platform,依赖 x86 目标特性
+function_calls__target_feature_wasm,platform,依赖 WebAssembly 目标特性
+unreachable,termination,原入口只进入不可达分支
+unwind-action-terminate,termination,跨 ABI 的 panic 以终止为预期结果
+validity__dangling_ref3,no_success_path,原函数返回局部变量地址且没有可供调用方合法解引用的成功路径

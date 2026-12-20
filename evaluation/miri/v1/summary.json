@@ -1,0 +1,168 @@
+{
+  "comparison": {
+    "absent": 13,
+    "added": 76,
+    "changed": 102,
+    "commit": "4914956fcc9f1e0f1965e4b1ef79b757d40a1152",
+    "fail_tree": "f756a6a09d3f8dac0f0723708846787a4e86d09d",
+    "same": 388,
+    "sources": 566
+  },
+  "dataset": "Miragent Miri v1",
+  "filtered": {
+    "directory": 29,
+    "extern_block": 21,
+    "filename": 12,
+    "missing_main": 3
+  },
+  "historical": {
+    "case_expectations": {
+      "abort": 6,
+      "deadlock": 1,
+      "leak": 5,
+      "mixed": 1,
+      "rustc": 4,
+      "ub": 419,
+      "unsupported": 2
+    },
+    "cases": 438,
+    "categories": {
+      "_root": 43,
+      "alloc": 9,
+      "both_borrows": 35,
+      "concurrency": 4,
+      "dangling_pointers": 21,
+      "data_race": 30,
+      "function_calls": 13,
+      "function_pointers": 14,
+      "intrinsics": 89,
+      "match": 8,
+      "provenance": 14,
+      "stacked_borrows": 39,
+      "tail_calls": 3,
+      "tree_borrows": 46,
+      "unaligned_pointers": 16,
+      "uninit": 11,
+      "validity": 42,
+      "weak_memory": 1
+    },
+    "input_groups": 436,
+    "multirevision": 49,
+    "target_limited": 4,
+    "ui_expectations": {
+      "abort": 6,
+      "deadlock": 1,
+      "leak": 5,
+      "rustc": 4,
+      "ub": 470,
+      "unsupported": 3
+    },
+    "ui_variants": 489,
+    "upstream_change": {
+      "absent": 7,
+      "changed": 75,
+      "same": 356
+    },
+    "with_helpers": 6
+  },
+  "historical_only": {
+    "contract": 2,
+    "no_success_path": 2,
+    "platform": 6,
+    "termination": 5
+  },
+  "release_date": "2026-12-20",
+  "semantic": {
+    "case_expectations": {
+      "abort": 2,
+      "deadlock": 1,
+      "leak": 5,
+      "mixed": 1,
+      "rustc": 3,
+      "ub": 409,
+      "unsupported": 2
+    },
+    "cases": 423,
+    "categories": {
+      "_root": 36,
+      "alloc": 8,
+      "both_borrows": 33,
+      "concurrency": 4,
+      "dangling_pointers": 21,
+      "data_race": 30,
+      "function_calls": 9,
+      "function_pointers": 14,
+      "intrinsics": 89,
+      "match": 8,
+      "provenance": 14,
+      "stacked_borrows": 39,
+      "tail_calls": 3,
+      "tree_borrows": 46,
+      "unaligned_pointers": 16,
+      "uninit": 11,
+      "validity": 41,
+      "weak_memory": 1
+    },
+    "input_groups": 421,
+    "multirevision": 47,
+    "target_limited": 1,
+    "ui_expectations": {
+      "abort": 2,
+      "deadlock": 1,
+      "leak": 5,
+      "rustc": 3,
+      "ub": 458,
+      "unsupported": 3
+    },
+    "ui_variants": 472,
+    "upstream_change": {
+      "absent": 4,
+      "changed": 72,
+      "same": 347
+    },
+    "with_helpers": 6
+  },
+  "semantic_calibration": {
+    "build_failed": 70,
+    "build_failed_runs": 111,
+    "cargo": "1.94.0-nightly (3861f60f6 2025-12-19)",
+    "cases_by_test_failed": {
+      "0": 1,
+      "1": 9,
+      "2": 20,
+      "3": 111,
+      "4": 282
+    },
+    "controls": 1692,
+    "frozen_manifest_sha256": {
+      "miri_dataset_manifest_v1.json": "06f866b9767e4eab7c1620847470696ebdc8de4a1d08350a98e4e158874f8bf5",
+      "oracle_census_v1.json": "63c8001572aabfc833e1c33e1fce676218e3c8a4bfebfe2cba7909b2fded0595",
+      "oracle_validation_summary_v1.json": "3dfe3078957099509f0893435208c68be79806a0bb143de2d7cc1f9697863b12"
+    },
+    "level": "P",
+    "miri": "0.1.0 (4f14395c37 2025-12-22)",
+    "miri_diagnostic": 107,
+    "miri_diagnostic_runs": 148,
+    "mixed": 5,
+    "passed_profiles": 601,
+    "platform": "aarch64-apple-darwin",
+    "profiles": 601,
+    "reference_cases": 423,
+    "runner_sha256": "123348f59527c8b71d4c411bf0de67dbfa6062c12554e8449bc18d54d77ad615",
+    "rustc_commit": "4f14395c37db4c1be874e6b0ace6721674223c22",
+    "test_failed": 1510,
+    "test_failed_runs": 2145,
+    "tests": 1269
+  },
+  "upstream": {
+    "commit": "2cab98f640cf916892286079ba58949d71fc639b",
+    "expected_stderr": 558,
+    "fail_tree": "3c92e798d8478346b796d82e69c100cb84f13776",
+    "license": "MIT OR Apache-2.0",
+    "raw_sources": 503,
+    "repository": "https://github.com/rust-lang/miri",
+    "rust_edition": "2021",
+    "support_sources": 8,
+    "utils_tree": "ecd875e34cc2ee8cc7367ad57a58a17a823626bd"
+  }
+}
