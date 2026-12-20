@@ -6,11 +6,11 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "counts": {
-    "accepted": 7,
+    "accepted": 8,
     "batches": 22,
-    "calibrated": 7,
-    "calibrated_inherited_profiles": 11,
-    "calibrated_keep_observations": 16,
+    "calibrated": 8,
+    "calibrated_inherited_profiles": 13,
+    "calibrated_keep_observations": 22,
     "groups": 408,
     "inherited_profiles": 585,
     "inherited_tests": 1227,
@@ -70,7 +70,7 @@
     "rule": "all_of",
     "unresolved_dominates": true
   },
-  "suite": "5fec73dc8cb69a72d252b4ad821ae474bc82f0671a49895d787598101353bbbc",
+  "suite": "242fe5603f7c3e07e3323dd0fd422abd8715d895bb7772a1da0cebfa3ca98ba6",
   "tasks": [
     {
       "contract": null,
@@ -1968,7 +1968,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028",
       "editable": [
         "src/main.rs"
       ],
@@ -1976,7 +1976,7 @@
       "id": "M-096",
       "input": "5412f8ca383aacc950ff785d114cd76963a9c8efec9928807a40ab066c120007",
       "old": "ca5943454fd920ba6aa277742720cda47dd30d55b94388e6778145faa75d5c68",
-      "reference": null,
+      "reference": "c37a993f7762bc76a7127d52d82e8e212807566520f7f05175d2c45a10d8b8bc",
       "requirements": [
         {
           "binding": "9a9f94412ea721a86a7e5d1e114a6bb46a65c46c282eb59a89b5b33ad60551c6",
@@ -1989,7 +1989,7 @@
           "slot": "M-096.match_second_load"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
@@ -7322,10 +7322,15 @@
           "binding": "458af20bbd1749292ec100b361222e0047611b1e568e573f79157ea5f03c3dce",
           "kind": "target",
           "slot": "M-375.default"
+        },
+        {
+          "binding": "5538b4dcddea3aade59abc4df12b0a07794ceea777c43c005c611df1517988f5",
+          "kind": "semantic",
+          "slot": "heldout"
         }
       ],
       "scope": "direct",
-      "state": "specified"
+      "state": "accepted"
     },
     {
       "contract": null,

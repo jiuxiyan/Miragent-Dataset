@@ -85,7 +85,7 @@ M-092,M-092,1,B08,未建,queued
 M-093,M-093,1,B08,未建,queued
 M-094,M-094,1,B08,未建,queued
 M-095,M-095,1,B09,未建,queued
-M-096,M-096,1,B01,未建,queued
+M-096,M-096,1,B01,direct,queued
 M-097,M-097,1,B08,未建,queued
 M-098,M-098,1,B09,未建,queued
 M-099,M-099,1,B08,未建,queued
@@ -346,7 +346,7 @@ M-369,M-369,1,B19,未建,queued
 M-370,M-370,1,B00,direct,accepted
 M-371,M-371,1,B00,direct,accepted
 M-372,M-372,1,B19,未建,queued
-M-375,M-375,1,B00,direct,specified
+M-375,M-375,1,B00,direct,accepted
 M-376,M-376,1,B19,未建,queued
 M-377,M-377,1,B19,未建,queued
 M-378,M-378,1,B19,未建,queued

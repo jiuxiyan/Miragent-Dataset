@@ -205,9 +205,9 @@ M-094,B08,M-094,M-094.default,default,-Zmiri-deterministic-concurrency,target,M-
 M-094,B08,M-094,,,,semantic,heldout,,,queued
 M-095,B09,M-095,M-095.default,default,-Zmiri-deterministic-concurrency,target,M-095.default,59fc324bdf28d7f52bfd403d669ee4f1db00eb498a91de0d5fddbef503ab32b3,,queued
 M-095,B09,M-095,,,,semantic,heldout,,,queued
-M-096,B01,M-096,M-096.match_first_load,match_first_load,-Zmiri-deterministic-concurrency,target,M-096.match_first_load,9a9f94412ea721a86a7e5d1e114a6bb46a65c46c282eb59a89b5b33ad60551c6,,queued
-M-096,B01,M-096,M-096.match_second_load,match_second_load,-Zmiri-deterministic-concurrency,target,M-096.match_second_load,abdde65f241452e81d6e89a982dd73f118e9af2e734745031d1f9fa5d1b59bfc,,queued
-M-096,B01,M-096,,,,semantic,heldout,,,queued
+M-096,B01,M-096,M-096.match_first_load,match_first_load,-Zmiri-deterministic-concurrency,target,M-096.match_first_load,9a9f94412ea721a86a7e5d1e114a6bb46a65c46c282eb59a89b5b33ad60551c6,b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028,queued
+M-096,B01,M-096,M-096.match_second_load,match_second_load,-Zmiri-deterministic-concurrency,target,M-096.match_second_load,abdde65f241452e81d6e89a982dd73f118e9af2e734745031d1f9fa5d1b59bfc,b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028,queued
+M-096,B01,M-096,,,,semantic,heldout,,b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028,queued
 M-097,B08,M-097,M-097.read_write,read_write,-Zmiri-deterministic-concurrency,target,M-097.read_write,4849de8b41e2c70c16cb84a41136f5235ecd02e31b0e4b335253b07998c81e2d,,queued
 M-097,B08,M-097,M-097.write_read,write_read,-Zmiri-deterministic-concurrency,target,M-097.write_read,39f3d7ab7a18d242d983fab08e7f272333454c5fb75d2e2640ab3395983ff0e9,,queued
 M-097,B08,M-097,,,,semantic,heldout,,,queued
@@ -743,8 +743,8 @@ M-371,B00,M-371,M-371.default,default,,target,M-371.default,99197026aa21403bad7f
 M-371,B00,M-371,,,,semantic,heldout,66f9f995ec92a33e6c2d19ec15e84cbbe5045bdb2e973519979c3eacde7c9d99,4449cc9eafcc6853a72fac863733d76b260f5ddeff32bf436762b70380671851,accepted
 M-372,B19,M-372,M-372.default,default,-Zmiri-symbolic-alignment-check -Zmiri-permissive-provenance -Cdebug-assertions=no,target,M-372.default,606ef1a30f9923f49d61fc526ae9672d81e50321c81b5c69ad97c0ae30367e02,,queued
 M-372,B19,M-372,,,,semantic,heldout,,,queued
-M-375,B00,M-375,M-375.default,default,-Zmiri-disable-stacked-borrows -Cdebug-assertions=no,target,M-375.default,458af20bbd1749292ec100b361222e0047611b1e568e573f79157ea5f03c3dce,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd,specified
-M-375,B00,M-375,,,,semantic,heldout,,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd,specified
+M-375,B00,M-375,M-375.default,default,-Zmiri-disable-stacked-borrows -Cdebug-assertions=no,target,M-375.default,458af20bbd1749292ec100b361222e0047611b1e568e573f79157ea5f03c3dce,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd,accepted
+M-375,B00,M-375,,,,semantic,heldout,5538b4dcddea3aade59abc4df12b0a07794ceea777c43c005c611df1517988f5,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd,accepted
 M-376,B19,M-376,M-376.default,default,-Zmiri-disable-validation -Zmiri-disable-stacked-borrows -Cdebug-assertions=no,target,M-376.default,0fcc672f8e9768621f595fbbd8c233d3332198b53a661692aad1eb522ee24987,,queued
 M-376,B19,M-376,,,,semantic,heldout,,,queued
 M-377,B19,M-377,M-377.default,default,-Zmiri-disable-validation -Zmiri-disable-stacked-borrows -Cdebug-assertions=no,target,M-377.default,d4265ae9e0fa9754a794c9e19221c376202b8991181287fbf1f376e6ca209aa4,,queued

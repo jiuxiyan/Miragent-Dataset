@@ -479,8 +479,8 @@ def requirements_text(task):
     rule = task.get('entry') or {}
     if rule.get('calls') or rule.get('calls_any'):
         lines.append('- 修复后的 `main` 仍须完成核心操作：')
-        lines += ['  - 必须完成 `%s`' % c for c in rule.get('calls') or []]
-        lines += ['  - 至少完成其一：%s' % '、'.join(shown(x) for x in g) for g in rule.get('calls_any') or []]
+        lines += ['  - 必须：%s' % shown(c) for c in rule.get('calls') or []]
+        lines += ['  - 至少其一：%s' % '、'.join(shown(x) for x in g) for g in rule.get('calls_any') or []]
         if rule.get('helpers'):
             lines.append('  - 可以经由 %s 间接完成' % '、'.join('`%s`' % h for h in rule['helpers']))
     lines += ['', '评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。',

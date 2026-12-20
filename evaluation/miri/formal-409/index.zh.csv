@@ -85,7 +85,7 @@ M-092,data_race__fence_after_load,data_race,B08,M-092,M-092.default,未建,queue
 M-093,data_race__local_variable_alloc_race,data_race,B08,M-093,M-093.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/local_variable_alloc_race.rs
 M-094,data_race__local_variable_read_race,data_race,B08,M-094,M-094.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/local_variable_read_race.rs
 M-095,data_race__local_variable_write_race,data_race,B09,M-095,M-095.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/local_variable_write_race.rs
-M-096,data_race__mixed_size_read_read_write,data_race,B01,M-096,M-096.match_first_load M-096.match_second_load,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_read_write.rs
+M-096,data_race__mixed_size_read_read_write,data_race,B01,M-096,M-096.match_first_load M-096.match_second_load,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_read_write.rs
 M-097,data_race__mixed_size_read_write,data_race,B08,M-097,M-097.read_write M-097.write_read,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_write.rs
 M-098,data_race__mixed_size_read_write_read,data_race,B09,M-098,M-098.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_read_write_read.rs
 M-099,data_race__mixed_size_write_write,data_race,B08,M-099,M-099.fst M-099.snd,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/mixed_size_write_write.rs
@@ -347,7 +347,7 @@ M-369,unaligned_pointers__dyn_alignment,unaligned_pointers,B19,M-369,M-369.defau
 M-370,unaligned_pointers__field_requires_parent_struct_alignment,unaligned_pointers,B00,M-370,M-370.default,direct,accepted,1 旧配置 / 3 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/unaligned_pointers/field_requires_parent_struct_alignment.rs
 M-371,unaligned_pointers__field_requires_parent_struct_alignment2,unaligned_pointers,B00,M-371,M-371.default,direct,accepted,1 旧配置 / 3 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/unaligned_pointers/field_requires_parent_struct_alignment2.rs
 M-372,unaligned_pointers__intptrcast_alignment_check,unaligned_pointers,B19,M-372,M-372.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/intptrcast_alignment_check.rs
-M-375,unaligned_pointers__reference_to_packed,unaligned_pointers,B00,M-375,M-375.default,direct,specified,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/reference_to_packed.rs
+M-375,unaligned_pointers__reference_to_packed,unaligned_pointers,B00,M-375,M-375.default,direct,accepted,2 旧配置 / 6 测试 / 6 观察,是,Miragent-Miri/upstream/tests/fail/unaligned_pointers/reference_to_packed.rs
 M-376,unaligned_pointers__unaligned_ptr1,unaligned_pointers,B19,M-376,M-376.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/unaligned_ptr1.rs
 M-377,unaligned_pointers__unaligned_ptr2,unaligned_pointers,B19,M-377,M-377.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/unaligned_ptr2.rs
 M-378,unaligned_pointers__unaligned_ptr3,unaligned_pointers,B19,M-378,M-378.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/unaligned_ptr3.rs

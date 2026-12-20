@@ -1,12 +1,12 @@
 {
-  "accepted": 7,
+  "accepted": 8,
   "all_match": true,
-  "compared": 7,
-  "r1_receipts": 334,
-  "rebuild_receipts": 294,
+  "compared": 8,
+  "r1_receipts": 406,
+  "rebuild_receipts": 358,
   "sandbox": "sandbox-exec (deny network*)",
   "schema": "miragent-miri-409-release/1",
-  "sealed_receipts": 334,
+  "sealed_receipts": 406,
   "sealed_round": "sealed",
   "tasks": [
     {
@@ -96,6 +96,19 @@
         "r1": 34,
         "rebuild": 30,
         "sealed": 34
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-375",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 72,
+        "rebuild": 64,
+        "sealed": 72
       },
       "sealed": "calibrated",
       "sealed_match": true

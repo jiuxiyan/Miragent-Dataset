@@ -1,13 +1,12 @@
 {
-  "accepted": 7,
+  "accepted": 8,
   "by_scope": {
-    "direct": 5,
+    "direct": 6,
     "structural": 2
   },
   "by_state": {
-    "accepted": 7,
-    "queued": 401,
-    "specified": 1
+    "accepted": 8,
+    "queued": 401
   },
   "schema": "miragent-miri-409-release/1",
   "tasks": [
@@ -889,6 +888,147 @@
       "reference": {
         "lineage": "pilot",
         "sha256": "96f7b297cac95501b27d42096c71821ca230d0903b78c63b9991ba6ff9db2241"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "direct"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "alternative-legal-fix"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "entry-bypasses-interface"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "helper-core-op-removed"
+          }
+        ],
+        "wrong": [
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "copy-loses-identity"
+          },
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "shared-slot-overwritten"
+          },
+          {
+            "expected_rejection": [
+              "keep"
+            ],
+            "kind": "type-layout-changed"
+          }
+        ]
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "target"
+          ],
+          "passed": false
+        },
+        "wrong": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "wrong-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "wrong-2": {
+          "expected_met": true,
+          "labels": [
+            "keep"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 72,
+          "rebuild": 64,
+          "sealed": 72
+        },
+        "intact": true,
+        "receipts": 208
+      },
+      "id": "M-375",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 5,
+      "mutants": {
+        "detected": 24,
+        "total": 24
+      },
+      "observations": 6,
+      "origin": "试做后复核",
+      "positive": {
+        "consistent": true,
+        "dual_end": true,
+        "runs": 12
+      },
+      "reference": {
+        "lineage": "pilot",
+        "sha256": "afb3a1ac749332fbdcaceaa54e16cb527ded15ceae1b96119531efe84efd0c58"
       },
       "rounds": {
         "r1": "calibrated",

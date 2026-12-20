@@ -85,7 +85,7 @@ M-092,B08,M-092,data_race,1,queued,,,建立契约包,
 M-093,B08,M-093,data_race,1,queued,,,建立契约包,
 M-094,B08,M-094,data_race,1,queued,,,建立契约包,
 M-095,B09,M-095,data_race,1,queued,,,建立契约包,
-M-096,B01,M-096,data_race,2,queued,,,建立契约包,
+M-096,B01,M-096,data_race,2,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028
 M-097,B08,M-097,data_race,2,queued,,,建立契约包,
 M-098,B09,M-098,data_race,1,queued,,,建立契约包,
 M-099,B08,M-099,data_race,2,queued,,,建立契约包,
@@ -347,7 +347,7 @@ M-369,B19,M-369,unaligned_pointers,1,queued,,,建立契约包,
 M-370,B00,M-370,unaligned_pointers,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,2c0325a5e88b63fe134bfd02950b4dcd41f5721f587a2bd46f9f7b81f8d0f301
 M-371,B00,M-371,unaligned_pointers,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,4449cc9eafcc6853a72fac863733d76b260f5ddeff32bf436762b70380671851
 M-372,B19,M-372,unaligned_pointers,1,queued,,,建立契约包,
-M-375,B00,M-375,unaligned_pointers,1,specified,direct,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd
+M-375,B00,M-375,unaligned_pointers,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd
 M-376,B19,M-376,unaligned_pointers,1,queued,,,建立契约包,
 M-377,B19,M-377,unaligned_pointers,1,queued,,,建立契约包,
 M-378,B19,M-378,unaligned_pointers,1,queued,,,建立契约包,

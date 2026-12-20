@@ -3,6 +3,7 @@ M-019,B00,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows
 M-036,B01,both_borrows,structural,否（原版只有非法路径）,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-036.stack→旧:stacked-borrows 新:stacked-borrows; M-036.tree→旧:tree-borrows 新:tree-borrows
 M-055,B01,concurrency,structural,否（原版只有非法路径）,1,official-no-stacked|default-strict,official-no-stacked|default-strict,0,1,queued,M-055.default→旧:official-no-stacked 新:official-no-stacked
 M-079,B01,data_race,direct,是,1,official-deterministic|default-strict,official-deterministic|default-strict,0,1,queued,M-079.default→旧:official-deterministic 新:official-deterministic
+M-096,B01,data_race,direct,是,2,deterministic,deterministic,0,1,queued,M-096.match_first_load→旧:deterministic 新:deterministic; M-096.match_second_load→旧:deterministic 新:deterministic
 M-109,B00,_root,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,2,2,accepted,"M-109.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
 M-120,B00,function_calls,direct,是,3,stacked-borrows|tree-borrows|no-alias-model,stacked-borrows|tree-borrows|no-alias-model,3,3,accepted,M-120.none→旧:no-alias-model 新:no-alias-model; M-120.stack→旧:stacked-borrows 新:stacked-borrows; M-120.tree→旧:tree-borrows 新:tree-borrows
 M-147,B00,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-147.default→旧:default-strict 新:default-strict
@@ -10,4 +11,4 @@ M-155,B00,intrinsics,structural,否（原版只有非法路径）,1,default-stri
 M-347,B01,tree_borrows,structural,否（原版只有非法路径）,1,tree-permissive|strict-address-preserving,tree-permissive|strict-address-preserving,0,1,queued,M-347.default→旧:tree-permissive 新:tree-permissive
 M-370,B00,unaligned_pointers,direct,是,1,default-strict,default-strict,3,3,accepted,M-370.default→旧:default-strict 新:default-strict
 M-371,B00,unaligned_pointers,direct,是,1,default-strict,default-strict,3,3,accepted,M-371.default→旧:default-strict 新:default-strict
-M-375,B00,unaligned_pointers,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,6,5,specified,"M-375.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
+M-375,B00,unaligned_pointers,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,6,5,accepted,"M-375.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
