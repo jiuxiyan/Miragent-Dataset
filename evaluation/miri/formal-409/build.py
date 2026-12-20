@@ -91,15 +91,26 @@ def contract_version(contract, folder):
     return mark(files)
 
 
-def projection(contract, folder):
-    """契约的公开投影。白名单之外的字段一律不发布；契约内的说明文字不发布。"""
+PRIVATE_WORDS = re.compile(r'测试|检查|守卫|继承|保持|观察|断言|评测|参考|test|keep|heldout|guard|inherited', re.I)
+
+
+def visible_location(location, path):
+    """接口的位置说明是会原样交给方法端的自由文本：出现描述隐藏测试或评测器的措辞即拒绝发布。"""
+    check(not PRIVATE_WORDS.search(str(location or '')), 'interface location mentions private checks: %s' % path)
+    return location
+
+
+def projection(contract, folder, strict=True):
+    """契约的公开投影。白名单之外的字段一律不发布；契约内的说明文字不发布。
+    strict 为假（尚未验收的契约包，可能仍在作者手里修改）时，接口位置说明一律不发布，也不因它报错。"""
     keep = contract.get('keep') or {}
     inherited = contract.get('inherited') or {}
     reference = contract.get('reference') or {}
     return dict(
         scope=contract.get('scope', 'direct'), dual_end=contract.get('dual_end', True),
         editable=list(contract.get('editable') or [ENTRY]),
-        preserved_interface=[dict(path=p.get('path'), signature=p.get('signature'), location=p.get('location'))
+        preserved_interface=[dict(path=p.get('path'), signature=p.get('signature'),
+                                  location=visible_location(p.get('location'), p.get('path') or '') if strict else None)
                              for p in contract.get('preserved_interface') or []],
         entry=dict(calls=list(contract.get('entry_calls') or []), calls_any=[list(g) for g in contract.get('entry_calls_any') or []],
                    helpers=list(contract.get('entry_helpers') or [])),
@@ -166,7 +177,7 @@ def collect(vault, legacy=None):
         if contract is None:
             state, proj, stage, following = 'queued', None, '', '建立契约包'
         else:
-            proj = projection(contract, cases_dir / ident)
+            proj = projection(contract, cases_dir / ident, strict=verdict is not None and verdict['state'] == 'accepted')
             stage = (verdict['rounds']['r1'].get('stage') if verdict else '') or ''
             state = verdict['state'] if verdict else 'specified'
             following = verdict['next'] if verdict else RESHUFFLED
@@ -458,14 +469,19 @@ def export(destination, chosen=None):
 
 
 def shown(item):
-    """入口约束一项的方法可读写法：路径写成调用，运算符、方法调用与解引用写法写成自然语言。"""
+    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、方法调用与解引用写法写成自然语言。"""
     if item.startswith('infix:'):
         return '中缀运算符 `%s`（含复合赋值）' % item[len('infix:'):]
     if item.startswith('method:'):
         return '方法调用 `.%s(..)`' % item[len('method:'):]
     if item == 'deref:':
         return '解引用 `*p`'
-    return '调用 `%s`' % item
+    if item == 'deref-store:':
+        return '经指针写入 `*p = v`（含 `*p += v` 等复合赋值）'
+    if '::' in item:
+        return '调用 `%s`（写 `%s(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `%s(..)`）' % (
+            item, item, item.rsplit('::', 1)[1])
+    return '调用 `%s`（`%s(..)`、`.%s(..)`，带尖括号的限定写法亦可）' % (item, item, item)
 
 
 def requirements_text(task):

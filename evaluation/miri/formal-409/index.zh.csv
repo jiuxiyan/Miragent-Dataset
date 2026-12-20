@@ -31,7 +31,7 @@ M-032,both_borrows__mut_exclusive_violation1,both_borrows,B09,M-032,M-032.stack 
 M-033,both_borrows__mut_exclusive_violation2,both_borrows,B09,M-033,M-033.stack M-033.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/mut_exclusive_violation2.rs
 M-034,both_borrows__newtype_pair_retagging,both_borrows,B04,M-034,M-034.stack M-034.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/newtype_pair_retagging.rs
 M-035,both_borrows__newtype_retagging,both_borrows,B04,M-035,M-035.stack M-035.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/newtype_retagging.rs
-M-036,both_borrows__outdated_local,both_borrows,B01,M-036,M-036.stack M-036.tree,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/outdated_local.rs
+M-036,both_borrows__outdated_local,both_borrows,B01,M-036,M-036.stack M-036.tree,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/both_borrows/outdated_local.rs
 M-037,both_borrows__pass_invalid_shr,both_borrows,B04,M-037,M-037.stack M-037.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/pass_invalid_shr.rs
 M-038,both_borrows__pass_invalid_shr_option,both_borrows,B04,M-038,M-038.stack M-038.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/pass_invalid_shr_option.rs
 M-039,both_borrows__pass_invalid_shr_tuple,both_borrows,B04,M-039,M-039.stack M-039.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/pass_invalid_shr_tuple.rs
@@ -45,7 +45,7 @@ M-046,box-cell-alias,_root,B04,M-046,M-046.default,未建,queued,—,—,Miragen
 M-047,branchless-select-i128-pointer,_root,B10,M-047,M-047.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/branchless-select-i128-pointer.rs
 M-053,concurrency__read_only_atomic_cmpxchg,concurrency,B08,M-053,M-053.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/concurrency/read_only_atomic_cmpxchg.rs
 M-054,concurrency__read_only_atomic_load_acquire,concurrency,B08,M-054,M-054.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/concurrency/read_only_atomic_load_acquire.rs
-M-055,concurrency__read_only_atomic_load_large,concurrency,B01,M-055,M-055.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/concurrency/read_only_atomic_load_large.rs
+M-055,concurrency__read_only_atomic_load_large,concurrency,B01,M-055,M-055.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/concurrency/read_only_atomic_load_large.rs
 M-057,coroutine-pinned-moved,_root,B10,M-057,M-057.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/coroutine-pinned-moved.rs
 M-058,dangling_pointers__dangling_pointer_deref,dangling_pointers,B10,M-058,M-058.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/dangling_pointers/dangling_pointer_deref.rs
 M-059,dangling_pointers__dangling_pointer_deref_match_never,dangling_pointers,B10,M-059,M-059.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/dangling_pointers/dangling_pointer_deref_match_never.rs
@@ -68,18 +68,18 @@ M-075,dangling_pointers__out_of_bounds_write,dangling_pointers,B11,M-075,M-075.d
 M-076,dangling_pointers__stack_temporary,dangling_pointers,B08,M-076,M-076.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/dangling_pointers/stack_temporary.rs
 M-077,dangling_pointers__storage_dead_dangling,dangling_pointers,B11,M-077,M-077.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/dangling_pointers/storage_dead_dangling.rs
 M-078,dangling_pointers__wild_pointer_deref,dangling_pointers,B11,M-078,M-078.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/dangling_pointers/wild_pointer_deref.rs
-M-079,data_race__alloc_read_race,data_race,B01,M-079,M-079.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/alloc_read_race.rs
-M-080,data_race__alloc_write_race,data_race,B02,M-080,M-080.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/alloc_write_race.rs
-M-081,data_race__atomic_read_na_write_race1,data_race,B02,M-081,M-081.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race1.rs
-M-082,data_race__atomic_read_na_write_race2,data_race,B02,M-082,M-082.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race2.rs
-M-083,data_race__atomic_write_na_read_race1,data_race,B02,M-083,M-083.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race1.rs
-M-084,data_race__atomic_write_na_read_race2,data_race,B02,M-084,M-084.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race2.rs
-M-085,data_race__atomic_write_na_write_race1,data_race,B02,M-085,M-085.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race1.rs
-M-086,data_race__atomic_write_na_write_race2,data_race,B02,M-086,M-086.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race2.rs
-M-087,data_race__dangling_thread_async_race,data_race,B02,M-087,M-087.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_async_race.rs
-M-088,data_race__dangling_thread_race,data_race,B02,M-088,M-088.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_race.rs
-M-089,data_race__dealloc_read_race_stack,data_race,B02,M-089,M-089.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_read_race_stack.rs
-M-090,data_race__dealloc_write_race_stack,data_race,B02,M-090,M-090.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_write_race_stack.rs
+M-079,data_race__alloc_read_race,data_race,B01,M-079,M-079.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/alloc_read_race.rs
+M-080,data_race__alloc_write_race,data_race,B02,M-080,M-080.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/alloc_write_race.rs
+M-081,data_race__atomic_read_na_write_race1,data_race,B02,M-081,M-081.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race1.rs
+M-082,data_race__atomic_read_na_write_race2,data_race,B02,M-082,M-082.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_read_na_write_race2.rs
+M-083,data_race__atomic_write_na_read_race1,data_race,B02,M-083,M-083.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race1.rs
+M-084,data_race__atomic_write_na_read_race2,data_race,B02,M-084,M-084.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_read_race2.rs
+M-085,data_race__atomic_write_na_write_race1,data_race,B02,M-085,M-085.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race1.rs
+M-086,data_race__atomic_write_na_write_race2,data_race,B02,M-086,M-086.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/atomic_write_na_write_race2.rs
+M-087,data_race__dangling_thread_async_race,data_race,B02,M-087,M-087.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_async_race.rs
+M-088,data_race__dangling_thread_race,data_race,B02,M-088,M-088.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/data_race/dangling_thread_race.rs
+M-089,data_race__dealloc_read_race_stack,data_race,B02,M-089,M-089.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_read_race_stack.rs
+M-090,data_race__dealloc_write_race_stack,data_race,B02,M-090,M-090.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/dealloc_write_race_stack.rs
 M-091,data_race__enable_after_join_to_main,data_race,B02,M-091,M-091.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/enable_after_join_to_main.rs
 M-092,data_race__fence_after_load,data_race,B08,M-092,M-092.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/fence_after_load.rs
 M-093,data_race__local_variable_alloc_race,data_race,B08,M-093,M-093.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/data_race/local_variable_alloc_race.rs
@@ -251,7 +251,7 @@ M-270,stacked_borrows__deallocate_against_protector1,stacked_borrows,B14,M-270,M
 M-271,stacked_borrows__disable_mut_does_not_merge_srw,stacked_borrows,B15,M-271,M-271.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/disable_mut_does_not_merge_srw.rs
 M-272,stacked_borrows__drop_in_place_protector,stacked_borrows,B15,M-272,M-272.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/drop_in_place_protector.rs
 M-273,stacked_borrows__drop_in_place_retag,stacked_borrows,B15,M-273,M-273.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/drop_in_place_retag.rs
-M-274,stacked_borrows__exposed_only_ro,stacked_borrows,B01,M-274,M-274.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/exposed_only_ro.rs
+M-274,stacked_borrows__exposed_only_ro,stacked_borrows,B01,M-274,M-274.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/stacked_borrows/exposed_only_ro.rs
 M-275,stacked_borrows__fnentry_invalidation,stacked_borrows,B08,M-275,M-275.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/fnentry_invalidation.rs
 M-276,stacked_borrows__fnentry_invalidation2,stacked_borrows,B15,M-276,M-276.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/fnentry_invalidation2.rs
 M-277,stacked_borrows__illegal_dealloc1,stacked_borrows,B15,M-277,M-277.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/stacked_borrows/illegal_dealloc1.rs
@@ -321,7 +321,7 @@ M-343,tree_borrows__wildcard__cross_tree_update_older,tree_borrows,B17,M-343,M-3
 M-344,tree_borrows__wildcard__cross_tree_update_older_invalid_exposed,tree_borrows,B17,M-344,M-344.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/cross_tree_update_older_invalid_exposed.rs
 M-345,tree_borrows__wildcard__cross_tree_update_older_invalid_exposed2,tree_borrows,B17,M-345,M-345.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/cross_tree_update_older_invalid_exposed2.rs
 M-346,tree_borrows__wildcard__dealloc,tree_borrows,B17,M-346,M-346.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/dealloc.rs
-M-347,tree_borrows__wildcard__gc,tree_borrows,B01,M-347,M-347.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/gc.rs
+M-347,tree_borrows__wildcard__gc,tree_borrows,B01,M-347,M-347.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/gc.rs
 M-348,tree_borrows__wildcard__multi_exposed_child,tree_borrows,B18,M-348,M-348.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/multi_exposed_child.rs
 M-349,tree_borrows__wildcard__multi_exposed_child_unique_writer,tree_borrows,B18,M-349,M-349.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/multi_exposed_child_unique_writer.rs
 M-350,tree_borrows__wildcard__multi_exposed_siblings_disable,tree_borrows,B18,M-350,M-350.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/multi_exposed_siblings_disable.rs
@@ -335,7 +335,7 @@ M-357,tree_borrows__wildcard__protector_release2,tree_borrows,B18,M-357,M-357.de
 M-358,tree_borrows__wildcard__single_exposed_disable,tree_borrows,B18,M-358,M-358.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/single_exposed_disable.rs
 M-359,tree_borrows__wildcard__single_exposed_foreign,tree_borrows,B18,M-359,M-359.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/single_exposed_foreign.rs
 M-360,tree_borrows__wildcard__single_exposed_local,tree_borrows,B18,M-360,M-360.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/single_exposed_local.rs
-M-361,tree_borrows__wildcard__single_exposed_only_ro,tree_borrows,B01,M-274,M-361.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/single_exposed_only_ro.rs
+M-361,tree_borrows__wildcard__single_exposed_only_ro,tree_borrows,B01,M-274,M-361.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/single_exposed_only_ro.rs
 M-362,tree_borrows__wildcard__strongly_protected_wildcard,tree_borrows,B18,M-362,M-362.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/strongly_protected_wildcard.rs
 M-363,tree_borrows__wildcard__subtree_internal_relatedness,tree_borrows,B18,M-363,M-363.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/subtree_internal_relatedness.rs
 M-364,tree_borrows__wildcard__subtree_internal_relatedness_wildcard,tree_borrows,B18,M-364,M-364.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/wildcard/subtree_internal_relatedness_wildcard.rs

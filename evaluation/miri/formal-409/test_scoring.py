@@ -372,6 +372,22 @@ class Synthetic(unittest.TestCase):
         self.assertEqual((audit['delivered'], audit['no_patch'], audit['missing']), (2, 1, 1))
         self.assertEqual(audit['unchanged_input'], [])
 
+    def test_interface_location_cannot_mention_private_checks(self):
+        """接口的位置说明会原样交给方法端：提到隐藏测试或评测器的措辞必须让发布失败。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'reference.rs').write_text('fn main() {}', encoding='utf-8')
+            contract = dict(preserved_interface=[dict(path='main', signature='fn main()', location='crate 根')],
+                            editable=['src/main.rs'], entry_calls=[], entry_calls_any=[], entry_helpers=[],
+                            reference=dict(file='reference.rs', lineage='new'), inherited=dict(profiles=[], test_count=0),
+                            keep=dict(profiles=[], observations=[]))
+            self.assertEqual(build.projection(contract, folder)['preserved_interface'][0]['location'], 'crate 根')
+            for bad in ('受保护符号，继承检查 aligned_layout 按名称使用它', '评测器不要求候选保留', 'used by the keep tests',
+                        'checked by the entry guard'):
+                contract['preserved_interface'][0]['location'] = bad
+                with self.assertRaises(ValueError, msg=bad):
+                    build.projection(contract, folder)
+
     def test_unchanged_input_is_flagged_in_audit(self):
         """把去注释的原题原样交回：摘要等于方法输入摘要，交接核对必须点名。"""
         rows = copy.deepcopy(self.suite['tasks'])
