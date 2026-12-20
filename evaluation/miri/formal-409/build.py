@@ -491,6 +491,8 @@ def shown(item):
         return '经指针写入 `*p = v`（含 `*p += v` 等复合赋值）'
     if item == 'deref-load:':
         return '经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）'
+    if item.startswith('become:'):
+        return '尾调用 `become %s(..)`（改成普通调用不算）' % item[len('become:'):]
     if '::' in item:
         return '调用 `%s`（写 `%s(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `%s(..)`）' % (
             item, item, item.rsplit('::', 1)[1])

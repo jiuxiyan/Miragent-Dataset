@@ -8,10 +8,10 @@ M-007,M-007,1,B09,未建,queued
 M-008,M-008,1,B09,未建,queued
 M-009,M-009,1,B09,未建,queued
 M-010,M-010,1,B09,未建,queued
-M-011,M-011,1,B04,direct,specified
-M-012,M-012,1,B04,未建,queued
+M-011,M-011,1,B04,direct,accepted
+M-012,M-012,1,B04,direct,queued
 M-013,M-013,1,B04,direct,queued
-M-014,M-014,1,B04,direct,queued
+M-014,M-014,1,B04,direct,specified
 M-015,M-015,1,B04,direct,queued
 M-016,M-016,1,B09,未建,queued
 M-017,M-017,1,B04,direct,queued
@@ -20,7 +20,7 @@ M-020,M-020,1,B09,未建,queued
 M-021,M-021,1,B09,未建,queued
 M-022,M-022,1,B09,未建,queued
 M-023,M-023,1,B04,direct,queued
-M-024,M-024,1,B04,direct,queued
+M-024,M-024,1,B04,direct,specified
 M-025,M-025,1,B09,未建,queued
 M-026,M-026,1,B04,direct,queued
 M-027,M-027,1,B04,direct,queued
@@ -29,11 +29,11 @@ M-029,M-029,1,B09,未建,queued
 M-030,M-030,1,B09,未建,queued
 M-032,M-032,1,B09,未建,queued
 M-033,M-033,1,B09,未建,queued
-M-034,M-034,1,B04,未建,queued
-M-035,M-035,1,B04,未建,queued
+M-034,M-034,1,B04,direct,queued
+M-035,M-035,1,B04,direct,queued
 M-036,M-036,1,B01,structural,accepted
-M-037,M-037,1,B04,未建,queued
-M-038,M-038,1,B04,未建,queued
+M-037,M-037,1,B04,direct,queued
+M-038,M-038,1,B04,direct,queued
 M-039,M-039,1,B04,未建,queued
 M-040,M-040,1,B04,未建,queued
 M-041,M-041,1,B10,未建,queued
@@ -292,7 +292,7 @@ M-311,M-311,1,B16,未建,queued
 M-312,M-312,1,B16,未建,queued
 M-313,M-313,1,B03,structural,accepted
 M-314,M-314,1,B16,未建,queued
-M-315,M-315,1,B03,structural,specified
+M-315,M-315,1,B03,structural,accepted
 M-316,M-316,1,B16,未建,queued
 M-320,M-320,1,B16,未建,queued
 M-321,M-321,1,B08,未建,queued
