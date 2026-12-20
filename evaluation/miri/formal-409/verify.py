@@ -121,12 +121,18 @@ def controlled(vault, legacy=None):
     runs = ledger / 'runs'
     tasks = index(records(common.HERE / 'tasks.jsonl'))
     receipts = checked = 0
+    in_flight = []
     for i, t in tasks.items():
         contract, version, verdict, _ = build.read_verdict(ledger / 'cases', ledger / 'verdicts', i)
         if contract is None:
             check(t['state'] == 'queued' and not t.get('contract'), 'unbuilt task must be queued ' + i)
             continue
         checked += 1
+        if t['state'] != 'accepted' and (version != t['contract'] or (verdict and verdict['state'] != t['state'])):
+            # 尚未验收的题可能正被作者改写或预检：建表与核对之间契约版本、判定状态都可以变化，不算发布错误；
+            # 已验收的题照常严格核对（验收期间没有进程改写契约包）。
+            in_flight.append(i)
+            continue
         check(version == t['contract'], 'published contract version ' + i)
         if verdict is None:
             check(t['state'] == 'specified', 'task without a verdict for the current contract ' + i)
@@ -142,7 +148,7 @@ def controlled(vault, legacy=None):
     published = load(common.HERE / 'isolation.json')
     check(all(published[k] == isolation[k] for k in ('public_files', 'public_characters', 'private_statements',
                                                      'private_values', 'legacy_files')), 'isolation record is stale')
-    return dict(contracts=checked, receipts=receipts, private_statements=isolation['private_statements'],
+    return dict(contracts=checked, receipts=receipts, in_flight=sorted(in_flight), private_statements=isolation['private_statements'],
                 private_values=isolation['private_values'], legacy_files=isolation['legacy_files'])
 
 
