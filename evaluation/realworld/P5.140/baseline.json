@@ -1,0 +1,45 @@
+{
+  "branch_commit": "3dd392a200785c99929db9ec5feb3cee526ff349",
+  "counts": {
+    "crate_units": 104,
+    "crates": 106,
+    "goals": 172,
+    "groups": 111,
+    "historical_cases": 90,
+    "legacy_admitted": 29,
+    "required_slots": 575,
+    "semantic_bindings": 119,
+    "semantic_components": 124,
+    "source_units": 107,
+    "target_bindings": 456,
+    "tasks": 119
+  },
+  "delivery": {
+    "README.md": "da2b955f05da8d1bd8909d40ce4ab872b7028cd9e40926eab821154e22bc8d50",
+    "SHA256SUMS": "14456e496776d2f496c421006680ca08915db2bff2273356744e08106c8228bb",
+    "heldout.jsonl": "5e413c930a2c1b886a53457eabc375fd526406818360d848bb3c2bf1039bd677",
+    "index.html": "70da9241537a484ab748016601ceaaa82f9048ceb94b6f9b6c32b7b8a71bcda9",
+    "index.zh.csv": "24154322af023639ce71327e1a4175c05a9688dd0073aba5037d1c81a975c4e5",
+    "legacy62.csv": "dec728eb5b9eca5c6c2e6ab1acac2315cb72f2c74f8e88814e4e4748a013c99f",
+    "manifest.json": "1a381b3bb802840c7e65c55935519602cc26faa5d8adafeda3c2d271061f6caf",
+    "requirements.csv": "27ed1cb15ca4c1f2cc5969488496b0ed51dae492b029dd708799d381f742b544",
+    "suite.json": "ce69f3bc582bb67214561a2c143594fdc28e48406f270e6a90eb033c8c18d783",
+    "tasks.jsonl": "f289e6ec83b20766b5e67390bfd8b7727c08e451b896f3366816bead44b3fd61",
+    "units.csv": "bc9a214479d1a2b93eea55afa7387ad84bbc20dd9914ee4f16c2ec10c9c20f73"
+  },
+  "frozen90": {
+    "admitted.jsonl": "e1ac3421bd0dfec51760f9364d8d953b4b517cb7d879bc2c598b8e73d0b4dd50",
+    "formal.jsonl": "2c620bf2ef8f941a7e0c7cd8e5a9a0f87a154019d88ca6058960cbe9ee2a41b3",
+    "freeze.jsonl": "84725d3cb442507900ba34e94bdf1276c5dce513abcb5bfc80c8b09f4e485ea9",
+    "input_manifest.jsonl": "80e69cd6d7a51f0ca7f228cc7310a4204c596c11afaf282db58232718a63c53d",
+    "requirements.csv": "3fcaf4cc19dd4763cbd40245db923d45c6fcb65ff0290e076760a72dc8191c89"
+  },
+  "prior_snapshot": "969e9cf0722c031be18e9ebb20c3ab5ba6f89323",
+  "records": {
+    "freeze.jsonl": "130817ce079895da7ab950a43213738784c8106752a8bd45ce393674da7bbc75",
+    "maintenance.jsonl": "0bcca326dda46a19dbf481adb57803cec6a24008ed1d5384cbd6ecbdb3fd90b4",
+    "sources.jsonl": "f18bf0d3e890e702773e3a7737cbcc5d92fce83bb0fc6a04c2e1a408b495d695"
+  },
+  "release": "P5.139",
+  "suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0"
+}
