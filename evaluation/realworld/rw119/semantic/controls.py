@@ -12,7 +12,7 @@ PILOT = RW / 'P5.142'
 BULK = RW / 'P5.144'
 SCHEMA = 'native-normal-v1'
 TEMPLATE = 'e4f1f2e1cff681b82174ee391001d4fe7136d0af21ed5f255da1ce10f51aa2e3'
-PINS = {'P5.142': 'a8f58640cb8eb6e77c3c4ff6cc3cf5b0c7b42bcf7300bb541b4ed46aa6c7325e', 'P5.144': ''}
+PINS = {'P5.142': 'a8f58640cb8eb6e77c3c4ff6cc3cf5b0c7b42bcf7300bb541b4ed46aa6c7325e', 'P5.144': '2e06615b763a005e10ebe77f729913de61e4499a016cb68e9f6ad541cbc90b83'}
 EMPTY = sha(b'')
 
 
@@ -45,8 +45,8 @@ def transcript(rc, out, err, count, negative=0, positive=None):
     return err
 
 
-def plan_identity(i, checks, client, body):
-    return dict(a_id=i, client=client, template=TEMPLATE, source=body, checks=checks, cases=len(checks))
+def plan_identity(i, checks, client, body, template=TEMPLATE):
+    return dict(a_id=i, client=client, template=template, source=body, checks=checks, cases=len(checks))
 
 
 def arm(root, i, side, t, plan):
@@ -109,12 +109,12 @@ def validate_arm(r, side, t, plan):
     check(len({x['stderr'] for x in runs[3:]}) == len(plan['checks']), 'duplicate rejection ' + i)
 
 
-def validate_pair(t, checks, row):
+def validate_pair(t, checks, row, template=TEMPLATE):
     i = t['a_id']
     plan = row['client_plan']
     check(set(row) == {'a_id', 'client_plan', 'old', 'reference'} and row['a_id'] == i
           and digest(plan['source']) and digest(plan['client'])
-          and plan == plan_identity(i, checks, plan['client'], plan['source']), 'bad client ' + i)
+          and plan == plan_identity(i, checks, plan['client'], plan['source'], template), 'bad client ' + i)
     for side in ('old', 'reference'):
         validate_arm(row[side], side, t, plan)
     check(row['old']['profile'] == row['reference']['profile']
@@ -174,7 +174,7 @@ def generate(stage, root=None, create=False):
     check(summary['clients'] == len(group) and
           (len(group), count, summary['configurations']) == ((10, 15, 52) if stage == PILOT else (109, 157, 404)),
           'cohort size')
-    check(summary['control_set'] == PINS[stage.name] or (create and not PINS[stage.name]), 'control set pin')
+    check(summary['control_set'] == PINS[stage.name], 'control set pin')
     verify_files(stage, {'controls.jsonl': jsonlines(pairs), 'summary.json': packed(summary)}, create)
     return pairs
 

@@ -10,19 +10,20 @@ from .controls import PILOT, BULK, generate
 from .design import design
 
 CALIBRATION = RW / 'P5.143'
-PINS = {'P5.143': '2205f1ada3e3f61c2225f143449ff9a270aae5869b0c3416222dd4ab25564bb7', 'P5.144': ''}
+PINS = {'P5.143': '2205f1ada3e3f61c2225f143449ff9a270aae5869b0c3416222dd4ab25564bb7', 'P5.144': '3e230280ef487f7ac63be22c07d5419eb47334d1fd7a87d874c1e43e9148e17b'}
 
 
 def compact(text):
     return re.sub(rb'\s+', b'', text)
 
 
-def scan(root, pairs):
+def scan(root, pairs, subdir=None):
     """An exact body or client match is a blocker. Do not infer immunity to paraphrases."""
     from tree_sitter import Language, Parser
     import tree_sitter_rust
     parser = Parser(Language(tree_sitter_rust.language()))
     store = private(root)
+    pool = store / subdir if subdir else store
     old = ids(BASELINE / 'sources.jsonl')
     masks = ids(SCORING / 'masks.jsonl')
     clients = {r['a_id']: r['client_plan'] for r in pairs}
@@ -31,14 +32,18 @@ def scan(root, pairs):
     prior = [compact(read(p)) for folder in ('fr7', 'prior')
              for p in (store / 'ledger' / folder).glob('*/*.rs')]
     check(len(prior) == 150, 'history census')
+    if subdir:
+        previous = list((store / 'source').glob('*.rs'))
+        check(len(previous) == 119, 'primary client census')
+        prior.extend(compact(read(p)) for p in previous)
     for i, p in clients.items():
-        body = read(store / 'source' / (i + '.rs'))
+        body = read(pool / 'source' / (i + '.rs'))
         node = parser.parse(body).root_node
         check(not node.has_error and sha(body) == p['source'], 'client syntax ' + i)
         main, = [n for n in node.named_children if n.type == 'function_item'
                  and n.child_by_field_name('name').text == b'main']
         raw = compact(main.child_by_field_name('body').text)
-        check(len(raw) >= 64 and raw not in seen and not any(raw in x for x in prior),
+        check(len(raw) >= (40 if subdir else 64) and raw not in seen and not any(raw in x for x in prior),
               'reused or empty normal body ' + i)
         seen.add(raw)
         calls = []
@@ -115,7 +120,7 @@ def validate(stage, root=None, create=False):
     stats = dict(tasks=size, registered_goals=len(rows), positive_processes=6*size, false_rejections=0,
                  negative_processes=2*len(rows), detected=2*len(rows), misses=0,
                  method_trials=0, evidence=mark([rows, list(scans.values())]))
-    check(stats['evidence'] == PINS[stage.name] or (create and not PINS[stage.name]), 'calibration pin')
+    check(stats['evidence'] == PINS[stage.name], 'calibration pin')
     verify_files(stage, {'isolation.jsonl': jsonlines(scans.values()), 'contrasts.jsonl': jsonlines(rows),
                          'calibration.json': packed(stats)}, create)
     return stats
