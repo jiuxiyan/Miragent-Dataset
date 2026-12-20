@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miragent · Miri 409 题正式评测集</title>
+<style>
+:root{--ink:#18332f;--muted:#506862;--paper:#f6f7f3;--line:#d6ded8;--teal:#075e50}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1480px;margin:auto;padding:34px clamp(14px,4vw,56px) 52px}
+header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header b,code,.num{font:600 13px ui-monospace,monospace;letter-spacing:.04em}
+header b{letter-spacing:.13em}a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.25;letter-spacing:-.04em;margin:26px 0 7px}
+p{margin:6px 0;color:var(--muted)}button,select,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #bccac2;background:white;padding:8px 12px}
+button,select{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--teal);background:#edf6f2}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db8830;outline-offset:2px}
+nav{justify-content:start;gap:8px;margin:22px 0}
+nav button{display:flex;align-items:baseline;gap:12px}nav b{font-size:19px;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-top:16px;align-items:end}
+label{color:var(--muted);font-size:13px;min-width:0}select,input{display:block;margin-top:4px;font-size:15px;color:var(--ink);width:100%;height:43px}
+.row{font-size:14px;color:var(--muted);margin:15px 0 10px}.panel{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:auto}
+table{border-collapse:collapse;min-width:1120px;width:100%;font-size:14px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #e5ebe5}
+th{color:#3a534d;background:#e9eee9;white-space:nowrap;font-size:13px;font-weight:600}
+td:first-child{width:7%}td:nth-child(2){width:8%}td:nth-child(3){width:27%;max-width:430px;overflow-wrap:anywhere}
+tr:last-child td{border:0}tr:hover td{background:#fafbf8}
+td a{font:13px/1.45 ui-monospace,monospace}small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.tag{border-radius:5px;white-space:nowrap;font-size:13px;padding:3px 7px;background:#e3f3ee;color:#065648}
+.ok{background:#e3f3ee;color:#065648}.wait{background:#e9ecef;color:#4e5b63}.work{background:#fff0de;color:#884416}
+.direct{background:#e7ecf7;color:#28457c}.structural{background:#f1e7f6;color:#6a2f86}.none{background:#e9ecef;color:#4e5b63}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;margin-top:26px}
+@media(max-width:920px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters button{height:43px}nav button{flex:1;justify-content:space-between;min-width:135px}main{padding-top:18px}}
+@media(max-width:630px){table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:14px;border-bottom:1px solid var(--line)}td,td:first-child,td:nth-child(2),td:nth-child(3){border:0;padding:0;width:auto;max-width:none}td:nth-child(3){grid-column:1/-1;grid-row:2}td:nth-child(4){grid-row:1;grid-column:2;text-align:right}td:nth-child(n+5){grid-column:1/-1}}
+</style>
+<main>
+<header><b>MIRAGENT　/　MIRI　FORMAL　409</b><a href="https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/miri-dataset-v1/evaluation/miri/formal-409">仓库目录 ↗</a></header>
+<h1>Miri 409 题正式评测集</h1>
+<p>套件版本 <code>@@MANIFEST@@</code>。每行一道题：409 题、457 项官方 UI 配置、408 个输入组。页面离线可用，不包含任何测试内容、参考实现或期望值。</p>
+<nav aria-label="覆盖范围" id="scopes"></nav>
+<div class="filters">
+<label>关键词<input type="search" id="q" placeholder="编号、case_id、路径、分类或输入组"></label>
+<label>批次<select id="batch"></select></label>
+<label>状态<select id="state"></select></label>
+<label>目录分类<select id="cat"></select></label>
+<button id="reset">重置</button>
+</div>
+<div class="row"><span id="count" role="status"></span><span>“双端正对照”为“否”表示原程序只有非法路径，没有可在原版上观察的合法行为</span></div>
+<div class="panel">
+<table><thead><tr><th>编号</th><th>范围</th><th>case_id · 源码路径</th><th>状态</th><th>批次 / 分类</th><th>输入组 · UI 配置</th><th>语义检查</th><th>双端正对照</th></tr><thead><tbody id="body"></tbody></table>
+</div>
+<div class="row"><span id="page"></span><div><button id="prev">上一页</button> <button id="next">下一页</button></div></div>
+<footer><b>如何解读</b>
+<p><b>范围</b>：<span class="tag direct">direct</span> 题在 <code>main</code> 之外有可调用的接口，保持项直接观察候选实现的行为，原版与参考各独立运行三次做正对照；<span class="tag structural">structural</span> 题是内联复现程序，核心操作由入口守卫、官方目标运行时的 Miri 检查与入口完成性约束。</p>
+<p><b>状态</b>：queued → specified → paired → calibrated → rebuilt → accepted。只有 accepted 的题计入正式验收；状态由评测端回执回读得出，公开表只携带状态与计数。</p>
+<p>方法输入通过 <code>dataset_409.py export</code> 导出，只含去注释源码、必需辅助模块和可见任务约束。详细字段见同目录的 tasks.jsonl、requirements.csv、heldout.jsonl、coverage.csv。</p>
+</footer>
+</main>
+<script>
+"use strict";
+const rows=@@ROWS@@;
+const $=id=>document.getElementById(id);
+const SCOPE={direct:['direct','直接行为观察'],structural:['structural','结构性约束'],'未建':['none','尚未建立'],null:['none','尚未建立'],undefined:['none','尚未建立']};
+const STATE_CN={queued:'排队',specified:'已登记',paired:'已配对',calibrated:'已校准',rebuilt:'已复建',accepted:'已验收',blocked:'受阻'};
+const PAGE=60;let page=0;
+const unique=(k)=>[...new Set(rows.map(r=>r[k]))].sort();
+function fill(sel,values,all,format){const s=$(sel);s.innerHTML='';s.append(new Option(all,''));values.forEach(v=>s.append(new Option(format?format(v):v,v)));}
+fill('batch',unique(3),'全部批次');fill('state',unique(7).sort((a,b)=>['queued','specified','paired','calibrated','rebuilt','accepted','blocked'].indexOf(a)-['queued','specified','paired','calibrated','rebuilt','accepted','blocked'].indexOf(b)),'全部状态',v=>(STATE_CN[v]||v)+' · '+v);fill('cat',unique(2),'全部分类');
+let scope='all';
+function scopes(){const nav=$('scopes');nav.innerHTML='';const counts={all:rows.length};rows.forEach(r=>{const s=r[6]||'未建';counts[s]=(counts[s]||0)+1;});
+ [['all','全部'],['direct','直接行为观察'],['structural','结构性约束'],['未建','尚未建立']].forEach(([k,label])=>{const b=document.createElement('button');b.setAttribute('aria-pressed',String(scope===k));b.innerHTML='<span>'+label+'</span><b>'+(counts[k]||0)+'</b>';b.onclick=()=>{scope=k;page=0;scopes();draw();};nav.append(b);});}
+function shown(){const q=$('q').value.trim().toLowerCase(),batch=$('batch').value,state=$('state').value,cat=$('cat').value;
+ return rows.filter(r=>(scope==='all'||(r[6]||'未建')===scope)&&(!batch||r[3]===batch)&&(!state||r[7]===state)&&(!cat||r[2]===cat)&&(!q||[r[0],r[1],r[2],r[3],r[4],r[5],r[10]].join(' ').toLowerCase().includes(q)));}
+function tag(cls,text){return '<span class="tag '+cls+'">'+text+'</span>';}
+function draw(){const list=shown(),pages=Math.max(1,Math.ceil(list.length/PAGE));page=Math.min(page,pages-1);
+ $('count').textContent='符合条件 '+list.length+' 题 · 已验收 '+list.filter(r=>r[7]==='accepted').length+' · 已校准及以上 '+list.filter(r=>['calibrated','rebuilt','accepted'].includes(r[7])).length;
+ const up='https://github.com/rust-lang/miri/tree/@@UPSTREAM@@/tests/fail/';
+ $('body').innerHTML=list.slice(page*PAGE,page*PAGE+PAGE).map(r=>'<tr><td><code>'+r[0]+'</code></td><td>'+tag((SCOPE[r[6]]||SCOPE[''])[0],(SCOPE[r[6]]||SCOPE[''])[1])+'</td><td><a href="'+up+r[10].replace(/^Miragent-Miri\/upstream\/tests\/fail\//,'')+'" target="_blank" rel="noopener">'+r[1]+'</a><small>'+r[10].replace('Miragent-Miri/upstream/tests/fail/','')+'</small></td><td>'+tag(r[7]==='accepted'?'ok':['calibrated','rebuilt'].includes(r[7])?'work':'wait',(STATE_CN[r[7]]||r[7])+' · '+r[7])+'</td><td>'+r[3]+' · '+r[2]+'</td><td><code>'+r[4]+'</code><small>'+r[5]+'</small></td><td>'+r[8]+'</td><td>'+r[9]+'</td></tr>').join('');
+ $('page').textContent='第 '+(page+1)+' / '+pages+' 页';$('prev').disabled=page===0;$('next').disabled=page>=pages-1;}
+['q','batch','state','cat'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{page=0;draw();}));
+$('reset').onclick=()=>{['q','batch','state','cat'].forEach(id=>$(id).value='');scope='all';page=0;scopes();draw();};
+$('prev').onclick=()=>{page--;draw();};$('next').onclick=()=>{page++;draw();};scopes();draw();
+</script>
