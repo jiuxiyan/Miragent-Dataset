@@ -1,0 +1,16 @@
+﻿a_id,file_number,prior,remaining,old_read,action
+A-029,14,document_inclusion,code_inclusion,read,核被引用源码的实际归属、读取与可见范围
+A-010,1,identifier,protected_notice,read,保留许可证和来源声明，等待可见范围的独立核定
+A-055,5,identifier,program_name,read,保留原标识符，由复核人核定名称与方法隔离边界
+A-038,10,context,program_url,read,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-031,9,identifier,program_literal,read,保留程序字面量，核对相关文本是否允许出现在受控视图
+A-060,13,document_inclusion,macro_scope,read,确认宏输入及输出边界或提供有依据的构建文件范围
+A-060,22,context,program_url,read,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-060,26,context,program_url,read,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-021,1,context,program_url,read,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-120,4,identifier,program_name,read,保留原标识符，由复核人核定名称与方法隔离边界
+A-003,63,context,program_url,read,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-003,68,document_inclusion,macro_scope,read,确认宏输入及输出边界或提供有依据的构建文件范围
+A-072,2,context,program_url,unknown,保留程序字符串中的链接，核对正常构建需要与可见范围
+A-072,4,tests_or_examples,macro_scope,unknown,确认宏输入及输出边界或提供有依据的构建文件范围
+A-093,7,empty,empty_original,unknown,核空文件对应的模块用途、原始构建范围和编辑边界

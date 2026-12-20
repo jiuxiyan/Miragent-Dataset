@@ -1,0 +1,18 @@
+{
+  "a_id": "L-007",
+  "case_id": "CVE-2019-15552",
+  "crate": "libflate",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/libflate-0.1.24/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/libflate-0.1.24.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "fdd31ee4d780c641d240f5c0006d99445c53d2f5d1718e4813d725f6477d8720",
+  "source_tree": "source/libflate-0.1.24",
+  "source_tree_sha256": "84f912bb95b8ae0578a813cbbd9b9b561dfccd4f62025c4dcea2fca272c53000",
+  "vulnerable_version": "0.1.24"
+}

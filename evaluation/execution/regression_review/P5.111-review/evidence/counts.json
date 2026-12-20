@@ -1,0 +1,100 @@
+{
+  "P5.109": {
+    "cases": 9,
+    "configs": 23,
+    "goals": 14,
+    "groups": 9,
+    "results": {
+      "pass": 23
+    }
+  },
+  "P5.110": {
+    "cases": 5,
+    "configs": 10,
+    "goals": 6,
+    "groups": 5,
+    "results": {
+      "pass": 10
+    }
+  },
+  "all": {
+    "cases": 110,
+    "configs": 315,
+    "goals": 166,
+    "groups": 102,
+    "results": {
+      "build": 52,
+      "diagnostic": 2,
+      "historical_pass": 223,
+      "panic": 3,
+      "pass": 35
+    }
+  },
+  "baseline": {
+    "cases": 76,
+    "configs": 223,
+    "goals": 112,
+    "groups": 71,
+    "results": {
+      "historical_pass": 223
+    }
+  },
+  "compatibility_observations": {
+    "A-008": 2
+  },
+  "cross_revision_builds": {
+    "A-065": 6,
+    "A-090": 1
+  },
+  "declared_output_files_checked": 1438,
+  "declared_receipts_checked": 245,
+  "edited_candidate_inputs_matched": 17,
+  "formal": {
+    "cases": 90,
+    "configs": 256,
+    "goals": 132,
+    "groups": 84,
+    "results": {
+      "historical_pass": 223,
+      "pass": 33
+    }
+  },
+  "missing_build_entries": 14,
+  "patch_paths_require_stage": [
+    "A-019",
+    "A-029",
+    "A-033",
+    "A-036",
+    "A-052"
+  ],
+  "pending": {
+    "cases": 20,
+    "configs": 59,
+    "goals": 34,
+    "groups": 20,
+    "results": {
+      "build": 52,
+      "diagnostic": 2,
+      "panic": 3,
+      "pass": 2
+    }
+  },
+  "primary_controls_superseded": [
+    "A-065",
+    "A-090"
+  ],
+  "shared_groups": [
+    "A-061",
+    "A-063"
+  ],
+  "snapshot": "e6dcc6708039c6c19682ec666bfec9977ba80a29",
+  "static_candidates": {
+    "cases": 17,
+    "configs": 52,
+    "goals": 29,
+    "groups": 17,
+    "results": {
+      "build": 52
+    }
+  }
+}

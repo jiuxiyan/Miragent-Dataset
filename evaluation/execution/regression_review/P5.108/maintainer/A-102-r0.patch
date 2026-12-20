@@ -1,0 +1,68 @@
+--- a/src/imp/vec.rs
++++ b/src/imp/vec.rs
+@@ -1,5 +1,3 @@
+-use std::ptr;
+-
+ pub trait VecExt<T> {
+     fn push_option(&mut self, o: Option<T>);
+ 
+@@ -47,50 +45,19 @@
+ 
+     #[inline]
+     fn insert_slice_copy(&mut self, index: usize, slice: &[T]) where T: Copy {
+-        let vlen = self.len();
+-        let slen = slice.len();
+-        assert!(index <= vlen);
+-        assert!(slice.len() <= isize::MAX as usize); //no UB plz
+-        let dlen = vlen+slen;
+-
+-        if dlen > self.capacity() {
+-            self.reserve(slice.len());
+-        }
+-
+-        unsafe {
+-            {
+-                let s = slice.as_ptr();
+-                let p = self.as_mut_ptr().add(index);
+-                ptr::copy(p, p.add(slen), vlen - index);
+-                ptr::copy_nonoverlapping(s, p, slen);
+-            }
+-            self.set_len(dlen);
+-        }
++        assert!(index <= self.len());
++        self.extend_from_slice(slice);
++        self[index..].rotate_right(slice.len());
+     }
+ 
+     #[inline]
+     fn insert_slice_clone(&mut self, index: usize, slice: &[T]) where T: Clone {
+-        let vlen = self.len();
+-        let slen = slice.len();
+-        assert!(index <= vlen);
+-        assert!(slice.len() <= isize::MAX as usize); //no UB plz
+-        let dlen = vlen+slen;
+-
+-        if dlen > self.capacity() {
+-            self.reserve(slice.len());
+-        }
+-
+-        unsafe {
+-            {
+-                let mut p = self.as_mut_ptr().add(index);
+-                ptr::copy(p, p.add(slen), vlen - index);
+-                for v in slice {
+-                    ptr::write(p,v.clone());
+-                    p = p.offset(1);
+-                }
+-            }
+-            self.set_len(dlen);
+-        }
++        assert!(index <= self.len());
++        // Stage the whole insertion before modifying the destination. A
++        // failed clone drops the staged prefix and leaves the vector intact.
++        let mut staged = slice.to_vec();
++        self.append(&mut staged);
++        self[index..].rotate_right(slice.len());
+     }
+ 
+     fn extend_from_slice_copy(&mut self, slice: &[T]) where T: Copy {

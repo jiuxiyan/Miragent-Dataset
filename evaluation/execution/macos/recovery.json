@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "A-002": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261016-086"
+    },
+    "A-004": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261017-087"
+    },
+    "A-028": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261014-081"
+    },
+    "A-039": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261014-082"
+    },
+    "A-040": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261015-083"
+    },
+    "A-041": {
+      "digest_hit_archives": 0,
+      "id_or_batch_in_member_path": 0,
+      "source_batch": "B20261015-084"
+    }
+  },
+  "counts": {
+    "directory_entries": 707107,
+    "inner_files": 163129,
+    "nested_references": 20735,
+    "nested_tar": 1515,
+    "nested_zip": 53,
+    "unreadable_nested": 1,
+    "zip_originals": 209
+  },
+  "lookup_keys": 7,
+  "scope": "named archive members one level below P5.4, nonempty files only",
+  "unique_nested_candidates": 1569
+}

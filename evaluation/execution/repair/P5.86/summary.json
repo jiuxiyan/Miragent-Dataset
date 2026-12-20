@@ -1,0 +1,14 @@
+{
+  "actual_method_trials": 0,
+  "controls": 3,
+  "heldout_dependency_proof": "lockfile",
+  "maintenance_passed": 3,
+  "new_maintenance_semantic_checks": 2,
+  "old_rejected": 3,
+  "prior_maintenance_semantic_checks": 1,
+  "rate": null,
+  "raw_measurements_imported": 18,
+  "target_dependency_proof": "archived_resolution",
+  "target_processes_reviewed": 18,
+  "trees_matched": 49
+}

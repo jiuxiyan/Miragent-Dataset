@@ -1,0 +1,102 @@
+{
+  "audit_sha256": "8de5a79e9df373980872b542a628ee65bdaca1f200b27acd669f93ab293e7155",
+  "binding": {
+    "ambiguous": 2,
+    "no_target": 1,
+    "old": 156,
+    "old_hint": 3,
+    "reference": 85,
+    "unresolved": 2,
+    "variant": 11
+  },
+  "cases_with_builder_record": 1,
+  "cases_with_distinct_functional": 87,
+  "cases_with_entry": 114,
+  "cases_with_entry_test_overlap": 13,
+  "cases_with_fixed_arm": 62,
+  "cases_with_functional": 90,
+  "cases_with_project": 113,
+  "cases_with_ub_log": 84,
+  "checked_members": 76356,
+  "corrections": {
+    "builder_receipts": 1,
+    "paired_digest": 10,
+    "parent_paths": 1,
+    "pinned_jobs": 1
+  },
+  "distinct_case_role_hashes_including_empty": 11042,
+  "distinct_reference_releases": 116,
+  "eligible": 0,
+  "historical_coverage_corrections": 13,
+  "historical_pins": 15,
+  "inventory_rows": 213716,
+  "inventory_sha256": "5954b8e67fb00b12a3877879c93645f4821992d7becf793b87ddc658041ce206",
+  "inventory_status": {
+    "historical_path_only": 58,
+    "not_recovered": 232,
+    "recovered_case_bound": 89359,
+    "recovered_metadata_only": 8609,
+    "recovered_original_bytes": 3298,
+    "recovered_unbound_member": 112135,
+    "unavailable_url": 25
+  },
+  "material_commit": "4cf91206a12f29b53aa310c979d95941fc4ae1e3",
+  "material_review_candidates": 49,
+  "material_review_groups": 46,
+  "next_steps": {
+    "adapter_review": 5,
+    "check_additional_builds": 4,
+    "check_recovered_layout": 46,
+    "external_paths": 5,
+    "locate_entry": 6,
+    "resolve_reference_deps": 2,
+    "review_build_difference": 1,
+    "review_builder_record": 1,
+    "review_compile_pair": 3,
+    "review_inline_tests": 8,
+    "review_legal_api_change": 2,
+    "review_local_patch": 1,
+    "review_original_diagnostic": 1,
+    "review_pair_and_controls": 8,
+    "review_reference_evidence": 2,
+    "review_supplemental_deps": 4,
+    "supply_locked_cache": 18,
+    "validate_control": 3
+  },
+  "old_legal_controls": 15,
+  "originals": 431,
+  "recovery": {
+    "builder_record": 1,
+    "missing": 6,
+    "project": 62,
+    "v1": 51
+  },
+  "reference_legal_controls": {
+    "compile_failed": 2,
+    "matched": 11,
+    "metadata_blocked": 2
+  },
+  "reference_sources": {
+    "release_digest": 50,
+    "same_case_digest": 17,
+    "same_case_label": 46,
+    "supplement": 7
+  },
+  "release_pairs": 120,
+  "relocated_new_cases": 49,
+  "relocated_new_views": {
+    "external_paths": 7,
+    "metadata_bound": 78,
+    "not_applicable": 175
+  },
+  "reported_entries": 113,
+  "reported_projects": 101,
+  "reported_ub_logs": 82,
+  "split_groups": 110,
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  },
+  "volume_bytes": 7653065136,
+  "volumes": 19
+}

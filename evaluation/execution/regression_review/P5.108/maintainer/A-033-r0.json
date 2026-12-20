@@ -1,0 +1,33 @@
+{
+  "a_id": "A-033",
+  "after": "61827d4c26becf9655ea5be3169019edae496c9c75786e0a3c05651aaea6d645",
+  "archive": "961a9f83589e8affc41c81a0bb33d21e43421f3f00810ebec3d7e34cf22cc890",
+  "base": "1.13.6",
+  "before": "5e7b5a30a9c445363b671c2c4b6073fe70036de4a4723bd5792c29101b6b0ebb",
+  "consulted": "1.13.7",
+  "consulted_tree": "3b5aff1230efa7858a0febeb898d85f2cc9a7d0d3e4aa12674b0dd652dabd715",
+  "crate": "fast-able",
+  "files": {
+    "src/cache.rs": {
+      "after": "83610790096938ba2e955bf9f954f675534bd4bc9e173b5a7af996385d893351",
+      "before": "3e7b282b4c5d3010e71ad901e43ecb6b82a10e154aa6b168efa5831b7b6095d0",
+      "minus": 47,
+      "plus": 13
+    },
+    "src/fast_thread_pool/pool.rs": {
+      "after": "a84d540bbf554bf09140004913cf999072ba01681b4380491f4cd9e0699499b3",
+      "before": "b88f16f3b2fcba6d07a2c092de7bd8c11b6f8459d147386a9ee550f52ba1492f",
+      "minus": 2,
+      "plus": 2
+    },
+    "src/vec.rs": {
+      "after": "c4c45c0897daf1f7db4fe03f53bb49300569b0f7380ffee1d7ba611c538aafdc",
+      "before": "b980488099aaa86d6d3fb529fcdac18434f4c107d0d5be24e1071f6ce9e930f6",
+      "minus": 325,
+      "plus": 89
+    }
+  },
+  "origin": "authored",
+  "patch": "c482708669e7f6b015c25d8ebc64eb0710f590c05415d89792bdb4cab03953fe",
+  "purpose": "Guard the entire vector with a read/write lock. Keep ownership in read and write guards, check thread lookups, and hand out owned cache items."
+}

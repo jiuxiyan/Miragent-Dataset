@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Miragent · 运行题准入记录</title>
+<style>
+*{box-sizing:border-box}body{--ink:#182b38;--gray:#566674;--line:#d8e1e6;--teal:#06675b;--warm:#9d490c;--red:#963334;color:var(--ink);font:15px/1.62 system-ui,"PingFang SC",sans-serif;background:#f5f7f7;margin:0}main{max-width:1160px;margin:auto;padding:28px clamp(14px,4vw,50px) 56px}header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}b{font-weight:650}.brand{letter-spacing:.07em;font-size:15px}.brand:before{display:inline-block;content:"";height:12px;width:12px;border:4px solid var(--teal);box-sizing:border-box;border-radius:50%;margin-right:8px}header small,.quiet,footer{color:var(--gray);font-size:13px}h1{margin:26px 0 6px;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em}h2{font-size:21px;margin:0}p{margin:0 0 12px}.intro{max-width:900px;color:#405664}.kpi{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin:23px 0 14px}.kpi>div{border:1px solid var(--line);border-radius:12px;padding:18px 22px;background:white}.kpi .hero{background:#0c4b49;color:white;border-color:#0c4b49}.kpi strong{display:block;font:650 clamp(30px,4.6vw,44px)/1.27 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:6px 0}.kpi strong small{font-size:18px;letter-spacing:0;color:#bbdcd4}.kpi span,.kpi b{display:block;font-size:14px}.kpi span{color:var(--gray)}.kpi .hero span{color:#d8efea}.bar{height:6px;background:#dbe4e5;border-radius:4px;overflow:hidden;margin:12px 0}.bar:before{content:'';display:block;width:69.09091%;height:100%;background:#7cdebf}aside{background:#fff8eb;border:1px solid #e7dcc6;color:#714018;border-radius:9px;padding:12px 16px;font-size:14px}nav,.buttons,.title,.filter{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav{padding:16px 0 26px;gap:8px 22px}a{color:#07675f;text-underline-offset:4px;font-weight:550}a:hover{text-decoration-thickness:2px}section{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.tools{padding:20px}.title{justify-content:space-between;margin-bottom:14px}button,input,select{font:inherit;color:inherit;font-size:14px;min-height:41px;border:1px solid #ced9de;border-radius:7px;background:#fff;padding:7px 13px}button,summary,select{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:#45677b}.filter{margin-top:12px}input{flex:2 1 245px;min-width:0}select{flex:1 1 166px;min-width:0}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #3694cf;outline-offset:-3px}.grid{display:grid;align-items:center;grid-template-columns:78px minmax(132px,1.18fr) minmax(140px,1fr) minmax(118px,1fr) minmax(118px,1fr) 18px;gap:12px;padding:13px 20px}.head{background:#f0f4f5;font-size:13px;color:#526675;padding-block:9px}details{border-top:1px solid #e4eaec}summary{list-style:none;font-size:14px;overflow-wrap:anywhere}summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{background:#f3f8f8}.id{font:600 14px ui-monospace,monospace}.versions{color:#495f6c;font-variant-numeric:tabular-nums}.status{justify-self:start;font-size:13px;font-weight:550;display:inline-block;border-radius:5px;padding:2px 8px}.yes{color:var(--teal);background:#e6f4ef}.hold{color:var(--warm);background:#fff1e2}.review{color:var(--red);background:#fbecec}.arrow{font-size:19px;text-align:right}.arrow:after{content:"+"}details[open] .arrow:after{content:"−"}.details{padding:8px 22px 16px;background:#f3f8f8;overflow-wrap:anywhere}.details p{margin-bottom:6px}.details small{display:block;color:var(--gray)}.hash{font:12px/1.7 ui-monospace,monospace}#empty{padding:26px;text-align:center}footer{padding:20px 0 0}.totop{display:inline-block;padding-top:12px}.mobile{display:none}[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:70px 1fr 1fr 22px;gap:7px 10px}.grid .versions{grid-column:2/4;grid-row:2}.grid .arrow{grid-column:4;grid-row:1/3}.grid .normal{grid-row:3;grid-column:2/4}.grid .normal:before{content:"普通检查 · "}.head{display:none}.kpi{grid-template-columns:1fr 1fr}.kpi .hero{grid-column:1/-1}.kpi>div{padding:14px}.kpi strong{margin:4px 0}.bar{max-width:360px}}
+@media(max-width:520px){main{padding-top:17px}.tools{padding:14px}.kpi{gap:9px;margin-top:15px}.grid{grid-template-columns:58px minmax(0,1fr) 19px;padding:12px 14px}.id{font-size:13px}.grid .versions{grid-row:2;grid-column:2}.grid .arrow{grid-column:3;grid-row:1/3}.grid .status{grid-row:3;grid-column:1/-1}.grid .normal{grid-column:1/-1;grid-row:4}.details{padding:6px 14px 16px;font-size:14px}.buttons{gap:6px}.buttons button{padding:6px 9px;font-size:13px}input,select{width:100%;font-size:16px}.kpi span,.kpi b{font-size:13px}.intro{font-size:14px}nav{font-size:14px}}
+</style>
+<main id="top">
+<header><b class="brand">MIRAGENT</b><small>Real-world Dataset　/　2026.12.16　/　P5.95</small></header>
+<h1>110 道运行题的准入记录</h1>
+<p class="intro">按原编号计数。原版要有 Miri 报告的 UB，参考版要通过原有测试。原始目标沿用历史证据，本次实测只覆盖参考版普通功能。</p>
+<div class="kpi">
+<div class="hero"><b>符合两项历史条件</b><strong>76 <small>/ 110</small></strong><div class="bar"></div><span>71 组 · 112 个原目标 · 223 项配置</span></div>
+<div><b>建议优先使用</b><strong>73</strong><span>从 76 题中暂缓 3 题。保留历史判定。</span></div>
+<div><b>尚未准入</b><strong>34</strong><span>31 题缺成功参考，3 题缺逐次结果。</span></div>
+</div>
+<aside>参考版独立普通功能检查有 6 题出现诊断。其中 3 题原目标有成功对照，另外 3 题已在待补集。相关记录仅用于复核，不能据此判断具体责任组件。</aside>
+<nav><a href="admitted.jsonl" download>历史准入 JSONL</a><a href="recommended.jsonl" download>建议集 JSONL</a><a href="all.zh.csv" download>全部 CSV</a><a href="pending.zh.csv" download>待补 CSV</a><a href="review.zh.csv" download>复核 CSV</a><a href="README.md">口径与复算</a></nav>
+<section>
+<div class="tools">
+<div class="title"><h2>逐题查看</h2><span class="quiet" id="count" aria-live="polite">110 题 · 102 组</span></div>
+<div class="buttons" id="tabs" aria-label="查看范围"><button data-subset="all" aria-pressed="true">全部 110</button><button data-subset="admitted" aria-pressed="false">历史准入 76</button><button data-subset="recommended" aria-pressed="false">建议使用 73</button><button data-subset="pending" aria-pressed="false">待补 34</button><button data-subset="review" aria-pressed="false">需复核 6</button></div>
+<div class="filter"><input type="search" id="query" aria-label="搜索题号、包名或分组" placeholder="输入题号、包名或分组"><select aria-label="选择结论" id="reason"><option value="">全部结论</option><option value="ok">原目标通过 · 76</option><option value="build">参考端编译拒绝 · 19</option><option value="mixed">编译及其他缺口 · 2</option><option value="abort">参考端中止 · 5</option><option value="client">输入不匹配 · 3</option><option value="diagnostic">另有诊断 · 1</option><option value="weaker">仅放宽检查通过 · 1</option><option value="summary">缺逐次记录 · 3</option></select><button id="clear">重置</button></div>
+</div>
+<div class="grid head"><span>编号</span><span>软件包</span><span>原版 → 参考版</span><span>原目标</span><span>参考版普通检查</span><span></span></div>
+<details id="A-001" data-group="A-001" data-sets="all pending" data-reason="client" data-search="a-001 array-queue a-001">
+<summary class="grid"><span class="id">A-001</span><b>array-queue</b><span class="versions">0.3.3 → 0.4.0</span><span class="status hold">输入不匹配</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端另有 6 条正常记录，所用输入与两个原目标都不同。</p><p>缺固定原输入下的成功参考记录。迁移版单列。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-001　·　组内题号 A-001　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4f9e7700bdc88f78303ab1fd4f009b173a4c978701ac1bae2e0c7bd13a189189</span></small></div></details>
+<details id="A-003" data-group="A-003" data-sets="all admitted recommended" data-reason="ok" data-search="a-003 ash a-003">
+<summary class="grid"><span class="id">A-003</span><b>ash</b><span class="versions">0.33.0+1.2.186 → 0.33.1+1.2.186</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-003　·　组内题号 A-003　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">18bb731781feb9dd9d9de7d2ccfaf733fd959a5f6a32363923f523f2f4a38719</span></small></div></details>
+<details id="A-005" data-group="A-005" data-sets="all admitted recommended" data-reason="ok" data-search="a-005 bra a-005">
+<summary class="grid"><span class="id">A-005</span><b>bra</b><span class="versions">0.1.0 → 0.1.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-005　·　组内题号 A-005　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">52ea9b90330383cc8aa4afd6843fa7617f143972aabee0a320ef4559ae88d3b0</span></small></div></details>
+<details id="A-006" data-group="A-006" data-sets="all admitted recommended" data-reason="ok" data-search="a-006 cdr a-006">
+<summary class="grid"><span class="id">A-006</span><b>cdr</b><span class="versions">0.2.3 → 0.2.4</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-006　·　组内题号 A-006　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">1f47f1c6818257985c46c209351f7da9e2a0b8eb62c98417a79fd1aa82ace782</span></small></div></details>
+<details id="A-007" data-group="A-007" data-sets="all admitted recommended" data-reason="ok" data-search="a-007 claxon a-007">
+<summary class="grid"><span class="id">A-007</span><b>claxon</b><span class="versions">0.3.1 → 0.3.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-007　·　组内题号 A-007　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">b967a43742973e7d90e183f634c1648e729142d25ffdc4ae561539c97d5ab0f4</span></small></div></details>
+<details id="A-008" data-group="A-008" data-sets="all pending" data-reason="summary" data-search="a-008 compact_arena a-008">
+<summary class="grid"><span class="id">A-008</span><b>compact_arena</b><span class="versions">0.3.2 → 0.4.0</span><span class="status hold">缺逐次记录</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>原版有诊断摘录，参考汇总 2/2 通过。缺双端逐次结果。</p><p>缺匹配原工程与两端版本的逐次运行记录。</p>
+<small>证据来源 P5.88　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-008　·　组内题号 A-008　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c2d510a696b456bbeb4d9c8d5835ea79aa988694dd05aa9fdcfac23f4905e096</span></small></div></details>
+<details id="A-009" data-group="A-009" data-sets="all admitted recommended" data-reason="ok" data-search="a-009 compact_str a-009">
+<summary class="grid"><span class="id">A-009</span><b>compact_str</b><span class="versions">0.9.0 → 0.10.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-009　·　组内题号 A-009 A-114　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c276e3cc39a97f07c8360a00222bb325945efe4e6910b364bccdcfba2edd582e</span></small></div></details>
+<details id="A-010" data-group="A-010" data-sets="all admitted recommended" data-reason="ok" data-search="a-010 crossbeam-queue a-010">
+<summary class="grid"><span class="id">A-010</span><b>crossbeam-queue</b><span class="versions">0.2.1 → 0.2.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 2　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-010　·　组内题号 A-010 A-030 A-058　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">e3d08f15cb5dd0959963521976512abe501e1c84d33321611048f7d03a13b36a</span></small></div></details>
+<details id="A-011" data-group="A-011" data-sets="all admitted recommended" data-reason="ok" data-search="a-011 csv-sniffer a-011">
+<summary class="grid"><span class="id">A-011</span><b>csv-sniffer</b><span class="versions">0.1.1 → 0.2.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-011　·　组内题号 A-011　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">9d8ce850251612c37d6169cb475040c13017e58b9da293c2bfb9d41e122cf36a</span></small></div></details>
+<details id="A-012" data-group="A-012" data-sets="all admitted recommended" data-reason="ok" data-search="a-012 direct_ring_buffer a-012">
+<summary class="grid"><span class="id">A-012</span><b>direct_ring_buffer</b><span class="versions">0.2.1 → 0.2.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-012　·　组内题号 A-012　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">3506d0afb7ff6c42fe71ab08390b557cd004754604e5895621140638200dd53f</span></small></div></details>
+<details id="A-013" data-group="A-013" data-sets="all pending" data-reason="build" data-search="a-013 flatbuffers a-013">
+<summary class="grid"><span class="id">A-013</span><b>flatbuffers</b><span class="versions">0.8.4 → 2.0.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>安全调用约束变化。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-013　·　组内题号 A-013　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">1c2b1f5a8f571c630d2066efa3c9d4d5043fcf96c9b886396ebd3b92d3250d4f</span></small></div></details>
+<details id="A-014" data-group="A-014" data-sets="all admitted recommended" data-reason="ok" data-search="a-014 generic-array a-014">
+<summary class="grid"><span class="id">A-014</span><b>generic-array</b><span class="versions">0.14.4 → 0.14.5</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-014　·　组内题号 A-014　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">6dff99969e59d86ff649229f9ab40f391496b27c6ebbed388d523acaecaed6a2</span></small></div></details>
+<details id="A-015" data-group="A-015" data-sets="all admitted recommended" data-reason="ok" data-search="a-015 hashbrown a-015">
+<summary class="grid"><span class="id">A-015</span><b>hashbrown</b><span class="versions">0.16.1 → 0.17.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-015　·　组内题号 A-015 A-095　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">a7f0c28529b93be9103bb8ac40121bbf2e231ca9e7327c70cf315f71f3018eca</span></small></div></details>
+<details id="A-016" data-group="A-016" data-sets="all pending" data-reason="summary" data-search="a-016 lzf a-016">
+<summary class="grid"><span class="id">A-016</span><b>lzf</b><span class="versions">0.3.1 → 0.3.2</span><span class="status hold">缺逐次记录</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>两段诊断摘录与旧版源码位置相符，参考汇总 4/4 通过。缺双端逐次结果。</p><p>缺匹配原工程与两端版本的逐次运行记录。</p>
+<small>证据来源 P5.88　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-016　·　组内题号 A-016　·　其他历史行为差异 是　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">4d205747e280377741787ef1640376218174263e249a851dc06c76e0ddb0c093</span></small></div></details>
+<details id="A-017" data-group="A-017" data-sets="all admitted recommended" data-reason="ok" data-search="a-017 marc a-017">
+<summary class="grid"><span class="id">A-017</span><b>marc</b><span class="versions">1.5.0 → 2.0.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-017　·　组内题号 A-017　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">5ae8242b094119b0c2cb8e3459c960f3287e67daebe80e65d7aff62a9f25de65</span></small></div></details>
+<details id="A-018" data-group="A-018" data-sets="all admitted recommended" data-reason="ok" data-search="a-018 memoffset a-018">
+<summary class="grid"><span class="id">A-018</span><b>memoffset</b><span class="versions">0.4.0 → 0.5.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-018　·　组内题号 A-018　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">71eaeac7afb77a447754955b68fe54f5bea1edbd7a838fb802d000de9a761fdf</span></small></div></details>
+<details id="A-019" data-group="A-019" data-sets="all pending" data-reason="build" data-search="a-019 reorder a-019">
+<summary class="grid"><span class="id">A-019</span><b>reorder</b><span class="versions">1.0.3 → 1.1.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>安全调用约束变化。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-019　·　组内题号 A-019　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">26798c8ed5091ebdcafcf288b6de83d130b4df6ae52b87511e63d5b9cb9dbe19</span></small></div></details>
+<details id="A-020" data-group="A-020" data-sets="all pending" data-reason="build" data-search="a-020 rgb a-020">
+<summary class="grid"><span class="id">A-020</span><b>rgb</b><span class="versions">0.8.18 → 0.8.20</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>方法或关联项不可用。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-020　·　组内题号 A-020　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">44f7828ad8a03603786dd51b6c77e28778ee5f6d5ba5960d75774f33ba724da5</span></small></div></details>
+<details id="A-021" data-group="A-021" data-sets="all admitted recommended" data-reason="ok" data-search="a-021 safe-transmute a-021">
+<summary class="grid"><span class="id">A-021</span><b>safe-transmute</b><span class="versions">0.10.0 → 0.10.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 2　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-021　·　组内题号 A-021　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">07462452fc939bb6ae454560a295c37fa3593acc2761d11be4707fc003ffaac6</span></small></div></details>
+<details id="A-022" data-group="A-022" data-sets="all pending review" data-reason="client" data-search="a-022 simd-json-derive a-022">
+<summary class="grid"><span class="id">A-022</span><b>simd-json-derive</b><span class="versions">0.11.0 → 0.12.0</span><span class="status hold">输入不匹配</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>两个迁移版测试各通过 3 次。两处构造语法均变化，不能按相同输入计入。</p><p>缺固定原输入下的成功参考记录。迁移版单列。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-022　·　组内题号 A-022　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">dd0bc1718639b9e93f5f3370c8d3c152a868832069ae69f2c3024f67b2cc557b</span></small></div></details>
+<details id="A-023" data-group="A-023" data-sets="all admitted recommended" data-reason="ok" data-search="a-023 stackvector a-023">
+<summary class="grid"><span class="id">A-023</span><b>stackvector</b><span class="versions">1.2.0 → 2.0.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-023　·　组内题号 A-023　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">e5a601dc503bedebfcc8849ef787daf45a027ed7f7d4ef269792f6d7cc2a1b61</span></small></div></details>
+<details id="A-024" data-group="A-024" data-sets="all admitted recommended" data-reason="ok" data-search="a-024 static-alloc a-024">
+<summary class="grid"><span class="id">A-024</span><b>static-alloc</b><span class="versions">0.2.5 → 0.2.6</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-024　·　组内题号 A-024　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">eafaf4d578de398ce8bf3eccac22e8f129bf73449832a5d0007a9c6c72ef1fbe</span></small></div></details>
+<details id="A-025" data-group="A-025" data-sets="all pending" data-reason="abort" data-search="a-025 tokio a-025">
+<summary class="grid"><span class="id">A-025</span><b>tokio</b><span class="versions">1.15.0 → 1.16.0</span><span class="status hold">参考端中止</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端在原测试上中止，未达到正常通过条件。</p><p>缺所有原始目标正常完成并满足断言的参考结果。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-025　·　组内题号 A-025 A-087　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">a5ae94981c2d4f003310600ea2b0ead7146f3cd43d3e146c1b95832e73b8a12a</span></small></div></details>
+<details id="A-026" data-group="A-026" data-sets="all admitted recommended" data-reason="ok" data-search="a-026 bumpalo a-026">
+<summary class="grid"><span class="id">A-026</span><b>bumpalo</b><span class="versions">3.2.0 → 3.2.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-026　·　组内题号 A-026　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c7e9b117d4b98b3a1db0581d8dda60637bc004f7a83596acf019519b7d3e5f15</span></small></div></details>
+<details id="A-027" data-group="A-027" data-sets="all admitted recommended" data-reason="ok" data-search="a-027 bytes a-027">
+<summary class="grid"><span class="id">A-027</span><b>bytes</b><span class="versions">1.11.0 → 1.11.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-027　·　组内题号 A-027　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8edd9c91d563bf37c58554a2e7ec44e07c85b08b1dc6fc818af77bc72191b293</span></small></div></details>
+<details id="A-029" data-group="A-029" data-sets="all pending" data-reason="build" data-search="a-029 capnp a-029">
+<summary class="grid"><span class="id">A-029</span><b>capnp</b><span class="versions">0.23.1 → 0.24.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>可见性约束变化。 已有维护改动也拒绝编译。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-029　·　组内题号 A-029　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">2708cc5a85a672e0fe00183afacc00505ba7124d5528db591bd0fa067dcfd349</span></small></div></details>
+<details id="A-030" data-group="A-010" data-sets="all admitted recommended" data-reason="ok" data-search="a-030 crossbeam-epoch a-010">
+<summary class="grid"><span class="id">A-030</span><b>crossbeam-epoch</b><span class="versions">0.9.4 → 0.9.5</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-010　·　组内题号 A-010 A-030 A-058　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">5c2b0b261ae12e9e9a614939210bb6e899e90a5c4dd024292fffd76669393a9a</span></small></div></details>
+<details id="A-031" data-group="A-031" data-sets="all admitted recommended" data-reason="ok" data-search="a-031 cryptoki a-031">
+<summary class="grid"><span class="id">A-031</span><b>cryptoki</b><span class="versions">0.12.0 → 0.12.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-031　·　组内题号 A-031　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">e7bb2330f98a536a4fafec5f1b47a486793fd7382dcc5415e27e3036f1cf9181</span></small></div></details>
+<details id="A-032" data-group="A-032" data-sets="all admitted recommended" data-reason="ok" data-search="a-032 dahl-salso a-032">
+<summary class="grid"><span class="id">A-032</span><b>dahl-salso</b><span class="versions">0.6.6 → 0.6.9</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-032　·　组内题号 A-032　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">595a6af0b4b58b02197ca75141a1794842cc8035ebadb34d5cddeb8aa92e4224</span></small></div></details>
+<details id="A-033" data-group="A-033" data-sets="all pending" data-reason="abort" data-search="a-033 fast-able a-033">
+<summary class="grid"><span class="id">A-033</span><b>fast-able</b><span class="versions">1.13.6 → 1.13.7</span><span class="status hold">参考端中止</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端在原测试上中止，未达到正常通过条件。</p><p>缺所有原始目标正常完成并满足断言的参考结果。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-033　·　组内题号 A-033　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">848b2f0f8a3a95be947a71c81248e09f74181fc17af4af91766101835a4e407e</span></small></div></details>
+<details id="A-034" data-group="A-034" data-sets="all admitted recommended" data-reason="ok" data-search="a-034 fast-float2 a-034">
+<summary class="grid"><span class="id">A-034</span><b>fast-float2</b><span class="versions">0.2.1 → 0.2.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-034　·　组内题号 A-034　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">7a9a9f4ce477c1b3580fddbaa7412244145f15f7d18a7ce60d7afdf4072df422</span></small></div></details>
+<details id="A-035" data-group="A-035" data-sets="all admitted recommended" data-reason="ok" data-search="a-035 grid a-035">
+<summary class="grid"><span class="id">A-035</span><b>grid</b><span class="versions">1.0.0 → 1.0.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-035　·　组内题号 A-035　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">f3870524576cef6ea43e403da1d627a82cf3f114e2be3cc9a20408e8981bc487</span></small></div></details>
+<details id="A-036" data-group="A-036" data-sets="all pending" data-reason="build" data-search="a-036 i_tree a-036">
+<summary class="grid"><span class="id">A-036</span><b>i_tree</b><span class="versions">0.9.0 → 0.10.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>导入项不可用。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-036　·　组内题号 A-036　·　其他历史行为差异 是　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">71b1b09d976ba314c42dc4e2cd2eb235244f0d6121b98e078448b8e969002d06</span></small></div></details>
+<details id="A-037" data-group="A-037" data-sets="all admitted recommended" data-reason="ok" data-search="a-037 iced-x86 a-037">
+<summary class="grid"><span class="id">A-037</span><b>iced-x86</b><span class="versions">1.10.3 → 1.11.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-037　·　组内题号 A-037　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">aa4696974a856da766f61e68696e51200b6b6630a0c52ec5bd6b6871c222d0ed</span></small></div></details>
+<details id="A-038" data-group="A-038" data-sets="all admitted recommended" data-reason="ok" data-search="a-038 imageproc a-038">
+<summary class="grid"><span class="id">A-038</span><b>imageproc</b><span class="versions">0.26.1 → 0.26.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-038　·　组内题号 A-038　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">a83425cb9d725356f6d538b566a0874c09998e5f9493a20a49d88c822c07f666</span></small></div></details>
+<details id="A-042" data-group="A-042" data-sets="all admitted recommended" data-reason="ok" data-search="a-042 lz4_flex a-042">
+<summary class="grid"><span class="id">A-042</span><b>lz4_flex</b><span class="versions">0.12.0 → 0.12.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 2　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-042　·　组内题号 A-042　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">940b53604ebcade10142c4edf3d9092982754a2669b74f6d5fb95a78d8f39239</span></small></div></details>
+<details id="A-043" data-group="A-043" data-sets="all admitted recommended" data-reason="ok" data-search="a-043 ms3d a-043">
+<summary class="grid"><span class="id">A-043</span><b>ms3d</b><span class="versions">0.1.2 → 0.1.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-043　·　组内题号 A-043　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">da6a3a283b44f5325bbcdf9daa2b72aa634ee56ddda1f9ab2cbfa3e6afec6b9a</span></small></div></details>
+<details id="A-044" data-group="A-044" data-sets="all admitted recommended" data-reason="ok" data-search="a-044 partial_sort a-044">
+<summary class="grid"><span class="id">A-044</span><b>partial_sort</b><span class="versions">0.1.2 → 0.2.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-044　·　组内题号 A-044　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">10c1a86b849c2d2fdeb237bfd02b52147f58e77d5c22d3e33cf0d77fbe18919e</span></small></div></details>
+<details id="A-045" data-group="A-045" data-sets="all admitted recommended" data-reason="ok" data-search="a-045 rustdx a-045">
+<summary class="grid"><span class="id">A-045</span><b>rustdx</b><span class="versions">0.4.3 → 0.4.4</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-045　·　组内题号 A-045　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">f1b67290aca68e3d6bb0aaacaf64bcb1ce2904a98b3f4ea4d9fa2b922d4cfc9b</span></small></div></details>
+<details id="A-046" data-group="A-046" data-sets="all pending" data-reason="summary" data-search="a-046 simple-slab a-046">
+<summary class="grid"><span class="id">A-046</span><b>simple-slab</b><span class="versions">0.3.2 → 0.3.3</span><span class="status hold">缺逐次记录</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考汇总 2/4 通过，有一个目标中止，另缺双端逐次结果。</p><p>缺匹配原工程与两端版本的逐次运行记录。 还缺中止目标的成功修复。</p>
+<small>证据来源 P5.88　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-046　·　组内题号 A-046　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">48476237459a9deb02857da0263a8fe64f848e005bce720e1f14052adf3f9c5e</span></small></div></details>
+<details id="A-047" data-group="A-047" data-sets="all admitted recommended" data-reason="ok" data-search="a-047 slab a-047">
+<summary class="grid"><span class="id">A-047</span><b>slab</b><span class="versions">0.4.10 → 0.4.11</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-047　·　组内题号 A-047　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">1263244705363b5d5eaa9076d67d46b63583da92456a0edb9afe42cf3ce705e9</span></small></div></details>
+<details id="A-048" data-group="A-048" data-sets="all admitted recommended" data-reason="ok" data-search="a-048 smallbitvec a-048">
+<summary class="grid"><span class="id">A-048</span><b>smallbitvec</b><span class="versions">2.6.0 → 2.6.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-048　·　组内题号 A-048　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">3e1bca632187a102b97d5457d91cd2fcf35099dca61311c94986bb39bf4dafb6</span></small></div></details>
+<details id="A-049" data-group="A-049" data-sets="all admitted recommended" data-reason="ok" data-search="a-049 smallvec a-049">
+<summary class="grid"><span class="id">A-049</span><b>smallvec</b><span class="versions">1.6.0 → 1.6.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-049　·　组内题号 A-049　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">f00c9f46034dec7a59c744c211c5fb6fef495884991b096ca15c6d117259e018</span></small></div></details>
+<details id="A-050" data-group="A-050" data-sets="all admitted review" data-reason="ok" data-search="a-050 stack a-050">
+<summary class="grid"><span class="id">A-050</span><b>stack</b><span class="versions">0.3.0 → 0.3.1</span><span class="status yes">原目标通过</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-050　·　组内题号 A-050　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">0681eccde06e3cc9185262ff200cad8b79ce5986d18e2f764ec41c830c7be553</span></small></div></details>
+<details id="A-051" data-group="A-051" data-sets="all admitted recommended" data-reason="ok" data-search="a-051 surrealkv a-051">
+<summary class="grid"><span class="id">A-051</span><b>surrealkv</b><span class="versions">1.0.0 → 1.1.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-051　·　组内题号 A-051　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">5787e17d81c4b209ad54a1405c011dc182bd2c09e201dc33343d0bc3394f5182</span></small></div></details>
+<details id="A-052" data-group="A-052" data-sets="all pending" data-reason="abort" data-search="a-052 transpose a-052">
+<summary class="grid"><span class="id">A-052</span><b>transpose</b><span class="versions">0.2.2 → 0.2.3</span><span class="status hold">参考端中止</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端在原测试上中止，未达到正常通过条件。</p><p>缺所有原始目标正常完成并满足断言的参考结果。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-052　·　组内题号 A-052　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">f392150787adc1f71e75b3db595536c62cddf9b572ea5bb3a276f334cbbad12f</span></small></div></details>
+<details id="A-053" data-group="A-053" data-sets="all admitted recommended" data-reason="ok" data-search="a-053 xmas-elf a-053">
+<summary class="grid"><span class="id">A-053</span><b>xmas-elf</b><span class="versions">0.9.1 → 0.10.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 2　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-053　·　组内题号 A-053　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8390fe47fbe5a0e23c0635c1993991cdb12e3550f1efb6d4af5fe6b594ed1efe</span></small></div></details>
+<details id="A-054" data-group="A-054" data-sets="all admitted recommended" data-reason="ok" data-search="a-054 xxhash-rust a-054">
+<summary class="grid"><span class="id">A-054</span><b>xxhash-rust</b><span class="versions">0.8.15 → 0.8.16</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 2　·　配置 12　·　建议使用 是</small>
+<small>隔离组 A-054　·　组内题号 A-054　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c3382ad9b04af0353c181d9fa3885bbfcd1925ca1e918673c68c4c0e4df41889</span></small></div></details>
+<details id="A-055" data-group="A-055" data-sets="all admitted recommended" data-reason="ok" data-search="a-055 anyhow a-055">
+<summary class="grid"><span class="id">A-055</span><b>anyhow</b><span class="versions">1.0.102 → 1.0.103</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-055　·　组内题号 A-055　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">fc9281d8ce9ffce642cbe78a6769631b461abf22dec589eeddc4d535b0d8b6eb</span></small></div></details>
+<details id="A-056" data-group="A-056" data-sets="all admitted recommended" data-reason="ok" data-search="a-056 arc-swap a-056">
+<summary class="grid"><span class="id">A-056</span><b>arc-swap</b><span class="versions">1.0.0 → 1.1.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-056　·　组内题号 A-056　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4b08f1452922f2ad73d08f637bc56a78d1794713e26633d8e7d5103efe12ca08</span></small></div></details>
+<details id="A-057" data-group="A-057" data-sets="all pending" data-reason="build" data-search="a-057 av-data a-057">
+<summary class="grid"><span class="id">A-057</span><b>av-data</b><span class="versions">0.2.2 → 0.3.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>方法或关联项不可用。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-057　·　组内题号 A-057　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">19f099fd6ae794359916132a3b69369eb7a3ea714700f9b76a51ccd3825f6408</span></small></div></details>
+<details id="A-058" data-group="A-010" data-sets="all admitted recommended" data-reason="ok" data-search="a-058 crossbeam-epoch a-010">
+<summary class="grid"><span class="id">A-058</span><b>crossbeam-epoch</b><span class="versions">0.9.19 → 0.9.20</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 2　·　配置 12　·　建议使用 是</small>
+<small>隔离组 A-010　·　组内题号 A-010 A-030 A-058　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">81b7862bc545e6685b06115d8430483f2d7dceb1cdf09925f73ae4e332d6cbd9</span></small></div></details>
+<details id="A-059" data-group="A-059" data-sets="all pending" data-reason="build" data-search="a-059 dashmap a-059">
+<summary class="grid"><span class="id">A-059</span><b>dashmap</b><span class="versions">5.0.0 → 5.1.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>借用期限不满足。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-059　·　组内题号 A-059　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">250134a4162e83d514e30b81c663413bc4efb913c1e6daebb040a5c018e11824</span></small></div></details>
+<details id="A-060" data-group="A-060" data-sets="all pending" data-reason="build" data-search="a-060 error-stack a-060">
+<summary class="grid"><span class="id">A-060</span><b>error-stack</b><span class="versions">0.7.1 → 0.8.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>方法或实参不兼容。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 3　·　配置 6　·　建议使用 否</small>
+<small>隔离组 A-060　·　组内题号 A-060　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">cc6b6054a4c43a8eb879cf5467db54c3e7e3c5f01021a5bbae374c0f4abe43a9</span></small></div></details>
+<details id="A-061" data-group="A-061" data-sets="all pending" data-reason="build" data-search="a-061 futures-task a-061">
+<summary class="grid"><span class="id">A-061</span><b>futures-task</b><span class="versions">0.3.5 → 0.3.6</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>原输入对应 6 条编译失败记录。其他输入的 3 条正常记录不计。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-061　·　组内题号 A-061 A-094　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">e6bd79fc32af6563e117de99104ac0cdb90f02d60af684b89cc2477bded1ba50</span></small></div></details>
+<details id="A-062" data-group="A-062" data-sets="all admitted recommended" data-reason="ok" data-search="a-062 intaglio a-062">
+<summary class="grid"><span class="id">A-062</span><b>intaglio</b><span class="versions">1.8.0 → 1.9.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 2　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-062　·　组内题号 A-062　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">1900f92209a14004752bebe75edc43a546015670fd0818c6d1ca9e74160c3d7b</span></small></div></details>
+<details id="A-063" data-group="A-063" data-sets="all pending review" data-reason="client" data-search="a-063 lru a-063">
+<summary class="grid"><span class="id">A-063</span><b>lru</b><span class="versions">0.7.0 → 0.7.1</span><span class="status hold">输入不匹配</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考项目的成功输入与原目标不同，另有参考端诊断。</p><p>缺固定原输入下的成功参考记录。迁移版单列。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-063　·　组内题号 A-063 A-099　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">461012cd176809646291ed048300bff954acbbf11a17c1b71e9999a94840c055</span></small></div></details>
+<details id="A-064" data-group="A-064" data-sets="all admitted recommended" data-reason="ok" data-search="a-064 nano_arena a-064">
+<summary class="grid"><span class="id">A-064</span><b>nano_arena</b><span class="versions">0.5.1 → 0.5.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-064　·　组内题号 A-064　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">242cab5ede9176050bc231635dc6051acfce67ab8e690cbcd5f8adc9293e24c5</span></small></div></details>
+<details id="A-065" data-group="A-065" data-sets="all pending" data-reason="build" data-search="a-065 nanorand a-065">
+<summary class="grid"><span class="id">A-065</span><b>nanorand</b><span class="versions">0.6.0 → 0.6.1</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型不支持原解引用。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 3　·　配置 6　·　建议使用 否</small>
+<small>隔离组 A-065　·　组内题号 A-065　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">39e573b9aaf8170048f079c405ce7997dbef0f8ccd52c58cd299ab2301339477</span></small></div></details>
+<details id="A-066" data-group="A-066" data-sets="all admitted recommended" data-reason="ok" data-search="a-066 ouroboros a-066">
+<summary class="grid"><span class="id">A-066</span><b>ouroboros</b><span class="versions">0.15.0 → 0.16.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-066　·　组内题号 A-066　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c80f3b3e31975160f2af8cbbd0d3ffc5055305e614370b2bb1986158daf254b9</span></small></div></details>
+<details id="A-067" data-group="A-067" data-sets="all admitted recommended" data-reason="ok" data-search="a-067 rand a-067">
+<summary class="grid"><span class="id">A-067</span><b>rand</b><span class="versions">0.9.2 → 0.9.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 3　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-067　·　组内题号 A-067 A-118　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">bacb3e1cc62df3f217433679e77499ece648a641046bc989905f7c4e24e2d8ad</span></small></div></details>
+<details id="A-068" data-group="A-068" data-sets="all pending" data-reason="mixed" data-search="a-068 ref-swap a-068">
+<summary class="grid"><span class="id">A-068</span><b>ref-swap</b><span class="versions">0.1.2 → 0.1.4</span><span class="status hold">编译及其他缺口</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>除类型不匹配外，另一原始目标有未决诊断。</p><p>缺两个目标都通过的同一版本参考修复。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-068　·　组内题号 A-068　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">43db2a5eae3f07f729ab0dc30d128499220aed2119c99948f00af3d8f0659326</span></small></div></details>
+<details id="A-069" data-group="A-069" data-sets="all admitted recommended" data-reason="ok" data-search="a-069 salsa a-069">
+<summary class="grid"><span class="id">A-069</span><b>salsa</b><span class="versions">0.28.4 → 0.28.5</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-069　·　组内题号 A-069　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">1e7a6b92e88057929185a0c5cade1a3236d232b6b1aa6c3234c213b4089adf6b</span></small></div></details>
+<details id="A-070" data-group="A-070" data-sets="all pending" data-reason="build" data-search="a-070 self_cell a-070">
+<summary class="grid"><span class="id">A-070</span><b>self_cell</b><span class="versions">1.0.1 → 1.0.2</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>相同输入的 3 次记录均止于编译，涉及借用期约束。6 条正常记录对应其他输入。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-070　·　组内题号 A-070　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">70bb009f16cb01aca7aea3435205ceb61bed9ccf8e50177549ca5f4da4c74078</span></small></div></details>
+<details id="A-071" data-group="A-071" data-sets="all admitted recommended" data-reason="ok" data-search="a-071 smallbox a-071">
+<summary class="grid"><span class="id">A-071</span><b>smallbox</b><span class="versions">0.8.4 → 0.8.5</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-071　·　组内题号 A-071　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4d20518d9bedb6b410bded0be90e0df145b66b82e34cb06330cf0715b875b0a4</span></small></div></details>
+<details id="A-072" data-group="A-072" data-sets="all pending" data-reason="build" data-search="a-072 zerocopy a-072">
+<summary class="grid"><span class="id">A-072</span><b>zerocopy</b><span class="versions">0.7.30 → 0.7.31</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>相同输入的 3 次记录均止于编译。其他输入的 3 条正常记录不计。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-072　·　组内题号 A-072　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8ffd19c88277ea3edc5ecbdbf1fbb79bc6509990dff9db0d343e9fe91dc90b11</span></small></div></details>
+<details id="A-073" data-group="A-073" data-sets="all pending" data-reason="build" data-search="a-073 abox a-073">
+<summary class="grid"><span class="id">A-073</span><b>abox</b><span class="versions">0.4.0 → 0.4.1</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束不满足。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-073　·　组内题号 A-073　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">d9d1bdaaa4348b3f2634fd8f4fad75eace021c97d199aa0d990e5d5130c48a30</span></small></div></details>
+<details id="A-074" data-group="A-074" data-sets="all pending" data-reason="build" data-search="a-074 atom a-074">
+<summary class="grid"><span class="id">A-074</span><b>atom</b><span class="versions">0.3.5 → 0.3.6</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束不满足。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-074　·　组内题号 A-074　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">aba20a0eabcb4891f9cdf302b9bdad915aaa7f7494155fc0f2a85ba23083e72a</span></small></div></details>
+<details id="A-076" data-group="A-076" data-sets="all pending" data-reason="mixed" data-search="a-076 conqueue a-076">
+<summary class="grid"><span class="id">A-076</span><b>conqueue</b><span class="versions">0.3.0 → 0.4.0</span><span class="status hold">编译及其他缺口</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端拒绝编译，旧端另缺一项历史进程状态。保留原诊断记录。 已有维护改动也拒绝编译。</p><p>缺完整原始记录及同条件通过的修复证明。</p>
+<small>证据来源 P5.84　·　目标 3　·　配置 6　·　建议使用 否</small>
+<small>隔离组 A-076　·　组内题号 A-076　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">74f84025bff6afda0465e0cc9ccbe2d82073bf4652607e4e23baf8a5d7cff433</span></small></div></details>
+<details id="A-077" data-group="A-077" data-sets="all admitted recommended" data-reason="ok" data-search="a-077 fragile a-077">
+<summary class="grid"><span class="id">A-077</span><b>fragile</b><span class="versions">2.0.0 → 2.0.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-077　·　组内题号 A-077　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">20a3bfbd129667cf7c579ce776c9de4f57109015df0ddcc75a0c860675ab2486</span></small></div></details>
+<details id="A-079" data-group="A-079" data-sets="all pending" data-reason="build" data-search="a-079 hashconsing a-079">
+<summary class="grid"><span class="id">A-079</span><b>hashconsing</b><span class="versions">1.0.1 → 1.1.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束不满足。 已有维护改动也拒绝编译。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-079　·　组内题号 A-079　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8755f5d04469ad97654e90540000773faf5642ad6e384099d6d9c4c217a8e2d9</span></small></div></details>
+<details id="A-080" data-group="A-080" data-sets="all pending" data-reason="build" data-search="a-080 late-static a-080">
+<summary class="grid"><span class="id">A-080</span><b>late-static</b><span class="versions">0.3.0 → 0.4.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束不满足。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 3　·　配置 6　·　建议使用 否</small>
+<small>隔离组 A-080　·　组内题号 A-080　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">75db7750e919c52571dcbf8f22b48eef1c85b174f4b4c130ebec88d1d8886141</span></small></div></details>
+<details id="A-081" data-group="A-081" data-sets="all pending" data-reason="build" data-search="a-081 lock_api a-081">
+<summary class="grid"><span class="id">A-081</span><b>lock_api</b><span class="versions">0.4.1 → 0.4.2</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束不满足。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 2　·　建议使用 否</small>
+<small>隔离组 A-081　·　组内题号 A-081　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">5b9bc2a7c3f05a91d3ef0399d0e774c0bba44477c65f3b9e39f1fb8fdecc8b1d</span></small></div></details>
+<details id="A-083" data-group="A-083" data-sets="all pending review" data-reason="diagnostic" data-search="a-083 reffers a-083">
+<summary class="grid"><span class="id">A-083</span><b>reffers</b><span class="versions">0.6.0 → 0.6.1</span><span class="status hold">另有诊断</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>留存材料同时存在编译拒绝和其他诊断，未证实所有原目标通过。</p><p>缺所有原目标同时通过的参考记录。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.84　·　目标 3　·　配置 6　·　建议使用 否</small>
+<small>隔离组 A-083　·　组内题号 A-083　·　其他历史行为差异 是　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">90712f9071ae9f128a0d71c3ff0301c2f0249d0f58c6b49991ff39b9b3daddff</span></small></div></details>
+<details id="A-084" data-group="A-084" data-sets="all admitted recommended" data-reason="ok" data-search="a-084 spin a-084">
+<summary class="grid"><span class="id">A-084</span><b>spin</b><span class="versions">0.5.1 → 0.5.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-084　·　组内题号 A-084　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">69b98a40da182e9e4b7ea1299d59438371377f655e2e0f350dac78e13323295f</span></small></div></details>
+<details id="A-085" data-group="A-085" data-sets="all admitted recommended" data-reason="ok" data-search="a-085 thread_local a-085">
+<summary class="grid"><span class="id">A-085</span><b>thread_local</b><span class="versions">1.1.3 → 1.1.4</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-085　·　组内题号 A-085　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">d92e0f74c14f713b9109625cf409b73abda6ea479d4484d5f63fd13b84aa4634</span></small></div></details>
+<details id="A-086" data-group="A-086" data-sets="all pending" data-reason="build" data-search="a-086 ticketed_lock a-086">
+<summary class="grid"><span class="id">A-086</span><b>ticketed_lock</b><span class="versions">0.2.0 → 0.3.0</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>类型约束与解引用不兼容。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 2　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-086　·　组内题号 A-086　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">7902347e0bf94082eb6b2048433761462b9c48676b3002cdb04918d90ddd0be7</span></small></div></details>
+<details id="A-087" data-group="A-025" data-sets="all admitted recommended" data-reason="ok" data-search="a-087 tokio a-025">
+<summary class="grid"><span class="id">A-087</span><b>tokio</b><span class="versions">1.44.1 → 1.44.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-025　·　组内题号 A-025 A-087　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4fc260c3cd82241c814114796e9c90830a15e36d44235c628e800ee4db57ba84</span></small></div></details>
+<details id="A-088" data-group="A-088" data-sets="all admitted recommended" data-reason="ok" data-search="a-088 aligned_box a-088">
+<summary class="grid"><span class="id">A-088</span><b>aligned_box</b><span class="versions">0.3.0 → 0.3.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-088　·　组内题号 A-088　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">ed62fe68027de0495f153d6597a5e671ab5ac8264ced6ee44c0eda68e3549584</span></small></div></details>
+<details id="A-089" data-group="A-089" data-sets="all admitted recommended" data-reason="ok" data-search="a-089 array-init-cursor a-089">
+<summary class="grid"><span class="id">A-089</span><b>array-init-cursor</b><span class="versions">0.2.0 → 0.2.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-089　·　组内题号 A-089　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">b536e4a632539bb7d6bb335f709f00852ce5fdb346488ccbf019301105b10e7a</span></small></div></details>
+<details id="A-090" data-group="A-090" data-sets="all pending" data-reason="build" data-search="a-090 arrow2 a-090">
+<summary class="grid"><span class="id">A-090</span><b>arrow2</b><span class="versions">0.9.1 → 0.9.2</span><span class="status hold">参考端编译拒绝</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>方法或关联项不可用。</p><p>缺保持原输入可编译且运行通过的参考修复。另存静态拒绝证据。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-090　·　组内题号 A-090　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">5fb1a6f2c58950b9c2effef0d1de83b943f834e7ffee141d2979761d191977e5</span></small></div></details>
+<details id="A-091" data-group="A-091" data-sets="all admitted recommended" data-reason="ok" data-search="a-091 byte_struct a-091">
+<summary class="grid"><span class="id">A-091</span><b>byte_struct</b><span class="versions">0.6.0 → 0.6.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 2　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-091　·　组内题号 A-091　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">fe4c0d9a51e8dabed4b23f5ba9feb4e94b01be9bf5946b7ece01f1a2ad7275bb</span></small></div></details>
+<details id="A-092" data-group="A-092" data-sets="all admitted recommended" data-reason="ok" data-search="a-092 circular-buffer a-092">
+<summary class="grid"><span class="id">A-092</span><b>circular-buffer</b><span class="versions">2.0.0 → 2.0.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 8　·　配置 8　·　建议使用 是</small>
+<small>隔离组 A-092　·　组内题号 A-092　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">7fc87acda6d56d34fde1d6ca12db42b98463efd716bb76bf44bf0b1557b711bd</span></small></div></details>
+<details id="A-093" data-group="A-093" data-sets="all pending" data-reason="abort" data-search="a-093 containers a-093">
+<summary class="grid"><span class="id">A-093</span><b>containers</b><span class="versions">0.9.10 → 0.9.11</span><span class="status hold">参考端中止</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端在原测试上中止，未达到正常通过条件。</p><p>缺所有原始目标正常完成并满足断言的参考结果。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-093　·　组内题号 A-093　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">e377c1b8f38600af62502101d21525fc5c25aa9b52885a7d795e7836806e0825</span></small></div></details>
+<details id="A-094" data-group="A-061" data-sets="all pending" data-reason="abort" data-search="a-094 futures-util a-061">
+<summary class="grid"><span class="id">A-094</span><b>futures-util</b><span class="versions">0.3.30 → 0.3.31</span><span class="status hold">参考端中止</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>参考端在原测试上中止，未达到正常通过条件。</p><p>缺所有原始目标正常完成并满足断言的参考结果。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-061　·　组内题号 A-061 A-094　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">426e610f7873f1cfd8ab2b1c72a0bdb14c09b554016abf253f7778d5abd90716</span></small></div></details>
+<details id="A-095" data-group="A-015" data-sets="all admitted recommended" data-reason="ok" data-search="a-095 hashbrown a-015">
+<summary class="grid"><span class="id">A-095</span><b>hashbrown</b><span class="versions">0.16.1 → 0.17.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-015　·　组内题号 A-015 A-095　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">aa913a7315a31ed2b3334a20834f153d2839199a366e8b165d6ae6bc5106a9aa</span></small></div></details>
+<details id="A-096" data-group="A-096" data-sets="all admitted recommended" data-reason="ok" data-search="a-096 heapless a-096">
+<summary class="grid"><span class="id">A-096</span><b>heapless</b><span class="versions">0.9.2 → 0.9.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 5　·　配置 5　·　建议使用 是</small>
+<small>隔离组 A-096　·　组内题号 A-096　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c7d617bc829648a891a9a67f1fa2509b4afbfd5d0763597c6c05349595647562</span></small></div></details>
+<details id="A-097" data-group="A-097" data-sets="all admitted recommended" data-reason="ok" data-search="a-097 http a-097">
+<summary class="grid"><span class="id">A-097</span><b>http</b><span class="versions">0.1.19 → 0.1.20</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-097　·　组内题号 A-097　·　其他历史行为差异 是　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">3c137799a4df65798aeeef3a33392976fed731ad3f55f296569be2f69350563f</span></small></div></details>
+<details id="A-098" data-group="A-098" data-sets="all admitted recommended" data-reason="ok" data-search="a-098 imbl-sized-chunks a-098">
+<summary class="grid"><span class="id">A-098</span><b>imbl-sized-chunks</b><span class="versions">0.1.3 → 0.2.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-098　·　组内题号 A-098　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">c40eb0ce99494a6b8fa6e794698c5f7dc402b9bcd7c0f10b9b734e0f87fb6bd6</span></small></div></details>
+<details id="A-099" data-group="A-063" data-sets="all admitted recommended" data-reason="ok" data-search="a-099 lru a-063">
+<summary class="grid"><span class="id">A-099</span><b>lru</b><span class="versions">0.18.1 → 0.18.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-063　·　组内题号 A-063 A-099　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">b896c1cbd071746796cafe54a0395a18a9b215cedc5b97718d0b583653833164</span></small></div></details>
+<details id="A-100" data-group="A-100" data-sets="all admitted recommended" data-reason="ok" data-search="a-100 once_cell a-100">
+<summary class="grid"><span class="id">A-100</span><b>once_cell</b><span class="versions">1.0.0 → 1.0.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-100　·　组内题号 A-100　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4d9c2647759341b901e32f608fcd46a54bc737018bb64ac780be7af5a3636186</span></small></div></details>
+<details id="A-101" data-group="A-101" data-sets="all admitted recommended" data-reason="ok" data-search="a-101 ordered-float a-101">
+<summary class="grid"><span class="id">A-101</span><b>ordered-float</b><span class="versions">1.1.0 → 1.1.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.83　·　目标 3　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-101　·　组内题号 A-101　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">3184f2c39e71618bff12cf080b2af7072050b9429843de54083c594ade131852</span></small></div></details>
+<details id="A-102" data-group="A-102" data-sets="all pending" data-reason="weaker" data-search="a-102 qwutils a-102">
+<summary class="grid"><span class="id">A-102</span><b>qwutils</b><span class="versions">0.3.0 → 0.3.1</span><span class="status hold">仅放宽检查通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>保持原检查的 4 条记录全部失败。另 12 条通过记录改变了检查要求。</p><p>缺保持原检查要求的参考成功记录。</p>
+<small>证据来源 P5.84　·　目标 1　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-102　·　组内题号 A-102　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">638c0b4a8b44872ef180b4110a63f976f0a9420dd6f6b9dee48f3e018c77942c</span></small></div></details>
+<details id="A-103" data-group="A-103" data-sets="all admitted recommended" data-reason="ok" data-search="a-103 ringbuf a-103">
+<summary class="grid"><span class="id">A-103</span><b>ringbuf</b><span class="versions">0.5.1 → 0.5.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.81　·　目标 2　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-103　·　组内题号 A-103　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">ef40e8814067b5d77a06b2c409e924c685e668f76c2777c6c0c75c2c1f851dce</span></small></div></details>
+<details id="A-104" data-group="A-104" data-sets="all admitted review" data-reason="ok" data-search="a-104 rkyv a-104">
+<summary class="grid"><span class="id">A-104</span><b>rkyv</b><span class="versions">0.8.15 → 0.8.16</span><span class="status yes">原目标通过</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.81　·　目标 1　·　配置 1　·　建议使用 否</small>
+<small>隔离组 A-104　·　组内题号 A-104　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">83445c416436a5537bffdb1eb26f32079dc52a90a9b9587b01ac122bfbab1db0</span></small></div></details>
+<details id="A-105" data-group="A-105" data-sets="all admitted recommended" data-reason="ok" data-search="a-105 rocket_http a-105">
+<summary class="grid"><span class="id">A-105</span><b>rocket_http</b><span class="versions">0.4.6 → 0.4.7</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-105　·　组内题号 A-105　·　其他历史行为差异 否　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">fe840fbc453f0bcb48b002dae4ab48f06a05cbf2a94628afb7372c0448f9e889</span></small></div></details>
+<details id="A-106" data-group="A-106" data-sets="all admitted recommended" data-reason="ok" data-search="a-106 rtrb a-106">
+<summary class="grid"><span class="id">A-106</span><b>rtrb</b><span class="versions">0.3.4 → 0.3.5</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-106　·　组内题号 A-106　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">4b981cff3fd82cef8d86e84e81d7151f8d6d029eba58d8e85ab6c4e5fa184c76</span></small></div></details>
+<details id="A-107" data-group="A-107" data-sets="all admitted recommended" data-reason="ok" data-search="a-107 scratchpad a-107">
+<summary class="grid"><span class="id">A-107</span><b>scratchpad</b><span class="versions">1.3.0 → 1.3.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 3　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-107　·　组内题号 A-107　·　其他历史行为差异 否　·　留出覆盖有限 是</small>
+<small>证据 SHA-256　<span class="hash">34652efbaa5b790379b19cdbae824963713878800e0435cca0b35a93a5b01601</span></small></div></details>
+<details id="A-108" data-group="A-108" data-sets="all admitted review" data-reason="ok" data-search="a-108 sized-chunks a-108">
+<summary class="grid"><span class="id">A-108</span><b>sized-chunks</b><span class="versions">0.6.2 → 0.6.3</span><span class="status yes">原目标通过</span><span class="status normal review">需复核</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。 本轮独立普通功能检查出现诊断，建议暂缓。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 4　·　建议使用 否</small>
+<small>隔离组 A-108　·　组内题号 A-108　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">125aa79aa906513034e1fce29b7a86c07469e887977cc0a9c93ce4b70f6a89e0</span></small></div></details>
+<details id="A-109" data-group="A-109" data-sets="all admitted recommended" data-reason="ok" data-search="a-109 skiplist a-109">
+<summary class="grid"><span class="id">A-109</span><b>skiplist</b><span class="versions">1.1.0 → 1.1.1</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-109　·　组内题号 A-109　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8bb7d04f1f9dcda97d26c9dabe3d9aed273c2ff4fa028568e45a410ecb3659df</span></small></div></details>
+<details id="A-110" data-group="A-110" data-sets="all admitted recommended" data-reason="ok" data-search="a-110 stable-vec a-110">
+<summary class="grid"><span class="id">A-110</span><b>stable-vec</b><span class="versions">0.4.2 → 0.4.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 3　·　配置 8　·　建议使用 是</small>
+<small>隔离组 A-110　·　组内题号 A-110　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">a470e360106d45403bb94cc8e8208ac539c0ff18756ca8a2a79648c008f14257</span></small></div></details>
+<details id="A-111" data-group="A-111" data-sets="all admitted recommended" data-reason="ok" data-search="a-111 stack_collections a-111">
+<summary class="grid"><span class="id">A-111</span><b>stack_collections</b><span class="versions">0.3.2 → 0.3.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-111　·　组内题号 A-111　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">45af18966b94c7c73ff991be2a089f2cce48cda03acc57aa2b4c1cdf33fbeab5</span></small></div></details>
+<details id="A-112" data-group="A-112" data-sets="all admitted recommended" data-reason="ok" data-search="a-112 thin-vec a-112">
+<summary class="grid"><span class="id">A-112</span><b>thin-vec</b><span class="versions">0.2.15 → 0.2.16</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 2　·　配置 4　·　建议使用 是</small>
+<small>隔离组 A-112　·　组内题号 A-112　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">88374e14c55502d23d28d401a6ed54194407240fac9eb123fbd51dfcffd13685</span></small></div></details>
+<details id="A-113" data-group="A-113" data-sets="all admitted recommended" data-reason="ok" data-search="a-113 unicycle a-113">
+<summary class="grid"><span class="id">A-113</span><b>unicycle</b><span class="versions">0.10.2 → 0.10.3</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-113　·　组内题号 A-113　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">adafa455a8ace07378d5eeba92617e1406fd4bfbfe6dc237ba117a0121215a80</span></small></div></details>
+<details id="A-114" data-group="A-009" data-sets="all admitted recommended" data-reason="ok" data-search="a-114 compact_str a-009">
+<summary class="grid"><span class="id">A-114</span><b>compact_str</b><span class="versions">0.9.0 → 0.10.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.82　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-009　·　组内题号 A-009 A-114　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">d578b939b241fcf3b4bf600237c1b7baf42486e6ad3affd06402a0b82680c966</span></small></div></details>
+<details id="A-115" data-group="A-115" data-sets="all admitted recommended" data-reason="ok" data-search="a-115 dync a-115">
+<summary class="grid"><span class="id">A-115</span><b>dync</b><span class="versions">0.4.0 → 0.5.0</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-115　·　组内题号 A-115　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">cba5b761423dc7bb1893dcf7ed77216293e0cddfcd9a4ebb0ed2b2fc37222667</span></small></div></details>
+<details id="A-116" data-group="A-116" data-sets="all admitted recommended" data-reason="ok" data-search="a-116 linked_list_allocator a-116">
+<summary class="grid"><span class="id">A-116</span><b>linked_list_allocator</b><span class="versions">0.10.1 → 0.10.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.83　·　目标 3　·　配置 6　·　建议使用 是</small>
+<small>隔离组 A-116　·　组内题号 A-116　·　其他历史行为差异 是　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">58576bc16cb15994a4f3b6ec45e913aaa4f341f1887a4d8d365a08ebee23086a</span></small></div></details>
+<details id="A-117" data-group="A-117" data-sets="all admitted recommended" data-reason="ok" data-search="a-117 obstack a-117">
+<summary class="grid"><span class="id">A-117</span><b>obstack</b><span class="versions">0.1.3 → 0.1.4</span><span class="status yes">原目标通过</span><span class="status normal yes">仅调试标志不同</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。 调试开关按配置分列。</p>
+<small>证据来源 P5.77　·　目标 1　·　配置 2　·　建议使用 是</small>
+<small>隔离组 A-117　·　组内题号 A-117　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">919b62cf7682f5b2b8b3cd1ca4fa14b1f28745139c9d7b487ad786307dad5b49</span></small></div></details>
+<details id="A-118" data-group="A-067" data-sets="all admitted recommended" data-reason="ok" data-search="a-118 rand_core a-067">
+<summary class="grid"><span class="id">A-118</span><b>rand_core</b><span class="versions">0.4.0 → 0.4.2</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.77　·　目标 6　·　配置 12　·　建议使用 是</small>
+<small>隔离组 A-067　·　组内题号 A-067 A-118　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">8b9a9542df1af4e3345098bab152a0c0ebf88861d248aaa5d906f128edc4e4fc</span></small></div></details>
+<details id="A-120" data-group="A-120" data-sets="all admitted recommended" data-reason="ok" data-search="a-120 eyre a-120">
+<summary class="grid"><span class="id">A-120</span><b>eyre</b><span class="versions">0.6.11 → 0.6.12</span><span class="status yes">原目标通过</span><span class="status normal yes">输出一致</span><span class="arrow" aria-hidden="true"></span></summary>
+<div class="details"><p>历史记录显示原版触发 UB，参考版通过原目标。</p><p>保留原目标对照。</p>
+<small>证据来源 P5.78　·　目标 1　·　配置 1　·　建议使用 是</small>
+<small>隔离组 A-120　·　组内题号 A-120　·　其他历史行为差异 否　·　留出覆盖有限 否</small>
+<small>证据 SHA-256　<span class="hash">d4eaa0544d6af7a8431ad74862294769e60adf5c73c338dfa6bcc871b59e5949</span></small></div></details>
+<p id="empty" hidden>无符合条件的记录。请更换筛选条件。</p>
+</section>
+<footer>原目标与普通功能分开判定。组号用于关联同源题目，合并或拆分数据时请保留组内关系。A-117 的输出差异只涉及调试开关。本页不含测试源码或运行服务。<br><a href="#top" class="totop">返回顶部 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rows = Array.from(document.querySelectorAll('details'));
+const tabs = Array.from($('tabs').querySelectorAll('button'));
+let subset='all';
+function show(){
+ const text=$('query').value.trim().toLowerCase();
+ const why=$('reason').value;
+ const groups=new Set();
+ let n=0;
+ for(const b of tabs) b.setAttribute('aria-pressed',String(b.dataset.subset===subset));
+ for(const r of rows){
+  const d=r.dataset;
+  const keep=d.sets.split(' ').includes(subset)&&(!why||why===d.reason)&&d.search.includes(text);
+  r.hidden=!keep;
+  if(keep){n+=1;groups.add(d.group);}
+ }
+ $('count').textContent=n+' 题 · '+groups.size+' 组';
+ $('empty').hidden=n!==0;
+}
+tabs.forEach(b=>b.addEventListener('click',()=>{subset=b.dataset.subset;$('reason').value='';show();}));
+$('query').addEventListener('input',show);
+$('reason').addEventListener('change',show);
+$('clear').addEventListener('click',()=>{subset='all';$('query').value='';$('reason').value='';show();});
+show();
+</script>
+</html>

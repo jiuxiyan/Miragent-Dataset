@@ -1,0 +1,14 @@
+{
+  "catalog_rows": 36584,
+  "direct.csv": 1,
+  "direct.json": 80,
+  "direct.jsonl": 138,
+  "direct.zip": 209,
+  "member.csv": 1438,
+  "member.json": 128684,
+  "member.jsonl": 3332,
+  "nonrecord_lines": 5,
+  "unique.csv": 86,
+  "unique.json": 17097,
+  "unique.jsonl": 839
+}

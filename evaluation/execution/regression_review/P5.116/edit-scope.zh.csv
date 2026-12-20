@@ -1,0 +1,14 @@
+编号,修订,文件,发布补丁,视图掩去行,可编辑代码行,补丁原样提交,改动的锁定行,代码改动套到视图上提交,还原代码与补丁代码逐行相同
+A-016,r0,src/compress.rs,A-016-r0.patch,50,135,拒绝：locked replacement,注释 2、空行 1,通过,是
+A-016,r0,src/decompress.rs,A-016-r0.patch,66,68,拒绝：locked replacement,注释 0、空行 1,通过,是
+A-052,r0,src/in_place.rs,A-052-r0.patch,22,72,拒绝：locked replacement,-,通过,是
+A-052,r0,src/out_of_place.rs,A-052-r0.patch,21,158,拒绝：locked replacement,-,通过,是
+A-052,r1,src/in_place.rs,A-052-r1.patch,22,72,拒绝：locked replacement,-,通过,是
+A-052,r1,src/lib.rs,A-052-r1.patch,21,7,拒绝：locked replacement,注释 2、空行 0,通过,是
+A-052,r1,src/out_of_place.rs,A-052-r1.patch,21,158,拒绝：locked replacement,-,通过,是
+A-060,r0,src/iter.rs,A-060-r0.patch,21,160,拒绝：locked replacement,注释 0、空行 5,通过,是
+A-060,r0,src/report.rs,A-060-r0.patch,620,327,拒绝：locked replacement,注释 1、空行 0,通过,是
+A-093,r0,src/collections/b_tree.rs,A-093-r0.patch,110,469,拒绝：locked replacement,-,通过,是
+A-093,r0,src/util/mod.rs,A-093-r0.patch,2,19,拒绝：locked replacement,-,通过,是
+A-093,r1,src/collections/b_tree.rs,A-093-r1.patch,110,469,拒绝：locked replacement,-,通过,是
+A-093,r1,src/util/mod.rs,A-093-r1.patch,2,19,拒绝：locked replacement,-,通过,是

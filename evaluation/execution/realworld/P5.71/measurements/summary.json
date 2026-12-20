@@ -1,0 +1,68 @@
+{
+  "agreement": {
+    "driver_only": 7,
+    "exact": 107
+  },
+  "checked_profile_pairs": 168,
+  "disputes_retained": 17,
+  "feedback": {
+    "client_method": 2,
+    "driver_prefix": 14,
+    "old_linker": 4,
+    "optional_features": 2,
+    "primary_build": 21,
+    "select_one_binary": 6,
+    "type_inference": 2
+  },
+  "independent_approval": 0,
+  "method_runs": 0,
+  "model_release": 0,
+  "new_cases": 0,
+  "normal_endpoints": 228,
+  "normal_pairs": 114,
+  "original_cases": 114,
+  "primary": {
+    "blocked": 11,
+    "check_pass": 31,
+    "compile": 4,
+    "crates": 108,
+    "data": 114,
+    "groups": 105,
+    "independent_approval": 0,
+    "internal_technical": 4,
+    "loaded_endpoints": 228,
+    "ordinary_difference": 7,
+    "ordinary_match": 65,
+    "package_pairs": 112,
+    "runtime": 110
+  },
+  "receipt_count": 336,
+  "recovery_from_primary": 11,
+  "removed": 0,
+  "results": {
+    "check_blocked": 37,
+    "check_pass": 71,
+    "ordinary_difference": 14,
+    "ordinary_match": 214
+  },
+  "selected_control_depth": {
+    "limited": 16,
+    "normal": 12,
+    "prior_public": 83,
+    "prior_public_adapter": 3
+  },
+  "selected_profiles": {
+    "adjusted_lock": 1,
+    "earlier_compiler": 2,
+    "historical_llvm": 1,
+    "historical_llvm_box": 1,
+    "main": 93,
+    "narrow_control": 6,
+    "original_lock": 4,
+    "prior_native": 2,
+    "public_control": 1,
+    "registry_release": 3
+  },
+  "unique_controls": 114,
+  "using_adapter": 5
+}

@@ -1,0 +1,2 @@
+编号,包,目标数,配置数,原版编译,参考版拒绝,维护修订拒绝,差分,差分说明,参考版留出Miri,维护修订留出,校准结论,结论,说明
+A-072,zerocopy,1,1,接受,E0080 @ src/main.rs:8:20,E0599 @ src/main.rs:8:27,different,不一致,通过,通过,differential_mismatch,差分不一致，未入轨,原版在 main.rs:8 违反 Stacked Borrows。本阶段按历史记录的构建配置实测：RUSTFLAGS=--cap-lints=warn、cargo build、不运行，标准 nightly 下原版 0.7.30 被接受，参考版 0.7.31 以 E0080（编译期断言，单态化后的常量求值恐慌）在 main.rs:8:20 拒绝，维护修订以 E0599 在 main.rs:8:27 拒绝，与历史记录一致；换成 nightly-2025-08-01 结果相同。两端机制不同，未入轨。不带 lint 上限时两个发行版都因 deny 级 lint 编不过；用 cargo check 时参考版通过，E0080 只在构建时出现。

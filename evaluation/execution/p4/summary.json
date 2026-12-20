@@ -1,0 +1,247 @@
+{
+  "batches": {
+    "B01": {
+      "awaiting_review": 2,
+      "blocked": 0,
+      "cases": 2,
+      "with_pair": 2
+    },
+    "B02": {
+      "awaiting_review": 2,
+      "blocked": 0,
+      "cases": 2,
+      "with_pair": 2
+    },
+    "B03": {
+      "awaiting_review": 2,
+      "blocked": 0,
+      "cases": 2,
+      "with_pair": 2
+    },
+    "B04": {
+      "awaiting_review": 2,
+      "blocked": 0,
+      "cases": 2,
+      "with_pair": 2
+    },
+    "B05": {
+      "awaiting_review": 4,
+      "blocked": 0,
+      "cases": 4,
+      "with_pair": 4
+    },
+    "B06": {
+      "awaiting_review": 2,
+      "blocked": 5,
+      "cases": 7,
+      "with_pair": 2
+    },
+    "B07": {
+      "awaiting_review": 4,
+      "blocked": 1,
+      "cases": 5,
+      "with_pair": 0
+    },
+    "B08": {
+      "awaiting_review": 0,
+      "blocked": 6,
+      "cases": 6,
+      "with_pair": 0
+    },
+    "B09": {
+      "awaiting_review": 2,
+      "blocked": 2,
+      "cases": 4,
+      "with_pair": 0
+    },
+    "B10": {
+      "awaiting_review": 0,
+      "blocked": 6,
+      "cases": 6,
+      "with_pair": 0
+    },
+    "B11": {
+      "awaiting_review": 0,
+      "blocked": 3,
+      "cases": 3,
+      "with_pair": 0
+    },
+    "B12": {
+      "awaiting_review": 2,
+      "blocked": 4,
+      "cases": 6,
+      "with_pair": 0
+    },
+    "C": {
+      "awaiting_review": 3,
+      "blocked": 1,
+      "cases": 4,
+      "with_pair": 0
+    },
+    "M1": {
+      "awaiting_review": 21,
+      "blocked": 1,
+      "cases": 22,
+      "with_pair": 2
+    },
+    "M2": {
+      "awaiting_review": 6,
+      "blocked": 2,
+      "cases": 8,
+      "with_pair": 0
+    },
+    "M3": {
+      "awaiting_review": 5,
+      "blocked": 7,
+      "cases": 12,
+      "with_pair": 1
+    },
+    "M4": {
+      "awaiting_review": 3,
+      "blocked": 0,
+      "cases": 3,
+      "with_pair": 0
+    },
+    "M5": {
+      "awaiting_review": 9,
+      "blocked": 6,
+      "cases": 15,
+      "with_pair": 0
+    },
+    "M6": {
+      "awaiting_review": 0,
+      "blocked": 6,
+      "cases": 6,
+      "with_pair": 0
+    },
+    "M7": {
+      "awaiting_review": 1,
+      "blocked": 0,
+      "cases": 1,
+      "with_pair": 0
+    }
+  },
+  "cases": 120,
+  "crates": 112,
+  "cross_batch_groups": [
+    "A-009",
+    "A-010",
+    "A-015",
+    "A-061"
+  ],
+  "decisions": {
+    "暂缓": 120
+  },
+  "distributions": {
+    "full": {
+      "append_batch": 31,
+      "cases": 120,
+      "families": {
+        "其他不变量与类型契约": 2,
+        "分配器与内存布局": 5,
+        "初始化与值有效性": 25,
+        "并发与线程安全": 15,
+        "析构与panic安全": 26,
+        "生命周期与借用别名": 18,
+        "边界与整数溢出": 29
+      },
+      "original_v1": 51,
+      "source_batches": 48
+    },
+    "original_v1": {
+      "append_batch": 31,
+      "cases": 51,
+      "families": {
+        "其他不变量与类型契约": 1,
+        "分配器与内存布局": 4,
+        "初始化与值有效性": 14,
+        "并发与线程安全": 6,
+        "析构与panic安全": 8,
+        "生命周期与借用别名": 8,
+        "边界与整数溢出": 10
+      },
+      "original_v1": 51,
+      "source_batches": 12
+    },
+    "with_any_pair": {
+      "append_batch": 13,
+      "cases": 17,
+      "families": {
+        "分配器与内存布局": 2,
+        "初始化与值有效性": 5,
+        "并发与线程安全": 4,
+        "生命周期与借用别名": 3,
+        "边界与整数溢出": 3
+      },
+      "original_v1": 15,
+      "source_batches": 5
+    }
+  },
+  "entry_available": 114,
+  "first_stage": {
+    "P1": 2,
+    "P3": 17,
+    "P4": 101
+  },
+  "group_sizes": {
+    "1": 103,
+    "2": 4,
+    "3": 3
+  },
+  "groups": 110,
+  "model_input_review": {
+    "case_flags": {
+      "review_external_text": 92,
+      "review_identifiers": 29,
+      "review_inline_tests": 97
+    },
+    "files": 2829,
+    "flagged": 114,
+    "released": 0
+  },
+  "project_available": 113,
+  "public_legal": {
+    "adapted": [
+      "A-005",
+      "A-036"
+    ],
+    "baseline": 11,
+    "new_cases": 14,
+    "new_profile_pairs": 15,
+    "newly_covered": [
+      "A-005",
+      "A-020",
+      "A-029",
+      "A-036",
+      "A-068",
+      "A-076"
+    ],
+    "with_any_pair": 17
+  },
+  "scenarios": {
+    "all_targets": null,
+    "approved": 0,
+    "compile_archive_pairs": 7,
+    "p2_archive_by_role": {
+      "legal_control": 2,
+      "profile_probe": 1,
+      "supplemental": 4,
+      "target": 4
+    },
+    "p2_archive_profile_pairs": 22
+  },
+  "status": {
+    "待复核": 70,
+    "阻塞": 50
+  },
+  "task_units": {
+    "approved": 0,
+    "frozen": false,
+    "target_replays": 0,
+    "total_independent_tasks": null
+  },
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  }
+}

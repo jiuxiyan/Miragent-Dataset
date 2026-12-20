@@ -1,0 +1,71 @@
+﻿a_id,file_number,prior_issue,outcome,compiler_input,protections,masked,categories,new_digest
+A-029,14,document_inclusion,held,read,6,0,,
+A-067,12,tests_or_examples,syntax_verified,read,9,2,macro_test,2b3c2c967cb4a6ea3e9692ec2f7867823aa90b259cb9e1bf8dafeaf21c6a543c
+A-024,4,document_inclusion,held,unknown,3,0,,
+A-022,5,document_inclusion,held,read,0,0,,
+A-025,12,file_scope,held,not_observed,0,0,,
+A-025,230,tests_or_examples,held,not_observed,0,0,,
+A-087,10,file_scope,held,not_observed,0,0,,
+A-087,303,tests_or_examples,held,not_observed,0,0,,
+A-010,1,identifier,held,read,6,0,,
+A-055,5,identifier,held,read,0,0,,
+A-038,10,context,held,read,0,0,,
+A-109,2,document_inclusion,syntax_verified,not_observed,0,6,cfg_docs lint_reason,89ae3c64ddf70412dc1a5ec200d218ecb436426718a88afe0d26d7f587e80d27
+A-111,1,document_inclusion,syntax_verified,read,0,9,repeated_docs transcriber_docs,0131a6867f3454c0a137db5061125dfc614bfa20ad58bd3f745b62fac848adb1
+A-031,9,identifier,held,read,3,0,,
+A-031,15,context,syntax_verified,read,0,6,transcriber_docs,60ec96ab0b0d7461185b24b4126da3e80df397844baeb3c0b7041fac4cea750d
+A-060,10,document_inclusion,syntax_verified,read,0,2,cfg_docs,edef7f03d9d044e0ed5c2f274a0e8dd3718ecf5137de650baf0b37f0d45ed1fc
+A-060,11,document_inclusion,syntax_verified,read,0,3,cfg_docs,ed35cf359b3cf7bf0f41f8c52baf3b606d6b836ec450251a0fcbbd19d30c8e34
+A-060,13,document_inclusion,held,read,0,0,,
+A-060,15,document_inclusion,syntax_verified,read,0,2,cfg_docs,9f7d52afefca959fd9c09a1e3fa73ab6999e02e444e7b1893429c2937522465e
+A-060,20,document_inclusion,syntax_verified,read,0,2,transcriber_docs,43144d03ec148403c800d332246eba65a89af8292492a94ad59f05ea2a5b8ab0
+A-060,21,document_inclusion,syntax_verified,read,0,3,transcriber_docs,0ec00d8c1b44776abdc7999d2a7f36d7d34de5caf1f8eded3b6085db866ff221
+A-060,22,context,held,read,0,0,,
+A-060,24,document_inclusion,syntax_verified,read,0,1,cfg_docs,6bc3015083c8e63564dae04d4dc01b74b165c500dae567248fa9fa39dd26697f
+A-060,26,context,held,read,0,0,,
+A-021,1,context,held,read,0,0,,
+A-096,14,context,syntax_verified,read,0,1,deprecation_note,507b877ae641df68ec4e05e94fed19214d15f2a308f32118ca6ff234b8f93547
+A-092,11,file_scope,whole_file_test_gate,read,3,0,,
+A-104,55,tests_or_examples,syntax_verified,not_observed,0,3,macro_test,72f3979d62db6db910a5bee08d16c3cc9c4550a62c723389a93726d4beb0de52
+A-104,81,document_inclusion,syntax_verified,read,0,4,transcriber_docs,34b6c5698047578e78bd96a7051cbaf563f978f1ad5b8fed9d7d3d5bd7d66889
+A-104,86,document_inclusion,syntax_verified,read,0,1,transcriber_docs,59f151ae55a412c7d0b9de08590ea52b7153d665ca5bdca190163184d4c16040
+A-104,110,document_inclusion,syntax_verified,read,0,1,transcriber_docs,6a558b6dfeda04885f5111149b5fef9b679b32196f9d8501cf3e941a69cf143a
+A-120,4,identifier,held,read,0,0,,
+A-097,7,tests_or_examples,syntax_verified,unknown,0,3,macro_test,08bb07c3e0a11447e264ec0a02b4a87a96a329a9b6b7096be092f365be4cf16e
+A-097,8,tests_or_examples,syntax_verified,unknown,0,1,macro_test,448f27431b113393f2cc673160dab74f2b468e2dec4dc4159069cb42f42bd272
+A-097,9,test_scope,syntax_verified,unknown,0,1,test_statement,19ca6a6c3c62eb8c1077e8446986ee56ebb62abe32f1161b16180d48c4b88f0f
+A-097,20,context,parent_test_gate_static,unknown,0,0,,
+A-003,63,context,held,read,0,0,,
+A-003,68,document_inclusion,held,read,0,0,,
+A-051,3,test_scope,syntax_verified,read,0,20,test_field test_statement,95ca5bd7c57992898f5b6ce4d2f8858a1808f707cc2d30927de3d3691b9e4b29
+A-051,4,test_scope,syntax_verified,read,0,5,test_statement,2ce5f9d0dcfe363a766ff1e76e5dafdb0c0ec71239a0c7d47eb7bce50ff1dc18
+A-051,6,test_scope,syntax_verified,read,0,10,test_field test_statement,c89c92dd61f72461a959b8015eba56e19897fbb60b933a9d0081a55990f7b92c
+A-051,18,test_scope,syntax_verified,read,0,3,test_statement,f1f1a48042f7aa2a7aa35d6fa916c247d94f5102de24b622aeee2c7865c1eda7
+A-051,23,test_scope,syntax_verified,read,0,12,test_field test_statement,45c0a95bf0ebb215e4a695ff6cf170f9d80a81512dcc460fe9841f83e3ccc6a2
+A-051,32,test_scope,syntax_verified,read,0,42,async_test test_field test_statement,78ee1b3ab745e2b97ffc6f16c87d8a6a46520cf4a8c96a8a8245241d1122c3ca
+A-051,53,tests_or_examples,parent_test_gate_read,not_observed,0,0,,
+A-051,60,test_scope,syntax_verified,read,0,1,standalone_test_module,d077164adeae557375f4183cbafeda63fab728096e4c6c918a8866aae60e77af
+A-051,70,test_scope,syntax_verified,read,0,1,test_statement,a5fa21fd14c863ba6d75a6536f20291ce707ad00ad2b9aaaa508bb6a79a2cc09
+A-051,71,test_scope,syntax_verified,read,0,15,test_field test_statement,e2e8f56bbf403947d697e31fa2d0eadc629998fee9f87e1a790f2aad5f0059ee
+A-051,72,test_scope,syntax_verified,read,0,1,test_statement,1fabb81cae5fe607cb3cdd46d11308dcbba0d5909b809648d7d9f2ed99932fd0
+A-051,73,test_scope,syntax_verified,read,0,6,test_field test_statement,32caf35f7750a94652d4d2780a62f43a6205b1dfb31493db1ec49ec17121d04f
+A-051,74,test_scope,syntax_verified,read,0,20,test_field test_statement,d077ebdb1ae1286360d5d408c4ae65d77e7915399ce75a933dcff77144df2b81
+A-051,75,tests_or_examples,syntax_verified,read,0,1,async_test,00a23d3340d0db30e1d54b72f8ea519a19a237228bbd9d58ea406908b0d85834
+A-072,1,document_inclusion,syntax_verified,unknown,11,4,transcriber_docs,2e5559301f73069ffcfe8001fbc1fdfb7ed3be31c72eb4f8379ef6c455394bd2
+A-072,2,context,held,unknown,12,0,,
+A-072,4,tests_or_examples,held,unknown,11,0,,
+A-093,7,empty,held,unknown,0,0,,
+A-105,1,document_inclusion,held,unknown,0,0,,
+A-105,4,document_inclusion,syntax_verified,unknown,0,1,transcriber_docs,f8574e475870c82bd883bb4c4c0595ee68348f5e0f6ca9e47a286e2156e17e3f
+A-105,9,second_parser,held,unknown,0,0,,
+A-105,17,second_parser,held,unknown,0,0,,
+A-105,18,second_parser,held,unknown,0,0,,
+A-105,21,file_scope,held,unknown,0,0,,
+A-105,24,document_inclusion,syntax_verified,unknown,0,6,transcriber_docs,f32a6839ca39f2fc38d97837e842389a8d14bb8fc3a90d8a9a94ea8a2e3cf637
+A-105,27,second_parser,held,unknown,0,0,,
+A-105,28,second_parser,held,unknown,0,0,,
+A-105,30,second_parser,held,unknown,0,0,,
+A-105,32,second_parser,held,unknown,0,0,,
+A-105,33,second_parser,held,unknown,0,0,,
+A-105,35,second_parser,held,unknown,0,0,,
+A-107,6,file_scope,parent_test_gate_static,unknown,9,0,,

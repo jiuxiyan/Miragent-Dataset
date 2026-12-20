@@ -1,0 +1,28 @@
+{
+  "active_frozen": 0,
+  "added": 0,
+  "approved": 0,
+  "authenticated_usage": 0,
+  "cases": 120,
+  "delivered": 0,
+  "first_groups": 13,
+  "first_members": 16,
+  "gap_to_114": 114,
+  "gap_to_120": 120,
+  "net": 0,
+  "phase": "P5.49",
+  "ready": 0,
+  "real_decisions": 0,
+  "removed": 0,
+  "revised": 0,
+  "runtime_cases_by_source": {
+    "其余来源": 47,
+    "首轮并行追原件": 6,
+    "首轮最大批次": 31,
+    "首轮试点来源": 32
+  },
+  "source_batches": 48,
+  "technical": 4,
+  "unchanged_seals": 120,
+  "usage_unknown": 109
+}

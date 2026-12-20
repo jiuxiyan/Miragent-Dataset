@@ -1,0 +1,18 @@
+{
+  "a_id": "L-018",
+  "case_id": "CVE-2020-35861",
+  "crate": "bumpalo",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/bumpalo-3.2.0/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/bumpalo-3.2.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "1f359dc14ff8911330a51ef78022d376f25ed00248912803b58f00cb1c27f742",
+  "source_tree": "source/bumpalo-3.2.0",
+  "source_tree_sha256": "e66b08a43bfa7afe5d99a34ba3f879a4311f9f838cdfff1d6ab3c0f53bf82d3d",
+  "vulnerable_version": "3.2.0"
+}

@@ -1,0 +1,18 @@
+{
+  "a_id": "L-061",
+  "case_id": "CVE-2023-28448",
+  "crate": "versionize",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/versionize-0.1.9/Cargo.toml",
+  "selection": "last_before_boundary",
+  "source_archive": "source/versionize-0.1.9.crate",
+  "source_checksum_verified": true,
+  "source_match": "advisory_and_package",
+  "source_sha256": "d6e2495726cf917e7ba7ec8bf0f0fceab543dd38d0a4195ed6bef331e38a290f",
+  "source_tree": "source/versionize-0.1.9",
+  "source_tree_sha256": "7f49625b4d178bd9181f25bdb5899890499f3b14992fdd5a0b1bc426c9253c36",
+  "vulnerable_version": "0.1.9"
+}

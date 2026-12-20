@@ -1,0 +1,21 @@
+{
+  "a_id": "A-083",
+  "after": "1a4ec5011fc3e7468d6a1528089563efd11b22a4f7106051448cd938391b2e14",
+  "archive": "20b08f8f2aada5c4435926c63a9e4318f1ca843cc1e0e0ece1a3f40c65ba7b77",
+  "base": "0.6.0",
+  "before": "31539f9b0f12c1e164865860a0919a3d03b03fd599a9aef02d91e34052f84557",
+  "consulted": "0.6.1",
+  "consulted_tree": "33c0c875a572f2d3487f54e32fd0e8155e353412392d9891a21790315f6420a9",
+  "crate": "reffers",
+  "files": {
+    "src/aref.rs": {
+      "after": "25e72624b663abc4e0544ecb46226264697603af71e20d4c0fe0aa956e1b6f69",
+      "before": "7e01549097253d95193a96d4448d7aad57bda89b58c61d2ff345053323a52ce1",
+      "minus": 8,
+      "plus": 8
+    }
+  },
+  "origin": "adapted",
+  "patch": "2a25d8307d491da673e5e0e79ae2204f5acaf1c598ea41f62039b42d0037da2e",
+  "purpose": "Enforce thread-safe projected targets on both map paths and on the auto traits themselves."
+}

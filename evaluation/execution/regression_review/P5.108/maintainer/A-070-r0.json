@@ -1,0 +1,21 @@
+{
+  "a_id": "A-070",
+  "after": "dfcb07d57160273ac3013cb5345e1110b01b56f9f50bfd9dd30eb83ef6e85b94",
+  "archive": "4c309e515543e67811222dbc9e3dd7e1056279b782e1dacffe4242b718734fb6",
+  "base": "1.0.1",
+  "before": "d3933ef79fee5ca54c5a3ef8426965932d365e6ac6c015ff5511f192976da303",
+  "consulted": "1.0.2",
+  "consulted_tree": "f2caf51ddf00ad563b7026be4fee18e976a0affb089114abbbe975b80f9844a8",
+  "crate": "self_cell",
+  "files": {
+    "src/lib.rs": {
+      "after": "62c0ac9142fa37a5e341b25b0a2424639de5291b57d628866208321d78d53747",
+      "before": "bb39acfac2d8968dfcd7c7846cf98d7b7764a96177b6f5cef640927febfacc24",
+      "minus": 1,
+      "plus": 1
+    }
+  },
+  "origin": "backport",
+  "patch": "0d3434e7954c3f6cf2982b18606433937663f6ceb5b8b9573521bae7323ccf3d",
+  "purpose": "Check covariance on a shared borrow of the dependent type."
+}

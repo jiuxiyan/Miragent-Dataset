@@ -1,0 +1,16 @@
+{
+  "data/endpoints.csv": "3a176ec829a8d0058382536123f491536f3ce87cc88691cbad47545b685ede33",
+  "data/projects.jsonl": "a32e75bebbdde459186e5b5acf8ea0b4de967d9b6a35ff8401f6c942df3edba1",
+  "execution/next/priority/compat/receipts.json": "14a7585d2a343527017f665a407a3a8418baae0998979572f6b64b2e0191da1f",
+  "execution/next/priority/normal/cases.csv": "c7df01c852492610bfac29bb9dfa7285680b325940d19730ce81b413abe93c6b",
+  "execution/next/priority/normal/receipts.json": "571bd7febc4784d4832fc5a4021d47629b9ff545ee401165ff70ef8e95d796b5",
+  "execution/next/remaining/recovery/observation.json": "3bbc3fd4d879ae7c05217cddec88b4149564febb3f4266ee1782fbba7bed940f",
+  "execution/next/remaining/visibility.csv": "36ca31c3058c6fd6531a384510a7675bcd82320256f127e97f4fe37b8dd1b9c1",
+  "execution/next/v1-candidate.2/scenarios.csv": "5e26a7fb008bc9c6835cf6c29463c1673741cd57d7e9e4e8941dbe5bcdc5285a",
+  "execution/next/v1-candidate.2/tasks.csv": "09c6eac26992d3ca6a289b436db4c4107d38e623ebd39c6ec888a15084bb69d6",
+  "execution/p3/bindings/historical.csv": "1f16d0e1c70741ea83ad1703b1bdeee3e66c8c06d58554090f1f52eb02499311",
+  "execution/p3/bindings/runtime.csv": "7ae322286bdf5d493f72069dc162dbd6e546162c23ac7c2190161d70a5eb2086",
+  "execution/p4/controls/held.json": "642318075d4c31461aeef62356c3539b3b8ec60da037200ae85b8e6584135984",
+  "execution/p4/projects/views.csv": "983a320ce55db7576f067c16b1ffc5fb2bde0afeebea9b608a099877a1403715",
+  "results/macos-arm64/reference-controls.jsonl": "14f3ceda8c2b59c028bcbc9fde1755df5c5eeb4478eba605dd6c81d855c342e8"
+}

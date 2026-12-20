@@ -1,0 +1,13 @@
+{
+  "both_linked_files": 5,
+  "both_read_files": 5,
+  "cases": 8,
+  "patch_objects": 5,
+  "registered_commits": 6,
+  "registered_headers": 5,
+  "states": {
+    "no_registered_header": 1,
+    "read_both": 5,
+    "version_only": 2
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "review_legacy_syntax"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+syn = { version = "=1.0.109", default-features = false, features = ["full", "parsing", "visit"] }
+proc-macro2 = { version = "=1.0.107", default-features = false }
+unicode-ident = "=1.0.27"
+
+[workspace]

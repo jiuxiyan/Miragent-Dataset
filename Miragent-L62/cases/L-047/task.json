@@ -1,0 +1,18 @@
+{
+  "a_id": "L-047",
+  "case_id": "CVE-2021-29940",
+  "crate": "through",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/through-0.1.0/Cargo.toml",
+  "selection": "last_at_disclosure",
+  "source_archive": "source/through-0.1.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "advisory_and_package",
+  "source_sha256": "2c4672fd4325fc09e44bf8ea12a1143ee168896e133d3d0a33cc9db4998bcdc6",
+  "source_tree": "source/through-0.1.0",
+  "source_tree_sha256": "dc33323914fe04ece37bf2090a91969b36c64d139a566c73a48f0d7b9b3c7abd",
+  "vulnerable_version": "0.1.0"
+}

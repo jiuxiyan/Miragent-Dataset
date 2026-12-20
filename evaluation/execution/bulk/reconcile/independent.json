@@ -1,0 +1,281 @@
+{
+  "additions": {
+    "q2": 28,
+    "q3a": 10,
+    "q3b": 13
+  },
+  "cases": 120,
+  "catalog_sha256": "7037d93dc7f45109e5b10b66a5154e4804bb27f42f63176ff41663baf8ce1562",
+  "conflicts": [],
+  "dispositions_sha256": "7c2e05d029e8be9002dc35ac29e9c554a5edd0efb0a3d5e207ae010cd90596a7",
+  "groups": 109,
+  "human_signoff": false,
+  "input_sha256": {
+    "admission/review/configurations.csv": "b3e26e040e0f487a5b5bb046d7451dfc8dbec507c37ff140933766b4d93490a6",
+    "admission/v1-candidate.3/scenarios.csv": "981e06cddd32b21e477e57754524214e90dd1ff913e25a7e9438bc6348da51bd",
+    "admission/v1-candidate.3/tasks.csv": "7d0154b94fa996d7c1e4e51c7e8ed7edb4b9de86d766e8eaa917023b34e8e15f",
+    "bulk/group-review.csv": "ec62adefea50d69ec9874815f34c1aa5b9fe618d0a841708605e373bbc47f787",
+    "bulk/intake/checkpoint.json": "c17b8ad4a883bcf2768842cc391bef3e2b553be8e945ad18e13161d522914958",
+    "bulk/q2/conflicts.csv": "d61ded35c3ccbc04765eeaddf1268b34281d853c413a78ea87cbc4c00769ccb5",
+    "bulk/q2/history.csv": "1f6ff7bceba2d52e23b4a87d9f7767f43cf8b6570cba042b8a399877ff7381d2",
+    "bulk/q2/new_scenarios.csv": "cb7daaf6ccce643a16f9f13c829461b36c1226298f954247946ff9757e340bd2",
+    "bulk/q3a/conflicts.csv": "d61ded35c3ccbc04765eeaddf1268b34281d853c413a78ea87cbc4c00769ccb5",
+    "bulk/q3a/history.csv": "c982f741e2b34d834f960b9d6a81cca1dae13b9a12b34660b39dc1ae29e517dd",
+    "bulk/q3a/new_scenarios.csv": "1ba03cce0131714490b1eec6d91f88ab5ba7ad44fc966bbd22b3f6f63fb20eca",
+    "bulk/q3b/conflicts.csv": "d61ded35c3ccbc04765eeaddf1268b34281d853c413a78ea87cbc4c00769ccb5",
+    "bulk/q3b/history.csv": "b70b281140ed01f5b21888673937d5fce0988a26f094dc01a2608713e890f036",
+    "bulk/q3b/new_scenarios.csv": "29ff0d8fec347f7c1a420970720e3d97fa0454f3dfe374691c5b099e4f29f6ee",
+    "bulk/queue.csv": "285ac720caa046f9eaeefc38445985f469efbe91e412c2d568a8668071693877"
+  },
+  "membership_sha256": "6c449d410db28b9ee7efd3e2291ec38a587271dbd1af3533c835231c340828e2",
+  "official_denominator": null,
+  "proposed_pairs": [
+    [
+      "A-062-H-target-01",
+      "debug"
+    ],
+    [
+      "A-062-H-target-01",
+      "release"
+    ],
+    [
+      "A-062-H-target-02",
+      "debug"
+    ],
+    [
+      "A-062-H-target-02",
+      "release"
+    ],
+    [
+      "A-062-P1",
+      "debug"
+    ],
+    [
+      "A-062-P1",
+      "release"
+    ],
+    [
+      "A-062-P2",
+      "debug"
+    ],
+    [
+      "A-062-P2",
+      "release"
+    ],
+    [
+      "A-074-H-target-01",
+      "debug"
+    ],
+    [
+      "A-074-H-target-01",
+      "release"
+    ],
+    [
+      "A-074-H-target-02",
+      "debug"
+    ],
+    [
+      "A-074-H-target-02",
+      "release"
+    ],
+    [
+      "A-074-P1",
+      "debug"
+    ],
+    [
+      "A-074-P1",
+      "release"
+    ],
+    [
+      "A-074-P2",
+      "debug"
+    ],
+    [
+      "A-074-P2",
+      "release"
+    ],
+    [
+      "A-075-C01",
+      "baseline"
+    ],
+    [
+      "A-075-C02",
+      "baseline"
+    ],
+    [
+      "A-075-P52-01",
+      "baseline"
+    ],
+    [
+      "A-075-P52-02",
+      "baseline"
+    ],
+    [
+      "A-119-C01",
+      "baseline"
+    ],
+    [
+      "A-119-P52-01",
+      "baseline"
+    ],
+    [
+      "A-119-P52-02",
+      "baseline"
+    ]
+  ],
+  "required_by_case_sha256": "13881e3c640c1508d56d85731445ff0f508b487c04160d713535e4a69bfb3408",
+  "required_pairs": 0,
+  "scenario_rows_sha256": "0b92b65462db26aae69a107195b208b3390f7c8811fe9771471a10d42cdd08ac",
+  "scenarios": 134,
+  "scope": "p5-bulk-1",
+  "score_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "scored_by_track": {
+    "compile": [],
+    "runtime": []
+  },
+  "status_by_track": {
+    "compile": {
+      "待复核": 3,
+      "阻塞": 1
+    },
+    "runtime": {
+      "待复核": 67,
+      "阻塞": 49
+    }
+  },
+  "summary": {
+    "compile": 0,
+    "held": 120,
+    "ready": 0,
+    "runtime": 0,
+    "signed": 0
+  },
+  "task_rows_sha256": "18ef6f883311ee7038cfb78c136333572c174dc180e51adfdc8a5ddb0b11a620",
+  "tasks": [],
+  "unapproved": {
+    "compile": [
+      "A-075",
+      "A-078",
+      "A-082",
+      "A-119"
+    ],
+    "runtime": [
+      "A-001",
+      "A-002",
+      "A-003",
+      "A-004",
+      "A-005",
+      "A-006",
+      "A-007",
+      "A-008",
+      "A-009",
+      "A-010",
+      "A-011",
+      "A-012",
+      "A-013",
+      "A-014",
+      "A-015",
+      "A-016",
+      "A-017",
+      "A-018",
+      "A-019",
+      "A-020",
+      "A-021",
+      "A-022",
+      "A-023",
+      "A-024",
+      "A-025",
+      "A-026",
+      "A-027",
+      "A-028",
+      "A-029",
+      "A-030",
+      "A-031",
+      "A-032",
+      "A-033",
+      "A-034",
+      "A-035",
+      "A-036",
+      "A-037",
+      "A-038",
+      "A-039",
+      "A-040",
+      "A-041",
+      "A-042",
+      "A-043",
+      "A-044",
+      "A-045",
+      "A-046",
+      "A-047",
+      "A-048",
+      "A-049",
+      "A-050",
+      "A-051",
+      "A-052",
+      "A-053",
+      "A-054",
+      "A-055",
+      "A-056",
+      "A-057",
+      "A-058",
+      "A-059",
+      "A-060",
+      "A-061",
+      "A-062",
+      "A-063",
+      "A-064",
+      "A-065",
+      "A-066",
+      "A-067",
+      "A-068",
+      "A-069",
+      "A-070",
+      "A-071",
+      "A-072",
+      "A-073",
+      "A-074",
+      "A-076",
+      "A-077",
+      "A-079",
+      "A-080",
+      "A-081",
+      "A-083",
+      "A-084",
+      "A-085",
+      "A-086",
+      "A-087",
+      "A-088",
+      "A-089",
+      "A-090",
+      "A-091",
+      "A-092",
+      "A-093",
+      "A-094",
+      "A-095",
+      "A-096",
+      "A-097",
+      "A-098",
+      "A-099",
+      "A-100",
+      "A-101",
+      "A-102",
+      "A-103",
+      "A-104",
+      "A-105",
+      "A-106",
+      "A-107",
+      "A-108",
+      "A-109",
+      "A-110",
+      "A-111",
+      "A-112",
+      "A-113",
+      "A-114",
+      "A-115",
+      "A-116",
+      "A-117",
+      "A-118",
+      "A-120"
+    ]
+  }
+}

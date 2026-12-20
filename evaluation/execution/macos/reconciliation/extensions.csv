@@ -1,0 +1,5 @@
+﻿a_id,scenario_id,role,source,scored,basis_sha256
+A-078,A-078-MAC01,legal_control,macOS,False,85f02a6c1cf35403a7b2d07b834084334a0ca8a9678fbdebb8cb8d7913d0f418
+A-078,A-078-MAC02,private_regression,macOS,False,ba7ab8ce059178fe1023c9bc02d2d0ea1248840fae6032d4a39d8b7c441a3f41
+A-082,A-082-MAC01,legal_control,macOS,False,60859d0481b0f72a7037a98056af5a05b0954f17b353db8f6b4f529f3984efef
+A-082,A-082-MAC02,private_regression,macOS,False,2bcfa3e766eba371084fbc6c617898a58197b53aa9ec69b58cce8b64732014e1

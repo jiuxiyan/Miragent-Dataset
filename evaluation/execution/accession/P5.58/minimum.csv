@@ -1,0 +1,11 @@
+﻿cohort,goal,cases,minimum_ever_needed,need_with_current_missing,remaining_in_cohort,unavailable,max_total,possible_by_count
+original_blocked,114,50,44,44,44,6,114,True
+original_blocked,120,50,50,50,44,6,114,False
+no_target,114,80,74,74,74,6,114,True
+no_target,120,80,80,80,74,6,114,False
+unregistered,114,75,69,69,69,6,114,True
+unregistered,120,75,75,75,69,6,114,False
+review_missing,114,16,10,16,16,0,114,True
+review_missing,120,16,16,22,16,0,114,False
+behavior,114,17,11,17,17,0,114,True
+behavior,120,17,17,23,17,0,114,False

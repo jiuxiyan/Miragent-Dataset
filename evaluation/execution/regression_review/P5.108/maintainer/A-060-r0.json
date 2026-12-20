@@ -1,0 +1,27 @@
+{
+  "a_id": "A-060",
+  "after": "5a28b0804d0814751ffca37d4875554550216676a4452e9a569545e13977ce41",
+  "archive": "c179ac93a7a9670668c9c1558269344d224aecf2fb089bf0e215e8adf1c73643",
+  "base": "0.7.1",
+  "before": "96cb044941827ed74c4d662c73d10b6c9252f4401d07a1dc9d669c9656c2ec3b",
+  "consulted": "0.8.0",
+  "consulted_tree": "0fef00fd1641d1baaff1c0990e5924792ccbbc2df0b91326528658396d435f9e",
+  "crate": "error-stack",
+  "files": {
+    "src/iter.rs": {
+      "after": "f8b6eb8d801cdc0e0f293d35886838ea9eeb7823cf9dc17d0a04db6bf701d9b4",
+      "before": "3e32a5e35b4249923f462eebbbca5bc6f5c7c01744fd13b9470d5e791971c63d",
+      "minus": 35,
+      "plus": 25
+    },
+    "src/report.rs": {
+      "after": "9ba4e322b54727ddcfa5427f842f5bf51b63869eecc7fe85d211fd1aa6fd220d",
+      "before": "8e7a705b54a5cf00719fbd758391c53c918b82980bed783071cab1ec135e3cf3",
+      "minus": 2,
+      "plus": 2
+    }
+  },
+  "origin": "adapted",
+  "patch": "85f67198dfe51a6daea508fcf15ba7d218ab0be0a7dff34e45ef3a1d85683ce8",
+  "purpose": "Retain frames_mut().next() with a safe lending cursor. Use exclusive traversal for downcasting."
+}

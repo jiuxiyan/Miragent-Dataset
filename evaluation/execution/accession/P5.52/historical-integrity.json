@@ -1,0 +1,14 @@
+{
+  "bindings_cover_both_trees": 16,
+  "bindings_with_project_pairs": 16,
+  "bound_logs": 189,
+  "cases": 4,
+  "current_target_pairs": 0,
+  "distinct_bindings": 16,
+  "distinct_bound_logs": 187,
+  "empty": 2,
+  "in_other_location": 0,
+  "not_in_inventory": 42,
+  "records": 233,
+  "timeouts": 3
+}

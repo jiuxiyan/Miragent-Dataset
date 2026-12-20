@@ -1,0 +1,114 @@
+{
+  "added_legal_pairs_by_case": [],
+  "added_scenarios_by_role": {
+    "private_regression": 4,
+    "target": 6
+  },
+  "approved_merges": 0,
+  "approved_tasks": 0,
+  "carried_technical_reviews": 102,
+  "cases": 120,
+  "cases_with_identified_scenarios": 26,
+  "changed_status": {},
+  "complete_scenario_total": null,
+  "decision_ledger_sha256": "dfb2712156ded036e835fbdabb10ddc36646eb2955f79fbb3e97177db65c80b5",
+  "decisions": {
+    "hold": 120
+  },
+  "excluded": 0,
+  "formal_review_records": 0,
+  "frozen": false,
+  "frozen_tasks": 0,
+  "held": 120,
+  "historical_groups": 110,
+  "identified_scenarios": 83,
+  "independent_task_total": null,
+  "isolation_groups": 109,
+  "materials_commit": "4cf91206a12f29b53aa310c979d95941fc4ae1e3",
+  "missing_registry_archives": 147,
+  "new_scenarios": 10,
+  "official_denominator": null,
+  "pairs_by_track": {
+    "compile": 2,
+    "runtime": 21
+  },
+  "parent_commit": "0bd80521a30d33f0e33c7adfd59228148432fa96",
+  "previous_version": "v1-candidate.2",
+  "private_observations": {
+    "matched": 22,
+    "old_matched_reference_assertion_mismatch": 1
+  },
+  "ready_for_submission": 0,
+  "repair_rate": null,
+  "review_date": "2026-12-15",
+  "reviewed_by_track": {
+    "compile": {
+      "待复核": 3,
+      "阻塞": 1
+    },
+    "runtime": {
+      "待复核": 67,
+      "阻塞": 49
+    }
+  },
+  "scenario_origins": {
+    "baseline": 15,
+    "compile_history": 7,
+    "p1_public": 2,
+    "p2_history": 11,
+    "p2_regression": 2,
+    "p3_public": 10,
+    "p4_public": 3,
+    "p52_compile": 4,
+    "p53_compat": 6,
+    "p53_normal": 9,
+    "p54_coverage": 4,
+    "p59_history": 6,
+    "p59_regression": 4
+  },
+  "scenario_roles": {
+    "compile_target": 7,
+    "legal_control": 38,
+    "private_regression": 23,
+    "profile_probe": 1,
+    "supplemental": 4,
+    "target": 10
+  },
+  "scored_by_track": {
+    "compile": 0,
+    "runtime": 0
+  },
+  "scored_tasks": 0,
+  "scoring_scenarios": 0,
+  "state": "candidate_only",
+  "status": {
+    "待复核": 70,
+    "阻塞": 50
+  },
+  "submitted": 0,
+  "target_and_public_pair_ids": 8,
+  "target_replays": 0,
+  "technical_reviews": 120,
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  },
+  "unknown_usage_groups": 109,
+  "unsigned_reviews": 0,
+  "updated_technical_reviews": 18,
+  "version": "v1-candidate.3",
+  "with_legal_pair": {
+    "append_batch": 13,
+    "cases": 23,
+    "families": {
+      "其他不变量与类型契约": 1,
+      "分配器与内存布局": 2,
+      "初始化与值有效性": 5,
+      "并发与线程安全": 5,
+      "析构与panic安全": 4,
+      "生命周期与借用别名": 3,
+      "边界与整数溢出": 3
+    },
+    "source_batches": 8
+  }
+}

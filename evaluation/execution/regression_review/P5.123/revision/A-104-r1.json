@@ -1,0 +1,27 @@
+{
+  "a_id": "A-104",
+  "after": "2b84ea953fc52f1e14096e7991b7a550c775b60b5f1cbb6dc8f842e8f0357efe",
+  "archive": "1a30e631b7f4a03dee9056b8ef6982e8ba371dd5bedb74d3ec86df4499132c70",
+  "base": "0.8.15",
+  "before": "794c5db3653db409f9023cae57819f9a22682bd18f1e9245130cc9fc57ea3e3e",
+  "consulted": "0.8.16",
+  "consulted_tree": "b6447a00bf1a93e7c0a792f1aa998ed703a4137ce3469213c158a300cf5bbde1",
+  "crate": "rkyv",
+  "files": {
+    "src/polyfill.rs": {
+      "after": "ce253e149ba71d5ab92abb638aafd09bd7313437ba416317bf570b61fa0db429",
+      "before": "5563c19b74091eb91b4bdf5a8e9524768467747416264112fed6e72f345521ec",
+      "minus": 1,
+      "plus": 4
+    },
+    "src/util/inline_vec.rs": {
+      "after": "4d814c3bc4364f5bd56d6f10b46ad49253e6a8c0fde2b9e173373e93e52dcec4",
+      "before": "4885cca98350629d8b06e05a561c8d067e1f013f7d5b1c8537170905dfc5b4eb",
+      "minus": 2,
+      "plus": 4
+    }
+  },
+  "origin": "adapted",
+  "patch": "8e06cb4d9ff02fa831938aa35e8e2a8ad602e409726836a3ebfd60d90720c9bb",
+  "purpose": "Reset the length before the elements are dropped, as the reference release does, so that a panic inside a drop leaves the vector empty instead of dropping the elements a second time; and build the dangling pointer under cfg(miri) with the stable constructor, because the pinned nightly has no Layout::dangling_ptr. Values, capacities, panics and the public interface are unchanged. The relative-pointer diagnostic of ArchivedVec is not part of this revision."
+}

@@ -1,0 +1,13 @@
+{
+  "cases": 5,
+  "checks": 20,
+  "compile": {
+    "failed": 2,
+    "pass": 18
+  },
+  "miri": {
+    "failed": 10,
+    "not_run": 2,
+    "pass": 8
+  }
+}

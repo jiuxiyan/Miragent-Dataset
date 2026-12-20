@@ -1,0 +1,43 @@
+{
+  "calibrated": 0,
+  "cases": 9,
+  "classes": {
+    "partial": 3,
+    "same_record_full": 6
+  },
+  "exact_cases": [
+    "A-042",
+    "A-113",
+    "A-034",
+    "A-076",
+    "A-027",
+    "A-013",
+    "A-047",
+    "A-006",
+    "A-099"
+  ],
+  "exact_files": 14,
+  "executions": 0,
+  "generated_code": 0,
+  "matching_input_cases": [
+    "A-042",
+    "A-113",
+    "A-034",
+    "A-076",
+    "A-027",
+    "A-013",
+    "A-047",
+    "A-006",
+    "A-099"
+  ],
+  "paired_read_files": 13,
+  "phase": "P5.51",
+  "same_record_full": [
+    "A-042",
+    "A-113",
+    "A-076",
+    "A-027",
+    "A-047",
+    "A-099"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "configuration_tags": 3,
+  "distinct_standalone_details": 5,
+  "historical_summaries": 6,
+  "model_config_pairs": 5,
+  "model_tags": 5,
+  "semantic_entries": 108,
+  "semantic_index": "3571d8f048550cb16def582a63263d22ef50650aab95255be4314c60590d86b9",
+  "semantic_tables": 18
+}

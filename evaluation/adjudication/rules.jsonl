@@ -1,0 +1,53 @@
+{"a_id":"A-003","reference_class":"normal","check":"将历史 Tree Borrows 配置与当前配置分开。剔除与入口同摘要的控制，核查剩余测试是否实际验证合法输入的返回值。"}
+{"a_id":"A-005","reference_class":"normal","check":"核对历史合法读取结果及切片内容。参考端旧接口无法编译，先审查适配与行为等价性，不把对照编译失败算作安全修复。"}
+{"a_id":"A-007","reference_class":"normal","check":"正常音频块的声道数、样本数与样本值应一致。对历史异常输入核对明示的格式错误，分开记录正常解码与错误返回。"}
+{"a_id":"A-010","reference_class":"normal","check":"分别检查两类合法队列操作的返回值和对应顺序。记录 feature 与 profile，不能将不同配置的成功次数混计。"}
+{"a_id":"A-013","reference_class":"compile","check":"逐入口核对 E0133。合法字节读取应成功，另核对测试适配与原始发布树的差异。"}
+{"a_id":"A-018","reference_class":"normal","check":"将合法字段偏移与独立布局计算结果核对，确认不同 profile 取得一致的可观察结果。"}
+{"a_id":"A-019","reference_class":"compile","check":"核对 E0133 的主诊断是否对应接口安全要求。合法排列应完整保留所有元素，并满足索引至位置的映射。"}
+{"a_id":"A-020","reference_class":"compile","check":"核对 E0599 与预期 trait 约束。合法 RGB 视图需保持字节顺序与长度。当前参考端缺依赖，禁止按编译拒绝判分。"}
+{"a_id":"A-023","reference_class":"normal","check":"区分验证端点与首次修复发布。对比合法容器用例的元素、长度和顺序，按同一输入绑定对应历史作业。"}
+{"a_id":"A-024","reference_class":"normal","check":"区分默认模型和 Tree Borrows 的结果。核对正常分配与读写的断言，另审查本地依赖和测试适配。"}
+{"a_id":"A-029","reference_class":"compile","check":"核对 E0451 的主诊断位置。普通消息读写与生成的常量数据分别验证，不能把预期拒绝当作运行成功。"}
+{"a_id":"A-032","reference_class":"handled_panic","check":"须核实异常被捕获、载荷符合预期且程序达到结束标记。正常输入应得到可复核的结果。"}
+{"a_id":"A-036","reference_class":"compile","check":"历史 E0432 同时影响旧合法调用。先确认受支持的等价 API 与合法读取结果，再评审目标程序被拒绝的原因。"}
+{"a_id":"A-047","reference_class":"normal","check":"去掉角色重叠的源码。保留独立合法用例，核对容器插入、移除后仍可访问元素的值。"}
+{"a_id":"A-048","reference_class":"handled_panic","check":"核对捕获的容量异常及结束标记，排除任意崩溃。另查小容量数据的往返一致性。"}
+{"a_id":"A-049","reference_class":"normal","check":"剔除同摘要控制，独立核对正常容器的长度、顺序和取值。保留上游版本与配置记录。"}
+{"a_id":"A-050","reference_class":"review","check":"历史记录要求操作被拒绝且原容器长度保持不变。核实实际拒绝阶段、捕获方式及拒绝后的内容。"}
+{"a_id":"A-053","reference_class":"review","check":"历史两种借用模型的结果不一致。须按场景确认参考端的适用范围，不能将单一配置结果推广到全部模型。"}
+{"a_id":"A-054","reference_class":"review","check":"分开审查预期断言的载荷和受检查的错误返回。分别关联两类目标作业与独立合法输入，不能以作业合计替代分项结果。"}
+{"a_id":"A-058","reference_class":"normal","check":"核对两个历史场景、最小修复与发布端点的区别。分开审查公开 API 的行为结果及内联测试适配。"}
+{"a_id":"A-059","reference_class":"compile","check":"核对 E0515。普通守卫作用域内应能正确读取结果。先核实工程名和锁中的根包是否对应，保留更正来源。"}
+{"a_id":"A-060","reference_class":"compile","check":"按入口区分 E0061 和 E0599，区分接口迁移与预期拒绝。合法共享访问的内容需保持一致。"}
+{"a_id":"A-061","reference_class":"compile","check":"核对 E0521。剔除角色重叠的测试，独立验证正常调度行为和完成状态。"}
+{"a_id":"A-062","reference_class":"normal","check":"插入与查询同一字符串应返回同一符号。不同字符串可区分，反查正确且重复查询不改变表长。"}
+{"a_id":"A-063","reference_class":"compile","check":"为两个入口分别核对 E0502 与 E0499。验证正常迭代、作用域内的查询与次序，不能把两种错误码任意互换。"}
+{"a_id":"A-065","reference_class":"compile","check":"核对 E0614。相同种子的独立实例在相同步数应给出相同完整序列，交错调用不应干扰另一个实例。旧对照只检查余数。"}
+{"a_id":"A-066","reference_class":"normal","check":"按合法所有权生命周期核对释放、取值和允许的操作次序。确认不同测试工程使用同一发布版本。"}
+{"a_id":"A-067","reference_class":"review","check":"参考端日志副作用发生改变。先确定日志是否计入必须保持的行为，再审查正常返回及可观察的日志事件。"}
+{"a_id":"A-068","reference_class":"compile","check":"按场景区分 E0308 与生命周期拒绝。正常交换前后数值需要核对。参考端缺依赖，当前无有效拒绝回执。"}
+{"a_id":"A-069","reference_class":"handled_panic","check":"分别核对最小修复与发布端点的捕获位置、载荷和锁状态，不允许任意异常替代。核查内联测试适配。"}
+{"a_id":"A-073","reference_class":"compile","check":"核对 E0277 的约束位置。普通整数的读取及替换应保持更新后的值。历史清单缺锁，先将补锁后的测试绑定与当时的入口分开记录。"}
+{"a_id":"A-074","reference_class":"compile","check":"核对两组历史 E0277。合法容器应支持首次写入、拒绝第二次写入并返回未采用的值，取出时得到首次写入值。"}
+{"a_id":"A-075","reference_class":"compile","check":"按原版接受、参考端预期 E0277 拒绝核对类型约束与合法控制。单列本地依赖，编译环境异常不能获得通过。"}
+{"a_id":"A-076","reference_class":"compile","check":"历史摘要未列具体错误码。须回查首个主诊断及其源位置，排除依赖错误。独立核对正常队列行为。"}
+{"a_id":"A-078","reference_class":"compile","check":"分别核对类型和公共 API 两类编译记录的 E0277。普通类型的合法控制必须可用，不依赖 UB 报告判定。"}
+{"a_id":"A-079","reference_class":"compile","check":"历史摘要未列具体错误码。逐入口核对类型约束和主诊断，确认合法语义在相应的模型与原生环境内成立。"}
+{"a_id":"A-080","reference_class":"compile","check":"核对 E0277 的主诊断与测试边界，区分合法负载和测试准备代码。分别验收正常持有与访问结果。"}
+{"a_id":"A-081","reference_class":"compile","check":"核对 E0277。先确定实际使用的本地补丁和发布源码，分别检查合法后端及语义控制。"}
+{"a_id":"A-082","reference_class":"compile","check":"主证据是编译接受或拒绝，按入口核对 E0277。现有 UB 日志角色需要单独追溯，不能据此改入运行期轨道。"}
+{"a_id":"A-083","reference_class":"compile","check":"核对 E0277 所指的约束。普通合法引用访问与所有权操作均应通过，不使用两端合计作为某一端的通过数。"}
+{"a_id":"A-086","reference_class":"compile","check":"为两个主场景分别检查 E0614 与 E0277。旧版辅助工程编译异常需单列，不能算作参考端的目标拒绝。"}
+{"a_id":"A-088","reference_class":"review","check":"核对最小修复、发布版本与各自配置。分开验收正常场景和异常后恢复，确认对象状态及清理行为。"}
+{"a_id":"A-089","reference_class":"normal","check":"对照两个借用模型的各自结果。独立检查初始化进度与元素释放次数，区分部分初始化与完整初始化。"}
+{"a_id":"A-094","reference_class":"handled_panic","check":"核对捕获的异常及队列后续状态，单列历史泄漏提示。保留默认泄漏检查，普通调度用例必须独立通过。"}
+{"a_id":"A-099","reference_class":"normal","check":"剔除与入口相同的测试材料。对照正常操作的返回值、排序与淘汰结果，在两种借用模型下分别记录。"}
+{"a_id":"A-101","reference_class":"handled_panic","check":"异常须在受检查的构造阶段出现。核对原有操作数保持有效，合法数值路径应有独立断言。"}
+{"a_id":"A-112","reference_class":"normal","check":"两个历史表现均须审查，逐场景验证正常清理及迭代状态。只覆盖一个场景不代表整题完成。"}
+{"a_id":"A-114","reference_class":"normal","check":"核查两种模型的结果，另保留与目标入口不同的合法字符串用例。不能从共享发布包的另一题借用测试。"}
+{"a_id":"A-115","reference_class":"normal","check":"先核实额外本地依赖和缺失锁。两个 profile 下普通元素读写、顺序及清理应一致。"}
+{"a_id":"A-116","reference_class":"review","check":"历史中包含正常完成与捕获断言两类结果。分场景核对，feature 配置引起的构建错误不作为安全拒绝证据。"}
+{"a_id":"A-117","reference_class":"normal","check":"普通分配的值须保持正确。分别核对 debug 与 release 的行为，不能据 debug 下的断言替代目标诊断。历史缺锁与后补锁分开记录。"}
+{"a_id":"A-118","reference_class":"normal","check":"按目标字节序核对输出和后续生成器状态。另核对填充接口确实返回成功，已有输出丢弃了错误分支信息。"}
+{"a_id":"A-119","reference_class":"compile","check":"按默认 feature 核对 E0277。兼容 feature 下的历史结果单列，常规合法数据的语义控制须通过。"}

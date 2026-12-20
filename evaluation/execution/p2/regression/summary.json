@@ -1,0 +1,151 @@
+{
+  "approval": "pending",
+  "flags": [],
+  "offline": true,
+  "profile": "dev",
+  "repetitions": 1,
+  "role": "independent_legal_regression",
+  "rows": [
+    {
+      "a_id": "A-062",
+      "archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "default_features": true,
+      "features": [
+        "bytes",
+        "cstr",
+        "default",
+        "osstr",
+        "path"
+      ],
+      "lock_sha256": "15910c14986213ed5f5878b78e6f4483efe68b731b6a35b8345be2035b8ba7a1",
+      "manifest_sha256": "e0783340757b3371142e49c2bcf44b888947432b1ba451b36fca5a4adfc47f4f",
+      "matched": true,
+      "phases": [
+        {
+          "elapsed_ms": 53,
+          "exit_code": 0,
+          "stage": "metadata"
+        },
+        {
+          "elapsed_ms": 438,
+          "exit_code": 0,
+          "stage": "check"
+        },
+        {
+          "elapsed_ms": 744,
+          "exit_code": 0,
+          "stage": "miri"
+        }
+      ],
+      "receipt_sha256": "c43680a735f21edac775dd3936c692c90750dd192f9127b8ae29fe9af24e56d4",
+      "side": "old",
+      "subject_sha256": "64050381fd9ecbfbf6b7f558b3da020b6e10b48a0f524fefc89bfb994c2f4409",
+      "test_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "default_features": true,
+      "features": [
+        "bytes",
+        "cstr",
+        "default",
+        "osstr",
+        "path"
+      ],
+      "lock_sha256": "ece535fd5dc274821c5546e25a4dd2d93464d17db29b42d6223ab4bf25fc6b3e",
+      "manifest_sha256": "e0783340757b3371142e49c2bcf44b888947432b1ba451b36fca5a4adfc47f4f",
+      "matched": true,
+      "phases": [
+        {
+          "elapsed_ms": 56,
+          "exit_code": 0,
+          "stage": "metadata"
+        },
+        {
+          "elapsed_ms": 235,
+          "exit_code": 0,
+          "stage": "check"
+        },
+        {
+          "elapsed_ms": 485,
+          "exit_code": 0,
+          "stage": "miri"
+        }
+      ],
+      "receipt_sha256": "afec980a132e169c238938100fb6d7843790464a569d89e84af50c398a57a80a",
+      "side": "reference",
+      "subject_sha256": "b5fff4e2887994c6f0fdd217d91931d2da01c5cc1add34bc0cdcfd85aba8bf75",
+      "test_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "default_features": false,
+      "features": [],
+      "lock_sha256": "1947b7db219b53fb5edcd707ae2ba4f4a1858d12058928b46e9c258ccc1a6888",
+      "manifest_sha256": "b278e1a8627f1444f1fac8b701074f2be3661132a12645cd31aac89b3a2f84ea",
+      "matched": true,
+      "phases": [
+        {
+          "elapsed_ms": 62,
+          "exit_code": 0,
+          "stage": "metadata"
+        },
+        {
+          "elapsed_ms": 156,
+          "exit_code": 0,
+          "stage": "check"
+        },
+        {
+          "elapsed_ms": 301,
+          "exit_code": 0,
+          "stage": "miri"
+        }
+      ],
+      "receipt_sha256": "9ac2605c78ee91157ddf3aa9c743c235348e26a9bcbe30bf65096eeaadafccde",
+      "side": "old",
+      "subject_sha256": "16233431728e3398f721ba22d7c3e625607d31db6e0353c9bbf09285dc006350",
+      "test_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "default_features": false,
+      "features": [],
+      "lock_sha256": "f4b04f1c2a17b3777f08fdc66ef3050e1cfff2a46fb8787f26678cfcf094f527",
+      "manifest_sha256": "b278e1a8627f1444f1fac8b701074f2be3661132a12645cd31aac89b3a2f84ea",
+      "matched": true,
+      "phases": [
+        {
+          "elapsed_ms": 59,
+          "exit_code": 0,
+          "stage": "metadata"
+        },
+        {
+          "elapsed_ms": 135,
+          "exit_code": 0,
+          "stage": "check"
+        },
+        {
+          "elapsed_ms": 295,
+          "exit_code": 0,
+          "stage": "miri"
+        }
+      ],
+      "receipt_sha256": "d5b917b6ebb81e44492ee9307a534c5b1d04ee59f0812372b83b6ed9541dad59",
+      "side": "reference",
+      "subject_sha256": "aed11a9e02d1d31f3b2ca74ad47aba43a8fb8893f1bac5e4e5cb6e3d796a814c",
+      "test_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5"
+    }
+  ],
+  "schema": 1,
+  "seed": "default",
+  "tools": {
+    "cargo": "1.94.0-nightly",
+    "cargo_commit": "3861f60f6",
+    "host": "aarch64-apple-darwin",
+    "miri": "0.1.0",
+    "rustc_commit": "4f14395c37db4c1be874e6b0ace6721674223c22"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "a_id": "A-061",
+  "after": "a4439a38860531f211e892bbefcab611dadb4ee8d621c15512a152f3dc91a6ec",
+  "archive": "bdb66b5f09e22019b1ab0830f7785bcea8e7a42148683f99214f73f8ec21a626",
+  "base": "0.3.5",
+  "before": "6f38c7efafa5c4296088083d544067df578ad6e3f32c310b1cf5f0d43c3b3b14",
+  "consulted": "0.3.6",
+  "consulted_tree": "8da9a98662234a98f704ba6f16561cf067df632deaabc89692564274bfd8e5f5",
+  "crate": "futures-task",
+  "files": {
+    "src/waker.rs": {
+      "after": "fd951d3498739178c4b684ddb8d1a351b094bd300b52c1ccb0b9284affbcfed7",
+      "before": "70d4ed428a07a19ba7f95083756b582544629795ec95d6c5df5b5da1b8cb3551",
+      "minus": 1,
+      "plus": 1
+    }
+  },
+  "origin": "backport",
+  "patch": "ef02b286948a13c9ee2e80035f550bef4cd2727dd31672cb478262ab6366fc4f",
+  "purpose": "Require a static owner at the point of creating an owned wake handle."
+}

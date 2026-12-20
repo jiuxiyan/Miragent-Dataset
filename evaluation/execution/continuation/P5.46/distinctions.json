@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "A-003": "repeated_miri",
+    "A-051": "repeated_miri",
+    "A-053": "repeated_miri",
+    "A-054": "native_only",
+    "A-069": "repeated_miri",
+    "A-080": "repeated_miri",
+    "A-081": "repeated_miri",
+    "A-089": "assertion_differs",
+    "A-116": "output_differs"
+  },
+  "formal_credit": 0,
+  "independent_rulings": 0,
+  "new_flags": 2,
+  "prior_disputes": 15,
+  "review_set": [
+    "A-001",
+    "A-016",
+    "A-023",
+    "A-036",
+    "A-037",
+    "A-043",
+    "A-046",
+    "A-050",
+    "A-058",
+    "A-063",
+    "A-071",
+    "A-083",
+    "A-089",
+    "A-097",
+    "A-108",
+    "A-115",
+    "A-116"
+  ]
+}

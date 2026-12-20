@@ -1,0 +1,21 @@
+{
+  "a_id": "A-001",
+  "after": "295f32c7b7118769a124a91df4dd038fda8ee014dc7cab5a42d5e3154aa9fe38",
+  "archive": "67d9d35ceaa295d4678e6607eec41c63552d831d31693235693ee7e951e01c21",
+  "base": "0.3.3",
+  "before": "2749d73ab559b852fcac38124721dab94ed7939435478e1b91ae3b7ba3c2e4c2",
+  "consulted": "0.4.0",
+  "consulted_tree": "bfc97baf93ccb3d3483b88574b16e68370a0b438c292d3fcebe74e4cb4344d79",
+  "crate": "array-queue",
+  "files": {
+    "src/array_queue.rs": {
+      "after": "a7ad666a893b1a320cdceb545f7c31f6de911be16b1c0213e641f58e36b08bbf",
+      "before": "8efd2fd081262c3935a0365d097eaa40d408cf6e50a6ddeb155db67a522dabd4",
+      "minus": 288,
+      "plus": 59
+    }
+  },
+  "origin": "authored",
+  "patch": "7075c8a6331b0d742318e0fbeadb02f02828eac4d8980b7243c3c766232a02a6",
+  "purpose": "Implement the original fixed-capacity API with a bounded VecDeque. Keep order, cloning, and iteration, but use heap-backed storage."
+}

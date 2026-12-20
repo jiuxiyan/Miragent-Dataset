@@ -1,0 +1,5 @@
+a_id,scenario_id,role,configurations,observations,evidence
+A-075,A-075-P52-01,legal_control,dev tree_borrows std,matched,receipts.json
+A-075,A-075-P52-02,private_regression,dev tree_borrows std,matched,receipts.json
+A-119,A-119-P52-01,legal_control,dev tree_borrows no_features,matched,receipts.json
+A-119,A-119-P52-02,private_regression,dev tree_borrows no_features,matched,receipts.json

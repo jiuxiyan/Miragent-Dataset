@@ -1,0 +1,167 @@
+{
+  "A-008": {
+    "archive": "ART-0381",
+    "checks": 0,
+    "clients": 1,
+    "evidence": "5c6dd92fd51360f39c1d502fcb3e77923391c0a5cf2f9d937557ea69efa47b4d",
+    "repetitions_as_reported": 8,
+    "state": "no_bound_failure_receipt"
+  },
+  "A-016": {
+    "archive": "ART-0381",
+    "checks": 0,
+    "clients": 2,
+    "evidence": "d3db0791f7591c3485cd40066d8ecdceba9537fd26e909ebf8cf4471a6f0a75a",
+    "repetitions_as_reported": 12,
+    "state": "no_bound_failure_receipt"
+  },
+  "A-019": {
+    "archive": "p59_history",
+    "checks": 1,
+    "evidence": "ecf646563aba7b37750c19c671f86cdad9219bc3ca6fdeebf1743b5c0a4afa78",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 1
+    },
+    "state": "compile_rejection"
+  },
+  "A-020": {
+    "archive": "p516_history",
+    "checks": 1,
+    "evidence": "25dfb9c042ee98a7d21d703241c4c1d1d5a8a2daa06da7dc8763422e2dbdae7d",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 1
+    },
+    "state": "compile_rejection"
+  },
+  "A-029": {
+    "archive": "p59_history",
+    "checks": 1,
+    "evidence": "6679e9f449dfb66757b8d54ef3366a5e1d296633eeb0d944373e6d87b9c866f7",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 1
+    },
+    "state": "compile_rejection"
+  },
+  "A-033": {
+    "archive": "ART-0377",
+    "checks": 1,
+    "evidence": "e61d2994546649bded93037e27d0c4710f938f0eadf3449bb1f6a8fae0e18494",
+    "state": "defined_abort"
+  },
+  "A-046": {
+    "archive": "ART-0381",
+    "checks": 0,
+    "clients": 2,
+    "evidence": "5fd3fd50a19401478831333b87158812f9dee47c444320bfba2cacc10afd2338",
+    "repetitions_as_reported": 12,
+    "state": "no_bound_failure_receipt"
+  },
+  "A-052": {
+    "archive": "ART-0377",
+    "checks": 1,
+    "evidence": "2d657a4190e17bced483e2020b6a0675064fa1d589ccaa8e3993bbc3a077f105",
+    "state": "defined_abort"
+  },
+  "A-057": {
+    "archive": "p518_history",
+    "checks": 1,
+    "evidence": "2281be3b85cd020e779bbfa627f8a4141532341d142b68db719ab3359b8b3d69",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 1
+    },
+    "state": "compile_rejection"
+  },
+  "A-065": {
+    "archive": "p516_history",
+    "checks": 3,
+    "evidence": "86c371e9380b4a6d0d14f5105852b5c175d348e2bb8019131ccf51f651b0cf84",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 3
+    },
+    "state": "compile_rejection"
+  },
+  "A-068": {
+    "archive": "p516_history",
+    "checks": 2,
+    "evidence": "cabda4b81323457ee464c591f9580d4737ec293339d1f57cd5107ff364655a5d",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 1,
+      "diagnostic_unresolved": 1
+    },
+    "state": "mixed_diagnostic"
+  },
+  "A-073": {
+    "archive": "ART-0377",
+    "checks": 1,
+    "evidence": "5365bf3ed77a4e3cd6b252650464fb0738718d4e8c4addf17ea35fd285cd3d90",
+    "historical_lock": false,
+    "nonprimary": 0,
+    "state": "compile_rejection"
+  },
+  "A-074": {
+    "archive": "p2_history",
+    "checks": 2,
+    "evidence": "38cea666a55c9140225d758129fcd45285b0e35beafb39ee5e0ba2a231efa183",
+    "missing": 0,
+    "outcomes": {
+      "compile_rejection": 2
+    },
+    "state": "compile_rejection"
+  },
+  "A-076": {
+    "archive": "p59_history",
+    "checks": 3,
+    "evidence": "2fd76539d711f064ddb87d11f1e2674428729efc83a35b71f13f80172a91dbf3",
+    "missing": 1,
+    "outcomes": {
+      "compile_rejection": 3
+    },
+    "state": "missing_process"
+  },
+  "A-086": {
+    "archive": "ART-0377",
+    "checks": 2,
+    "evidence": "edbd43ff3e5e9d04f37c5bd63ba94a422e99418b95ace12825a8e61732fb6aae",
+    "historical_lock": true,
+    "nonprimary": 2,
+    "state": "compile_rejection"
+  },
+  "A-093": {
+    "archive": "p518_history",
+    "checks": 1,
+    "evidence": "e5280b581726e949e145989a218acec4187a25c74d2f49a00d806b9874a49e8e",
+    "missing": 0,
+    "outcomes": {
+      "defined_abort": 1
+    },
+    "state": "defined_abort"
+  },
+  "A-101": {
+    "archive": "ART-0375",
+    "checks": 3,
+    "contract_sensitive": false,
+    "evidence": "002fcb743c6486ee1fa8339c5d45c4a118e96b12fdd1e896155304414cf9a609",
+    "manifest_relocation_verified": 44,
+    "other_revision_pairs": 0,
+    "paired_records": 12,
+    "release_trees": 2,
+    "state": "normal"
+  },
+  "A-116": {
+    "archive": "ART-0376",
+    "checks": 3,
+    "contract_sensitive": true,
+    "evidence": "8e95264d1d2d840e942bc13f952f14553c57e7d506d6223cd99b96285b4d9901",
+    "manifest_relocation_verified": 72,
+    "other_revision_pairs": 6,
+    "paired_records": 14,
+    "release_trees": 2,
+    "state": "normal"
+  }
+}

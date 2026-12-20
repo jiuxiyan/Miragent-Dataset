@@ -1,0 +1,15 @@
+{"added":0,"calibrated":[],"deferred":["A-050","A-104","A-108"],"freeze":73,"new":76,"note":"历史基线：76 题有原目标双端通过记录，独立普通检查出现诊断的 3 题建议暂缓；没有本环境的回执","pending":34,"restored":[],"stage":"P5.95","total":0,"variants":[],"versions":[]}
+{"added":184,"calibrated":[],"deferred":null,"freeze":null,"new":9,"note":"复核 34 题待办并准入 9 题","pending":25,"restored":[],"stage":"P5.109","total":184,"variants":[],"versions":[]}
+{"added":26,"calibrated":[],"deferred":null,"freeze":null,"new":5,"note":"新修订通过原测试并准入 5 题","pending":20,"restored":[],"stage":"P5.110","total":210,"variants":[],"versions":[]}
+{"added":35,"calibrated":[],"deferred":["A-029","A-033","A-036"],"freeze":87,"new":0,"note":"最终总表；独立复核建议在确定参考答案前暂缓 A-029、A-033、A-036，建议冻结 87 题","pending":20,"restored":[],"stage":"P5.111","total":245,"variants":[],"versions":[]}
+{"added":35,"calibrated":[],"deferred":["A-029","A-033","A-036"],"freeze":87,"new":0,"note":"纠正 7 项跨修订构建引用和 4 项普通回执关联，315 项配置逐绑定可追溯","pending":20,"restored":[],"stage":"P5.112","total":280,"variants":[],"versions":[]}
+{"added":12,"calibrated":[],"deferred":["A-033","A-036"],"freeze":88,"new":0,"note":"A-029 的参考实现改为 r2 并重新受控验证，恢复建议冻结","pending":20,"restored":["A-029"],"stage":"P5.113","total":292,"variants":[],"versions":[]}
+{"added":17,"calibrated":[],"deferred":["A-036"],"freeze":89,"new":0,"note":"A-033 的参考实现改为 r3 并重新受控验证，恢复建议冻结","pending":20,"restored":["A-033"],"stage":"P5.114","total":309,"variants":[],"versions":[]}
+{"added":18,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"A-036 的参考实现改为 r2 并重新受控验证，恢复建议冻结，建议冻结 90 题","pending":20,"restored":["A-036"],"stage":"P5.115","total":327,"variants":[],"versions":[]}
+{"added":11,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"核对接受项的适用范围，补测 34 项约定缺口检查，数量不变","pending":20,"restored":[],"stage":"P5.116","total":338,"variants":[],"versions":[]}
+{"added":53,"calibrated":["A-020","A-059","A-061","A-068","A-070"],"deferred":[],"freeze":90,"new":0,"note":"9 道编译差分候选校准，5 道入轨","pending":20,"restored":[],"stage":"P5.117","total":391,"variants":[],"versions":[]}
+{"added":60,"calibrated":["A-073","A-076","A-079","A-080","A-081"],"deferred":[],"freeze":90,"new":0,"note":"8 道并发候选校准，5 道入轨","pending":20,"restored":[],"stage":"P5.118","total":451,"variants":[],"versions":[]}
+{"added":21,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"三道特殊题：原判据下都未解决，另立 1 个独立维护版本与 2 个变体","pending":20,"restored":[],"stage":"P5.119","total":472,"variants":["A-046-V1","A-093-V1"],"versions":["A-022"]}
+{"added":0,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"汇总交付：十张表由冻结输入重算，数量不变","pending":20,"restored":[],"stage":"P5.120","total":472,"variants":["A-046-V1","A-093-V1"],"versions":["A-022"]}
+{"added":12,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"A-072 按历史记录的构建配置补量三端：原版被接受，参考版 E0080，维护修订 E0599，两端拒绝不同，数量不变","pending":20,"restored":[],"stage":"P5.121","total":484,"variants":["A-046-V1","A-093-V1"],"versions":["A-022"]}
+{"added":204,"calibrated":[],"deferred":[],"freeze":90,"new":0,"note":"三道基线题独立普通检查的诊断归因：原版在同一位置同样有诊断；A-050、A-108 的维护修订通过原目标与独立普通检查，A-104 在锁定环境里无法解释，数量不变","pending":20,"restored":[],"stage":"P5.122","total":688,"variants":[],"versions":[]}

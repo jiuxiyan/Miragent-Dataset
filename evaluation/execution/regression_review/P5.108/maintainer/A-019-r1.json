@@ -1,0 +1,21 @@
+{
+  "a_id": "A-019",
+  "after": "3cb93e398d3fe94f5d77d9b757ccdc21ae2199ddfa37613349ac26b734d882eb",
+  "archive": "be90c9a328db34a614b9b49002f51afe3e81363a804cdc16c05e188af7436a69",
+  "base": "1.0.3",
+  "before": "95c186f55e7aff60f2c1f02c946f7001b433ce20b1999a41c8f52929568e0ed6",
+  "consulted": "1.1.0",
+  "consulted_tree": "20fe0f6fd7fcca368e76a8d3b4fd19234df4f25e8622c486e2b7d2d2e5be1078",
+  "crate": "reorder",
+  "files": {
+    "src/lib.rs": {
+      "after": "0f796d0af528940f53ef4a8f1fd04239614fa3902980bf599eb9a7b42f52fed3",
+      "before": "bc94e5d1f1b9a9453e82ac5a4a4870eca0bdba059a35c54e6ea29c6151b4440d",
+      "minus": 82,
+      "plus": 32
+    }
+  },
+  "origin": "original_api_review",
+  "patch": "f905dbfe94e881706f680999c5ff34fb75282167c7d1e3fb6bd7620822622a53",
+  "purpose": "Derive the inverse from the actual permutation and check every destination. Never trust a length hint for initialization."
+}

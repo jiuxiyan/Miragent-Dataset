@@ -1,0 +1,385 @@
+diff --git a/src/constant.rs b/src/constant.rs
+--- a/src/constant.rs
++++ b/src/constant.rs
+@@ -20,15 +20,25 @@
+ 
+ //! Helper type for generated Struct and List constants.
+ //!
+-//! `constant::Reader` does not do bounds-checking, so it is unsafe to
+-//! manually construct one of these.
++//! `constant::Reader` can be built from any `'static` word slice, so the value
++//! it returns is read through a bounds-checking arena that covers exactly those
++//! words. Every access made through the returned reader is checked, however
++//! deep and whenever it happens. A malformed constant yields an error instead
++//! of an out-of-bounds read.
+ 
+ use core::marker::PhantomData;
++#[cfg(target_has_atomic = "ptr")]
++use core::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
+ 
+-use crate::any_pointer;
++use crate::private::arena::ReaderArena;
+ use crate::private::layout::PointerReader;
+-use crate::traits::Owned;
+-use crate::Result;
++use crate::traits::{FromPointerReader, Owned};
++use crate::{Error, ErrorKind, Result};
++
++#[cfg(not(target_has_atomic = "ptr"))]
++use cells::{AtomicPtr, AtomicUsize, Ordering};
++
++const BYTES_PER_WORD: usize = core::mem::size_of::<crate::Word>();
+ 
+ #[derive(Copy, Clone)]
+ pub struct Reader<T> {
+@@ -44,10 +54,240 @@ where
+     T: Owned,
+ {
+     /// Retrieve the value.
++    ///
++    /// All reads through the returned reader are bounds-checked against `self.words`.
++    /// The slice is entered into a process-wide table on first use; that table
++    /// holds at most `ConstantArena::CAPACITY` distinct slices and never allocates.
+     pub fn get(&self) -> Result<<T as Owned>::Reader<'static>> {
+-        any_pointer::Reader::new(unsafe {
+-            PointerReader::get_root_unchecked(self.words.as_ptr() as *const u8)
+-        })
+-        .get_as()
++        let bytes: &'static [u8] = crate::Word::words_to_bytes(self.words);
++        let arena: &'static ConstantArena = ConstantArena::register(bytes)?;
++        let root = unsafe { PointerReader::get_root(arena, 0, bytes.as_ptr(), arena.nesting_limit())? };
++        <<T as Owned>::Reader<'static> as FromPointerReader>::get_from_pointer(&root, None)
++    }
++}
++
++/// A single-segment arena covering one `'static` word slice.
++struct ConstantArena {
++    /// 0 when free, `usize::MAX` while being registered, otherwise the slice length in bytes plus one.
++    len: AtomicUsize,
++    start: AtomicPtr<u8>,
++}
++
++const EMPTY_ARENA: ConstantArena = ConstantArena::new();
++static REGISTRY: [ConstantArena; ConstantArena::CAPACITY] = [EMPTY_ARENA; ConstantArena::CAPACITY];
++
++impl ConstantArena {
++    /// Distinct word slices that can be read as constants in one process. The
++    /// table lives in zero-initialized static memory; only the entries in use
++    /// are ever touched.
++    #[cfg(feature = "std")]
++    const CAPACITY_BITS: u32 = 16;
++    #[cfg(not(feature = "std"))]
++    const CAPACITY_BITS: u32 = 10;
++    const CAPACITY: usize = 1 << Self::CAPACITY_BITS;
++
++    const FREE: usize = 0;
++    const REGISTERING: usize = usize::MAX;
++
++    /// Registrations in flight on other threads get this many spins to finish
++    /// before another slot is claimed for what may be the same slice.
++    const PATIENCE: u32 = 1 << 10;
++
++    const fn new() -> Self {
++        ConstantArena {
++            len: AtomicUsize::new(Self::FREE),
++            start: AtomicPtr::new(core::ptr::null_mut()),
++        }
++    }
++
++    /// Starting slot of the probe sequence of a slice. Static word slices are
++    /// word-aligned, so the address is spread with a multiplicative hash.
++    fn index(start: *const u8, len: usize) -> usize {
++        const GOLDEN: usize = 0x9e3779b97f4a7c15u64 as usize | 1;
++        let h = (start as usize).wrapping_add(len << 3).wrapping_mul(GOLDEN);
++        h >> (usize::BITS - Self::CAPACITY_BITS)
++    }
++
++    fn register(bytes: &'static [u8]) -> Result<&'static Self> {
++        let (start, len) = (bytes.as_ptr(), bytes.len());
++        let first = Self::index(start, len);
++        let mut spins = 0;
++        loop {
++            let mut idx = first;
++            let mut free = None;
++            let mut in_flight = false;
++            // A slice is always entered at the first free slot of its probe sequence, and slots
++            // never become free again, so an existing entry is found before the first free slot.
++            for _ in 0..Self::CAPACITY {
++                let arena = &REGISTRY[idx];
++                let n = arena.len.load(Ordering::Acquire);
++                if n == Self::FREE {
++                    free = Some(arena);
++                    break;
++                }
++                if n == Self::REGISTERING {
++                    in_flight = true;
++                } else if n - 1 == len && arena.start.load(Ordering::Relaxed) as *const u8 == start {
++                    return Ok(arena);
++                }
++                idx = (idx + 1) & (Self::CAPACITY - 1);
++            }
++            if in_flight && spins < Self::PATIENCE {
++                // Another thread may be registering this very slice; let it finish rather than duplicate it.
++                core::hint::spin_loop();
++                spins += 1;
++                continue;
++            }
++            let arena = match free {
++                Some(arena) => arena,
++                None => return Err(registry_full()),
++            };
++            if arena.claim() {
++                arena.start.store(start as *mut u8, Ordering::Relaxed);
++                arena.len.store(len + 1, Ordering::Release);
++                return Ok(arena);
++            }
++            spins = 0; // Lost the slot to another thread; it may now hold this very slice.
++        }
++    }
++
++    fn claim(&self) -> bool {
++        self.len
++            .compare_exchange(Self::FREE, Self::REGISTERING, Ordering::AcqRel, Ordering::Acquire)
++            .is_ok()
++    }
++}
++
++// Targets without pointer atomics cannot run preempting Rust threads, so plain cells
++// provide the same guarantees there. They offer just the operations used above.
++#[cfg(not(target_has_atomic = "ptr"))]
++mod cells {
++    use core::cell::Cell;
++
++    pub struct Ordering;
++
++    #[allow(non_upper_case_globals)] // the names of core::sync::atomic::Ordering
++    impl Ordering {
++        pub const Relaxed: Ordering = Ordering;
++        pub const Acquire: Ordering = Ordering;
++        pub const Release: Ordering = Ordering;
++        pub const AcqRel: Ordering = Ordering;
++    }
++
++    pub struct AtomicUsize(Cell<usize>);
++    unsafe impl Sync for AtomicUsize {}
++
++    impl AtomicUsize {
++        pub const fn new(value: usize) -> Self {
++            AtomicUsize(Cell::new(value))
++        }
++        pub fn load(&self, _: Ordering) -> usize {
++            self.0.get()
++        }
++        pub fn store(&self, value: usize, _: Ordering) {
++            self.0.set(value)
++        }
++        pub fn compare_exchange(
++            &self,
++            current: usize,
++            new: usize,
++            _: Ordering,
++            _: Ordering,
++        ) -> Result<usize, usize> {
++            if self.0.get() == current {
++                self.0.set(new);
++                Ok(current)
++            } else {
++                Err(self.0.get())
++            }
++        }
++    }
++
++    pub struct AtomicPtr<T>(Cell<*mut T>);
++    unsafe impl<T> Sync for AtomicPtr<T> {}
++
++    impl<T> AtomicPtr<T> {
++        pub const fn new(ptr: *mut T) -> Self {
++            AtomicPtr(Cell::new(ptr))
++        }
++        pub fn load(&self, _: Ordering) -> *mut T {
++            self.0.get()
++        }
++        pub fn store(&self, ptr: *mut T, _: Ordering) {
++            self.0.set(ptr)
++        }
++    }
++}
++
++#[cfg(feature = "alloc")]
++fn registry_full() -> Error {
++    Error::failed(alloc::format!(
++        "more than {} distinct constants",
++        ConstantArena::CAPACITY
++    ))
++}
++
++#[cfg(not(feature = "alloc"))]
++fn registry_full() -> Error {
++    Error::from_kind(ErrorKind::Failed)
++}
++
++impl ReaderArena for ConstantArena {
++    fn get_segment(&self, id: u32) -> Result<(*const u8, u32)> {
++        if id != 0 {
++            return Err(Error::from_kind(ErrorKind::InvalidSegmentId(id)));
++        }
++        let n = self.len.load(Ordering::Acquire);
++        debug_assert!(n != Self::FREE && n != Self::REGISTERING);
++        Ok((self.start.load(Ordering::Relaxed) as *const u8, ((n - 1) / BYTES_PER_WORD) as u32))
++    }
++
++    unsafe fn check_offset(
++        &self,
++        segment_id: u32,
++        start: *const u8,
++        offset_in_words: i32,
++    ) -> Result<*const u8> {
++        let (segment_start, segment_len) = self.get_segment(segment_id)?;
++        let this_start: usize = segment_start as usize;
++        let this_size: usize = segment_len as usize * BYTES_PER_WORD;
++        let offset: i64 = i64::from(offset_in_words) * BYTES_PER_WORD as i64;
++        let start_idx = start as usize;
++        if start_idx < this_start || ((start_idx - this_start) as i64 + offset) as usize > this_size {
++            Err(Error::from_kind(
++                ErrorKind::MessageContainsOutOfBoundsPointer,
++            ))
++        } else {
++            unsafe { Ok(start.offset(offset as isize)) }
++        }
++    }
++
++    fn contains_interval(&self, id: u32, start: *const u8, size_in_words: usize) -> Result<()> {
++        let (segment_start, segment_len) = self.get_segment(id)?;
++        let this_start: usize = segment_start as usize;
++        let this_size: usize = segment_len as usize * BYTES_PER_WORD;
++        let start = start as usize;
++        let size = size_in_words * BYTES_PER_WORD;
++        if !(start >= this_start && start - this_start + size <= this_size) {
++            Err(Error::from_kind(
++                ErrorKind::MessageContainsOutOfBoundsPointer,
++            ))
++        } else {
++            Ok(())
++        }
++    }
++
++    // Constants are static data, so they are read without a traversal limit, as before.
++    fn amplified_read(&self, _virtual_amount: u64) -> Result<()> {
++        Ok(())
++    }
++
++    // The default limit of `message::Reader` stops malformed constants from nesting without end.
++    fn nesting_limit(&self) -> i32 {
++        crate::message::DEFAULT_READER_OPTIONS.nesting_limit
++    }
++
++    fn size_in_words(&self) -> usize {
++        self.len.load(Ordering::Acquire).wrapping_sub(1) / BYTES_PER_WORD
+     }
+ }
+diff --git a/src/private/layout.rs b/src/private/layout.rs
+--- a/src/private/layout.rs
++++ b/src/private/layout.rs
+@@ -515,8 +515,14 @@ mod wire_helpers {
+             let far_segment_id = (*reff).far_segment_id();
+ 
+             let (seg_start, _seg_len) = arena.get_segment(far_segment_id)?;
+-            let ptr = seg_start
+-                .offset((*reff).far_position_in_segment() as isize * BYTES_PER_WORD as isize);
++
++            // Resolve the landing pad through the arena, so that an out-of-range
++            // position is rejected before any pointer arithmetic happens on it.
++            let ptr = arena.check_offset(
++                far_segment_id,
++                seg_start,
++                (*reff).far_position_in_segment() as i32,
++            )?;
+ 
+             let pad_words: usize = if (*reff).is_double_far() { 2 } else { 1 };
+             bounds_check(arena, far_segment_id, ptr, pad_words, WirePointerKind::Far)?;
+@@ -536,8 +542,13 @@ mod wire_helpers {
+                 let tag = pad.offset(1);
+                 let double_far_segment_id = (*pad).far_segment_id();
+                 let (segment_start, _segment_len) = arena.get_segment(double_far_segment_id)?;
+-                let ptr = segment_start
+-                    .offset((*pad).far_position_in_segment() as isize * BYTES_PER_WORD as isize);
++
++                // Same for the landing pad's target. The caller bounds-checks the object there.
++                let ptr = arena.check_offset(
++                    double_far_segment_id,
++                    segment_start,
++                    (*pad).far_position_in_segment() as i32,
++                )?;
+                 Ok((ptr, tag, double_far_segment_id))
+             }
+         } else {
+@@ -2467,16 +2478,18 @@ mod wire_helpers {
+ 
+                 let tag: *const WirePointer = ptr as *const WirePointer;
+ 
+-                ptr = ptr.add(BYTES_PER_WORD);
+-
++                // Check before stepping over the tag word: the list body may start
++                // at the very end of the segment.
+                 bounds_check(
+                     arena,
+                     segment_id,
+-                    ptr.offset(-(BYTES_PER_WORD as isize)),
++                    ptr,
+                     word_count as usize + 1,
+                     WirePointerKind::List,
+                 )?;
+ 
++                ptr = ptr.add(BYTES_PER_WORD);
++
+                 if (*tag).kind() != WirePointerKind::Struct {
+                     return Err(Error::from_kind(
+                         ErrorKind::InlineCompositeListsOfNonStructTypeAreNotSupported,
+diff --git a/src/schema.rs b/src/schema.rs
+--- a/src/schema.rs
++++ b/src/schema.rs
+@@ -2,7 +2,6 @@
+ 
+ use crate::dynamic_value;
+ use crate::introspect::{self, RawBrandedStructSchema, RawEnumSchema};
+-use crate::private::layout;
+ use crate::schema_capnp::{annotation, enumerant, field, node};
+ use crate::struct_list;
+ use crate::traits::{IndexMove, ListIter, ShortListIter};
+@@ -17,14 +16,12 @@ pub struct StructSchema {
+ 
+ impl StructSchema {
+     pub fn new(raw: RawBrandedStructSchema) -> Self {
+-        let proto =
+-            crate::any_pointer::Reader::new(unsafe {
+-                layout::PointerReader::get_root_unchecked(
+-                    raw.generic.encoded_node.as_ptr() as *const u8
+-                )
+-            })
+-            .get_as()
+-            .unwrap();
++        let proto = crate::constant::Reader::<node::Owned> {
++            phantom: core::marker::PhantomData,
++            words: raw.generic.encoded_node,
++        }
++        .get()
++        .unwrap();
+         Self { raw, proto }
+     }
+ 
+@@ -259,10 +256,11 @@ pub struct EnumSchema {
+ 
+ impl EnumSchema {
+     pub fn new(raw: RawEnumSchema) -> Self {
+-        let proto = crate::any_pointer::Reader::new(unsafe {
+-            layout::PointerReader::get_root_unchecked(raw.encoded_node.as_ptr() as *const u8)
+-        })
+-        .get_as()
++        let proto = crate::constant::Reader::<node::Owned> {
++            phantom: core::marker::PhantomData,
++            words: raw.encoded_node,
++        }
++        .get()
+         .unwrap();
+         Self { raw, proto }
+     }

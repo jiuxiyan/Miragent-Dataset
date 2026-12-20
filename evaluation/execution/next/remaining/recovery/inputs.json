@@ -1,0 +1,15 @@
+{
+  "Miragent-A120/input_manifest.jsonl": "248dbbb4723b985efc7bc82639ad87b0036b8de83b883426b3c20d8f3d747909",
+  "evaluation/adjudication/review.jsonl": "24c33352092ed3a0f0f24289b832ced1576facdad7a0939f88ae8b0fc3f7a8ef",
+  "evaluation/adjudication/routing.csv": "6bc3957c1a1aa3fbf5e4cac24cf3e3038cacc21e3bf9680cfe308be8fa72226e",
+  "evaluation/data/endpoints.csv": "3a176ec829a8d0058382536123f491536f3ce87cc88691cbad47545b685ede33",
+  "evaluation/data/recovered/cases.csv": "1cdd1f6379fc0661ce0ebae76262e142453c58e3ba150ec93fe74566bd836063",
+  "evaluation/data/recovered/corrections.csv": "2f863ed14d85d29086ced6cb522192745e62930899f100de28a12853d85531d9",
+  "evaluation/data/recovered/reference-archives.csv": "3c0bf6b7101b071f909eec35a4f2254906f3b0cd95f3375cd3f3de31d68990af",
+  "evaluation/data/recovered/volumes.csv": "7ba372a815df3df9741fea02326ecd66f5e485c55e918a0fb9214c6d2d223f7e",
+  "evaluation/execution/p4/controls/held.json": "642318075d4c31461aeef62356c3539b3b8ec60da037200ae85b8e6584135984",
+  "evaluation/execution/p4/materials/receipts.csv": "7fc8cfc2950574426e43c5bc02aedc06164897a7cc27ae3e128e6ca7a827a105",
+  "evaluation/execution/p4/projects/views.csv": "983a320ce55db7576f067c16b1ffc5fb2bde0afeebea9b608a099877a1403715",
+  "evaluation/execution/p5/lineage/assignments.csv": "04810d45a2e508ab5954b2375d54951789ae0aabe492e22495c1284fc53b03bd",
+  "evaluation/execution/p5/v1-candidate.1/gates.csv": "beb8a9ea3d736d16e881cffcb6e789f3d515f1907f90263025c8bdb17122d3b7"
+}

@@ -1,0 +1,16 @@
+{
+  "client_pairs": 111,
+  "duplicate_clients": 0,
+  "groups": 8,
+  "historical_role_overlap": 13,
+  "ids": 120,
+  "pair_decisions": 0,
+  "pairs": 14,
+  "same_control_tokens": 0,
+  "same_entry_tokens": 0,
+  "shared_client_original": 0,
+  "shared_client_other_case": 0,
+  "unparsed_or_empty_instances": 8,
+  "with_both_releases_in_common": 5,
+  "with_shared_commits": 3
+}

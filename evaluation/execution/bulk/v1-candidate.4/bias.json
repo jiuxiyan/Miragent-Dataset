@@ -1,0 +1,90 @@
+{
+  "admitted": {
+    "batches": 0,
+    "families": {},
+    "groups": 0,
+    "late_batch": 0,
+    "late_fraction": null,
+    "missing_families": [
+      "其他不变量与类型契约",
+      "分配器与内存布局",
+      "初始化与值有效性",
+      "并发与线程安全",
+      "析构与panic安全",
+      "生命周期与借用别名",
+      "边界与整数溢出"
+    ],
+    "n": 0,
+    "tracks": {
+      "compile": 0,
+      "runtime": 0
+    },
+    "unit": "task"
+  },
+  "original": {
+    "batches": 48,
+    "families": {
+      "其他不变量与类型契约": 2,
+      "分配器与内存布局": 5,
+      "初始化与值有效性": 25,
+      "并发与线程安全": 15,
+      "析构与panic安全": 26,
+      "生命周期与借用别名": 18,
+      "边界与整数溢出": 29
+    },
+    "groups": 109,
+    "late_batch": 31,
+    "late_fraction": 0.258333,
+    "missing_families": [],
+    "n": 120,
+    "tracks": {
+      "compile": 4,
+      "runtime": 116
+    },
+    "unit": "id"
+  },
+  "primary": {
+    "batches": 22,
+    "families": {
+      "其他不变量与类型契约": 1,
+      "分配器与内存布局": 2,
+      "初始化与值有效性": 7,
+      "并发与线程安全": 6,
+      "析构与panic安全": 9,
+      "生命周期与借用别名": 6,
+      "边界与整数溢出": 9
+    },
+    "groups": 40,
+    "late_batch": 11,
+    "late_fraction": 0.275,
+    "missing_families": [],
+    "n": 40,
+    "tracks": {
+      "compile": 2,
+      "runtime": 38
+    },
+    "unit": "id"
+  },
+  "submitted": {
+    "batches": 0,
+    "families": {},
+    "groups": 0,
+    "late_batch": 0,
+    "late_fraction": null,
+    "missing_families": [
+      "其他不变量与类型契约",
+      "分配器与内存布局",
+      "初始化与值有效性",
+      "并发与线程安全",
+      "析构与panic安全",
+      "生命周期与借用别名",
+      "边界与整数溢出"
+    ],
+    "n": 0,
+    "tracks": {
+      "compile": 0,
+      "runtime": 0
+    },
+    "unit": "id"
+  }
+}

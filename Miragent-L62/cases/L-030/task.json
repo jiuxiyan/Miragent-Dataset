@@ -1,0 +1,18 @@
+{
+  "a_id": "L-030",
+  "case_id": "CVE-2020-35900",
+  "crate": "array-queue",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/array-queue-0.3.3/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/array-queue-0.3.3.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "67d9d35ceaa295d4678e6607eec41c63552d831d31693235693ee7e951e01c21",
+  "source_tree": "source/array-queue-0.3.3",
+  "source_tree_sha256": "2749d73ab559b852fcac38124721dab94ed7939435478e1b91ae3b7ba3c2e4c2",
+  "vulnerable_version": "0.3.3"
+}

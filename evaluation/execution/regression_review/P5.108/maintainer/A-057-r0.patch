@@ -1,0 +1,78 @@
+--- a/src/frame.rs
++++ b/src/frame.rs
+@@ -1,6 +1,5 @@
+ #![allow(dead_code, unused_variables)]
+ 
+-use std::alloc::{alloc, Layout};
+ use std::sync::Arc;
+ 
+ use byte_slice_cast::*;
+@@ -194,9 +193,8 @@
+         match *kind {
+             Video(ref video) => {
+                 let size = video.size(ALIGNMENT);
+-                let data = unsafe { alloc(Layout::from_size_align(size, ALIGNMENT).unwrap()) };
+-                //let data = unsafe { Heap.alloc_zeroed(Layout::from_size_align(size, ALIGNMENT)) };
+-                let buf = BytesMut::from(unsafe { &Vec::from_raw_parts(data, size, size)[..] });
++                let mut buf = BytesMut::with_capacity(size);
++                buf.resize(size, 0);
+                 let mut buffer = DefaultFrameBuffer {
+                     buf,
+                     planes: Vec::new(),
+@@ -215,8 +213,8 @@
+             }
+             Audio(ref audio) => {
+                 let size = audio.size(ALIGNMENT);
+-                let data = unsafe { alloc(Layout::from_size_align(size, ALIGNMENT).unwrap()) };
+-                let buf = BytesMut::from(unsafe { &Vec::from_raw_parts(data, size, size)[..] });
++                let mut buf = BytesMut::with_capacity(size);
++                buf.resize(size, 0);
+                 let mut buffer = DefaultFrameBuffer {
+                     buf,
+                     planes: Vec::new(),
+@@ -257,8 +255,6 @@
+     }
+ }
+ 
+-use std::ptr::copy_nonoverlapping;
+-
+ fn copy_plane(
+     dst: &mut [u8],
+     dst_linesize: usize,
+@@ -271,9 +267,7 @@
+     let src_chunks = src.chunks(src_linesize);
+ 
+     for (d, s) in dst_chunks.zip(src_chunks).take(h) {
+-        unsafe {
+-            copy_nonoverlapping(s.as_ptr(), d.as_mut_ptr(), w);
+-        }
++        d[..w].copy_from_slice(&s[..w]);
+     }
+ }
+ 
+@@ -374,7 +368,13 @@
+         }
+     }
+ 
+-    pub fn copy_from_raw_parts<I, IU>(&mut self, mut src: I, mut src_linesize: IU)
++    /// Copy planes supplied by a foreign caller. Prefer `copy_from_slice`.
++    ///
++    /// # Safety
++    /// Each pointer must be non-null and valid for reading its entire plane
++    /// (height times stride) for the duration of the copy. Its storage must
++    /// be initialized, lie within one allocation and not alias the destination.
++    pub unsafe fn copy_from_raw_parts<I, IU>(&mut self, mut src: I, mut src_linesize: IU)
+     where
+         I: Iterator<Item = *const u8>,
+         IU: Iterator<Item = usize>,
+@@ -390,7 +390,9 @@
+                 let cc = f_iter.next().unwrap();
+                 let rr = src.next().unwrap();
+                 let hb = cc.unwrap().get_height(height);
+-                let ss = unsafe { slice::from_raw_parts(rr, hb * s_linesize) };
++                let len = hb.checked_mul(s_linesize).expect("plane size overflow");
++                assert!(len <= isize::MAX as usize);
++                let ss = unsafe { slice::from_raw_parts(rr, len) };
+                 copy_plane(
+                     data,
+                     d_linesize,

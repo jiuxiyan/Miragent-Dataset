@@ -1,0 +1,7 @@
+﻿a_id,batch,registered_commits,archive_objects,src_rs_changed,same_path_changes,added_or_removed,paired_index_paths,exact_files,read_on_both,uncovered_files,common_record_count,footprint,delta_fingerprint,archival_scope,calibrated,formal_credit
+A-002,57A,1,0,3,3,0,0,0,0,3,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,4cf5794f862d4a42ee22106e90aba7277b8c49965e588c67737d838bb6ecf4fa,no_exact,False,0
+A-004,57A,1,0,3,3,0,0,0,0,3,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,5974ee57b44260acc03c8e4f82584c9fb4194ce9e4be5612d3e3ed4c8443f9c1,no_exact,False,0
+A-028,57A,1,0,1,1,0,0,0,0,1,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,1d70a239e09edcb4e490d95597c7e91d339aff284085aac6652ae194308ee3a9,no_exact,False,0
+A-039,57B,1,0,5,5,0,0,0,0,5,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,eb261f106a86c6cf1b1ea0d76899a76e454df0608655fece8f0c67086d786a99,no_exact,False,0
+A-040,57B,1,0,5,5,0,0,0,0,5,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,eb261f106a86c6cf1b1ea0d76899a76e454df0608655fece8f0c67086d786a99,no_exact,False,0
+A-041,57B,1,0,5,5,0,0,0,0,5,0,4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945,eb261f106a86c6cf1b1ea0d76899a76e454df0608655fece8f0c67086d786a99,no_exact,False,0

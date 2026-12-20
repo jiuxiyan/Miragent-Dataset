@@ -1,0 +1,18 @@
+{
+  "a_id": "L-037",
+  "case_id": "CVE-2021-26951",
+  "crate": "calamine",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/calamine-0.16.2/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/calamine-0.16.2.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "36b93ee9afe52156da81c32d39cb4c0c1a947b5ea9bc9719e805af9c8e05d40e",
+  "source_tree": "source/calamine-0.16.2",
+  "source_tree_sha256": "d1fcf8448bfd9da194fe5c2cbfa63da0e963c8c5206aab575c11f7af1dc8947c",
+  "vulnerable_version": "0.16.2"
+}

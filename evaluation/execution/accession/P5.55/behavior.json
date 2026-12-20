@@ -1,0 +1,16 @@
+{
+  "cases": 17,
+  "categories": {
+    "compile_blocked": 7,
+    "neither_passed": 14,
+    "one_pass": 16,
+    "passed_different_output": 4,
+    "passed_identical": 29
+  },
+  "events": 140,
+  "formal_credit": 0,
+  "independent_decisions": 0,
+  "pairs": 70,
+  "replayed": 0,
+  "same_client": 70
+}

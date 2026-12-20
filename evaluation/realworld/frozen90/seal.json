@@ -1,0 +1,16 @@
+{
+  "parent": "6b863fc1d44872821eaf5a045d3ada76cc88101e",
+  "scope": {
+    "configurations": 256,
+    "formal": 90,
+    "goals": 132,
+    "groups": 84
+  },
+  "sha256": {
+    "admitted.jsonl": "e1ac3421bd0dfec51760f9364d8d953b4b517cb7d879bc2c598b8e73d0b4dd50",
+    "formal.jsonl": "2c620bf2ef8f941a7e0c7cd8e5a9a0f87a154019d88ca6058960cbe9ee2a41b3",
+    "freeze.jsonl": "84725d3cb442507900ba34e94bdf1276c5dce513abcb5bfc80c8b09f4e485ea9",
+    "requirements.csv": "3fcaf4cc19dd4763cbd40245db923d45c6fcb65ff0290e076760a72dc8191c89"
+  },
+  "source": "evaluation/execution/regression_review/P5.123"
+}

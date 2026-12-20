@@ -1,0 +1,110 @@
+--- a/src/mapref/multiple.rs
++++ b/src/mapref/multiple.rs
+@@ -33,15 +33,15 @@
+         }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.k
+     }
+ 
+-    pub fn value(&self) -> &'a V {
++    pub fn value(&self) -> &V {
+         self.v
+     }
+ 
+-    pub fn pair(&self) -> (&'a K, &'a V) {
++    pub fn pair(&self) -> (&K, &V) {
+         (self.k, self.v)
+     }
+ }
+@@ -82,7 +82,7 @@
+         }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.k
+     }
+ 
+@@ -94,11 +94,11 @@
+         self.v
+     }
+ 
+-    pub fn pair(&self) -> (&'a K, &V) {
++    pub fn pair(&self) -> (&K, &V) {
+         (self.k, self.v)
+     }
+ 
+-    pub fn pair_mut(&mut self) -> (&'a K, &mut V) {
++    pub fn pair_mut(&mut self) -> (&K, &mut V) {
+         (self.k, self.v)
+     }
+ }
+--- a/src/mapref/one.rs
++++ b/src/mapref/one.rs
+@@ -27,15 +27,15 @@
+         }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.k
+     }
+ 
+-    pub fn value(&self) -> &'a V {
++    pub fn value(&self) -> &V {
+         self.v
+     }
+ 
+-    pub fn pair(&self) -> (&'a K, &'a V) {
++    pub fn pair(&self) -> (&K, &V) {
+         (self.k, self.v)
+     }
+ }
+@@ -72,7 +72,7 @@
+         Self { guard, k, v }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.k
+     }
+ 
+@@ -84,11 +84,11 @@
+         self.v
+     }
+ 
+-    pub fn pair(&self) -> (&'a K, &V) {
++    pub fn pair(&self) -> (&K, &V) {
+         (self.k, self.v)
+     }
+ 
+-    pub fn pair_mut(&mut self) -> (&'a K, &mut V) {
++    pub fn pair_mut(&mut self) -> (&K, &mut V) {
+         (self.k, self.v)
+     }
+ 
+--- a/src/setref/multiple.rs
++++ b/src/setref/multiple.rs
+@@ -11,7 +11,7 @@
+         Self { inner }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.inner.key()
+     }
+ }
+--- a/src/setref/one.rs
++++ b/src/setref/one.rs
+@@ -15,7 +15,7 @@
+         Self { inner }
+     }
+ 
+-    pub fn key(&self) -> &'a K {
++    pub fn key(&self) -> &K {
+         self.inner.key()
+     }
+ }

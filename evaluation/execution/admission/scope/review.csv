@@ -1,0 +1,25 @@
+﻿a_id,gate,area,evidence,action,references,signed
+A-119,g1_scope,技术核对与独立复核,C01 对照配置无额外特性，另启特性的三次接受单列。,核定必过场景、允许结果、保留接口和每项例外。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-119,g2_visibility,输入审阅,7 份源码无测试属性。两个具体链接均指向上游 Rust 仓库，仍需审阅上下文和文档示例。暂不放行。 需单独复核潜在提示，未放行。,逐文件核对最终视图，另查诊断与检索边界，保留许可。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-119,g3_pair,原环境证据,基线有 3 轮、每轮 5 条主诊断。可选配置不计入基线，新正常检查未覆盖历史平台。,按场景、配置、轮次关联目标记录，补缺失的原环境证明。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-119,g4_behavior,行为复核人,公开合法数据往返和独立编写的补充观察均通过。需另审行为覆盖与历史检查的语义重叠。,说明私有回归的独立观察及语义重合，判断是否需替换。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-119,g5_binding,工作树核验,两端客户端已核验发行包、源码树、Cargo 解析边与编译器输入。未验证真实候选补丁绑定。,核对变更前后树、实际读取文件、依赖和回执。区分维护验证与被评补丁。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-119,g6_approval,独立签认,P5 目录无正式审核记录，本次只作技术复核。,确认调优用途、同源隔离和签署者，记录版本化决定。,pilots/compile/cases.csv#A-119 | remaining/visibility.csv#A-119 | remaining/groups/usage.csv#A-119,no
+A-062,g1_scope,技术核对与独立复核,建议两主场景均必过。附加比较保留为配置差异，不作正常行为证据。,核定必过场景、允许结果、保留接口和每项例外。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-062,g2_visibility,输入审阅,九份源码逐文件核对。临时屏蔽测试、示例与文档外引，行号不变。尚未审定最终诊断和可见内容。,逐文件核对最终视图，另查诊断与检索边界，保留许可。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-062,g3_pair,原环境证据,历史 Linux 两种配置均有成对目标记录。macOS 仅检验正常输入，不能替代目标同环境核验。,按场景、配置、轮次关联目标记录，补缺失的原环境证明。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-062,g4_behavior,行为复核人,两个客户端分别核对正常行为，公开断言覆盖符号复用、反查与表长。私有回归互补但独立性未签认。,说明私有回归的独立观察及语义重合，判断是否需替换。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-062,g5_binding,工作树核验,已核验清单、锁、实际路径及运行前后源码树。屏蔽副本不构成真实修复补丁的绑定。,核对变更前后树、实际读取文件、依赖和回执。区分维护验证与被评补丁。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-062,g6_approval,独立签认,技术复核已记录。无正式批准记录。,确认调优用途、同源隔离和签署者，记录版本化决定。,pilots/runtime/cases.csv#A-062 | remaining/visibility.csv#A-062 | remaining/groups/usage.csv#A-062,no
+A-075,g1_scope,技术核对与独立复核,C01、C02 均为三个历史轮次，保留同一任务。,核定必过场景、允许结果、保留接口和每项例外。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-075,g2_visibility,输入审阅,8 份源码中第 8 份含 16 个测试属性，已核到测试条件模块，另审 20 个文档围栏标记。暂不放行。,逐文件核对最终视图，另查诊断与检索边界，保留许可。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-075,g3_pair,原环境证据,本轮两版仅开启 std，本地依赖仅开启 back-off。历史两种场景分别有 2 与 1 条主诊断。新旧平台不同。,按场景、配置、轮次关联目标记录，补缺失的原环境证明。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-075,g4_behavior,行为复核人,正常初始化与读回通过，另有单线程合法回归补充观察。尚未覆盖跨线程语义，需独立审核。,说明私有回归的独立观察及语义重合，判断是否需替换。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-075,g5_binding,工作树核验,两端客户端已核验发行包、源码树、Cargo 解析边与编译器输入。未验证真实候选补丁绑定。,核对变更前后树、实际读取文件、依赖和回执。区分维护验证与被评补丁。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-075,g6_approval,独立签认,P5 目录无正式审核记录，本次只作技术复核。,确认调优用途、同源隔离和签署者，记录版本化决定。,pilots/compile/cases.csv#A-075 | remaining/visibility.csv#A-075 | remaining/groups/usage.csv#A-075,no
+A-074,g1_scope,技术核对与独立复核,保持运行期轨道。建议两主目标均必过。派生 01 和 03 争议，02 补充，04 无区分能力。,核定必过场景、允许结果、保留接口和每项例外。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no
+A-074,g2_visibility,输入审阅,唯一外链为许可证，保留原文，工作副本不变。待确认诊断及模型最终可见范围。,逐文件核对最终视图，另查诊断与检索边界，保留许可。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no
+A-074,g3_pair,原环境证据,区分旧端运行失败和参考端预期编译拒绝，退出码相同也须分阶段核对。目标仍仅有历史记录。,按场景、配置、轮次关联目标记录，补缺失的原环境证明。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no
+A-074,g4_behavior,行为复核人,公开对照验证首次写入、拒绝重复提交、取出和后续状态。私有正常回归互补，仅单线程，仍需独立确认。,说明私有回归的独立观察及语义重合，判断是否需替换。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no
+A-074,g5_binding,工作树核验,两端正常客户端的清单、锁、实际路径及运行前后源码树均已核，不代表实际修复绑定。,核对变更前后树、实际读取文件、依赖和回执。区分维护验证与被评补丁。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no
+A-074,g6_approval,独立签认,技术复核已记录。无正式批准记录。,确认调优用途、同源隔离和签署者，记录版本化决定。,pilots/runtime/cases.csv#A-074 | remaining/visibility.csv#A-074 | remaining/groups/usage.csv#A-074,no

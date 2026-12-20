@@ -1,0 +1,18 @@
+{
+  "a_id": "L-008",
+  "case_id": "CVE-2019-15554",
+  "crate": "smallvec",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/smallvec-0.6.9/Cargo.toml",
+  "selection": "last_before_boundary",
+  "source_archive": "source/smallvec-0.6.9.crate",
+  "source_checksum_verified": true,
+  "source_match": "advisory_and_package",
+  "source_sha256": "c4488ae950c49d403731982257768f48fada354a5203fe81f9bb6f43ca9002be",
+  "source_tree": "source/smallvec-0.6.9",
+  "source_tree_sha256": "233fa9d8a927ead1d2abae562e5a9c57d51af58f99e390ecac670e668f33c985",
+  "vulnerable_version": "0.6.9"
+}

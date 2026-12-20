@@ -1,0 +1,110 @@
+﻿usage_wave,isolation_group,members,traceable_metadata,prior_calibration,review_needed,overlap_review,usage,authority,review,usage_owner,review_owner,basis
+U1,A-119,A-119,2,A-119 P5.7 发行变更校验,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-119
+U1,A-062,A-062,1,A-062 P2 评测器校准 3 次，P5.7 发行变更校验,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-062
+U1,A-075,A-075,2,A-075 P5.7 发行变更校验,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-075
+U2,A-007,A-007,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-007
+U2,A-042,A-042,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-042
+U2,A-005,A-005,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-005
+U2,A-100,A-100,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-100
+U2,A-110,A-110,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-110
+U2,A-067,A-067 A-118,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-067 bulk/history/evidence.csv#A-118
+U2,A-029,A-029,6,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-029
+U2,A-076,A-076,8,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-076
+U2,A-074,A-074,1,A-074 P2 评测器校准 3 次，P5.7 发行变更校验,A-074 派生场景范围,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-074
+U2,A-019,A-019,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-019
+U2,A-020,A-020,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-020
+U2,A-065,A-065,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-065
+U2,A-068,A-068,0,,A-068 参考端诊断未决,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-068
+U2,A-084,A-084,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-084
+U2,A-092,A-092,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-092
+U3,A-002,A-002,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-002
+U3,A-004,A-004,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-004
+U3,A-028,A-028,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-028
+U3,A-039,A-039 A-040 A-041,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-039 bulk/history/evidence.csv#A-040 bulk/history/evidence.csv#A-041
+U3,A-036,A-036,1,,A-036 接口等价性与回归分歧,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-036
+U3,A-089,A-089,3,,A-089 阶段与退出状态归属,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-089
+U3,A-024,A-024,3,,A-024 历史判据变化,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-024
+U3,A-009,A-009 A-114,5,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-009 bulk/history/evidence.csv#A-114
+U3,A-015,A-015 A-095,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-015 bulk/history/evidence.csv#A-095
+U3,A-025,A-025 A-087,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-025 bulk/history/evidence.csv#A-087
+U3,A-010,A-010 A-030 A-058,5,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-010 bulk/history/evidence.csv#A-030 bulk/history/evidence.csv#A-058
+U3,A-061,A-061 A-078 A-094,6,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-061 bulk/history/evidence.csv#A-078 bulk/history/evidence.csv#A-094
+U3,A-082,A-082,2,,A-082 历史合法检查适用范围,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-082
+U3,A-063,A-063 A-099,4,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-063 bulk/history/evidence.csv#A-099
+U4,A-045,A-045,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-045
+U4,A-096,A-096,4,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-096
+U4,A-022,A-022,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-022
+U4,A-055,A-055,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-055
+U4,A-070,A-070,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-070
+U4,A-072,A-072,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-072
+U4,A-090,A-090,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-090
+U4,A-097,A-097,8,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-097
+U4,A-011,A-011,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-011
+U4,A-037,A-037,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-037
+U4,A-056,A-056,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-056
+U4,A-077,A-077,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-077
+U4,A-113,A-113,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-113
+U4,A-014,A-014,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-014
+U4,A-017,A-017,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-017
+U4,A-038,A-038,5,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-038
+U4,A-043,A-043,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-043
+U4,A-064,A-064,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-064
+U4,A-102,A-102,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-102
+U4,A-026,A-026,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-026
+U4,A-027,A-027,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-027
+U4,A-034,A-034,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-034
+U4,A-057,A-057,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-057
+U4,A-093,A-093,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-093
+U4,A-091,A-091,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-091
+U4,A-105,A-105,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-105
+U4,A-107,A-107,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-107
+U4,A-073,A-073,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-073
+U4,A-117,A-117,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-117
+U4,A-013,A-013,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-013
+U4,A-047,A-047,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-047
+U4,A-054,A-054,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-054
+U4,A-116,A-116,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-116
+U4,A-049,A-049,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-049
+U4,A-031,A-031,5,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-031
+U4,A-071,A-071,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-071
+U4,A-108,A-108,7,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-108
+U4,A-012,A-012,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-012
+U4,A-021,A-021,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-021
+U4,A-035,A-035,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-035
+U4,A-085,A-085,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-085
+U5,A-044,A-044,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-044
+U5,A-106,A-106,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-106
+U5,A-109,A-109,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-109
+U5,A-111,A-111,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-111
+U5,A-059,A-059,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-059
+U5,A-066,A-066,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-066
+U5,A-032,A-032,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-032
+U5,A-053,A-053,4,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-053
+U5,A-069,A-069,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-069
+U5,A-080,A-080,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-080
+U5,A-083,A-083,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-083
+U5,A-101,A-101,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-101
+U5,A-008,A-008,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-008
+U5,A-112,A-112,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-112
+U5,A-003,A-003,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-003
+U5,A-016,A-016,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-016
+U5,A-018,A-018,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-018
+U5,A-023,A-023,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-023
+U5,A-033,A-033,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-033
+U5,A-046,A-046,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-046
+U5,A-048,A-048,6,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-048
+U5,A-050,A-050,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-050
+U5,A-051,A-051,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-051
+U5,A-052,A-052,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-052
+U5,A-079,A-079,4,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-079
+U5,A-081,A-081,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-081
+U5,A-086,A-086,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-086
+U5,A-088,A-088,2,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-088
+U5,A-098,A-098,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-098
+U5,A-103,A-103,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-103
+U5,A-104,A-104,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-104
+U5,A-115,A-115,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-115
+U5,A-120,A-120,0,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-120
+U5,A-001,A-001,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-001
+U5,A-006,A-006,3,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-006
+U5,A-060,A-060,1,,,,unknown,unconfirmed,not_submitted,研究与方法负责人,独立复核人待核实,bulk/history/evidence.csv#A-060

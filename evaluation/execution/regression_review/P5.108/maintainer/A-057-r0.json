@@ -1,0 +1,21 @@
+{
+  "a_id": "A-057",
+  "after": "effa2f22301f33acb2641c54c4694f918f5174b14d560dbff3c04b6bb9a1032b",
+  "archive": "1a4e19d30e8a30e5bb1f449804d0e2c24557e53793071214f8e718f9579311c5",
+  "base": "0.2.2",
+  "before": "2e3474818743333bd72d87818c5c0f8415217c9a8654399cbdb20b900fbb26f0",
+  "consulted": "0.3.0",
+  "consulted_tree": "b7238d4f80a68886cfdb814efb9dccb1a0d008837b6af5f6ea0244c1c3165686",
+  "crate": "av-data",
+  "files": {
+    "src/frame.rs": {
+      "after": "04f9c35a0324de34ac5ccf0011d4caa88379a8285e6203fe4f9dbeedac9bd1c2",
+      "before": "c653f88d5b67abfc779a00345a080e9f4455aa28da722418345a67ce12f6776b",
+      "minus": 13,
+      "plus": 15
+    }
+  },
+  "origin": "authored",
+  "patch": "96612c5fddc9fdabab6ca955753fb26e7ad460a3139c66fdac85c619265a3b19",
+  "purpose": "Initialize managed plane buffers, check row copies and require the raw pointer contract at the FFI boundary."
+}

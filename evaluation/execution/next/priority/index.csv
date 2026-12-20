@@ -1,0 +1,18 @@
+﻿a_id,wave,track,batch,prior_status,status,primary_endpoints,paired_profiles,target_runs,decision,evidence,next_step
+A-007,first,runtime,B03,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-007,确认正常解码与错误语义的界线，核验历史工程实际加载的两端源码。
+A-019,first,runtime,B03,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-019,核准参考端目标拒绝的诊断归属与保留的正常调用范围。
+A-029,first,runtime,B06,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-029,核验原目录对应源码树和生成源的可见边界，另核准常量用法。
+A-076,first,runtime,B06,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-076,确认原目录归属、主诊断和并发行为的独立要求。
+A-020,second,runtime,B05,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-020,解释实际激活的特性差异对契约和目标诊断的影响。
+A-065,second,runtime,B02,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-065,核准架构范围，单独核对历史参考端编译拒绝。
+A-068,second,runtime,B05,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-068,核对外引文档的可见性、条件依赖版本、两次无编号诊断和并发范围。
+A-073,second,runtime,B04,待复核,待复核,2,1,0,hold,priority/normal/cases.csv#A-073,单列警告的影响与原锁缺口，再核准并发范围。
+A-117,second,runtime,B04,待复核,待复核,4,2,0,hold,priority/normal/cases.csv#A-117,保留历史配置间差异，补核锁来源及各配置适用的目标判据。
+A-005,third,runtime,B05,待复核,待复核,2,1,0,hold,priority/compat/cases.csv#A-005,明确修复任务是否要求旧客户端原样编译，分开审核兼容性与获准的等价调用。补同配置目标证据。
+A-008,third,runtime,M3,阻塞,阻塞,2,1,0,hold,priority/compat/cases.csv#A-008,审核提示隔离后是否仍保留契约信息。按目标配置补双端原始日志与回执，分别确认合法对照和目标的适用范围。
+A-036,third,runtime,B05,待复核,阻塞,2,0,0,hold,priority/compat/cases.csv#A-036,先独立核查接口契约、适配逻辑和断言预期，确定可比较的操作范围。未确定前不得以此判断参考端存在缺陷或修复失败。
+A-042,third,runtime,M1,待复核,待复核,2,1,0,hold,priority/compat/cases.csv#A-042,核查审阅副本中的剩余文本与 API 契约，补另一目标配置下可比较的合法行为证据。保留特性差异，不跨配置推定。
+A-084,third,runtime,M1,待复核,待复核,2,1,0,hold,priority/compat/cases.csv#A-084,逐项对应历史记录与调用配置，独立审查并发要求与可观察结果。核查警告影响。
+A-118,third,runtime,B02,待复核,待复核,2,1,0,hold,priority/compat/cases.csv#A-118,核定平台适用范围和行为契约，单独审查其他架构及异常结果。检查方法调优的同源影响。
+A-078,compile,compile,C,待复核,待复核,0,0,0,hold,priority/compile/cases.csv#A-078,先补齐两端不同的同系列依赖与宏依赖，按目标平台核对实际加载和特性，再补独立正常回归、可见输入及正式审核。
+A-082,compile,compile,C,阻塞,阻塞,0,0,0,hold,priority/compile/cases.csv#A-082,先核准有效测试环境，补齐锁定包并核对平台依赖，再复核适用配置下的独立合法行为、候选绑定和审批。

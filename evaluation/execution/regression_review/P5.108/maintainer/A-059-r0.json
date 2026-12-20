@@ -1,0 +1,39 @@
+{
+  "a_id": "A-059",
+  "after": "da8fc7e78981319e1d59ec5e0289205e22aeddc2c87dd6bf777250619cf29e34",
+  "archive": "b799062aaf67eb976af3bdca031ee6f846d2f0a5710ddbb0d2efee33f3cc4760",
+  "base": "5.0.0",
+  "before": "8f0eda29fedacd847bce7dd0b5c6f1a46bac5e0f7fc1096c3484c64fde51cd44",
+  "consulted": "5.1.0",
+  "consulted_tree": "03943dd6ca27d4f5a81ab1c1fa6c6145f94937a76caf38e50004856296008a2d",
+  "crate": "dashmap",
+  "files": {
+    "src/mapref/multiple.rs": {
+      "after": "ebfe650f6ce51df07eca4f0b8b129bc9f51d055885ec2d7c233b7f9f7cd91377",
+      "before": "29d31b32c9d972f8403442099dc1d339d01cbe53cfc04733145a4739e744c20b",
+      "minus": 6,
+      "plus": 6
+    },
+    "src/mapref/one.rs": {
+      "after": "5d5af3742e412370fd89139a50c3e129b605dfa9f245ef70e10fbe1e76821f8f",
+      "before": "6d62216111c25c39caad265da61cf1e8d2fe8334d14afba793a663b87f2b886c",
+      "minus": 6,
+      "plus": 6
+    },
+    "src/setref/multiple.rs": {
+      "after": "2270749e83f80dbb4761448f0629ecd02b0b4268f76834236d1167844e6d5e37",
+      "before": "c879a731ee06e34f5b0299df2cc334c572d62719d535ee6d1a2d5cb1c3176888",
+      "minus": 1,
+      "plus": 1
+    },
+    "src/setref/one.rs": {
+      "after": "2af9493c296a3d59dac3a9fed0298d9ca27fa50b0693f82f4377c571e28691c5",
+      "before": "60bc1d86af3d79975b48da6b233a7ba5e86dfc7b96c26cfdcd1f9f03527414d1",
+      "minus": 1,
+      "plus": 1
+    }
+  },
+  "origin": "authored",
+  "patch": "51a11529bb754a083bcc7becf0696b20db5ad5768ffa215b4f0c19bd8747d037",
+  "purpose": "Tie all fourteen borrowed map and set projections to the live guard without introducing raw pointer storage."
+}

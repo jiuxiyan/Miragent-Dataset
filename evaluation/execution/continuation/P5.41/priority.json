@@ -1,0 +1,18 @@
+{
+  "approved": 0,
+  "blocked": 1,
+  "cases": 8,
+  "complete": 0,
+  "cross_checked": 3,
+  "frozen": 0,
+  "handed_off": 0,
+  "historical_config_labels": 22,
+  "historical_targets": 12,
+  "pilot_normals": 48,
+  "pilot_target_pairs": 8,
+  "primary_normals": 56,
+  "read_linked": 5,
+  "registered": 5,
+  "supplementary_normals": 24,
+  "unregistered": 3
+}

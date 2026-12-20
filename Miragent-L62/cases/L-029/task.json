@@ -1,0 +1,18 @@
+{
+  "a_id": "L-029",
+  "case_id": "CVE-2020-35895",
+  "crate": "stack",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/stack-0.3.0/Cargo.toml",
+  "selection": "last_before_boundary",
+  "source_archive": "source/stack-0.3.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "A120_archive_matches",
+  "source_sha256": "a7f3ed2856d65d6ab4875666dab1f2a9c65d1cb8b1ac389c0a38042a84861795",
+  "source_tree": "source/stack-0.3.0",
+  "source_tree_sha256": "a7c853687f8e3773fe760aa1c43f732c94760783e90e4b34fa2d47c24a784797",
+  "vulnerable_version": "0.3.0"
+}

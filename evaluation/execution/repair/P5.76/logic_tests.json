@@ -1,0 +1,11 @@
+{
+  "borrow_old_evidence": "rejected",
+  "compile_rejection": "failed_target",
+  "duplicate": "rejected",
+  "foreign_slot": "rejected",
+  "infrastructure": "unresolved",
+  "missing_goal": "unresolved",
+  "missing_hidden": "unresolved",
+  "semantic_regression": "failed_semantic",
+  "wrong_subject": "rejected"
+}

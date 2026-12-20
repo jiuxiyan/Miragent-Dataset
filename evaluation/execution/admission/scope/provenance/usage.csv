@@ -1,0 +1,5 @@
+﻿a_id,isolation_group,indexed_json,uniquely_attributed_json,negative_run_or_ingestion_statements,context_provenance,archived_review,access_restricted,access_permitted,no_prompt_built,evaluator_calibrations,method_tuning,cleared_for_evaluation
+A-119,A-119,24,2,1,1,0,1,0,0,0,unknown,no
+A-062,A-062,3,1,0,0,0,0,0,0,3,unknown,no
+A-075,A-075,20,2,1,0,0,1,0,0,0,unknown,no
+A-074,A-074,7,1,0,0,0,0,0,0,3,unknown,no

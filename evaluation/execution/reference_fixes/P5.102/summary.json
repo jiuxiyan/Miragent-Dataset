@@ -1,0 +1,78 @@
+{
+  "compile_separate": [
+    "A-075",
+    "A-078",
+    "A-082",
+    "A-119"
+  ],
+  "extra_review": [
+    "A-022",
+    "A-093"
+  ],
+  "maintenance": 37,
+  "method_runs": 0,
+  "missing": [
+    "A-002",
+    "A-004",
+    "A-028",
+    "A-039",
+    "A-040",
+    "A-041"
+  ],
+  "new_target_runs": 0,
+  "pending": 34,
+  "preferred": 73,
+  "prior_review": [
+    "A-022",
+    "A-050",
+    "A-063",
+    "A-083",
+    "A-104",
+    "A-108"
+  ],
+  "reasons": {
+    "abort": 5,
+    "build": 19,
+    "client": 3,
+    "diagnostic": 1,
+    "mixed": 2,
+    "summary": 3,
+    "weaker": 1
+  },
+  "runtime": {
+    "fr-4": {
+      "goals": 112,
+      "groups": 71,
+      "heldout": 76,
+      "required": 223,
+      "tasks": 76
+    },
+    "fr-5": {
+      "goals": 161,
+      "groups": 99,
+      "heldout": 107,
+      "required": 305,
+      "tasks": 107
+    },
+    "fr-6": {
+      "goals": 166,
+      "groups": 102,
+      "heldout": 110,
+      "required": 315,
+      "tasks": 110
+    }
+  },
+  "summary_only": [
+    "A-008",
+    "A-016",
+    "A-046"
+  ],
+  "tiers": {
+    "archived_summary": 3,
+    "compile": 4,
+    "missing": 6,
+    "original_only": 31,
+    "paired": 76
+  },
+  "total": 120
+}

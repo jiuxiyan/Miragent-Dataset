@@ -1,0 +1,7 @@
+﻿a_id,scenario_id,origin,profiles,old_target_observations,old_missing_process_metadata,reference_normal,reference_compile_reject,reference_runtime_executions,decision,scoring
+A-007,A-007-H59-01,archived_only,debug release,2,0,2,0,2,hold,no
+A-019,A-019-H59-01,archived_only,debug release,2,0,0,2,0,hold,no
+A-029,A-029-H59-01,archived_only,SB TB,2,0,0,1,0,hold,no
+A-076,A-076-H59-01,archived_only,SB TB,2,1,0,1,0,hold,no
+A-076,A-076-H59-02,archived_only,SB TB,2,0,0,1,0,hold,no
+A-076,A-076-H59-03,archived_only,SB TB,2,0,0,1,0,hold,no

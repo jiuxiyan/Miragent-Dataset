@@ -1,0 +1,193 @@
+{
+  "A-006": {
+    "archive": "ART-0037",
+    "auxiliary": 108,
+    "checks": 1,
+    "observations": 132,
+    "paired": 12,
+    "state": "normal"
+  },
+  "A-012": {
+    "archive": "ART-0063",
+    "auxiliary": 0,
+    "checks": 1,
+    "maintenance": 2,
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-021": {
+    "archive": "ART-0118",
+    "auxiliary": 50,
+    "checks": 2,
+    "maintenance": 4,
+    "observations": 62,
+    "state": "normal"
+  },
+  "A-024": {
+    "archive": "ART-0037",
+    "auxiliary": 40,
+    "checks": 1,
+    "details": {
+      "input_scope": "registered_paired_project"
+    },
+    "observations": 52,
+    "state": "normal"
+  },
+  "A-031": {
+    "archive": "ART-0037",
+    "auxiliary": 36,
+    "checks": 1,
+    "observations": 60,
+    "paired": 12,
+    "state": "normal"
+  },
+  "A-035": {
+    "archive": "ART-0063",
+    "auxiliary": 0,
+    "checks": 1,
+    "maintenance": 2,
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-044": {
+    "archive": "ART-0063",
+    "auxiliary": 0,
+    "checks": 1,
+    "maintenance": 2,
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-047": {
+    "archive": "ART-0037",
+    "auxiliary": 0,
+    "checks": 1,
+    "observations": 12,
+    "state": "normal"
+  },
+  "A-049": {
+    "archive": "ART-0037",
+    "auxiliary": 0,
+    "checks": 1,
+    "observations": 12,
+    "state": "normal"
+  },
+  "A-055": {
+    "archive": "ART-0037",
+    "auxiliary": 6,
+    "checks": 1,
+    "details": {
+      "subsequent_archive_mismatch": true
+    },
+    "observations": 18,
+    "state": "normal"
+  },
+  "A-071": {
+    "archive": "ART-0037",
+    "auxiliary": 73,
+    "checks": 1,
+    "observations": 101,
+    "paired": 14,
+    "state": "normal"
+  },
+  "A-079": {
+    "archive": "ART-0063",
+    "checks": 0,
+    "proof": "7a5c14cf097571d9def5d0e01801f88a971a6d2550322ec96eea87a92062e7d4",
+    "state": "compile_rejection"
+  },
+  "A-081": {
+    "archive": "ART-0063",
+    "checks": 0,
+    "proof": "d7e535efc732847250ae4b4fe268fc31be9fcf80d8e82a29e43e7df45d0708ba",
+    "state": "compile_rejection"
+  },
+  "A-085": {
+    "archive": "ART-0121",
+    "auxiliary": 24,
+    "checks": 1,
+    "maintenance": 4,
+    "observations": 36,
+    "state": "normal"
+  },
+  "A-089": {
+    "archive": "ART-0037",
+    "auxiliary": 2,
+    "checks": 1,
+    "details": {
+      "behavior_variance": true
+    },
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-097": {
+    "archive": "ART-0037",
+    "auxiliary": 12,
+    "checks": 1,
+    "observations": 36,
+    "paired": 12,
+    "state": "normal"
+  },
+  "A-099": {
+    "archive": "ART-0037",
+    "auxiliary": 0,
+    "checks": 1,
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-102": {
+    "archive": "ART-0037",
+    "checks": 0,
+    "observations": 101,
+    "proof": "19661da590c168b74b85b2e2f9d552d0b9e576e67e252c3f5744ecbc9e39ecce",
+    "reference_relaxed_passes": 12,
+    "reference_unmodified_failures": 4,
+    "state": "weakened_checks_only"
+  },
+  "A-106": {
+    "archive": "ART-0037",
+    "auxiliary": 5,
+    "checks": 1,
+    "observations": 9,
+    "paired": 2,
+    "state": "normal"
+  },
+  "A-108": {
+    "archive": "ART-0037",
+    "auxiliary": 70,
+    "checks": 1,
+    "observations": 94,
+    "paired": 12,
+    "state": "normal"
+  },
+  "A-109": {
+    "archive": "ART-0037",
+    "auxiliary": 5,
+    "checks": 1,
+    "observations": 9,
+    "paired": 2,
+    "state": "normal"
+  },
+  "A-111": {
+    "archive": "ART-0063",
+    "auxiliary": 0,
+    "checks": 1,
+    "maintenance": 2,
+    "observations": 6,
+    "state": "normal"
+  },
+  "A-112": {
+    "archive": "ART-0037",
+    "auxiliary": 4,
+    "checks": 2,
+    "details": {},
+    "observations": 28,
+    "state": "normal"
+  },
+  "A-114": {
+    "archive": "ART-0037",
+    "auxiliary": 0,
+    "checks": 1,
+    "observations": 8,
+    "state": "normal"
+  }
+}

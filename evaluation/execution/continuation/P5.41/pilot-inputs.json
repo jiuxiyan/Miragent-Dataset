@@ -1,0 +1,14 @@
+{
+  "A-062": {
+    "clients": "6ad1d1d3d0ff75ba650ad89d333904a1a607be65e812609b7b7981a9f70b8532",
+    "records": 24,
+    "target_records": 0,
+    "technical_inputs": "f64be9a1c7fe82190dbb6b697895544138ebbd5f0b527c8f61246ba091239e66"
+  },
+  "A-074": {
+    "clients": "eb2fc06cdbe27a5fac20eb2a7f25a07f60ecad24ef2ed2413ddcbfbad358900d",
+    "records": 24,
+    "target_records": 0,
+    "technical_inputs": "8f3f112235d766470404adb4f6e5b2e5bac13a29e45f7cbe93315c3f883b42b2"
+  }
+}

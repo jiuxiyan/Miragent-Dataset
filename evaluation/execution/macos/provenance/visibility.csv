@@ -1,0 +1,121 @@
+﻿a_id,original,static_checks_passed,not_cleared,review_files,view_sha256,preflight,held_for,doc_attributes,test_regions,example_comments,context_comments,diagnostics,external_retrieval,model_release
+A-119,7,7,0,7,2aa530d268384553fd0af18dac6417b50511aa2add515d2eee1dcdc5ae2969f1,withheld_copy,,0,0,113,5,0,0,withheld
+A-062,9,8,1,0,,manual_scope_needed,document_inclusion,1,19,1823,1,0,0,withheld
+A-075,8,7,1,0,,manual_scope_needed,test_scope,0,9,186,1,0,0,withheld
+A-002,9,7,2,0,,manual_scope_needed,context parser,0,10,123,29,0,0,withheld
+A-004,3,3,0,3,fcf1adea598fb76a490e69982ddc23fd578cf19f046388df5e601dab145d4a3e,withheld_copy,,0,4,16,0,0,0,withheld
+A-028,1,1,0,1,58c3be2b75cad1a7fffadfc63ae10ee022e56dc528e2a5c76bce9c54351c8f5f,withheld_copy,,0,0,0,0,0,0,withheld
+A-039,5,5,0,5,c2a8f2a6b03b6379c58e370942e1e5845bff86cc37cb891362347878f48aeb97,withheld_copy,,0,2,0,0,0,0,withheld
+A-040,5,5,0,5,c2a8f2a6b03b6379c58e370942e1e5845bff86cc37cb891362347878f48aeb97,withheld_copy,,0,2,0,0,0,0,withheld
+A-041,5,5,0,5,c2a8f2a6b03b6379c58e370942e1e5845bff86cc37cb891362347878f48aeb97,withheld_copy,,0,2,0,0,0,0,withheld
+A-007,7,1,6,0,,manual_scope_needed,parser,0,8,0,0,0,0,withheld
+A-042,13,13,0,13,04616b800b80a3d5a6f07699482c9faf1e979faed4eee90fdf7e8267ba74f709,withheld_copy,,0,23,81,13,0,0,withheld
+A-005,1,1,0,1,3f7361fb4918ced3fa7e0740ce0a2891fd22530ae876c845fe9d0607458bc781,withheld_copy,,0,2,22,1,0,0,withheld
+A-100,3,3,0,3,79ffc1e68738c34e9fa6e7293533c13e747e98741757e8fdf8cc710db34d6a8b,withheld_copy,,0,5,203,1,0,0,withheld
+A-110,6,5,1,0,,manual_scope_needed,test_scope,0,4,410,1,0,0,withheld
+A-067,31,29,2,0,,manual_scope_needed,context test_scope,0,42,590,63,0,0,withheld
+A-045,17,16,1,0,,manual_scope_needed,file_scope,0,18,24,5,0,0,withheld
+A-096,32,31,1,0,,manual_scope_needed,context,0,44,2600,24,0,0,withheld
+A-036,5,5,0,5,c6d465683cfc12e5d9aaae7279ad3f0be5db2105791a7b4ebff89d05909cc795,withheld_copy,,0,0,0,0,0,0,withheld
+A-089,2,2,0,2,24daddcbfe05f4e02624326d7b1440c4f41543e619f0fdb6fba3a065a3c6af2e,withheld_copy,,0,0,5,0,0,0,withheld
+A-024,7,5,2,0,,manual_scope_needed,document_inclusion unclosed_example,0,2,413,4,0,0,withheld
+A-029,38,37,1,0,,manual_scope_needed,document_inclusion,0,25,44,8,0,0,withheld
+A-076,1,1,0,1,28b32be38bd6b4020f481685ae6a03c911e72911ce11ea723879736606b79c8c,withheld_copy,,0,2,0,0,0,0,withheld
+A-074,1,1,0,1,8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26,withheld_copy,,0,0,0,0,0,0,withheld
+A-019,1,1,0,1,c4b82a49ebf2bbd19ede4f3bc04d2411774159611943be74453fab3186c661cb,withheld_copy,,0,2,0,1,0,0,withheld
+A-020,9,8,1,0,,manual_scope_needed,context,0,31,21,0,0,0,withheld
+A-065,14,14,0,14,e8cbaf489c7dfbb3c67d4effc430a4cd2b5eadbb3452f4abcb809758b3c81da8,withheld_copy,,0,4,40,18,0,0,withheld
+A-068,1,0,1,0,,manual_scope_needed,document_inclusion,0,2,0,0,0,0,withheld
+A-084,4,4,0,4,dd772bcda9a5a0d90d77d9533b9f3c3f85887624a7bace29a8336422599d3b68,withheld_copy,,0,9,168,1,0,0,withheld
+A-092,11,10,1,0,,manual_scope_needed,file_scope,0,2,770,7,0,0,withheld
+A-118,5,4,1,0,,manual_scope_needed,context,0,4,94,6,0,0,withheld
+A-009,29,27,2,0,,manual_scope_needed,document_inclusion file_scope,0,205,771,11,0,0,withheld
+A-015,28,27,1,0,,manual_scope_needed,document_inclusion,0,32,5084,175,0,0,withheld
+A-022,10,9,1,0,,manual_scope_needed,document_inclusion,0,6,0,3,0,0,withheld
+A-025,255,247,8,0,,manual_scope_needed,file_scope test_scope unclosed_example,0,199,10447,153,0,0,withheld
+A-087,332,324,8,0,,manual_scope_needed,file_scope test_scope unclosed_example,0,245,15184,290,0,0,withheld
+A-055,12,9,3,0,,manual_scope_needed,identifier parser,1,2,573,7,0,0,withheld
+A-070,2,2,0,2,0c605c0df5c7e79bdb8b85ff8e1a110b42c45df7fc53e5c1afd442e2c86640cc,withheld_copy,,0,0,136,12,0,0,withheld
+A-072,7,4,3,0,,manual_scope_needed,context document_inclusion test_scope,0,18,970,95,0,0,withheld
+A-090,339,338,1,0,,manual_scope_needed,document_inclusion,0,34,1342,68,0,0,withheld
+A-097,21,17,4,0,,manual_scope_needed,context test_scope,0,48,1991,75,0,0,withheld
+A-011,9,9,0,9,12da979040ce19603dcd5361ebca94b904967c2851de489de20d0ff54f30df69,withheld_copy,,0,0,0,7,0,0,withheld
+A-037,137,136,1,0,,manual_scope_needed,context,1,26,2591,5,0,0,withheld
+A-056,19,18,1,0,,manual_scope_needed,context,0,10,568,9,0,0,withheld
+A-077,7,7,0,7,e56c5088b811f29d6730d0a96aad8044735512de0fc38e2b37b59127c65a532e,withheld_copy,,0,41,41,2,0,0,withheld
+A-113,6,6,0,6,e02afb79cb40b8446cdab5d17dc9742ae7a321f32113b4ae67707fb38ef2d235,withheld_copy,,0,8,298,22,0,0,withheld
+A-014,8,8,0,8,03afec246ed58677b684e6e1a564d7f0f207203c5364477652929333ed90c29a,withheld_copy,,0,8,136,0,0,0,withheld
+A-017,14,11,3,0,,manual_scope_needed,parser,0,6,0,0,0,0,withheld
+A-038,57,35,22,0,,manual_scope_needed,context document_inclusion,0,175,1835,47,0,0,withheld
+A-043,4,4,0,4,2477ec7f4d95eaed0984046bbac46029ae94c78beab11e647849f89172c075e8,withheld_copy,,0,2,0,0,0,0,withheld
+A-064,2,2,0,2,37455c3208b52917a85e5be636c38eb0c826e65fb9b3a614ca59634aad72f804,withheld_copy,,0,4,0,0,0,0,withheld
+A-102,25,24,1,0,,manual_scope_needed,file_scope,0,12,0,1,0,0,withheld
+A-044,1,1,0,1,156d7f1ad347d049edf28e0ca248315761939de10afcba1acbb7ff191e93ebb4,withheld_copy,,0,4,11,6,0,0,withheld
+A-106,3,2,1,0,,manual_scope_needed,context,0,0,520,23,0,0,withheld
+A-109,48,36,12,0,,manual_scope_needed,document_inclusion parser,0,66,1691,10,0,0,withheld
+A-111,3,2,1,0,,manual_scope_needed,document_inclusion,0,4,1399,0,0,0,withheld
+A-010,4,3,1,0,,manual_scope_needed,identifier,0,0,124,1,0,0,withheld
+A-058,12,11,1,0,,manual_scope_needed,parser,0,70,263,8,0,0,withheld
+A-061,7,7,0,7,f74eb7d1d90db58efc6e400ceaabb053c5d45d5db6aa3808a8bab6d8ef90ca8b,withheld_copy,,1,2,10,0,0,0,withheld
+A-094,180,180,0,180,2653a10e5be0c2933a31e7ff3dfcbd479c81c533e1495efca95bdd82e0e3bc90,withheld_copy,,0,6,2876,92,0,0,withheld
+A-026,8,8,0,8,6815dded8d7887b15afa006767e83d4b097a171dc558c254037bc25ad4bf4a26,withheld_copy,,0,6,1499,51,0,0,withheld
+A-027,19,19,0,19,b2adcf3e232953e2c5317049995a6f529cd2f5f1896fe1e4985f6e955fecbb36,withheld_copy,,0,6,2183,8,0,0,withheld
+A-034,9,9,0,9,6966b281287e98e7ffa2fc92b078f22d43e1115b283f8b3f1a10d828bbdb894a,withheld_copy,,0,6,13,0,0,0,withheld
+A-057,8,8,0,8,381cd231d442be49a360498da3f636c80064ce2de347cc29600c992a476d6cec,withheld_copy,,0,10,0,0,0,0,withheld
+A-093,15,14,1,0,,manual_scope_needed,file_scope,0,17,18,0,0,0,withheld
+A-030,11,10,1,0,,manual_scope_needed,parser,0,70,257,8,0,0,withheld
+A-091,1,1,0,1,425712660bb3d4ffdc709e8821265dade8e7d6f76907ea36d33ae1312681215f,withheld_copy,,0,0,83,1,0,0,withheld
+A-095,28,27,1,0,,manual_scope_needed,document_inclusion,0,32,5084,175,0,0,withheld
+A-105,36,31,5,0,,manual_scope_needed,document_inclusion file_scope unclosed_example,0,45,1500,6,0,0,withheld
+A-107,8,7,1,0,,manual_scope_needed,file_scope,0,56,1409,39,0,0,withheld
+A-059,17,17,0,17,4f9d59dc8c2db6c9c92c2f87760df6827879447f9748e2f4239561bbb6772c1d,withheld_copy,,0,8,345,2,0,0,withheld
+A-066,1,1,0,1,c747b60cddb643da3676864b90856b00635e43f3c768e113a16803427976eade,withheld_copy,,0,0,181,1,0,0,withheld
+A-032,6,6,0,6,79bf6b1d97105e7a17ff8479ebb4318d850a1ddf15780b3e2a250bcfa3298e47,withheld_copy,,0,8,0,0,0,0,withheld
+A-053,8,8,0,8,637f85b69b4e8feec30e5b289eac86c7a83d48756700e2d30d918e422106cfb7,withheld_copy,,0,5,0,0,0,0,withheld
+A-069,54,52,2,0,,manual_scope_needed,parser,0,14,35,18,0,0,withheld
+A-080,1,1,0,1,1562f34ffb4adbc5958487699c34cf41cfc33de5033237013cc34743d4f5dafd,withheld_copy,,0,2,17,0,0,0,withheld
+A-083,7,7,0,7,ef40b70cf3dee86d8dbbb3c5b1ab56afbac8d045ca597836213c45d6e304b8df,withheld_copy,,0,45,181,3,0,0,withheld
+A-101,1,1,0,1,e7387eb703c39cd3d9e66509ad809dd8e7e3a1671053e58e4fe3e0fc1f711563,withheld_copy,,0,10,14,0,0,0,withheld
+A-073,1,1,0,1,6dcf167ceedca9170ba8cc0b3811aecc54846989c16ce3b0c69dfc739a431ce7,withheld_copy,,0,2,0,0,0,0,withheld
+A-117,3,3,0,3,f95cf2a74f9d867c84b9a8ea5993ae70e57ad452431f9518dce1609c5d52e952,withheld_copy,,0,6,58,0,0,0,withheld
+A-008,1,1,0,1,88f99d5177d0faaefc1eae29987529e4d48c0e1fdd1903f24b0807cf81327aa6,withheld_copy,,0,0,89,3,0,0,withheld
+A-112,1,0,1,0,,manual_scope_needed,unclosed_example,0,0,0,0,0,0,withheld
+A-003,70,19,51,0,,manual_scope_needed,context document_inclusion parser,0,84,59,3,0,0,withheld
+A-016,3,3,0,3,23542c852042f1cb2b3c08e6a813556e528c0ff040307f5faf2f0b5e56549504,withheld_copy,,0,24,16,1,0,0,withheld
+A-018,3,3,0,3,e36d18b38c03fb3c8890bccad1144669543deb335f1bb65ce82e1cd671f20afd,withheld_copy,,0,4,89,0,0,0,withheld
+A-023,1,1,0,1,ae54323796d75de84e92501c26603f4fc3105dc2e3b23dee5e689cad872fad24,withheld_copy,,0,2,105,2,0,0,withheld
+A-033,24,22,2,0,,manual_scope_needed,test_scope,0,30,49,0,0,0,withheld
+A-046,1,1,0,1,75c66223af43c7b5c815fe6df7df4152f7920ab170a1354e25568092cbfb1f18,withheld_copy,,0,0,0,1,0,0,withheld
+A-048,2,1,1,0,,manual_scope_needed,file_scope,0,65,71,2,0,0,withheld
+A-050,8,8,0,8,b9de10ec47d11d6ac74df3d8f50b6fbfc3a099fc9a2b20296c5fb7837f3a0d17,withheld_copy,,0,0,0,0,0,0,withheld
+A-051,80,65,15,0,,manual_scope_needed,document_inclusion parser test_scope,0,307,972,0,0,0,withheld
+A-078,156,156,0,156,23915d708efcfdce0b5b2d7c16e610b291addfcae7ea22aff45906d0ac0ebbf2,withheld_copy,,1,4,2342,71,0,0,withheld
+A-082,16,16,0,16,85820ce5ebdefe4931b48ae635a0e9591442896d0d5ef0780214fc33fbc2d958,withheld_copy,,0,22,122,4,0,0,withheld
+A-052,3,3,0,3,07021acb6a4e52fde01d26b1d0fdc8e239d9917c93ba220d08d347ff108e02eb,withheld_copy,,0,0,64,0,0,0,withheld
+A-079,2,2,0,2,f6cab405dac94666a9b249d77a87c8df8d7037711be4c4a63fb6d2e7ff93cb10,withheld_copy,,0,2,188,2,0,0,withheld
+A-081,4,4,0,4,05108e2b7c7e8fee047adc6195f48f377cc40cf02c87eb126fb6d04c7eb3a682,withheld_copy,,0,0,35,0,0,0,withheld
+A-086,2,2,0,2,851fae8feaa1f8f21e3a8e58e7f2a3c03cc13df8134190ff14ad171cd171f2fe,withheld_copy,,0,0,0,0,0,0,withheld
+A-088,1,0,1,0,,manual_scope_needed,unclosed_example,0,0,0,0,0,0,withheld
+A-098,16,15,1,0,,manual_scope_needed,file_scope,0,21,50,18,0,0,withheld
+A-103,28,27,1,0,,manual_scope_needed,document_inclusion,0,4,13,2,0,0,withheld
+A-104,123,113,10,0,,manual_scope_needed,context document_inclusion parser test_scope unclosed_example,0,98,1197,18,0,0,withheld
+A-115,10,10,0,10,6e505d985e346c0657c6df49aae824ff7dbca48856f5c48c064163811ee61082,withheld_copy,,0,8,153,6,0,0,withheld
+A-120,12,11,1,0,,manual_scope_needed,identifier,1,0,771,20,0,0,withheld
+A-013,13,13,0,13,45e16a07130529495a826de9305f356334bc4d4c55de2091ed317a4347bb2e86,withheld_copy,,0,0,0,2,0,0,withheld
+A-047,3,3,0,3,1c60fd8abcf220bca3594f46e25b932582ef69fb640f4ed0726466b8c1398ccd,withheld_copy,,0,0,426,1,0,0,withheld
+A-054,11,11,0,11,5552c7464e00d032a018a7879bbd4fc6b0af31497ca3b550f36656b3a2ac939d,withheld_copy,,0,0,21,2,0,0,withheld
+A-116,3,2,1,0,,manual_scope_needed,file_scope,0,48,0,1,0,0,withheld
+A-049,3,1,2,0,,manual_scope_needed,file_scope unclosed_example,0,116,0,3,0,0,withheld
+A-063,1,0,1,0,,manual_scope_needed,parser,0,0,0,0,0,0,withheld
+A-099,1,1,0,1,fc6e5a56f90f067d888887e6f8bf3a6f9dddc4a31d473b01f2422c142c5ec5e8,withheld_copy,,0,4,626,3,0,0,withheld
+A-114,29,27,2,0,,manual_scope_needed,document_inclusion file_scope,0,205,771,11,0,0,withheld
+A-001,3,3,0,3,6065cd73f3d83aac64f405c23f2b9dcc8885d1d4f8de757f646ea01569286aaf,withheld_copy,,0,2,0,0,0,0,withheld
+A-006,6,6,0,6,527b1394f18706c559f9a5dc5c39905da0a07ff65f672348f0fe850e5d1d0b8e,withheld_copy,,0,4,24,1,0,0,withheld
+A-031,42,39,3,0,,manual_scope_needed,context document_inclusion identifier,0,14,186,18,0,0,withheld
+A-071,4,4,0,4,046812cd0019a5f65312fbae07dcd727573ef90a46fec7d5166ade3729031298,withheld_copy,,0,2,183,0,0,0,withheld
+A-108,17,16,1,0,,manual_scope_needed,file_scope,0,18,65,21,0,0,withheld
+A-060,29,20,9,0,,manual_scope_needed,context document_inclusion,0,9,1615,12,0,0,withheld
+A-012,1,0,1,0,,manual_scope_needed,document_inclusion,0,0,100,0,0,0,withheld
+A-021,7,6,1,0,,manual_scope_needed,context,0,0,563,7,0,0,withheld
+A-035,1,1,0,1,c780ffc7b6297232ac210be4021366417ee3f8670640c9b35965996d24c18607,withheld_copy,,0,2,348,1,0,0,withheld
+A-085,4,4,0,4,d538d0882cc83fe6e15e5abafac7c70367420efdb371926d10da82262945aaa0,withheld_copy,,0,4,31,0,0,0,withheld

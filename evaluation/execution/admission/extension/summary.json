@@ -1,0 +1,32 @@
+{
+  "added_roles": {
+    "private_regression": 4,
+    "target": 6
+  },
+  "blocks_lifted": 0,
+  "cohort": {
+    "carried": 102,
+    "extension": 14,
+    "pilot": 4
+  },
+  "cross_batch_groups": 5,
+  "identified_target_and_pair_ids": 8,
+  "identified_target_ids": 10,
+  "isolation_groups": 109,
+  "multi_id_groups": 8,
+  "new_approvals": 0,
+  "new_submission_ready": 0,
+  "new_target_runs": 0,
+  "private_observations": {
+    "matched": 22,
+    "old_matched_reference_assertion_mismatch": 1
+  },
+  "public_pair_ids": 23,
+  "reviewed_ids": 14,
+  "status": {
+    "待复核": 9,
+    "阻塞": 5
+  },
+  "unknown_usage_groups": 109,
+  "unrepresented_batches": 40
+}

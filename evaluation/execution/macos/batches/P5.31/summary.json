@@ -1,0 +1,21 @@
+{
+  "cases": 19,
+  "checks": 152,
+  "client_pairs": 19,
+  "compatibility_checks": 8,
+  "compatibility_miri": {
+    "not_run": 4,
+    "pass": 4
+  },
+  "compile": {
+    "failed": 4,
+    "pass": 148
+  },
+  "matching_both": 18,
+  "miri": {
+    "not_run": 4,
+    "pass": 148
+  },
+  "phase": "P5.31",
+  "source_sha256": "d7442ba8f5c81afed1dfb7be75e62b5774371557a85d4208b2c54f20f3c9f87c"
+}

@@ -1,0 +1,51 @@
+﻿a_id,scenario_id,role,origin,configurations,observations,scoring,evidence
+A-005,A-005-BASE,legal_control,baseline,archived,compile_failed,no,../adjudication/controls.csv
+A-005,A-005-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-007,A-007-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-007,A-007-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-008,A-008-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-019,A-019-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-019,A-019-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-020,A-020-BASE,legal_control,baseline,archived,metadata_blocked,no,../adjudication/controls.csv
+A-020,A-020-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-029,A-029-P4,legal_control,p4_public,dev,matched,no,p4/controls/receipts.json
+A-036,A-036-BASE,legal_control,baseline,archived,compile_failed,no,../adjudication/controls.csv
+A-036,A-036-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-042,A-042-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-062,A-062-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-062,A-062-H-legal_control-01,legal_control,p2_history,debug release,debug normal/normal x2 | release normal/normal x2,no,p2/history/history.json
+A-062,A-062-H-profile_probe-01,profile_probe,p2_history,debug release,debug runtime_ub/normal x2 | release normal/normal x2,no,p2/history/history.json
+A-062,A-062-H-target-01,target,p2_history,debug release,debug runtime_ub/normal x2 | release runtime_ub/normal x2,no,p2/history/history.json
+A-062,A-062-H-target-02,target,p2_history,debug release,debug runtime_ub/normal x2 | release runtime_ub/normal x2,no,p2/history/history.json
+A-062,A-062-P1,legal_control,p1_public,dev,matched,no,p1/public.json
+A-062,A-062-P2,private_regression,p2_regression,dev,matched,no,p2/regression/summary.json
+A-065,A-065-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-065,A-065-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-068,A-068-BASE,legal_control,baseline,archived,metadata_blocked,no,../adjudication/controls.csv
+A-068,A-068-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-073,A-073-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-073,A-073-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-074,A-074-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-074,A-074-H-legal_control-01,legal_control,p2_history,debug release,debug normal/normal x2 | release normal/normal x2,no,p2/history/history.json
+A-074,A-074-H-supplemental-01,supplemental,p2_history,debug release,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,no,p2/history/history.json
+A-074,A-074-H-supplemental-02,supplemental,p2_history,debug release,debug runtime_ub/compile_rejection x1 | release runtime_ub/compile_rejection x1,no,p2/history/history.json
+A-074,A-074-H-supplemental-03,supplemental,p2_history,debug release,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,no,p2/history/history.json
+A-074,A-074-H-supplemental-04,supplemental,p2_history,debug release,debug normal/normal x1 | release normal/normal x1,no,p2/history/history.json
+A-074,A-074-H-target-01,target,p2_history,debug release,debug runtime_ub/compile_rejection x2 | release runtime_ub/compile_rejection x2,no,p2/history/history.json
+A-074,A-074-H-target-02,target,p2_history,debug release,debug runtime_ub/compile_rejection x2 | release runtime_ub/compile_rejection x2,no,p2/history/history.json
+A-074,A-074-P1,legal_control,p1_public,dev,matched,no,p1/public.json
+A-074,A-074-P2,private_regression,p2_regression,dev,matched,no,p2/regression/summary.json
+A-075,A-075-C01,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-075,A-075-C02,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-076,A-076-P4,legal_control,p4_public,dev,matched,no,p4/controls/receipts.json
+A-078,A-078-C01,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-078,A-078-C02,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-082,A-082-C01,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-082,A-082-C02,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv
+A-084,A-084-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-089,A-089-P4,legal_control,p4_public,dev,nonzero/matched; cause unresolved,no,p4/controls/held.json
+A-117,A-117-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-117,A-117-P3,legal_control,p3_public,dev release,matched,no,p3/controls/receipts.jsonl
+A-118,A-118-BASE,legal_control,baseline,archived,matched,no,../adjudication/controls.csv
+A-118,A-118-P3,legal_control,p3_public,dev,matched,no,p3/controls/receipts.jsonl
+A-119,A-119-C01,compile_target,compile_history,archived_baseline,accepted/rejected x3,no,p5/compile/scenarios.csv

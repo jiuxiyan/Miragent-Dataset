@@ -1,0 +1,18 @@
+{
+  "a_id": "L-017",
+  "case_id": "CVE-2020-35860",
+  "crate": "cbox",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/cbox-0.3.0/Cargo.toml",
+  "selection": "last_at_disclosure",
+  "source_archive": "source/cbox-0.3.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "all_library_rs_match_local",
+  "source_sha256": "e4198143b96d30e1758ebe0abab558e0845f09b36d83872d88db34911349321f",
+  "source_tree": "source/cbox-0.3.0",
+  "source_tree_sha256": "ec0a6f21b98238b5d03e208e6e1a17c2c9b6f5fc00bb3cc78741898b18cc7a02",
+  "vulnerable_version": "0.3.0"
+}

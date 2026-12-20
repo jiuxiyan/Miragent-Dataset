@@ -1,0 +1,18 @@
+{
+  "a_id": "L-044",
+  "case_id": "CVE-2021-29935",
+  "crate": "rocket_http",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/rocket_http-0.4.6/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/rocket_http-0.4.6.crate",
+  "source_checksum_verified": true,
+  "source_match": "A105_archive_matches",
+  "source_sha256": "a9d087de7203c7a60a0ed5cd3a135b552dbfbed9932c52d49d083e8629935257",
+  "source_tree": "source/rocket_http-0.4.6",
+  "source_tree_sha256": "d61ebb95cc51aa2f9b556ba810609d249224f50abad81b0b473346316097599f",
+  "vulnerable_version": "0.4.6"
+}

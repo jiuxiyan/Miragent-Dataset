@@ -1,0 +1,20 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -700,7 +700,7 @@
+     ///     println!("key: {} val: {}", key, val);
+     /// }
+     /// ```
+-    pub fn iter<'a>(&'_ self) -> Iter<'a, K, V> {
++    pub fn iter(&self) -> Iter<'_, K, V> {
+         Iter {
+             len: self.len(),
+             ptr: unsafe { (*self.head).next },
+@@ -735,7 +735,7 @@
+     ///     }
+     /// }
+     /// ```
+-    pub fn iter_mut<'a>(&'_ mut self) -> IterMut<'a, K, V> {
++    pub fn iter_mut(&mut self) -> IterMut<'_, K, V> {
+         IterMut {
+             len: self.len(),
+             ptr: unsafe { (*self.head).next },

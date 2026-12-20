@@ -1,0 +1,47 @@
+[
+  {
+    "a_id": "A-033",
+    "goals": 1,
+    "observations": 2,
+    "original": "runtime_failure",
+    "other_profiles": 0,
+    "profile": "debug",
+    "reference": "program_abort"
+  },
+  {
+    "a_id": "A-051",
+    "goals": 1,
+    "observations": 3,
+    "original": "runtime_failure",
+    "other_profiles": 1,
+    "profile": "release",
+    "reference": "normal"
+  },
+  {
+    "a_id": "A-052",
+    "goals": 1,
+    "observations": 4,
+    "original": "runtime_failure",
+    "other_profiles": 2,
+    "profile": "release",
+    "reference": "program_abort"
+  },
+  {
+    "a_id": "A-098",
+    "goals": 1,
+    "observations": 2,
+    "original": "runtime_failure",
+    "other_profiles": 0,
+    "profile": "debug",
+    "reference": "handled"
+  },
+  {
+    "a_id": "A-120",
+    "goals": 1,
+    "observations": 2,
+    "original": "runtime_failure",
+    "other_profiles": 0,
+    "profile": "debug",
+    "reference": "normal"
+  }
+]

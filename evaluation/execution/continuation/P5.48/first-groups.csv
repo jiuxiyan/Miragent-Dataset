@@ -1,0 +1,7 @@
+﻿group,a_id,track,members,technical,required_pairs,scope_at_cut,usage_check,technical_check,group_check,current_handoff,signed,external_delivery
+A-119,A-119,compile,A-119,True,3,8c00b9123b16afbd586494b214dbf5232040f4455ad41b3815225de91bbf5181,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核无额外特性基线、可选配置、维护出处及文档边界,单题独立决定,none,False,none
+A-075,A-075,compile,A-075,True,4,a7980fc35c9d59b1b7dd6459561d832fd78df2cbcdf0aafb3860d590d4cf1b99,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核两项编译场景的共同目标、维护改动与资源状态,单题独立决定,none,False,none
+A-082,A-082,compile,A-082,True,4,7678d5e57bd8cb57ccf6481ef46f828294bbc6ccfe262c34e987fd550bf35a9a,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核两项预期诊断、维护树与后续版本的区别，分开四份旧回执,单题独立决定,none,False,none
+A-061,A-061,runtime,A-061 A-078 A-094,False,,6bb8a607266e918133922de4daf6831e50b2cf290e5d0b713b2192485372173d,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核两端历史选包记录与原工作树的关系。不得沿用 A-078 的编译结论,三题分别签认，可据实暂缓未齐项,none,False,none
+A-061,A-078,compile,A-061 A-078 A-094,True,4,3feb2fcc8c050a79b770ad0e5596e6fb556feef44d2301587082dde25d90076c,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核两项编译诊断、主配置与原锁差别、两类正常对照的覆盖价值,三题分别签认，可据实暂缓未齐项,none,False,none
+A-061,A-094,runtime,A-061 A-078 A-094,False,,cd5410d431b080ce45dd7ab3f5a4b39f2f0393e38e2a9531490648e7160f9ad2,核实提示、检索、示例、选模和调优的使用时期与方法版本，当次未运行声明限于记录本身,核原锁可编译与主配置受阻的区别。不得沿用 A-078 的编译结论,三题分别签认，可据实暂缓未齐项,none,False,none

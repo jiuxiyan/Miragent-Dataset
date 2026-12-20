@@ -1,0 +1,7 @@
+﻿a_id,case_id,track,isolation_group,crate,old_version,reference_version,collection,reason,original_entries,admission_condition
+A-002,MRG-CRATES-ASCII-0001,runtime,A-002,ascii,0.9.2,0.9.3,B20261016-086,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证
+A-004,MRG-CRATES-BORROWCK-SACRIFICES-0001,runtime,A-004,borrowck_sacrifices,0.1.0,0.2.0,B20261017-087,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证
+A-028,MRG-CRATES-CAJA-0001,runtime,A-028,caja,0.2.1,0.3.0,B20261014-081,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证
+A-039,MRG-CRATES-JXLGRID-0001,runtime,A-039,jxl-grid,0.6.1,0.6.2,B20261014-082,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证
+A-040,MRG-CRATES-JXLGRID-0002,runtime,A-039,jxl-grid,0.6.1,0.6.2,B20261015-083,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证
+A-041,MRG-CRATES-JXLGRID-0003,runtime,A-039,jxl-grid,0.6.1,0.6.2,B20261015-084,no_original_entry,0,补入与相同原编号及原批次绑定的非空入口和工程凭证，再做两端验证

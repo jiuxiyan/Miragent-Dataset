@@ -1,0 +1,40 @@
+{
+  "cases": 120,
+  "matching_both_locks": 68,
+  "old_files": 2829,
+  "old_vcs": {
+    "missing": 16,
+    "no_declared_commit": 22,
+    "not_exact": 82
+  },
+  "original_binding": {
+    "ambiguous": 2,
+    "no_target": 1,
+    "old": 156,
+    "old_hint": 3,
+    "reference": 85,
+    "unresolved": 2,
+    "variant": 11
+  },
+  "reference_files": 2889,
+  "reference_vcs": {
+    "dirty": 1,
+    "exact": 19,
+    "missing": 5,
+    "no_declared_commit": 24,
+    "not_exact": 71
+  },
+  "released": 0,
+  "resolution": {
+    "local_version_only": 240,
+    "not_established": 10,
+    "registry_checksum": 8,
+    "source_conflict": 2
+  },
+  "root": {
+    "absent": 10,
+    "conflict": 2,
+    "unique": 248
+  },
+  "views": 260
+}

@@ -1,0 +1,597 @@
+diff --git a/src/cache.rs b/src/cache.rs
+--- a/src/cache.rs
++++ b/src/cache.rs
+@@ -1,60 +1,26 @@
+-use std::{sync::Arc, thread::JoinHandle, time::Duration};
+-
+-// use crossbeam::channel::{Receiver, bounded};
+-
+ use kanal::{bounded, Receiver};
++use std::thread::JoinHandle;
+ 
+-use crate::vec::SyncVec;
+-
++/// Deliver owned objects instead of borrowing from a growing vector.
+ pub struct CachePackage<T: Default> {
+-    list: Arc<SyncVec<T>>,
+-    receiver_index: Receiver<usize>,
++    ready: Receiver<T>,
+     _thread_join: JoinHandle<()>,
+ }
+ 
+-impl<T: Default + 'static> CachePackage<T> {
++impl<T: Default + Send + 'static> CachePackage<T> {
+     pub fn new(cap: usize, mem_size: usize) -> Self {
+-        let mut index: usize = 0;
+-        let list = Arc::new(SyncVec::new());
+-        let list_c = list.clone();
+-        let (tx, rx) = bounded(cap);
+-        // let (tx, rx) = crossbeam::channel::bounded(cap);
+-        debug!("cache_package mem_size: {} kb", mem_size / 1024);
+-        let _thread_join = std::thread::Builder::new()
++        let (sender, ready) = bounded(cap);
++        let thread = std::thread::Builder::new()
+             .stack_size(mem_size)
+-            .spawn(move || loop {
+-                let v = T::default();
+-                list_c.push(v);
+-                if let Err(_e) = tx.try_send(index) {
+-                    // error!("cache_package tx.send error: {_e}");
+-                    std::thread::sleep(std::time::Duration::from_secs(1));
+-                } else {
+-                    index += 1;
+-                }
++            .spawn(move || {
++                while sender.send(T::default()).is_ok() {}
+             })
+-            .unwrap();
+-        Self {
+-            list,
+-            receiver_index: rx,
+-            _thread_join,
+-        }
++            .expect("cannot start cache worker");
++        Self { ready, _thread_join: thread }
+     }
+ 
+-    #[inline(always)]
+-    pub fn next(&self) -> &T {
+-        self.receiver_index
+-            .try_recv()
+-            .map(|i| match i {
+-                Some(i) => &self.list[i],
+-                None => {
+-                    warn!("cache_package.try_recv None");
+-                    self.list.push_return(T::default())
+-                }
+-            })
+-            .unwrap_or_else(|_e| {
+-                warn!("cache_package.try_recv error: {_e}");
+-                self.list.push_return(T::default())
+-            })
++    pub fn next(&self) -> T {
++        self.ready.try_recv().ok().flatten().unwrap_or_default()
+     }
+ }
+ 
+diff --git a/src/fast_thread_pool/pool.rs b/src/fast_thread_pool/pool.rs
+--- a/src/fast_thread_pool/pool.rs
++++ b/src/fast_thread_pool/pool.rs
+@@ -301,21 +301,34 @@ impl ThreadPool {
+         let mut on_fast_idx = -1;
+ 
+         // 找最少任务数的线程
++        // 记住的线程槽位只有在仍然存在时才沿用; 否则重新挑选
+         #[cfg(not(feature = "thread_dispatch"))]
+-        let thread_idx = self.threads_fast_idx[i7].load().unwrap_or_else(|| {
+-            let min = self.count_task_min(i7);
+-            let idx = min.get_idx();
+-            if let IdxStatus::Remember(idx) = &min {
+-                on_fast_idx = *idx as i32;
++        let thread_idx = match self.threads_fast_idx[i7].load() {
++            Some(i) if self.threads_fast.get_uncheck(i).is_some() => i,
++            _ => {
++                let min = self.count_task_min(i7);
++                let idx = min.get_idx();
++                if let IdxStatus::Remember(idx) = &min {
++                    on_fast_idx = *idx as i32;
++                }
++                idx
+             }
+-            idx
+-        });
++        };
+ 
+         // 如果当前任务堆积小于5个, 则使用当前线程; 否则就去找最少任务数的线程
+         // 有任务调度的线程方法, 如果有任务堆积则通过找任务数最少的线程来提交任务
+         #[cfg(feature = "thread_dispatch")]
+         let thread_idx = match self.threads_fast_idx[i7].load() {
+-            Some(i) if self.threads_fast[i].count.load() < 1000 => i,
++            // 只沿用仍然存在、且任务数未超限的线程槽位; 其它情况走下面的回退路径
++            Some(i)
++                if self
++                    .threads_fast
++                    .get_uncheck(i)
++                    .map(|t| t.count.load())
++                    .is_some_and(|count| count < 1000) =>
++            {
++                i
++            }
+             _ => {
+                 let min = self.count_task_min(i7);
+                 let idx = min.get_idx();
+@@ -328,7 +341,10 @@ impl ThreadPool {
+ 
+         // 提交任务
+         let lock = self.stock_lock[i7].clone();
+-        self.threads_fast[thread_idx].spawn(move |core| {
++        self.threads_fast
++            .get_uncheck(thread_idx)
++            .expect("fast thread slot removed")
++            .spawn(move |core| {
+             let lock_v = lock.lock();
+             // print!(" {i7} theads_fast: {thread_idx} ");
+             f();
+diff --git a/src/vec.rs b/src/vec.rs
+--- a/src/vec.rs
++++ b/src/vec.rs
+@@ -1,351 +1,132 @@
+-#[cfg(feature = "reentrant_lock")]
+-use parking_lot::{ReentrantMutex as Mutex, ReentrantMutexGuard as MutexGuard};
+-
+-#[cfg(feature = "std_lock")]
+-use std::sync::{Mutex, MutexGuard};
+-
++use parking_lot::{MappedRwLockReadGuard, MappedRwLockWriteGuard, RwLock,
++                  RwLockReadGuard, RwLockWriteGuard};
+ use serde::{Deserializer, Serialize, Serializer};
+-use std::cell::UnsafeCell;
+ use std::fmt::{Debug, Formatter};
+-use std::ops::{Deref, DerefMut, Index};
+-use std::slice::{Iter as SliceIter, IterMut as SliceIterMut};
+ use std::sync::Arc;
+ use std::vec::IntoIter;
+ 
+-
+-
++/// Access to the elements is valid while the corresponding guard is alive.
++/// Release read guards and iterators before writing through a shared handle.
+ pub struct SyncVec<V> {
+-    dirty: UnsafeCell<Vec<V>>,
+-
+-    lock: Mutex<()>,
++    values: RwLock<Vec<V>>,
+ }
+ 
+-/// this is safety, dirty mutex ensure
+-unsafe impl<V> Send for SyncVec<V> {}
+-
+-/// this is safety, dirty mutex ensure
+-unsafe impl<V> Sync for SyncVec<V> {}
++pub type ReadGuard<'a, V> = MappedRwLockReadGuard<'a, V>;
++pub type VecRefMut<'a, V> = MappedRwLockWriteGuard<'a, V>;
+ 
+ impl<V> Default for SyncVec<V> {
+-    fn default() -> Self {
+-        Self::new()
+-    }
++    fn default() -> Self { Self::new() }
+ }
+ 
+ impl<V> From<Vec<V>> for SyncVec<V> {
+-    fn from(v: Vec<V>) -> Self {
+-        Self::with_vec(v)
+-    }
+-}
+-
+-impl<V> SyncVec<V>
+-where
+-    V: Clone,
+-{
+-    pub fn to_vec(&self) -> Vec<V> {
+-        let mut v = Vec::new();
+-        for i in self.iter() {
+-            v.push(i.clone());
+-        }
+-        v
+-    }
++    fn from(values: Vec<V>) -> Self { Self::with_vec(values) }
+ }
+ 
+ impl<V> SyncVec<V> {
+-    pub fn new_arc() -> Arc<Self> {
+-        Arc::new(Self::new())
+-    }
+-
+-    pub const fn new() -> Self {
+-        Self {
+-            dirty: UnsafeCell::new(Vec::new()),
+-            lock: Mutex::new(()),
+-        }
+-    }
+-
+-    pub fn with_capacity(capacity: usize) -> Self {
+-        Self {
+-            dirty: UnsafeCell::new(Vec::with_capacity(capacity)),
+-            lock: Default::default(),
+-        }
+-    }
+-
+-    pub fn with_vec(vec: Vec<V>) -> Self {
+-        Self {
+-            dirty: UnsafeCell::new(vec),
+-            lock: Default::default(),
+-        }
++    pub const fn new() -> Self { Self { values: RwLock::new(Vec::new()) } }
++    pub fn new_arc() -> Arc<Self> { Arc::new(Self::new()) }
++    pub fn with_capacity(n: usize) -> Self { Self::with_vec(Vec::with_capacity(n)) }
++    pub fn with_vec(values: Vec<V>) -> Self { Self { values: RwLock::new(values) } }
++    pub fn from(values: Vec<V>) -> Self { Self::with_vec(values) }
++    pub fn to_vec(&self) -> Vec<V> where V: Clone { self.dirty_ref().clone() }
++    pub fn len(&self) -> usize { self.dirty_ref().len() }
++    pub fn is_empty(&self) -> bool { self.dirty_ref().is_empty() }
++    pub fn clear(&self) {
++        let old = std::mem::take(&mut *self.values.write());
++        drop(old);
+     }
++    pub fn shrink_to_fit(&self) { self.values.write().shrink_to_fit(); }
++    pub fn contains(&self, v: &V) -> bool where V: PartialEq { self.dirty_ref().contains(v) }
++    pub fn dirty_ref(&self) -> RwLockReadGuard<'_, Vec<V>> { self.values.read_recursive() }
+ 
+-    #[inline(always)]
+     pub fn insert(&self, index: usize, v: V) -> Option<V> {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.insert(index, v);
+-        drop(g);
++        self.values.write().insert(index, v);
+         None
+     }
+-
+-    #[inline(always)]
+     pub fn insert_mut(&mut self, index: usize, v: V) -> Option<V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.insert(index, v);
++        self.values.get_mut().insert(index, v);
+         None
+     }
+-
+-    #[inline(always)]
+-    pub fn push(&self, v: V) -> Option<V> {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.push(v);
+-        drop(g);
++    pub fn push(&self, value: V) -> Option<V> {
++        self.values.write().push(value);
+         None
+     }
+-
+-    #[inline(always)]
+-    pub fn push_return(&self, v: V) -> &V {
+-        let _g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        let index = m.len();
+-        m.push(v);
+-        &m[index]
+-    }
+-
+-    #[inline(always)]
+-    pub fn push_vec(&self, input_arr: Vec<V>) -> Option<V> {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        for ele in input_arr.into_iter() {
+-            m.push(ele);
+-        }
+-        drop(g);
++    pub fn push_vec(&self, values: Vec<V>) -> Option<V> {
++        self.values.write().extend(values);
+         None
+     }
+-
+-    pub fn push_mut(&mut self, v: V) -> Option<V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.push(v);
++    pub fn push_mut(&mut self, value: V) -> Option<V> {
++        self.values.get_mut().push(value);
+         None
+     }
+-
+-    pub fn pop(&self) -> Option<V> {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        let r = m.pop();
+-        drop(g);
+-        r
+-    }
+-
+-    pub fn pop_mut(&mut self) -> Option<V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.pop()
++    pub fn push_return(&self, value: V) -> ReadGuard<'_, V> {
++        let mut guard = self.values.write();
++        guard.push(value);
++        RwLockReadGuard::map(RwLockWriteGuard::downgrade(guard), |v| v.last().unwrap())
+     }
+ 
++    pub fn pop(&self) -> Option<V> { self.values.write().pop() }
++    pub fn pop_mut(&mut self) -> Option<V> { self.values.get_mut().pop() }
+     pub fn remove(&self, index: usize) -> Option<V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        if m.len() > index {
+-            let v = m.remove(index);
+-            Some(v)
+-        } else {
+-            None
+-        }
++        let mut guard = self.values.write();
++        if index < guard.len() { Some(guard.remove(index)) } else { None }
+     }
+-
+     pub fn remove_mut(&mut self, index: usize) -> Option<V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        if m.len() > index {
+-            let v = m.remove(index);
+-            Some(v)
+-        } else {
+-            None
+-        }
+-    }
+-
+-    pub fn len(&self) -> usize {
+-        unsafe { (&*self.dirty.get()).len() }
++        let inner = self.values.get_mut();
++        if index < inner.len() { Some(inner.remove(index)) } else { None }
+     }
+ 
+-    pub fn is_empty(&self) -> bool {
+-        unsafe { (&*self.dirty.get()).is_empty() }
++    pub fn get(&self, index: usize) -> Option<ReadGuard<'_, V>> {
++        RwLockReadGuard::try_map(self.dirty_ref(), |v| v.get(index)).ok()
+     }
+-
+-    pub fn clear(&self) {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.clear();
+-        drop(g);
+-    }
+-
+-    pub fn shrink_to_fit(&self) {
+-        let g = self.lock.lock();
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.shrink_to_fit();
+-        drop(g);
+-    }
+-
+-    pub fn from(vec: Vec<V>) -> Self {
+-        let s = Self::with_vec(vec);
+-        s
++    /// Legacy name kept for source compatibility. Access is always checked and a
++    /// missing element is reported as `None` instead of being read out of bounds.
++    pub fn get_uncheck(&self, index: usize) -> Option<ReadGuard<'_, V>> {
++        self.get(index)
+     }
+-
+-    #[inline]
+-    pub fn get(&self, index: usize) -> Option<&V> {
+-        unsafe {
+-            return (&*self.dirty.get()).get(index);
+-        }
+-    }
+-
+-    #[inline]
+-    pub fn get_uncheck(&self, index: usize) -> &V {
+-        unsafe { (&*self.dirty.get()).get_unchecked(index) }
+-    }
+-
+-    #[inline]
+     pub fn get_mut(&self, index: usize) -> Option<VecRefMut<'_, V>> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-
+-        #[cfg(feature = "std_lock")]
+-        let _g = match self.lock.lock() {
+-            Ok(v) => v,
+-            Err(_) => return None,
+-        };
+-
+-        #[cfg(feature = "reentrant_lock")]
+-        let _g = self.lock.lock();
+-
+-        Some(VecRefMut {
+-            _g,
+-            value: Some(m.get_mut(index)?),
+-        })
++        RwLockWriteGuard::try_map(self.values.write(), |v| v.get_mut(index)).ok()
+     }
+ 
+-    #[inline]
+-    pub fn contains(&self, x: &V) -> bool
+-    where
+-        V: PartialEq,
+-    {
+-        let m = unsafe { &mut *self.dirty.get() };
+-        m.contains(x)
++    pub fn iter(&self) -> Iter<'_, V> {
++        Iter { owner: self, remaining: self.len(), index: 0 }
+     }
+-
+-    pub fn iter(&self) -> std::slice::Iter<'_, V> {
+-        unsafe { (&*self.dirty.get()).iter() }
+-    }
+-
+-    pub fn iter_mut(&self) -> IterMut<'_, V> {
+-        let m = unsafe { &mut *self.dirty.get() };
+-
+-        #[cfg(feature = "std_lock")]
+-        let _g = self.lock.lock().unwrap();
+-
+-        #[cfg(feature = "reentrant_lock")]
+-        let _g = self.lock.lock();
+-
+-        let mut iter = IterMut { _g, inner: None };
+-        iter.inner = Some(m.iter_mut());
+-        return iter;
+-    }
+-
+-    pub fn into_iter(self) -> IntoIter<V> {
+-        let m = self.dirty.into_inner();
+-        m.into_iter()
+-    }
+-
+-    pub fn dirty_ref(&self) -> &Vec<V> {
+-        unsafe { &*self.dirty.get() }
+-    }
+-
+-    pub fn into_inner(self) -> Vec<V> {
+-        self.dirty.into_inner()
+-    }
+-}
+-
+-pub struct VecRefMut<'a, V> {
+-    _g: MutexGuard<'a, ()>,
+-
+-    value: Option<&'a mut V>,
+-}
+-
+-impl<'a, V> Deref for VecRefMut<'_, V> {
+-    type Target = V;
+-
+-    fn deref(&self) -> &Self::Target {
+-        self.value.as_ref().unwrap()
+-    }
+-}
+-
+-impl<'a, V> DerefMut for VecRefMut<'_, V> {
+-    fn deref_mut(&mut self) -> &mut Self::Target {
+-        self.value.as_mut().unwrap()
+-    }
+-}
+-
+-impl<'a, V> Debug for VecRefMut<'_, V>
+-where
+-    V: Debug,
+-{
+-    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+-        self.value.fmt(f)
++    pub fn iter_mut(&mut self) -> std::slice::IterMut<'_, V> {
++        self.values.get_mut().iter_mut()
+     }
++    pub fn into_inner(self) -> Vec<V> { self.values.into_inner() }
++    pub fn into_iter(self) -> IntoIter<V> { self.into_inner().into_iter() }
+ }
+ 
++/// Iterate over the elements present when the iterator was created. Each item
++/// gets its own read lease, so it can outlive the iterator without retaining a
++/// raw reference. The iterator holds no lease between items, so a writer can
++/// proceed while iteration is under way; an element removed in the meantime
++/// ends the iteration early.
+ pub struct Iter<'a, V> {
+-    inner: Option<SliceIter<'a, *const V>>,
++    owner: &'a SyncVec<V>,
++    remaining: usize,
++    index: usize,
+ }
+ 
+ impl<'a, V> Iterator for Iter<'a, V> {
+-    type Item = &'a V;
+-
++    type Item = ReadGuard<'a, V>;
+     fn next(&mut self) -> Option<Self::Item> {
+-        let next = self.inner.as_mut().unwrap().next();
+-        match next {
+-            None => None,
+-            Some(v) => {
+-                if v.is_null() {
+-                    None
+-                } else {
+-                    unsafe { Some(&**v) }
+-                }
+-            }
+-        }
+-    }
+-}
+-
+-pub struct IterMut<'a, V> {
+-    _g: MutexGuard<'a, ()>,
+-
+-    inner: Option<SliceIterMut<'a, V>>,
+-}
+-
+-impl<'a, V> Deref for IterMut<'a, V> {
+-    type Target = SliceIterMut<'a, V>;
+-
+-    fn deref(&self) -> &Self::Target {
+-        self.inner.as_ref().unwrap()
+-    }
+-}
+-
+-impl<'a, V> DerefMut for IterMut<'a, V> {
+-    fn deref_mut(&mut self) -> &mut Self::Target {
+-        self.inner.as_mut().unwrap()
++        if self.remaining == 0 { return None; }
++        let item = self.owner.get(self.index)?;
++        self.index += 1;
++        self.remaining -= 1;
++        Some(item)
+     }
+-}
+-
+-impl<'a, V> Iterator for IterMut<'a, V> {
+-    type Item = &'a mut V;
+-
+-    fn next(&mut self) -> Option<Self::Item> {
+-        self.inner.as_mut().unwrap().next()
++    fn size_hint(&self) -> (usize, Option<usize>) {
++        (0, Some(self.remaining))
+     }
+ }
+ 
+ impl<'a, V> IntoIterator for &'a SyncVec<V> {
+-    type Item = &'a V;
+-    type IntoIter = std::slice::Iter<'a, V>;
+-
+-    fn into_iter(self) -> Self::IntoIter {
+-        self.iter()
+-    }
++    type Item = ReadGuard<'a, V>;
++    type IntoIter = Iter<'a, V>;
++    fn into_iter(self) -> Self::IntoIter { self.iter() }
+ }
+ 
+ impl<V> IntoIterator for SyncVec<V> {
+@@ -391,17 +172,9 @@ where
+     }
+ }
+ 
+-impl<V> Index<usize> for SyncVec<V> {
+-    type Output = V;
+-
+-    fn index(&self, index: usize) -> &Self::Output {
+-        self.get_uncheck(index)
+-    }
+-}
+-
+ impl<V: PartialEq> PartialEq for SyncVec<V> {
+     fn eq(&self, other: &Self) -> bool {
+-        self.dirty_ref().eq(other.dirty_ref())
++        self.dirty_ref().as_slice() == other.dirty_ref().as_slice()
+     }
+ }
+ 
+@@ -414,12 +187,12 @@ impl<V: Clone> Clone for SyncVec<V> {
+ #[macro_export]
+ macro_rules! sync_vec {
+     () => (
+-        $crate::sync::SyncVec::new()
++        $crate::vec::SyncVec::new()
+     );
+     ($elem:expr; $n:expr) => (
+-        $crate::sync::SyncVec::with_vec(vec![$elem;$n])
++        $crate::vec::SyncVec::with_vec(vec![$elem;$n])
+     );
+     ($($x:expr),+ $(,)?) => (
+-        $crate::sync::SyncVec::with_vec(vec![$($x),+,])
++        $crate::vec::SyncVec::with_vec(vec![$($x),+,])
+     );
+ }

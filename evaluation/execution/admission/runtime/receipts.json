@@ -1,0 +1,997 @@
+{
+  "admissions": 0,
+  "changes": [
+    {
+      "a_id": "A-062",
+      "old_archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "old_files": 21,
+      "old_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "operations": 16,
+      "patch_sha256": "46154066d714bf7961ac0eeeba71ea5d6f9b1f7b053d682e6ef8af7f3f1ebaba",
+      "reference_archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "result_files": 21,
+      "result_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c"
+    },
+    {
+      "a_id": "A-074",
+      "old_archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "old_files": 13,
+      "old_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "operations": 8,
+      "patch_sha256": "d78e43e0e1339992e08a5866094ea0c59cd0b6ed8b6e62c085a37a840ab88c5e",
+      "reference_archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "result_files": 15,
+      "result_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5"
+    }
+  ],
+  "method_patch_runs": 0,
+  "rows": [
+    {
+      "a_id": "A-062",
+      "archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "arm": "old",
+      "check_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "88629c8ce3a864c7489e70561cecc83523396eda26d2b1d0c54e38d955020c6d",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "patch_sha256": null,
+      "prior_record_sha256": "4a4467ce032e38574eeccba159f86e3364fde4221aaec07c3720c6c208c335f5",
+      "profile": "dev",
+      "receipt_sha256": "a3354332195b6ada372ee2f0412c93dd9cfdfba9d8d61debc9accb1eb43333d6",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "b5d2cb34ffd5aee9dc6f20bb00ad242b654cc9e2942a3974872e9b308c55c45e",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "0281aecf5c019fb4bd35bb3ab4a72cccba88ace990a1f77799b8af18e43ebe03",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "maintenance",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": "46154066d714bf7961ac0eeeba71ea5d6f9b1f7b053d682e6ef8af7f3f1ebaba",
+      "prior_record_sha256": "483d9cc91fc96375f6d95c6e021719a47ed15bad1517fbee04406ee9682d807a",
+      "profile": "dev",
+      "receipt_sha256": "c7b8302e6610d9096fbe85d93773b982cec06c5a53e2962fd2e60a8869497175",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "0281aecf5c019fb4bd35bb3ab4a72cccba88ace990a1f77799b8af18e43ebe03",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "reference",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": null,
+      "prior_record_sha256": "483d9cc91fc96375f6d95c6e021719a47ed15bad1517fbee04406ee9682d807a",
+      "profile": "dev",
+      "receipt_sha256": "3df4924a509348857cd67932fee766acb25f2b57628c374b087026269bbf4d17",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "0281aecf5c019fb4bd35bb3ab4a72cccba88ace990a1f77799b8af18e43ebe03",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "arm": "old",
+      "check_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "88629c8ce3a864c7489e70561cecc83523396eda26d2b1d0c54e38d955020c6d",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "patch_sha256": null,
+      "prior_record_sha256": "4d3553720b44466d2700860699e42131bea31effb7f669362168c09509cf3163",
+      "profile": "release",
+      "receipt_sha256": "504030e3b9b373f3f4183df1e9f0eef99c695a02a58693a4e5bb0c248f994571",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "b5d2cb34ffd5aee9dc6f20bb00ad242b654cc9e2942a3974872e9b308c55c45e",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "f54994bd19f1daa60a328b6606a3a854a6c87e6eb4dc0bb7dc44388ba4938cf7",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "maintenance",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": "46154066d714bf7961ac0eeeba71ea5d6f9b1f7b053d682e6ef8af7f3f1ebaba",
+      "prior_record_sha256": "b80c84da330f5e3269da73e3a8e04a88bb7a15de2236bbafdfa5b22c2f07c8d3",
+      "profile": "release",
+      "receipt_sha256": "0c3db2d835500286887c5696049f84913e548be526e93bfecf06cd75f7e35468",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "f54994bd19f1daa60a328b6606a3a854a6c87e6eb4dc0bb7dc44388ba4938cf7",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "reference",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "ed0ded35dd51d87cc73df975aa7255ceb7a4669c6b7c96301cf962e23a3b7bca",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": null,
+      "prior_record_sha256": "b80c84da330f5e3269da73e3a8e04a88bb7a15de2236bbafdfa5b22c2f07c8d3",
+      "profile": "release",
+      "receipt_sha256": "0682562929aeaba05989e79acb63286ce127aacf9f3c7dd3762e5c58636460e0",
+      "scenario_id": "A-062-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "f54994bd19f1daa60a328b6606a3a854a6c87e6eb4dc0bb7dc44388ba4938cf7",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "arm": "old",
+      "check_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "88629c8ce3a864c7489e70561cecc83523396eda26d2b1d0c54e38d955020c6d",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "patch_sha256": null,
+      "prior_record_sha256": "56af45c038ff366abf4163251e9d7aafe35c299d02cfeb256f2e5ebf4a0050e7",
+      "profile": "dev",
+      "receipt_sha256": "20f0798ba323be369ed053f2e5c3c739751a4b288300c5a585fa121933ce1828",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "b5d2cb34ffd5aee9dc6f20bb00ad242b654cc9e2942a3974872e9b308c55c45e",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "487c08be14b4532c5168ade2b068196710859acf6224bc53dfb380766bcd4512",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "maintenance",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": "46154066d714bf7961ac0eeeba71ea5d6f9b1f7b053d682e6ef8af7f3f1ebaba",
+      "prior_record_sha256": "15aea7ddfad4c3a5e3bac30271bf6c12c98a12eb621d8ad0f44ac1fa16085eec",
+      "profile": "dev",
+      "receipt_sha256": "c064ffefb0217327edeadc1dd0d3b390604153c79df503d6c79edf8c670d2bfb",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "487c08be14b4532c5168ade2b068196710859acf6224bc53dfb380766bcd4512",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "reference",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "c9b9518f0d809a276a5b7ecd16a0e138abbadd9f4d4d177099599ba32725adf5",
+      "initial_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": null,
+      "prior_record_sha256": "15aea7ddfad4c3a5e3bac30271bf6c12c98a12eb621d8ad0f44ac1fa16085eec",
+      "profile": "dev",
+      "receipt_sha256": "f26197f850b5126d8cb21bb8805c4e0b3f76c3e3f3e8d595ee0d0d46c902eaf9",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "487c08be14b4532c5168ade2b068196710859acf6224bc53dfb380766bcd4512",
+          "stage": "miri",
+          "warning_count": 0
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "1b4f756a47a2dac507018af2d4e47988e93829f34a665da3655b23cc1d21ee47",
+      "arm": "old",
+      "check_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "88629c8ce3a864c7489e70561cecc83523396eda26d2b1d0c54e38d955020c6d",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "db20f1cc2b0fe044b851eeffd9b1fe5419d65c76dbec59abec84bf2a4ad80076",
+      "patch_sha256": null,
+      "prior_record_sha256": "b8de3ca8448bd506de82fcb828981580410fa203946d4ffc4b45ff893e877b97",
+      "profile": "release",
+      "receipt_sha256": "ad399e9d77124019161c83fb79c8d8e709520126da70b95719701d89c4a8537e",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "b5d2cb34ffd5aee9dc6f20bb00ad242b654cc9e2942a3974872e9b308c55c45e",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "3903c5947db77951167613f60f4d084e3cba7fcdb18f2769b64cb0b725893912",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "maintenance",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "0eecb8f66c4b63acafe572f033b25dab5d806b161214424df253053863543e84",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": "46154066d714bf7961ac0eeeba71ea5d6f9b1f7b053d682e6ef8af7f3f1ebaba",
+      "prior_record_sha256": "dde698910906db8a956054ad3b6846dafa29335605706131995d777447b16958",
+      "profile": "release",
+      "receipt_sha256": "1e4a06a3a4de3ee20ab5d374187f8abeb195c2849d93b330f2b73dec7e3530e1",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "3903c5947db77951167613f60f4d084e3cba7fcdb18f2769b64cb0b725893912",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-062",
+      "archive_sha256": "aa3eb1c7e05b0f9ddc99a1e9f186a434fa0bfd0087d6369acf5f2814731ab610",
+      "arm": "reference",
+      "check_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "client_sha256": "c0f0dba24c7c72bbeda6c612321ff35b34d434ab15bbb0f179c9af3f128d0cc3",
+      "compiled_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "compiler_inputs": 9,
+      "dependency_graph_sha256": "522147d295248194e677a4c37a332793b2da8cf7ef848208013225e79a3594a9",
+      "environment_sha256": "434cafb89007699ca75532f25affebfbf97e257208e049120ccd8aeb1c922d1e",
+      "initial_tree_sha256": "e14408a9f75cfbd79a21d04d6429e52e30a4dc07573700387a75fbbcbd03bc9c",
+      "matched": true,
+      "miri_inputs_sha256": "3c560e84331f24b608299961822519de3f1778f024cdfdd1f643b33b1c85cde8",
+      "patch_sha256": null,
+      "prior_record_sha256": "dde698910906db8a956054ad3b6846dafa29335605706131995d777447b16958",
+      "profile": "release",
+      "receipt_sha256": "8d848f74977b740303145b1923a5f29a019c603fcd1db7f84aa9e1af68c3ceed",
+      "scenario_id": "A-062-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "4cbe5791c9103be09238983c518e1c8640caedd2f1ffeefba063e595569a27e4",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "72892d687a6cf1fe16af26eb98e682f4512df1eed69389c685c4f96efe6122de",
+          "stage": "check",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "3903c5947db77951167613f60f4d084e3cba7fcdb18f2769b64cb0b725893912",
+          "stage": "miri",
+          "warning_count": 1
+        }
+      ],
+      "version": "1.9.1"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "arm": "old",
+      "check_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "009962e95ee111d888bd89ee5170eb836861c07f2a85de45a33aad66d56fa1fc",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "patch_sha256": null,
+      "prior_record_sha256": "e3de2170ec291fddfd46d92974fb8cf85e3939ef0d89652d94705ad037ca6f93",
+      "profile": "dev",
+      "receipt_sha256": "41d00dabe9093b7ad34417053a10fb5254273a2f2d3e2a6166d19f84605755f8",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "f000c4a5b6c4ef964cc54c2d9f37eb695131fe31b8e135038784cbf3935217f2",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "14c5393d46725d4afd16e604255c0f5c59065418653a74527a585097d092c7af",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "3eeffe64deaf5889ae91c04d63a6d885b888b5a382e6b5816af20f535d5dbfa4",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.5"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "maintenance",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": "d78e43e0e1339992e08a5866094ea0c59cd0b6ed8b6e62c085a37a840ab88c5e",
+      "prior_record_sha256": "a066c1a2a06b6ea7cdd8085cad980543599e1161f21bc6009cee9c0219d95ac7",
+      "profile": "dev",
+      "receipt_sha256": "37dc1c2ad17ac826c1728b08b39614191b72288682d4851def18d012d891bce7",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "501dee891a6ba6fc8ba9c9d284077082f3294adb1ebfbcc8f995609a398841df",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "d54380bddedc06b6c4cca81a528ed8282ddc569ecb2aa71fe0ba74d8c2df388b",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "reference",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": null,
+      "prior_record_sha256": "a066c1a2a06b6ea7cdd8085cad980543599e1161f21bc6009cee9c0219d95ac7",
+      "profile": "dev",
+      "receipt_sha256": "fd4c7c954affe6bc22bb66a7a36b5bd10f5524d047ce6abfd6ece3449020c137",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "501dee891a6ba6fc8ba9c9d284077082f3294adb1ebfbcc8f995609a398841df",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "d54380bddedc06b6c4cca81a528ed8282ddc569ecb2aa71fe0ba74d8c2df388b",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "arm": "old",
+      "check_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "009962e95ee111d888bd89ee5170eb836861c07f2a85de45a33aad66d56fa1fc",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "patch_sha256": null,
+      "prior_record_sha256": "a52387299dd327826153c5997f2d77ac978e3dd54c116128e39693c9bbeca475",
+      "profile": "release",
+      "receipt_sha256": "a48c33e782563423fb982706cccde1dd9e1ab37ac0904ee9da755deac862f87c",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "f000c4a5b6c4ef964cc54c2d9f37eb695131fe31b8e135038784cbf3935217f2",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "14c5393d46725d4afd16e604255c0f5c59065418653a74527a585097d092c7af",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "d9a7903ecceb78959a441a0ecccc8f19a3d4ac5f4bc24929b6440ffefa2e57fd",
+          "stage": "miri",
+          "warning_count": 4
+        }
+      ],
+      "version": "0.3.5"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "maintenance",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": "d78e43e0e1339992e08a5866094ea0c59cd0b6ed8b6e62c085a37a840ab88c5e",
+      "prior_record_sha256": "1c53e7589f01f3ff64095816381d9f377d321341a85466f005d1d63b73102de8",
+      "profile": "release",
+      "receipt_sha256": "a4d3b23baa34bed81500c62cfd2334b54a6967ec239244480c231979d58a8005",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "501dee891a6ba6fc8ba9c9d284077082f3294adb1ebfbcc8f995609a398841df",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "444c7532b5f774f5dc239d6664268651db61dacc1c72050aba86dd4e1ea00a0a",
+          "stage": "miri",
+          "warning_count": 4
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "reference",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "e4756866f9bcfd6a12002ca05235f77e4eb269f6ee3590db3966d44a5580df1a",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": null,
+      "prior_record_sha256": "1c53e7589f01f3ff64095816381d9f377d321341a85466f005d1d63b73102de8",
+      "profile": "release",
+      "receipt_sha256": "6999790670c24b35efc1f2bf091d841c04a7918ff347268ed12aaffe0b673ca2",
+      "scenario_id": "A-074-P1",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "501dee891a6ba6fc8ba9c9d284077082f3294adb1ebfbcc8f995609a398841df",
+          "stage": "check",
+          "warning_count": 3
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "444c7532b5f774f5dc239d6664268651db61dacc1c72050aba86dd4e1ea00a0a",
+          "stage": "miri",
+          "warning_count": 4
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "arm": "old",
+      "check_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "009962e95ee111d888bd89ee5170eb836861c07f2a85de45a33aad66d56fa1fc",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "patch_sha256": null,
+      "prior_record_sha256": "2f880a2d491eee9a27bb0b3454f495be6357c9012f9ccca68acc7cbb68c81901",
+      "profile": "dev",
+      "receipt_sha256": "5e71e7c2501540a4e3baabceb5a829712dcfe1df6f3e6a0953a40a9e2ca0a872",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "f000c4a5b6c4ef964cc54c2d9f37eb695131fe31b8e135038784cbf3935217f2",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "0bc623901267b5a0ef508fefe22d2fe8a03a1aaef16eb16a3f733df9b7bfb5a4",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "9ed64d119e87d44f34f1c056de636bd37bb3e535b69cd6ea8422570b916f8bba",
+          "stage": "miri",
+          "warning_count": 2
+        }
+      ],
+      "version": "0.3.5"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "maintenance",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": "d78e43e0e1339992e08a5866094ea0c59cd0b6ed8b6e62c085a37a840ab88c5e",
+      "prior_record_sha256": "f1e0bb8b672d01bdd142aa3be16e51f80ecf68b70be610e9e0d6e26aaa216590",
+      "profile": "dev",
+      "receipt_sha256": "e1a0b5228077fc5725ecd55d476f440b727b540700264a6c8c1c95eeb42ba7a9",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "502235aa307ed5af3289381bd965a60411fbc9c6714f91a97baf8023d3b1c327",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "8c3293ec13e6aa2733bd96a169993af276f7fd866361a195799cff9a93a3e160",
+          "stage": "miri",
+          "warning_count": 2
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "reference",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "e564b44c9ee29dc97b0a96570aa507a31165673097b96139472d164acbc6f9cd",
+      "initial_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": null,
+      "prior_record_sha256": "f1e0bb8b672d01bdd142aa3be16e51f80ecf68b70be610e9e0d6e26aaa216590",
+      "profile": "dev",
+      "receipt_sha256": "6712cf32ce36466c66b497ad9a65faadd2a52d998b8151b905bae053e0004895",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "502235aa307ed5af3289381bd965a60411fbc9c6714f91a97baf8023d3b1c327",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "8c3293ec13e6aa2733bd96a169993af276f7fd866361a195799cff9a93a3e160",
+          "stage": "miri",
+          "warning_count": 2
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "3c86699c3f02778ec07158376991c8f783dd1f2f95c579ffaf0738dc984b2fe2",
+      "arm": "old",
+      "check_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "009962e95ee111d888bd89ee5170eb836861c07f2a85de45a33aad66d56fa1fc",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "8812a81ff0bd7e8a5f5ad8dde2ac5061cdd72d2e25ed158ada206542555ecf26",
+      "patch_sha256": null,
+      "prior_record_sha256": "7dbc27b36efe192cd9900279ea50f0746e282b6aa4bab72592c90d47f9f07c42",
+      "profile": "release",
+      "receipt_sha256": "0550aec6381dec2760bd26931410c6719a375bd50587883f9191797b4373798f",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "f000c4a5b6c4ef964cc54c2d9f37eb695131fe31b8e135038784cbf3935217f2",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "0bc623901267b5a0ef508fefe22d2fe8a03a1aaef16eb16a3f733df9b7bfb5a4",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "6b2bb0ee7f319994338b743def4689571abcf8f54fcf3bcfec18d768b72dfb3a",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.5"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "maintenance",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "f678e02099206f1b00e2ab2fcfb0faa2fd41687a618a37e65d019bd9d9b2bd24",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": "d78e43e0e1339992e08a5866094ea0c59cd0b6ed8b6e62c085a37a840ab88c5e",
+      "prior_record_sha256": "321b3eee2c43e33584190a596552d65b0480aa6780af274a357dfdcd95b6d6b8",
+      "profile": "release",
+      "receipt_sha256": "e8e6c6dd01f8d21784c95758412d8a35727857c460c5d3b9edbe1f4a97d748b4",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "502235aa307ed5af3289381bd965a60411fbc9c6714f91a97baf8023d3b1c327",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "5383b3c031fb78cba1bd4df29fa1076b25934efb22c533514db28fe9592a8138",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.6"
+    },
+    {
+      "a_id": "A-074",
+      "archive_sha256": "c9ff149ed9780025acfdb36862d35b28856bb693ceb451259a7164442f22fdc3",
+      "arm": "reference",
+      "check_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "client_sha256": "4b8a73d9b7782cb35d21f27de0056e9f9b4072a2f2011b475996a837f6b449f5",
+      "compiled_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "compiler_inputs": 1,
+      "dependency_graph_sha256": "85551c12c7b1cf13201b338390d43fae60ac0333d29cbc363b2ba9c352f9b2b5",
+      "environment_sha256": "826646336a140d7122abec236ec5d420c39f585f6acc656fc5e4eef2c18c8e91",
+      "initial_tree_sha256": "cb115cae947b9730b9c358e532a50288a3a130b3f8b83f2f78144964add84ae5",
+      "matched": true,
+      "miri_inputs_sha256": "9ed4c632074d0eaf2b805f7113c1148515183ea83448483ef4fc587b9e885bda",
+      "patch_sha256": null,
+      "prior_record_sha256": "321b3eee2c43e33584190a596552d65b0480aa6780af274a357dfdcd95b6d6b8",
+      "profile": "release",
+      "receipt_sha256": "92acd17f788fd226e11b926fdb08ace30f2dd2002307d1be630e393f37b446f0",
+      "scenario_id": "A-074-P2",
+      "stages": [
+        {
+          "exit_code": 0,
+          "process_sha256": "940a6a0b42f7245ccb8cd2b5e08340693561d9ccd94fc6d81496064809ae76d8",
+          "stage": "metadata",
+          "warning_count": 0
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "502235aa307ed5af3289381bd965a60411fbc9c6714f91a97baf8023d3b1c327",
+          "stage": "check",
+          "warning_count": 2
+        },
+        {
+          "exit_code": 0,
+          "process_sha256": "5383b3c031fb78cba1bd4df29fa1076b25934efb22c533514db28fe9592a8138",
+          "stage": "miri",
+          "warning_count": 3
+        }
+      ],
+      "version": "0.3.6"
+    }
+  ],
+  "scope": "release_maintenance_legal_only",
+  "target_runs": 0,
+  "tools": {
+    "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+    "miri": "miri 0.1.0 (4f14395c37 2025-12-22)",
+    "rustc": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)\nbinary: rustc\ncommit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22\ncommit-date: 2025-12-22\nhost: aarch64-apple-darwin\nrelease: 1.94.0-nightly\nLLVM version: 21.1.8"
+  }
+}

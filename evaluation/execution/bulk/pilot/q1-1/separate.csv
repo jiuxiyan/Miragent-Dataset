@@ -1,0 +1,4 @@
+﻿a_id,scenario_id,role,observations,disposition,action,formal_use
+A-062,A-062-BASE,legal_control,matched,历史或既有对照,保留来源及配置记录，核查是否与拟必过项重复,withheld
+A-062,A-062-H-legal_control-01,legal_control,debug normal/normal x2 | release normal/normal x2,历史或既有对照,保留来源及配置记录，核查是否与拟必过项重复,withheld
+A-062,A-062-H-profile_probe-01,profile_probe,debug runtime_ub/normal x2 | release normal/normal x2,配置探针单列,解释两种构建配置之间的差异，禁止作为普通合法对照计数,withheld

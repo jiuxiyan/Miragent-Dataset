@@ -1,0 +1,43 @@
+{
+  "compile_separate": [
+    "A-075",
+    "A-078",
+    "A-082",
+    "A-119"
+  ],
+  "computed_only_from_complete_trials": true,
+  "goals": 161,
+  "groups": 99,
+  "heldout": 107,
+  "method_trials": 0,
+  "missing_entry": [
+    "A-002",
+    "A-004",
+    "A-028",
+    "A-039",
+    "A-040",
+    "A-041"
+  ],
+  "original_rejected": 107,
+  "paired": 76,
+  "prior_variance": 15,
+  "private_tests": {
+    "heldout_limited": 5,
+    "heldout_standard": 7,
+    "previous_private": 95
+  },
+  "rate": null,
+  "reference_success_verified": 76,
+  "release": "fr-5",
+  "remaining": [
+    "A-008",
+    "A-016",
+    "A-046"
+  ],
+  "requires_controlled_evaluator": true,
+  "runtime": 110,
+  "suite": "3da66fc90b88a3a84b800ed0e97edc8059d83590acafd9c9154b77bd1aca6485",
+  "target_configurations": 305,
+  "tasks": 107,
+  "without_paired_positive": 31
+}

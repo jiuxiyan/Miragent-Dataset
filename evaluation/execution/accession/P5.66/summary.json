@@ -1,0 +1,133 @@
+{
+  "P6_started": false,
+  "approved": 0,
+  "authenticated_decisions": 0,
+  "authenticated_handoffs": 0,
+  "batches": 33,
+  "by_track": {
+    "compile": {
+      "admitted": 0,
+      "both": 4,
+      "candidates": 4,
+      "frozen": 0,
+      "handoffs": 0,
+      "has_entry": 4,
+      "has_view": 4,
+      "official_denominator": null,
+      "ready_awaiting_handoff": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "submitted_awaiting_decision": 0,
+      "technical": 4,
+      "usage_leads": 0,
+      "view_issues": 0,
+      "views_files": 186
+    },
+    "runtime": {
+      "admitted": 0,
+      "both": 99,
+      "candidates": 116,
+      "frozen": 0,
+      "handoffs": 0,
+      "has_entry": 110,
+      "has_view": 105,
+      "official_denominator": null,
+      "ready_awaiting_handoff": 0,
+      "repair_rate": null,
+      "returned": 0,
+      "signed": 0,
+      "submitted_awaiting_decision": 0,
+      "technical": 0,
+      "usage_leads": 28,
+      "view_issues": 15,
+      "views_files": 2331
+    }
+  },
+  "case_counts": {
+    "behavior": 17,
+    "compile": 4,
+    "historic_links": 28,
+    "no_target": 80,
+    "original_blocked": 50,
+    "overlap_heldout_logs": 5,
+    "runtime": 116,
+    "unregistered": 75,
+    "unresolved_visibility": 11
+  },
+  "cases": 120,
+  "change": {
+    "added": 0,
+    "net": 0,
+    "removed": 0,
+    "revised": 0
+  },
+  "conditional_cells": 42,
+  "conditional_combinations": 2048,
+  "conditional_maximum": 114,
+  "confirmed_merged_ids": 0,
+  "confirmed_usage_exclusions": 0,
+  "cross_track_group": "A-061",
+  "double_build_files": 12,
+  "first_groups": [
+    "A-119",
+    "A-075",
+    "A-082"
+  ],
+  "first_release_pending": true,
+  "first_technical_runtime": 0,
+  "formal_denominator": null,
+  "frozen": 0,
+  "gap_to_114": 114,
+  "gap_to_120": 120,
+  "groups": 109,
+  "historic_eval_links": [
+    "A-101",
+    "A-005",
+    "A-020",
+    "A-046",
+    "A-050"
+  ],
+  "if_all_originals": {
+    "all_pairs": 381,
+    "private_pairs": 118,
+    "public_pairs": 118,
+    "target_pairs": 145
+  },
+  "if_all_with_entry": {
+    "combined": 363,
+    "control_pairs": 224,
+    "runtime": 110,
+    "target_pairs": 139
+  },
+  "method_experiments": 0,
+  "missing": [
+    "A-002",
+    "A-004",
+    "A-028",
+    "A-039",
+    "A-040",
+    "A-041"
+  ],
+  "model_release": 0,
+  "official_published": false,
+  "reference_date": "2026-12-16",
+  "required_remaining_groups": 105,
+  "review_files": 2517,
+  "review_increase": 14,
+  "runtime_priority": [
+    "A-076",
+    "A-027"
+  ],
+  "scope": "a120-macos-1",
+  "scope_digest": "04555c3800925df4fc9563b841acc713e4fd1b31458d7048c187907f194f5d49",
+  "signed_usage_members": 0,
+  "sources": 48,
+  "stage": "P5.66",
+  "unsigned_groups": 109,
+  "verified_from_blank": 2,
+  "version": "v1-candidate.5",
+  "view_issues": 15,
+  "with_entry_and_review": 103,
+  "with_review": 109
+}

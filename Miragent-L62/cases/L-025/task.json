@@ -1,0 +1,18 @@
+{
+  "a_id": "L-025",
+  "case_id": "CVE-2020-35890",
+  "crate": "ordnung",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/ordnung-0.0.1/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/ordnung-0.0.1.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "5e9441a240019aa72bc194a1a8af2f54297d50c1f8ce6cde083c4025a2265651",
+  "source_tree": "source/ordnung-0.0.1",
+  "source_tree_sha256": "c8257228137211bb991e7e931490d8c5c22463383b5196b66fd6efd3a0cf473e",
+  "vulnerable_version": "0.0.1"
+}

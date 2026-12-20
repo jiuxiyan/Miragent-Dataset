@@ -1,0 +1,9 @@
+a_id,finding,next_step,missing_pins,filtered_status,views,index_gaps,normal_or_build,unresolved,dev,other_feature,foreign_target
+A-060,两端均因 anyhow 1.0.105 索引版本缺失而受阻。它是可选依赖，默认特性不直接启用。,先恢复对应版本的真实索引并复验原锁，若实际需要发行包再补齐。单独审查构建脚本。,1,registry_blocked,2,1,0,0,0,1,0
+A-094,两端共缺 pin-utils 0.1.1，旧端另缺 futures-core 与 futures-task 0.3.30。,先补 pin-utils 的索引与原包，复核参考端。旧端再按原锁补另外两包。,3,registry_blocked,2,1,3,0,0,0,0
+A-066,两端各缺 5 项，共用 3 项，合计 7 项。两个宏包版本分开。,先补 aliasable 及两个版本的 ouroboros_macro 的索引和原包，核对宏的间接依赖与各端锁。,7,registry_blocked,2,3,3,4,0,0,0
+A-032,只有旧端，21 个缺项中 3 个仅有不匹配本机目标的已知路径。,先补 dahl-partition 索引及直接依赖，再核对传递特性并独立追溯参考工程。,21,registry_blocked,1,1,12,6,0,0,3
+A-053,旧端和变体各 3 个内联视图。zero 直接需要，另 3 项仅通过 compression 关联。,核对内联清单变化及历史特性。先补 zero，按实际特性决定是否需要压缩依赖。,4,identity_or_inline_review,6,1,1,0,0,3,0
+A-059,两端均有根包名称冲突。parking_lot 0.11.2 只见于 5.0.0 一侧，hermit-abi 为跨平台分支。,先恢复根包与原锁的一致归属，再核对 parking_lot 的版本与平台条件。,2,identity_or_inline_review,2,1,1,0,0,0,1
+A-069,单个旧端内联视图缺 82 项。55 项仅经开发依赖，18 项经额外特性，9 项有普通路径。,先核对内联清单、需保留的测试和特性。按普通路径补 9 项，再核验启用的开发与平台分支。,82,identity_or_inline_review,1,36,9,0,55,18,0
+A-067,macOS arm64 上原锁与指定特性两端图均解析到预期目标，各选 8 个注册表包。两项缺包均未进入本次图。,在已核平台单独复核实际工作树与日志副作用。完整锁及跨平台材料仍缺两项。,2,both_matched,2,0,0,1,0,0,1

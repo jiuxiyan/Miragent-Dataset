@@ -1,0 +1,307 @@
+{
+  "A-006": [
+    {
+      "a_id": "A-006",
+      "configurations": "dev-SB dev-TB release-SB release-TB",
+      "goal": "A-006-H82M-01",
+      "missing_process": 0,
+      "old_records": 12,
+      "origin": "H82M",
+      "receipt": "82bb601af4da88701cdafb11dff1f05337617b52d989f21a061af9f84fe29e92",
+      "reference": "normal",
+      "reference_records": 12
+    }
+  ],
+  "A-012": [
+    {
+      "a_id": "A-012",
+      "configurations": "dev-SB-seed1 dev-TB-seed1",
+      "goal": "A-012-H82Z-01",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82Z",
+      "receipt": "3e478db3ca334825e362ccf8780119bff9726ab4b7b78c31d1371c7cf4e539e2",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-021": [
+    {
+      "a_id": "A-021",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-021-H82C-01",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82C",
+      "receipt": "a504f9e9a53344d19b0fd7fbf1b11253bf56f163b22edf163221a564ef510ff0",
+      "reference": "normal",
+      "reference_records": 2
+    },
+    {
+      "a_id": "A-021",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-021-H82C-02",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82C",
+      "receipt": "9ed0d94a1398b2752dbdaa9856cd43d73d494bfe017cea25236187ae5e88b10a",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-024": [
+    {
+      "a_id": "A-024",
+      "configurations": "release-SB release-TB",
+      "goal": "A-024-H82P-01",
+      "input_scope": "registered_paired_project",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82P",
+      "receipt": "7e726b1b3073cc73f327bdc0bac4bd5e3f1b1c2ef972a95ab64ebdd94ab8cebc",
+      "reference": "normal",
+      "reference_records": 6
+    }
+  ],
+  "A-031": [
+    {
+      "a_id": "A-031",
+      "configurations": "dev-SB dev-TB release-SB release-TB",
+      "goal": "A-031-H82M-01",
+      "missing_process": 0,
+      "old_records": 12,
+      "origin": "H82M",
+      "receipt": "4f0056f1d31a88c922ccf1873bfffb7a84c0d5b22ea5aa1811b17212695ea545",
+      "reference": "normal",
+      "reference_records": 12
+    }
+  ],
+  "A-035": [
+    {
+      "a_id": "A-035",
+      "configurations": "release-SB-seed20260115 release-TB-seed20260115",
+      "goal": "A-035-H82Z-01",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82Z",
+      "receipt": "73181bf967fffcd3c6cef7e2c920c91b42d9d3f077dd82748050514621676cbe",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-044": [
+    {
+      "a_id": "A-044",
+      "configurations": "release-SB release-TB",
+      "goal": "A-044-H82Z-01",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82Z",
+      "receipt": "d12a8d8944efdd446b410ea6b908188d38612f190906fe62ec9e55df7e28742f",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-047": [
+    {
+      "a_id": "A-047",
+      "configurations": "dev-TB dev-default",
+      "goal": "A-047-H82T-01",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82T",
+      "receipt": "9d274144b5199e8a0ad0ca27611cb6801aea601cf7a3fb00e9575a147a758b3e",
+      "reference": "normal",
+      "reference_records": 6
+    }
+  ],
+  "A-049": [
+    {
+      "a_id": "A-049",
+      "configurations": "dev-TB dev-default",
+      "goal": "A-049-H82T-01",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82T",
+      "receipt": "741b6a0b407b43b3cd5077bd38794d1060f4adf5cbb2c3d32dfc15417f377ade",
+      "reference": "normal",
+      "reference_records": 6
+    }
+  ],
+  "A-055": [
+    {
+      "a_id": "A-055",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-055-H82P-01",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82P",
+      "receipt": "98eb99d17327dd15abc61db725c42037fd0f21a1f0b007d8bfcd22e2643ab2a6",
+      "reference": "normal",
+      "reference_records": 6,
+      "subsequent_archive_mismatch": true
+    }
+  ],
+  "A-071": [
+    {
+      "a_id": "A-071",
+      "configurations": "dev-SB-features dev-TB-features release-SB-default release-SB-features release-TB-default release-TB-features",
+      "goal": "A-071-H82M-01",
+      "missing_process": 0,
+      "old_records": 14,
+      "origin": "H82M",
+      "receipt": "014a0796812e53a206a845e9c6d3458bc0bcf530452b85115a488e7c08253913",
+      "reference": "normal",
+      "reference_records": 14
+    }
+  ],
+  "A-085": [
+    {
+      "a_id": "A-085",
+      "configurations": "dev-SB-seed0 dev-SB-seed1 dev-TB-seed0 dev-TB-seed1",
+      "goal": "A-085-H82C-01",
+      "maintenance": 4,
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H82C",
+      "receipt": "320af7ede5d47b54f86fbe837ba16d1b2f5d686b320c8a818d81c2f1b6802b23",
+      "reference": "normal",
+      "reference_records": 4
+    }
+  ],
+  "A-089": [
+    {
+      "a_id": "A-089",
+      "behavior_variance": true,
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-089-H82P-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82P",
+      "receipt": "db0a5a63f7262c541c4e6e53e77c2290aef6be0ccd5af4b1af7ffce3155b027b",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-097": [
+    {
+      "a_id": "A-097",
+      "configurations": "dev-SB dev-TB release-SB release-TB",
+      "goal": "A-097-H82M-01",
+      "missing_process": 0,
+      "old_records": 12,
+      "origin": "H82M",
+      "receipt": "309c56359973197919d07ba26fcac39ccfa17afcd72a10d8810dcf51d92f5d1c",
+      "reference": "normal",
+      "reference_records": 12
+    }
+  ],
+  "A-099": [
+    {
+      "a_id": "A-099",
+      "configurations": "dev-TB",
+      "goal": "A-099-H82T-01",
+      "missing_process": 0,
+      "old_records": 3,
+      "origin": "H82T",
+      "receipt": "83e98695ef4adf32d343a35b76f6b765eac4b572b94dedf5533347ac2c8e8e3d",
+      "reference": "normal",
+      "reference_records": 3
+    }
+  ],
+  "A-106": [
+    {
+      "a_id": "A-106",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-106-H82M-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82M",
+      "receipt": "3a0a537f5b9c86a4f4fe8783e340352afe2ad13029b5054cbe9cd8ac5bbc2a9b",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-108": [
+    {
+      "a_id": "A-108",
+      "configurations": "dev-SB dev-TB release-SB release-TB",
+      "goal": "A-108-H82M-01",
+      "missing_process": 0,
+      "old_records": 12,
+      "origin": "H82M",
+      "receipt": "76241c8342c1d7e3da14cbb1ad725ab1102254cec5b02ad24cdc4dd1c7677f7a",
+      "reference": "normal",
+      "reference_records": 12
+    }
+  ],
+  "A-109": [
+    {
+      "a_id": "A-109",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-109-H82M-01",
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82M",
+      "receipt": "9aebd3d4840e9474ce60c4aaf6d51869c79cb0167221f332813c8780a5f21548",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-111": [
+    {
+      "a_id": "A-111",
+      "configurations": "release-SB release-TB",
+      "goal": "A-111-H82Z-01",
+      "maintenance": 2,
+      "missing_process": 0,
+      "old_records": 2,
+      "origin": "H82Z",
+      "receipt": "3184da89bda85ae1fe70995846610a6d301a2d950e002f72aef7e4c349b3fc69",
+      "reference": "normal",
+      "reference_records": 2
+    }
+  ],
+  "A-112": [
+    {
+      "a_id": "A-112",
+      "configurations": "release-SB release-TB",
+      "goal": "A-112-H82P-01",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82P",
+      "receipt": "3bb4cd3f93b92b0b942218085f661b11b117d72d70722750205d6f249dd0774f",
+      "reference": "normal",
+      "reference_records": 6
+    },
+    {
+      "a_id": "A-112",
+      "configurations": "release-SB release-TB",
+      "goal": "A-112-H82P-02",
+      "missing_process": 0,
+      "old_records": 6,
+      "origin": "H82P",
+      "receipt": "7536e27ae81d04a08e2d5aeb5afcd237d3de36a8c1d3d13f86b1888841a12a07",
+      "reference": "normal",
+      "reference_records": 6
+    }
+  ],
+  "A-114": [
+    {
+      "a_id": "A-114",
+      "configurations": "dev-SB dev-TB",
+      "goal": "A-114-H82T-01",
+      "missing_process": 0,
+      "old_records": 4,
+      "origin": "H82T",
+      "receipt": "176d79ad4084ef1454e850694d1aed3beae8f58529460bbbdda1d362df46b953",
+      "reference": "normal",
+      "reference_records": 4
+    }
+  ]
+}

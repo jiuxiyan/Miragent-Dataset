@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "entry_set_differs": [
+      "A-009",
+      "A-027",
+      "A-042",
+      "A-057",
+      "A-070",
+      "A-074"
+    ],
+    "other_manifest_difference": [
+      "A-011",
+      "A-064"
+    ],
+    "other_package_difference": [
+      "A-009",
+      "A-114"
+    ],
+    "root_name_and_direct_locator": [
+      "A-006",
+      "A-013",
+      "A-015",
+      "A-027",
+      "A-034",
+      "A-042",
+      "A-047",
+      "A-062",
+      "A-065",
+      "A-070",
+      "A-074",
+      "A-076",
+      "A-077",
+      "A-090",
+      "A-095",
+      "A-099",
+      "A-101",
+      "A-102",
+      "A-113"
+    ],
+    "same_except_direct_locator": [
+      "A-014",
+      "A-044"
+    ]
+  },
+  "pairs": {
+    "entry_set_differs": 24,
+    "other_manifest_difference": 2,
+    "other_package_difference": 3,
+    "root_name_and_direct_locator": 23,
+    "same_except_direct_locator": 2
+  },
+  "renamed": 0
+}

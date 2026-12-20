@@ -1,0 +1,17 @@
+﻿a_id,remaining,issues,prior_action
+A-029,1,document_inclusion,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-024,1,document_inclusion,先恢复可核的编译输入，保留全部疑点
+A-022,1,document_inclusion,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-025,2,file_scope tests_or_examples,核条件编译、其他配置和工程入口，未观察到读取不足以排除该文件
+A-087,2,file_scope tests_or_examples,核条件编译、其他配置和工程入口，未观察到读取不足以排除该文件
+A-010,1,identifier,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-055,1,identifier,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-038,1,context,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-031,1,identifier,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-060,3,context document_inclusion,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-021,1,context,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-120,1,identifier,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-003,2,context document_inclusion,逐文件核文档、测试和上下文边界，保留已读源码作用域
+A-072,2,context tests_or_examples,先恢复可核的编译输入，保留全部疑点
+A-093,1,empty,先恢复可核的编译输入，保留全部疑点
+A-105,11,document_inclusion file_scope second_parser,先恢复可核的编译输入，保留全部疑点

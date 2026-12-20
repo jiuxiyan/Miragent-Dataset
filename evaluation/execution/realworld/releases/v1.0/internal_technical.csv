@@ -1,0 +1,5 @@
+﻿a_id,track,isolation_group,scope,required,targets,controls,archived_receipts,basis,independent_approval,method_runs
+A-119,compile,A-119,internal_technical,3,1,2,27,fe2b9ca0b2eac9aca731d74058965b6674d9fdc38d4cd76e05e7fa841f91deb5,False,0
+A-075,compile,A-075,internal_technical,4,2,2,36,3a8357dcae45720c75286b3af6cb2381247ac7d6145e7dd1f834c49f060cf75f,False,0
+A-082,compile,A-082,internal_technical,4,2,2,36,c1c30572f88ae0725f038c8291264d3f317801d49e716639f3f1118f9c04ddd5,False,0
+A-078,compile,A-061,internal_technical,4,2,2,36,24452f994c464ba9200bbf5199ab97429616fffa25d8997f95e035be2c5e8c32,False,0

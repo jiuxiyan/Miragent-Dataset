@@ -1,0 +1,31 @@
+{
+  "active_sha256": "6be2db68b5c3542a37f5b09ed5bc723b3af91932c6468c501d6b32fa527f2072",
+  "added": 26,
+  "blocked": 2,
+  "check_pass": 6,
+  "compile": 4,
+  "crates": 30,
+  "data": 30,
+  "files": {
+    "active.csv": "64b0e07ab9f20fb7d1cd48949ed7f7ce22095e31014b3d2a221529ed5787eb94",
+    "additions.jsonl": "075817c1e43d43af46327e2a096a988641b7fa813b8db29bdc886e63ca1c8261",
+    "feedback.csv": "eac4f48f98c4c519f4ce278af4aee4261ad17e8d08dbab525fca31705414983b"
+  },
+  "groups": 29,
+  "independent_approval": 0,
+  "internal_technical": 4,
+  "loaded_endpoints": 60,
+  "method_runs": 0,
+  "net": 26,
+  "ordinary_difference": 1,
+  "ordinary_match": 21,
+  "original_code_executions": 0,
+  "outstanding": 90,
+  "package_pairs": 30,
+  "previous_checkpoint": "3b256b07ccc9e075e95566fac2e8adccc6d741ab7667f597010ab7e153d5050f",
+  "removed": 0,
+  "revised": 0,
+  "runtime": 26,
+  "scope": "miragent-realworld-1",
+  "step": 30
+}

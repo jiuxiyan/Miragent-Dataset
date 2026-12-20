@@ -1,0 +1,55 @@
+{
+  "additional_edges": [
+    [
+      "A-067",
+      "A-118"
+    ]
+  ],
+  "approved_task_merges": 0,
+  "candidate_ids": 120,
+  "cases_with_advisory": 89,
+  "cases_with_fix_commit": 96,
+  "cross_batch_groups": 5,
+  "cross_track_groups": 1,
+  "distinct_old_archives": 116,
+  "evaluator_calibration": [
+    "A-062",
+    "A-074"
+  ],
+  "group_sizes": {
+    "1": 101,
+    "2": 5,
+    "3": 3
+  },
+  "historical_label_changes": [
+    "A-118"
+  ],
+  "independent_task_count": null,
+  "isolation_groups": 109,
+  "manual_signoff": false,
+  "multi_id_candidates": 19,
+  "old_archive_rows": 120,
+  "p4_groups": 110,
+  "pairs_sharing_advisory": 3,
+  "pairs_sharing_fix_commit": 3,
+  "pairs_sharing_root_text": 0,
+  "pairwise_comparisons": 7140,
+  "repair_method_tuning": "unknown",
+  "repository_comparison": {
+    "catalog_only": 5,
+    "different": 10,
+    "match": 103,
+    "neither": 2
+  },
+  "scored_tasks": 0,
+  "tracks": {
+    "compile": 4,
+    "runtime": 116
+  },
+  "verified_manifest_rows": {
+    ".cargo_vcs_info.json": 104,
+    "Cargo.toml": 120,
+    "Cargo.toml.orig": 116
+  },
+  "within_group_pairs": 14
+}

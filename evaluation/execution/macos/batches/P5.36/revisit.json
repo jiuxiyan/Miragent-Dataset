@@ -1,0 +1,39 @@
+{
+  "cohorts": {
+    "public_only": 1,
+    "target_only": 22,
+    "three_kinds": 18,
+    "two_controls": 4,
+    "unregistered": 75
+  },
+  "frozen": 0,
+  "incomplete": 116,
+  "missing": [
+    "A-002",
+    "A-004",
+    "A-028",
+    "A-039",
+    "A-040",
+    "A-041"
+  ],
+  "original": 120,
+  "primary_issues": {
+    "原始入口与来源": 6,
+    "参考工程或历史绑定": 32,
+    "当前编译受阻": 4,
+    "待组用途与独立签认": 4,
+    "正常契约覆盖有限": 9,
+    "正常观察待裁定": 15,
+    "运行期同配置目标与单题校准": 50
+  },
+  "rechecked_observations": 284,
+  "rechecked_projects": 70,
+  "technical": [
+    "A-119",
+    "A-075",
+    "A-078",
+    "A-082"
+  ],
+  "unresolved_use_groups": 109,
+  "with_held_copy": 76
+}

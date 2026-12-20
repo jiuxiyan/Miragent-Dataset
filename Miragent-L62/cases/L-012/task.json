@@ -1,0 +1,18 @@
+{
+  "a_id": "L-012",
+  "case_id": "CVE-2019-16882",
+  "crate": "string-interner",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/string-interner-0.7.0/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/string-interner-0.7.0.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "db37827ddc5f79892754f71038ce0c6b4147e0454fcc765ff779faeedaef2d05",
+  "source_tree": "source/string-interner-0.7.0",
+  "source_tree_sha256": "67828848ea4f1f638ccf2058163906f224ebde212592570b68a571a65525df1e",
+  "vulnerable_version": "0.7.0"
+}

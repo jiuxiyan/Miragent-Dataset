@@ -1,0 +1,27 @@
+{
+  "cases": 18,
+  "extra_reviews": {
+    "both_rejected": 3,
+    "not_confirmed": 14,
+    "reference_rejected": 1
+  },
+  "families": {
+    "借用期限不满足": 1,
+    "可见性约束变化": 1,
+    "安全调用约束变化": 2,
+    "导入项不可用": 1,
+    "方法或关联项不可用": 3,
+    "方法或实参不兼容": 1,
+    "类型不匹配，另有未决诊断": 1,
+    "类型不支持原解引用": 1,
+    "类型约束不满足": 6,
+    "类型约束与解引用不兼容": 1
+  },
+  "newly_admitted": 0,
+  "prior_reasons": {
+    "compile_rejection": 13,
+    "missing_process": 1,
+    "mixed_diagnostic": 1,
+    "reference_build_rejection": 3
+  }
+}

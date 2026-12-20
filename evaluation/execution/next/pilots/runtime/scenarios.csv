@@ -1,0 +1,18 @@
+﻿a_id,scenario_id,role,origin,prior,p52_old_reference,proposed_scope,reason,decision,scoring
+A-062,A-062-BASE,legal_control,baseline,matched,not_run,baseline_only,原合法对照留作证据，不另立任务。,hold,no
+A-062,A-062-H-legal_control-01,legal_control,p2_history,debug normal/normal x2 | release normal/normal x2,not_run,history_only,属于历史正常行为对照，保留原作用域，不与同一入口的新记录重复计数。,hold,no
+A-062,A-062-H-profile_probe-01,profile_probe,p2_history,debug runtime_ub/normal x2 | release normal/normal x2,not_run,separate_profile,两种配置的旧端行为不一致，单列供复核，不作为正常对照或必过目标。,hold,no
+A-062,A-062-H-target-01,target,p2_history,debug runtime_ub/normal x2 | release runtime_ub/normal x2,not_run,required_proposal,建议保留为必过目标。按配置核对正常完成与预期观察值。,hold,no
+A-062,A-062-H-target-02,target,p2_history,debug runtime_ub/normal x2 | release runtime_ub/normal x2,not_run,required_proposal,建议保留为必过目标。按配置核对正常完成与预期观察值。,hold,no
+A-062,A-062-P1,legal_control,p1_public,matched,dev matched | release matched,legal_proposal,拟作合法行为必过检查。保留完整正常结果与后续状态。,hold,no
+A-062,A-062-P2,private_regression,p2_regression,matched,dev matched | release matched,regression_proposal,拟作评测端补充回归。与公开检查有部分重合，独立性待确认。,hold,no
+A-074,A-074-BASE,legal_control,baseline,matched,not_run,baseline_only,原合法对照留作证据，不另立任务。,hold,no
+A-074,A-074-H-legal_control-01,legal_control,p2_history,debug normal/normal x2 | release normal/normal x2,not_run,history_only,属于历史正常行为对照，保留原作用域，不与同一入口的新记录重复计数。,hold,no
+A-074,A-074-H-supplemental-01,supplemental,p2_history,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,not_run,disputed,两端均异常。保留争议，先核定原契约与任务边界，暂不计入。,hold,no
+A-074,A-074-H-supplemental-02,supplemental,p2_history,debug runtime_ub/compile_rejection x1 | release runtime_ub/compile_rejection x1,not_run,corroboration,仅一轮符合主目标的阶段差异。待核对与主目标的重合范围及相应主诊断。,hold,no
+A-074,A-074-H-supplemental-03,supplemental,p2_history,debug runtime_ub/runtime_ub x1 | release runtime_ub/runtime_ub x1,not_run,disputed,两端均异常。单独核实是否属于同一修复责任，不将参考端当作通过。,hold,no
+A-074,A-074-H-supplemental-04,supplemental,p2_history,debug normal/normal x1 | release normal/normal x1,not_run,not_discriminating,两端均正常。缺乏区分能力，未验证独立合法断言，保留为背景。,hold,no
+A-074,A-074-H-target-01,target,p2_history,debug runtime_ub/compile_rejection x2 | release runtime_ub/compile_rejection x2,not_run,required_proposal,建议保留为必过目标。须在预期客户端位置出现相应约束拒绝，区分构建失败。,hold,no
+A-074,A-074-H-target-02,target,p2_history,debug runtime_ub/compile_rejection x2 | release runtime_ub/compile_rejection x2,not_run,required_proposal,建议保留为必过目标。须在预期客户端位置出现相应约束拒绝，区分构建失败。,hold,no
+A-074,A-074-P1,legal_control,p1_public,matched,dev matched | release matched,legal_proposal,拟作合法行为必过检查。保留完整正常结果与后续状态。,hold,no
+A-074,A-074-P2,private_regression,p2_regression,matched,dev matched | release matched,regression_proposal,拟作评测端补充回归。与公开检查有部分重合，独立性待确认。,hold,no

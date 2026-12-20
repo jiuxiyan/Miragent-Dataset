@@ -1,0 +1,18 @@
+{
+  "a_id": "L-046",
+  "case_id": "CVE-2021-29939",
+  "crate": "stackvector",
+  "execution_note": "仅为旧题源码输入。正式状态以本次评测清单为准。",
+  "harness_projects": [],
+  "harness_status": "pending_evidence_binding",
+  "input_kind": "crate",
+  "manifest": "source/stackvector-1.0.8/Cargo.toml",
+  "selection": "audit",
+  "source_archive": "source/stackvector-1.0.8.crate",
+  "source_checksum_verified": true,
+  "source_match": "named_file_matches",
+  "source_sha256": "ce0878389d449018977823b0dfcdc717488e7b732f823f2ad8045fbcec4a448c",
+  "source_tree": "source/stackvector-1.0.8",
+  "source_tree_sha256": "4e02532e0ae7b8627b03e7521dbbfc779d779ac8ad33fdf527b672eeb88e1587",
+  "vulnerable_version": "1.0.8"
+}

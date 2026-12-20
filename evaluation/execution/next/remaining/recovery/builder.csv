@@ -1,0 +1,5 @@
+﻿a_id,arm,configuration,verified_release_files,checked_inputs,registered_packages,total_packages,matching_step_receipts,output_slots,nonempty_output_slots,not_in_prior_correction,recorded_final_exit,consumer_verified,new_run
+A-045,old,alternate,22,3,45,47,3,6,3,2,1,no,no
+A-045,reference,alternate,22,3,45,47,3,6,4,4,0,no,no
+A-045,old,descriptor,22,3,45,47,3,6,3,2,1,no,no
+A-045,reference,descriptor,22,3,45,47,3,6,4,4,0,no,no
