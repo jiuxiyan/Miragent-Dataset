@@ -1,12 +1,12 @@
 {
-  "accepted": 2,
+  "accepted": 7,
   "all_match": true,
-  "compared": 2,
-  "r1_receipts": 77,
-  "rebuild_receipts": 67,
+  "compared": 7,
+  "r1_receipts": 334,
+  "rebuild_receipts": 294,
   "sandbox": "sandbox-exec (deny network*)",
   "schema": "miragent-miri-409-release/1",
-  "sealed_receipts": 77,
+  "sealed_receipts": 334,
   "sealed_round": "sealed",
   "tasks": [
     {
@@ -23,6 +23,32 @@
       "sealed_match": true
     },
     {
+      "id": "M-109",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 51,
+        "rebuild": 43,
+        "sealed": 51
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-120",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 111,
+        "rebuild": 99,
+        "sealed": 111
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-147",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -31,6 +57,45 @@
         "r1": 15,
         "rebuild": 13,
         "sealed": 15
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-155",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 30,
+        "rebuild": 28,
+        "sealed": 30
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-370",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 31,
+        "rebuild": 27,
+        "sealed": 31
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-371",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 34,
+        "rebuild": 30,
+        "sealed": 34
       },
       "sealed": "calibrated",
       "sealed_match": true

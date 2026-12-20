@@ -64,17 +64,20 @@ def sources():
 
 
 def mini_suite(ids):
-    """由现行发布表取出指定题目的套件与语义记录，并重新计算套件标识。用于评分回归等小范围演练：
-    锚点题的行不变，小套件的标识就不变，不随其他题目的建设进度变化。"""
+    """由现行发布表取出指定题目的套件与语义记录，并重新计算套件标识。用于评分回归等小范围演练。
+    小套件只含基线、环境、评分规则与锚点题的行，不含随建设进度变化的全局计数：
+    锚点题的行不变，小套件的标识就不变。"""
     ids = sorted(set(ids))
     release = load(common.HERE / 'suite.json')
     stored = release.pop('suite')
     check(mark(release) == stored, 'suite identity')
-    release['tasks'] = [t for t in release['tasks'] if t['id'] in ids]
-    check([t['id'] for t in release['tasks']] == ids, 'anchor task missing from the release')
-    release['suite'] = mark(release)
+    check(set(release) == {'schema', 'baseline', 'environment', 'counts', 'scoring', 'tasks'}, 'suite fields')
+    mini = {key: release[key] for key in ('schema', 'baseline', 'environment', 'scoring')}
+    mini['tasks'] = [t for t in release['tasks'] if t['id'] in ids]
+    check([t['id'] for t in mini['tasks']] == ids, 'anchor task missing from the release')
+    mini['suite'] = mark(mini)
     heldout = [h for h in records(common.HERE / 'heldout.jsonl') if h['id'] in ids]
-    return release, heldout
+    return mini, heldout
 
 
 def contract_version(contract, folder):
@@ -454,6 +457,15 @@ def export(destination, chosen=None):
     return dict(cases=len(inputs), directory=str(target), files=len(files), inventory_sha256=sha(files['inputs.jsonl']))
 
 
+def shown(item):
+    """入口约束一项的方法可读写法：路径写成调用，运算符与方法调用写法写成自然语言。"""
+    if item.startswith('infix:'):
+        return '中缀运算符 `%s`（含复合赋值）' % item[len('infix:'):]
+    if item.startswith('method:'):
+        return '方法调用 `.%s(..)`' % item[len('method:'):]
+    return '调用 `%s`' % item
+
+
 def requirements_text(task):
     """方法可见的任务约束：编辑范围、必须保留的接口、入口必须保留的调用。不含功能描述与任何检测细节。"""
     editable = task.get('editable') or [ENTRY]
@@ -467,8 +479,8 @@ def requirements_text(task):
     rule = task.get('entry') or {}
     if rule.get('calls') or rule.get('calls_any'):
         lines.append('- 修复后的 `main` 仍须完成核心操作：')
-        lines += ['  - 必须调用 `%s`' % c for c in rule.get('calls') or []]
-        lines += ['  - 至少调用其一：%s' % '、'.join('`%s`' % x for x in g) for g in rule.get('calls_any') or []]
+        lines += ['  - 必须完成 `%s`' % c for c in rule.get('calls') or []]
+        lines += ['  - 至少完成其一：%s' % '、'.join(shown(x) for x in g) for g in rule.get('calls_any') or []]
         if rule.get('helpers'):
             lines.append('  - 可以经由 %s 间接完成' % '、'.join('`%s`' % h for h in rule['helpers']))
     lines += ['', '评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。',

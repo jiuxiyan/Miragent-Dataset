@@ -1,7 +1,7 @@
 {
   "accepted_by_scope": {
-    "direct": 1,
-    "structural": 1
+    "direct": 5,
+    "structural": 2
   },
   "baseline": {
     "plan_commit": "43c81786e5326f3604841f51a7fbb1da0994937b",
@@ -10,15 +10,15 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "built_by_scope": {
-    "direct": 6,
-    "structural": 2
+    "direct": 7,
+    "structural": 5
   },
   "counts": {
-    "accepted": 2,
+    "accepted": 7,
     "batches": 22,
-    "calibrated": 2,
-    "calibrated_inherited_profiles": 3,
-    "calibrated_keep_observations": 4,
+    "calibrated": 7,
+    "calibrated_inherited_profiles": 11,
+    "calibrated_keep_observations": 16,
     "groups": 408,
     "inherited_profiles": 585,
     "inherited_tests": 1227,
@@ -34,27 +34,27 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "files": {
-    "NEXT.md": "ba06913218d0befe82ac5f427c6634a09deadb73e97f4ff578688c7d67dc8aa3",
-    "PROGRESS.md": "5bb16a8f42fda3e037c6e44fc9709e6b0b387695ad1173884e2a8137b79d9e1f",
-    "acceptance.json": "97dce814b91038a684833ef4bdf86b24e23ba8631de6350acc4af276a2998177",
-    "coverage.csv": "1d066ff551beef526c3cb222ad508aa57e7a2b322dd2f126f705eb21739fe8ff",
-    "heldout.jsonl": "e3ed4028f758e6273461981fd42928cbe5a817c72795b4258e1482ca4d0ccf24",
-    "index.html": "1640cda7ccc4c073fa00337788c21b999b6f5d010a28cc294b7862c881f59a01",
-    "index.zh.csv": "bbaad4599ae1bc16bde4029709a6fcaa6febf17a524bdf6231aecb3989e09d2c",
-    "isolation.json": "98c0ce8ca6c7b6f22fe46210d09ac7a04c237880e3140159b343a410b3bc46b6",
-    "progress.zh.csv": "06f2c9a2961d37d2461221420a69f8b949264ee4551e50305c7d557352487f5e",
-    "reproduction.json": "2f1eed5ec26d9e6e58db914b33294d68bc9f1ac5c9588c6cb4a844c8fe1e6181",
-    "requirements.csv": "8c12548c1601a79b3083b494edd8935964273dbfc3bb1f036810561e1ed310c5",
-    "suite.json": "d035ae0dacdaa670efd7d048c94a28020cc13115f6b503d16c88806c743915f5",
-    "tasks.jsonl": "46828fc1d59e665dc564d8e83dc16aac9bb311a2c221af84c18a6cbc5b0f5868",
-    "units.csv": "439226a3ca1d6115973060b2ccbe5a74a8bfd5795441814a9b4d7b683c1d2cc6"
+    "NEXT.md": "8d653ba0285f5f71e5f01d0d2b4511cfaed5b0a2c99d1a61e5e4419a380bf99d",
+    "PROGRESS.md": "97deccd74e1cd4b2347b47122735afa77be3fb20f782920dc54c583212ccf4d6",
+    "acceptance.json": "fef443b79bd9ea21116d09f19da49ae56092adb76be766f44256a201badc5466",
+    "coverage.csv": "71126c4fae22df4a05869a190e366191caa879cb62215f96d81914a964ad0df1",
+    "heldout.jsonl": "27f08c124be72a6f0e989a99c99e1fefc81c5d5273c4ff0fa184931e52136c9d",
+    "index.html": "91cc67f9182ecd506be50e34fca8e051a3fabc0d325912890b87732f4807ceb2",
+    "index.zh.csv": "b5be26892e81dfcdb59781408c04fbc9aa43110331f38a88924d28805a92211b",
+    "isolation.json": "7713875f5db93da81ff8bbdd0cd64e2f70684476f99ac4fcd62030b77b7fb4b6",
+    "progress.zh.csv": "5d2f9feee29e7f0d6ef7d0ee1cb4091495cea234c262c7223972438ed9f78d98",
+    "reproduction.json": "858102aa2608c98cfd5c475d6f6411d937575713fd0ade5f81e797f6bafa21b3",
+    "requirements.csv": "b349fdae1fc284f8f6ab50bced61e1c652c9dea3cfdd0ce337d73671af938fd4",
+    "suite.json": "0cebb7888844e5201c77da6e28ba18fdf3ad1e5d86ffd73650d619c867d406c9",
+    "tasks.jsonl": "b4e606749ae703fca5bab178828010334bea4b5f64d00932ae929fa365b1ba74",
+    "units.csv": "e2f4cdcdc81b6b87531134d62700fd9104c13135eb586abe08d04e650fdd7737"
   },
-  "generated_from_progress": "2026-12-20T16:03:56",
+  "generated_from_progress": "2026-12-20T17:03:25",
   "schema": "miragent-miri-409-release/1",
   "states": {
-    "accepted": 2,
+    "accepted": 7,
     "queued": 401,
-    "specified": 6
+    "specified": 1
   },
-  "suite": "d4092a4e9b45048b48f77b15f6eadf66a1a8187c887ed6a6c3ad997b75ff6845"
+  "suite": "5fec73dc8cb69a72d252b4ad821ae474bc82f0671a49895d787598101353bbbc"
 }
