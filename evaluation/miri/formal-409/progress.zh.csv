@@ -90,7 +90,7 @@ M-097,B08,M-097,data_race,2,queued,,,建立契约包,
 M-098,B09,M-098,data_race,1,queued,,,建立契约包,
 M-099,B08,M-099,data_race,2,queued,,,建立契约包,
 M-100,B02,M-100,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,98ad9bfd20faea3ffe9955a94eb3404d84384542d450b49a60ecbd949f1167be
-M-101,B02,M-101,data_race,1,queued,,,建立契约包,
+M-101,B02,M-101,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,4569edc967b6e10d35d3f7ab5e1fa69d56151af7eed1db8e838c4de00b2ca79b
 M-102,B02,M-102,data_race,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,02bf36857f0f48336f080a4689f4095233da6902f4db9781f8d277c11d21f67a
 M-103,B02,M-103,data_race,1,queued,,,建立契约包,
 M-104,B02,M-104,data_race,1,queued,,,建立契约包,

@@ -70,7 +70,7 @@
     "rule": "all_of",
     "unresolved_dominates": true
   },
-  "suite": "1868521b79d11afea0f7b275ed590ee970df4b6254f5bf02dae207c8c9b9a4ae",
+  "suite": "78fb5c508a80147aa6088e4677479841e4aae4ae061018d6c630ed1d705b4ccb",
   "tasks": [
     {
       "contract": null,
@@ -2128,7 +2128,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "4569edc967b6e10d35d3f7ab5e1fa69d56151af7eed1db8e838c4de00b2ca79b",
       "editable": [
         "src/main.rs"
       ],
@@ -2136,7 +2136,7 @@
       "id": "M-101",
       "input": "19072a969a4d7e097af946feae51be1edd7b748b445cf45dd443a15b32854b77",
       "old": "c17df89d5eb1b27cf02021ec569786429976f3e54afb483bae5221244f63e264",
-      "reference": null,
+      "reference": "390ac8905bd451227dff640bd51e5a1a3aadefc3b56a9d8cd81cd9ffb467da6f",
       "requirements": [
         {
           "binding": "8d9c7823dcbb90afc1fa4d933d1863b8717cb54b0b6b8b44a19fff75c48c9b98",
@@ -2144,7 +2144,7 @@
           "slot": "M-101.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {

@@ -10,7 +10,7 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "built_by_scope": {
-    "direct": 12,
+    "direct": 13,
     "structural": 17
   },
   "counts": {
@@ -34,27 +34,27 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "files": {
-    "NEXT.md": "9e256f8aec1b53897547b8555643a7516b1b938664d8dd253614372b5636e81f",
-    "PROGRESS.md": "cd875c3c950ac32187896aaab0ff5f150d7b0f945b53397b80ec363cd17f3e9f",
+    "NEXT.md": "40011906d10f2c8b7922354d7c8613796f3b620fd573add3195ccd6e27bb7987",
+    "PROGRESS.md": "3b1f75ab43ad894bdb0c79496894d98ae66d8b7eb29550f4b3d545881965c24d",
     "acceptance.json": "7b90878e986bd7bed1b8ce9931f42ad4153acf71046dec26bfac87d1122d0332",
-    "coverage.csv": "3d2ead55af5e7ff773eff34404210e7faf502d9a04d2e449c15eedabb5e402b1",
+    "coverage.csv": "1da63f538943f2564cc68a6d19e86c99d4b177a8d9237d50f51b769278c0a287",
     "heldout.jsonl": "d3b262618ca258af7aff595b71cf8d0d65ba3022be9758a468a3cfcb40b8a273",
-    "index.html": "1836110ad639539a0335a820ea4ea05458381ee942691e04ef889f32ecfeb571",
-    "index.zh.csv": "c7d605c5b94769ba1317b080a7aa0a86b56819e9c8cf85fb4ba45d1bfaf85390",
-    "isolation.json": "6a15f4d3512f8f56464d9dae1d359867b3bafb24e1bdc11858e158a175a70620",
-    "progress.zh.csv": "7fffc0dbeca14476945c65ac8bf083039d6b184e94c0d2e073fd870c6150da7b",
+    "index.html": "a8637a0dfaae31487b77e0eddfe11dd6c8e5cc43b50f4ff735076120c0479000",
+    "index.zh.csv": "4bcb99537a364ac6412e6ca4e91bc1aacd2dfcbdebada978e0d17e6573ef6cc1",
+    "isolation.json": "65612135a821dd55baa54edece57d478a195b36c8c2d4b9c48d08452a99b2ad4",
+    "progress.zh.csv": "7410bacb27350590791f315393fb33eba9d061d86cff4339e05de87d8b9f4858",
     "reproduction.json": "1dd851b8a8682b766856bc96cb11fa393fd97f5c6636e2905fc91caf19851408",
-    "requirements.csv": "23a5a89378d31478c29b7e95f8fedc99d8ed44bf4a4ddc8994fe87ad3a31ee5b",
-    "suite.json": "8814f5b3db8fa2061706b355c0fa17a369dfa354efe00a31189e0e2e9d8dafc9",
-    "tasks.jsonl": "b33e18aa40148b38b2274b2eac760acb77c04919b62709f5b6977dc67059fe06",
-    "units.csv": "4a2e6726fb71f57570a201384174b5020778898e556386dd5863783447a9a4f8"
+    "requirements.csv": "0aeb3fe9ddbd8eb6f57452de4f65f89ff9c871fe9cab989ea25b6b0ae105331e",
+    "suite.json": "e5a5b8d11aa439745d4ec4db4fb1ff7ad7195e2491f24ad29e604d8a1a99173a",
+    "tasks.jsonl": "abafd5cd8ff71a33e7d33c2cd55a1bad165f596c7876c729b881d2c2ab593cd7",
+    "units.csv": "362d4355e62d3f275d87a46d796d0ccf7adc80af64fd1a258d46f41d95ae7556"
   },
-  "generated_from_progress": "2026-12-20T19:04:05",
+  "generated_from_progress": "2026-12-20T19:04:46",
   "schema": "miragent-miri-409-release/1",
   "states": {
     "accepted": 20,
     "queued": 385,
     "specified": 4
   },
-  "suite": "1868521b79d11afea0f7b275ed590ee970df4b6254f5bf02dae207c8c9b9a4ae"
+  "suite": "78fb5c508a80147aa6088e4677479841e4aae4ae061018d6c630ed1d705b4ccb"
 }
