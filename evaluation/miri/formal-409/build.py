@@ -458,11 +458,13 @@ def export(destination, chosen=None):
 
 
 def shown(item):
-    """入口约束一项的方法可读写法：路径写成调用，运算符与方法调用写法写成自然语言。"""
+    """入口约束一项的方法可读写法：路径写成调用，运算符、方法调用与解引用写法写成自然语言。"""
     if item.startswith('infix:'):
         return '中缀运算符 `%s`（含复合赋值）' % item[len('infix:'):]
     if item.startswith('method:'):
         return '方法调用 `.%s(..)`' % item[len('method:'):]
+    if item == 'deref:':
+        return '解引用 `*p`'
     return '调用 `%s`' % item
 
 

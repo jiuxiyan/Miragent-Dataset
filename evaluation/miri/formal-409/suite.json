@@ -6,11 +6,11 @@
     "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
   },
   "counts": {
-    "accepted": 8,
+    "accepted": 10,
     "batches": 22,
-    "calibrated": 8,
-    "calibrated_inherited_profiles": 13,
-    "calibrated_keep_observations": 22,
+    "calibrated": 10,
+    "calibrated_inherited_profiles": 15,
+    "calibrated_keep_observations": 27,
     "groups": 408,
     "inherited_profiles": 585,
     "inherited_tests": 1227,
@@ -70,7 +70,7 @@
     "rule": "all_of",
     "unresolved_dominates": true
   },
-  "suite": "242fe5603f7c3e07e3323dd0fd422abd8715d895bb7772a1da0cebfa3ca98ba6",
+  "suite": "7488263baeb2edba00a264eb1a72475174ed323ba7907160eedf79ed2aa6b586",
   "tasks": [
     {
       "contract": null,
@@ -133,7 +133,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "c8745f6a2308f8ca156ca1d394e58f2eaf57728055e90fec63605b5664932631",
       "editable": [
         "src/main.rs"
       ],
@@ -141,16 +141,21 @@
       "id": "M-005",
       "input": "f38f05838601ab97120a253d825c2a0d4f223a0c05edb4e8947b7b7113d5b36b",
       "old": "c221b80b6b2054289f7a9bda8b040fea3d7ef01f97c9722dc84d5642fa8096c8",
-      "reference": null,
+      "reference": "feb8af647746ececd3ccc6b8e86b75094b4cf2bdff60b9a16c0569600ec4807e",
       "requirements": [
         {
           "binding": "17b702b004107b38af6bda68e86271ad52112df3fbfd17f9ae66e798ab9fb9f6",
           "kind": "target",
           "slot": "M-005.default"
+        },
+        {
+          "binding": "846bda836cc233c24929c95f11496b8c992f8860dce722948d40de5729672c0a",
+          "kind": "semantic",
+          "slot": "heldout"
         }
       ],
-      "scope": null,
-      "state": "queued"
+      "scope": "structural",
+      "state": "accepted"
     },
     {
       "contract": null,
@@ -838,7 +843,7 @@
       "state": "queued"
     },
     {
-      "contract": "87bcf0303cc4bd01a6b2e550207fc8bd84b233583d395eafc5761a83794d277f",
+      "contract": "82a30be81e8106ae6c897adcb00d7d9d2d757e9320a811a71247eebfeea31c8f",
       "editable": [
         "src/main.rs"
       ],
@@ -846,7 +851,7 @@
       "id": "M-036",
       "input": "9ea6257239a33536db9d6d95a22b4a5c16d0952b6dffb5946b6ae75ce57f8ea7",
       "old": "9abf1630e646ee0e4602515b3f814490273027ed13a7d7a0032da2644059bcac",
-      "reference": "8c3366a19c57781dd0af48c031f217b8c599d55d10388f1e283e9749c057af1e",
+      "reference": "dabc0074e881d4317389aa805508afaac36c697751ee1c4f23161fb5d1df151b",
       "requirements": [
         {
           "binding": "c1aac21b750709de76db1ced24c5dbd1d47ca0ae62ac01339874190a0d400686",
@@ -860,7 +865,7 @@
         }
       ],
       "scope": "structural",
-      "state": "queued"
+      "state": "specified"
     },
     {
       "contract": null,
@@ -1168,7 +1173,7 @@
       "state": "queued"
     },
     {
-      "contract": "ad9c27cf2f100dea11f81791b777f7956d14f2fd0b909946c857bc9406b724ab",
+      "contract": "6a1d778b927cf67cfc5eb411f9117ec39ef0860d484e566c91395070ad451978",
       "editable": [
         "src/main.rs"
       ],
@@ -1176,7 +1181,7 @@
       "id": "M-055",
       "input": "f46a2861adf9271c8c354fa2fc802fde47a65701c35c0cab9538bc60c75c12e8",
       "old": "21fe5d22ef9fb589c188c08c55d725055bf0210c5a069eb9f51e584dc231dabf",
-      "reference": "97134dd3c8e1057d8163f81e775c90e1a8ca24d90cf52d0f52cdd11cd21ac0c7",
+      "reference": "61bdb4bc884d48ea0eed548ed225fde91902e7d9dff207eb4807e6c2d03d3d1c",
       "requirements": [
         {
           "binding": "efc1c8c55acaa5893c508d3b6d87e50ee5ca02c037b5b01a3c1c58511b8e7e9f",
@@ -1185,7 +1190,7 @@
         }
       ],
       "scope": "structural",
-      "state": "queued"
+      "state": "specified"
     },
     {
       "contract": null,
@@ -1628,7 +1633,7 @@
       "state": "queued"
     },
     {
-      "contract": "57ce4902a3dfa0712ef428866ad3c25673103bda5a7f304b111716310973b1a8",
+      "contract": "5350ba21aecbe29bfc43d9b149ed533150a02cd1e8548a919e736305be0cd43b",
       "editable": [
         "src/main.rs"
       ],
@@ -1636,7 +1641,7 @@
       "id": "M-079",
       "input": "2cf8b602ef4a7a9a2a3ed4338b98e80dca1d6feac4c4b13d6d42c59e4da2835f",
       "old": "8f7968b21ea8bd694733afcec494f07e56b31f506aa3ec2a2cebe08edb4bbf59",
-      "reference": "2e56e6579be2bf72766d2dd266f0d10eaea7513651e5e3505ed49dc79f849bf3",
+      "reference": "6c4aa7c45dda974215e6a804d656a62ec404a6b5f32ede06b2443f4d3cfefd36",
       "requirements": [
         {
           "binding": "3dc07ecb5095e2bbd2f8afb16656fa33c09fcc546562b649b1139809134404a4",
@@ -1644,8 +1649,8 @@
           "slot": "M-079.default"
         }
       ],
-      "scope": "direct",
-      "state": "queued"
+      "scope": "structural",
+      "state": "specified"
     },
     {
       "contract": null,
@@ -1668,7 +1673,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "7727ffccfdfa7b86a37ddc7c4d3618cd267dfa28b041c6c05751ad8bfe15779e",
       "editable": [
         "src/main.rs"
       ],
@@ -1676,7 +1681,7 @@
       "id": "M-081",
       "input": "984a01014496ce3b5e79fd055f365a3c4e35eae596ae1995ffccf3fe90fded7d",
       "old": "cc9c72b50a338464555fd0cc00bd98cf4395748048b5fcfd42a22696f1e93cff",
-      "reference": null,
+      "reference": "b46473feac111fd44e1e1ecdbb9c1f2ed586d55ee5b5403cc28e25add184c720",
       "requirements": [
         {
           "binding": "798ffbcc9f85107c2b8600e2326a6c31273fe99616069bb33f99f679d7216a22",
@@ -1684,7 +1689,7 @@
           "slot": "M-081.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
@@ -1708,7 +1713,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "6fcdf5e7a6cb850871efe971cb893ee3410c31ad412a48b069db4b0db340560e",
       "editable": [
         "src/main.rs"
       ],
@@ -1716,7 +1721,7 @@
       "id": "M-083",
       "input": "2c1809a2afad9cf9dd70cc040afde365b20e84fb26fc4455a9f9ec07ec5b10e2",
       "old": "bf86ef305e95ef745dceceab794da3cff9dd5f1717e09d60fc996845596214fa",
-      "reference": null,
+      "reference": "28c7042cd57881300037496d5af59771a5b37abff198ce24ca40f613c1351d11",
       "requirements": [
         {
           "binding": "a3b5f11b2ce582805fce6993e66cd386f1f857cbc79db89ade9a700f3ec96fd6",
@@ -1724,7 +1729,7 @@
           "slot": "M-083.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
@@ -1748,7 +1753,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "666446bb224e3d7a8629a15f5b39a7bea395526dcd5d81f4c6d402e56b34a8ea",
       "editable": [
         "src/main.rs"
       ],
@@ -1756,7 +1761,7 @@
       "id": "M-085",
       "input": "0181918ba408d42dc5a33c7e7dcb77d2e1762f018fc4893881576844818eeca6",
       "old": "b024166b2bb4dced69746685554127e0cddc6158e89722935cef464268b1de1f",
-      "reference": null,
+      "reference": "26875817c4db1f4a8b66049880340f003f2dafda1f2b160512e075837ae3b95d",
       "requirements": [
         {
           "binding": "1156dbfcbdb43c970d271ea05e6a9c7b6a6ab3d78dc246e6f31b9d54b7a47f6c",
@@ -1764,11 +1769,11 @@
           "slot": "M-085.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "0265aa17f750ede1c9353a238199a76ea245c03242f8e26f38628a049047f070",
       "editable": [
         "src/main.rs"
       ],
@@ -1776,7 +1781,7 @@
       "id": "M-086",
       "input": "0bb96725c962c2b1358a71fc251897870c05c0db0aff94115d53fb888f0589ba",
       "old": "7f7d79ff15c44468313e4d09baeed60cdf196d5ec70ecf3be0309658be2556ba",
-      "reference": null,
+      "reference": "687b866012bb5c3ed79cbc4cf0ff24a0abf9092c84f4b9c8dde2fa386d8a99ad",
       "requirements": [
         {
           "binding": "66d432e8b9a4b9decc27bc62dc9b220d85b980ff59c305182920ab93c7261437",
@@ -1784,11 +1789,11 @@
           "slot": "M-086.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "279e9aeea20aee712e62fe09c3f74340c9314315f92e8316e3c82fc14ff6b813",
       "editable": [
         "src/main.rs"
       ],
@@ -1796,7 +1801,7 @@
       "id": "M-087",
       "input": "38c9e813faec408c5f11e15915b98773dddc8258da2dbb7ce52e8f67895ee98f",
       "old": "6aa03edd55a236a0f03746694cc5879d04286489fd19eed1e741d935bd6a2428",
-      "reference": null,
+      "reference": "8cfa54cb035f743ef70544beefcf8100570e56e67595dcb893b21e6c5c413f7a",
       "requirements": [
         {
           "binding": "cba8b14762b479548827cc2b1c8b86cbcafcad9e7f5f3e5a4b46daf4216829f9",
@@ -1804,11 +1809,11 @@
           "slot": "M-087.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "9ec83fe865a054ab0591ff8e53c52f32da707e13d316b68c1f45c3e0b2cb210d",
       "editable": [
         "src/main.rs"
       ],
@@ -1816,7 +1821,7 @@
       "id": "M-088",
       "input": "b7d7a86576e2679b32324f85f5b8632dc66e4696cc11a068f47d273d940d21cc",
       "old": "9343612ca2828ae4a4e6bccb2907ca2c2d08f6b6349d3eaca52117bcd6654b2b",
-      "reference": null,
+      "reference": "8cfa54cb035f743ef70544beefcf8100570e56e67595dcb893b21e6c5c413f7a",
       "requirements": [
         {
           "binding": "57e188dd475acf9e14cd5a3dbb24d78b976bcb72544f181a9892e457354f24db",
@@ -1824,7 +1829,7 @@
           "slot": "M-088.default"
         }
       ],
-      "scope": null,
+      "scope": "direct",
       "state": "queued"
     },
     {
@@ -1968,7 +1973,7 @@
       "state": "queued"
     },
     {
-      "contract": "b8130eca2d27a6bae4b287ad41c24e22a566670115a1a523436db56059021028",
+      "contract": "74c9bf9b9ba1dac940a738bcde87d20de5c7ece453460639b44f771ac766935e",
       "editable": [
         "src/main.rs"
       ],
@@ -1976,7 +1981,7 @@
       "id": "M-096",
       "input": "5412f8ca383aacc950ff785d114cd76963a9c8efec9928807a40ab066c120007",
       "old": "ca5943454fd920ba6aa277742720cda47dd30d55b94388e6778145faa75d5c68",
-      "reference": "c37a993f7762bc76a7127d52d82e8e212807566520f7f05175d2c45a10d8b8bc",
+      "reference": "067d235517de13fa8e5b20375feb3a9069f4d65ef48eb10e031abbf4e5cb6d2e",
       "requirements": [
         {
           "binding": "9a9f94412ea721a86a7e5d1e114a6bb46a65c46c282eb59a89b5b33ad60551c6",
@@ -1987,10 +1992,15 @@
           "binding": "abdde65f241452e81d6e89a982dd73f118e9af2e734745031d1f9fa5d1b59bfc",
           "kind": "target",
           "slot": "M-096.match_second_load"
+        },
+        {
+          "binding": "a12870ee411fc994cdb7d629600c9639923f055646dd786be8922c01ecdcafc1",
+          "kind": "semantic",
+          "slot": "heldout"
         }
       ],
       "scope": "direct",
-      "state": "queued"
+      "state": "accepted"
     },
     {
       "contract": null,
@@ -5373,7 +5383,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "6e6f2fc17477e6e9fa77c384fc78023768d23ee3d6b666a3e660003808bb3c2b",
       "editable": [
         "src/main.rs"
       ],
@@ -5381,7 +5391,7 @@
       "id": "M-274",
       "input": "504d88215017613574eb5e55e032df6a50af3b80b961b72c156e4825a389fa21",
       "old": "940f27e3c537550e36c26ce1f9bbd3342cd8ac924c141795f64fd150802573f1",
-      "reference": null,
+      "reference": "5580003e13430b48f3e79e5c0bc65c3b757b438ac9e02367bae3256cd9e3988b",
       "requirements": [
         {
           "binding": "270234bac597458265f9252d0aae1a59565d34f9b9934328056ed5720fd57c67",
@@ -5389,8 +5399,8 @@
           "slot": "M-274.default"
         }
       ],
-      "scope": null,
-      "state": "queued"
+      "scope": "structural",
+      "state": "specified"
     },
     {
       "contract": null,
@@ -6778,7 +6788,7 @@
       "state": "queued"
     },
     {
-      "contract": "445c9421d7b56ba02771043e62bf5eab3e503188238d417b191a1cba640c76f9",
+      "contract": "6188ccdff42eabeaa266099d903e13ddf173b2b1cc4922e6f1043a42e7116f1f",
       "editable": [
         "src/main.rs"
       ],
@@ -6786,7 +6796,7 @@
       "id": "M-347",
       "input": "c8eb934e781532108f75a62d503ae98d5fbb6e3afa642a13eef685b7fe4c9b3f",
       "old": "33825b2fe85bb36df5f9baf56187610e63b48ec19d88eeb58d5a4293b2fba15d",
-      "reference": "14153c1cf5f497abfc0aeac0f1c93a92eafa3cb9f6af2958b72eaac0af74633e",
+      "reference": "298e12848af40521af19430bfa8abf0797c68a8d5493aa0c4459a5f5a7f98bf1",
       "requirements": [
         {
           "binding": "6a8cc600334060f83ad9d46e5db881a49fd0a4d1a654ae17c7aca3117497a04f",
@@ -7058,7 +7068,7 @@
       "state": "queued"
     },
     {
-      "contract": null,
+      "contract": "6304724ecac776a5c0add129b24a8c57d5fca180c0da72b553b2908c800639b0",
       "editable": [
         "src/main.rs"
       ],
@@ -7066,7 +7076,7 @@
       "id": "M-361",
       "input": "504d88215017613574eb5e55e032df6a50af3b80b961b72c156e4825a389fa21",
       "old": "12890d9422394f089e24435869b5ac5d27b84d013e1fcbeb911f0bfbf8843aeb",
-      "reference": null,
+      "reference": "6e4deed77936964eedcb9a08930a2a8ac522d1a89e0f07a3f91427faae09c4b3",
       "requirements": [
         {
           "binding": "193528d4f1e601a7ef16dcdbac777ed88e5210d2008190cc09cf2f3f189a29b4",
@@ -7074,7 +7084,7 @@
           "slot": "M-361.default"
         }
       ],
-      "scope": null,
+      "scope": "structural",
       "state": "queued"
     },
     {
