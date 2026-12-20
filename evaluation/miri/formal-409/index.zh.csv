@@ -8,19 +8,19 @@ M-007,alloc__reallocate-change-alloc,alloc,B09,M-007,M-007.default,未建,queued
 M-008,alloc__reallocate-dangling,alloc,B09,M-008,M-008.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/alloc/reallocate-dangling.rs
 M-009,alloc__stack_free,alloc,B09,M-009,M-009.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/alloc/stack_free.rs
 M-010,async-shared-mutable,_root,B09,M-010,M-010.stack M-010.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/async-shared-mutable.rs
-M-011,both_borrows__alias_through_mutation,both_borrows,B04,M-011,M-011.stack M-011.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/alias_through_mutation.rs
+M-011,both_borrows__alias_through_mutation,both_borrows,B04,M-011,M-011.stack M-011.tree,direct,specified,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/alias_through_mutation.rs
 M-012,both_borrows__aliasing_mut1,both_borrows,B04,M-012,M-012.stack M-012.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/aliasing_mut1.rs
 M-013,both_borrows__aliasing_mut2,both_borrows,B04,M-013,M-013.stack M-013.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/aliasing_mut2.rs
 M-014,both_borrows__aliasing_mut3,both_borrows,B04,M-014,M-014.stack M-014.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/aliasing_mut3.rs
-M-015,both_borrows__aliasing_mut4,both_borrows,B04,M-015,M-015.stack M-015.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/aliasing_mut4.rs
+M-015,both_borrows__aliasing_mut4,both_borrows,B04,M-015,M-015.stack M-015.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/aliasing_mut4.rs
 M-016,both_borrows__box_exclusive_violation1,both_borrows,B09,M-016,M-016.stack M-016.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/box_exclusive_violation1.rs
-M-017,both_borrows__box_noalias_violation,both_borrows,B04,M-017,M-017.stack M-017.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/box_noalias_violation.rs
+M-017,both_borrows__box_noalias_violation,both_borrows,B04,M-017,M-017.stack M-017.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/box_noalias_violation.rs
 M-019,both_borrows__buggy_split_at_mut,both_borrows,B00,M-019,M-019.stack M-019.tree,direct,accepted,2 旧配置 / 8 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/both_borrows/buggy_split_at_mut.rs
 M-020,both_borrows__illegal_read_despite_exposed1,both_borrows,B09,M-020,M-020.stack M-020.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_read_despite_exposed1.rs
 M-021,both_borrows__illegal_read_despite_exposed2,both_borrows,B09,M-021,M-021.stack M-021.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_read_despite_exposed2.rs
 M-022,both_borrows__illegal_write1,both_borrows,B09,M-022,M-022.stack M-022.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write1.rs
-M-023,both_borrows__illegal_write5,both_borrows,B04,M-023,M-023.stack M-023.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write5.rs
-M-024,both_borrows__illegal_write6,both_borrows,B04,M-024,M-024.stack M-024.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write6.rs
+M-023,both_borrows__illegal_write5,both_borrows,B04,M-023,M-023.stack M-023.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write5.rs
+M-024,both_borrows__illegal_write6,both_borrows,B04,M-024,M-024.stack M-024.tree,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write6.rs
 M-025,both_borrows__illegal_write_despite_exposed1,both_borrows,B09,M-025,M-025.stack M-025.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/illegal_write_despite_exposed1.rs
 M-026,both_borrows__invalidate_against_protector2,both_borrows,B04,M-026,M-026.stack M-026.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/invalidate_against_protector2.rs
 M-027,both_borrows__invalidate_against_protector3,both_borrows,B04,M-027,M-027.stack M-027.tree,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/both_borrows/invalidate_against_protector3.rs
@@ -192,9 +192,9 @@ M-205,intrinsics__simd-gather,intrinsics,B13,M-205,M-205.default,未建,queued,�
 M-206,intrinsics__simd-reduce-invalid-bool,intrinsics,B13,M-206,M-206.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd-reduce-invalid-bool.rs
 M-207,intrinsics__simd-rem-by-zero,intrinsics,B03,M-207,M-207.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/intrinsics/simd-rem-by-zero.rs
 M-208,intrinsics__simd-scatter,intrinsics,B13,M-208,M-208.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd-scatter.rs
-M-209,intrinsics__simd-select-invalid-bool,intrinsics,B03,M-209,M-209.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd-select-invalid-bool.rs
+M-209,intrinsics__simd-select-invalid-bool,intrinsics,B03,M-209,M-209.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/intrinsics/simd-select-invalid-bool.rs
 M-210,intrinsics__simd-shl-too-far,intrinsics,B03,M-210,M-210.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/intrinsics/simd-shl-too-far.rs
-M-211,intrinsics__simd-shr-too-far,intrinsics,B03,M-211,M-211.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd-shr-too-far.rs
+M-211,intrinsics__simd-shr-too-far,intrinsics,B03,M-211,M-211.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/intrinsics/simd-shr-too-far.rs
 M-212,intrinsics__simd_masked_load_element_misaligned,intrinsics,B13,M-212,M-212.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd_masked_load_element_misaligned.rs
 M-213,intrinsics__simd_masked_load_vector_misaligned,intrinsics,B13,M-213,M-213.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd_masked_load_vector_misaligned.rs
 M-214,intrinsics__simd_masked_store_element_misaligned,intrinsics,B13,M-214,M-214.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/intrinsics/simd_masked_store_element_misaligned.rs
@@ -226,7 +226,7 @@ M-240,match__single_variant,match,B13,M-240,M-240.default,未建,queued,—,—,
 M-241,match__single_variant_uninit,match,B14,M-241,M-241.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/match/single_variant_uninit.rs
 M-245,modifying_constants,_root,B14,M-245,M-245.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/modifying_constants.rs
 M-246,never_match_never,_root,B14,M-246,M-246.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/never_match_never.rs
-M-247,never_say_never,_root,B03,M-247,M-247.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/never_say_never.rs
+M-247,never_say_never,_root,B03,M-247,M-247.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/never_say_never.rs
 M-248,never_transmute_humans,_root,B14,M-248,M-248.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/never_transmute_humans.rs
 M-249,never_transmute_void,_root,B03,M-249,M-249.default,direct,specified,—,—,Miragent-Miri/upstream/tests/fail/never_transmute_void.rs
 M-250,overlapping_assignment,_root,B14,M-250,M-250.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/overlapping_assignment.rs
@@ -290,9 +290,9 @@ M-309,static_memory_modification1,_root,B03,M-309,M-309.default,structural,speci
 M-310,static_memory_modification2,_root,B16,M-310,M-310.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/static_memory_modification2.rs
 M-311,static_memory_modification3,_root,B16,M-311,M-311.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/static_memory_modification3.rs
 M-312,storage-live-dead-var,_root,B16,M-312,M-312.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/storage-live-dead-var.rs
-M-313,storage-live-resets-var,_root,B03,M-313,M-313.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/storage-live-resets-var.rs
+M-313,storage-live-resets-var,_root,B03,M-313,M-313.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/storage-live-resets-var.rs
 M-314,tail_calls__cc-mismatch,tail_calls,B16,M-314,M-314.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tail_calls/cc-mismatch.rs
-M-315,tail_calls__dangling-local-var,tail_calls,B03,M-315,M-315.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/tail_calls/dangling-local-var.rs
+M-315,tail_calls__dangling-local-var,tail_calls,B03,M-315,M-315.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/tail_calls/dangling-local-var.rs
 M-316,tail_calls__signature-mismatch-arg,tail_calls,B16,M-316,M-316.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tail_calls/signature-mismatch-arg.rs
 M-320,tree_borrows__alternate-read-write,tree_borrows,B16,M-320,M-320.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/alternate-read-write.rs
 M-321,tree_borrows__cell-inside-struct,tree_borrows,B08,M-321,M-321.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/tree_borrows/cell-inside-struct.rs
@@ -406,5 +406,5 @@ M-433,validity__uninit_raw_ptr,validity,B21,M-433,M-433.default,未建,queued,�
 M-434,validity__wrong-dyn-trait-assoc-type,validity,B05,M-434,M-434.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/wrong-dyn-trait-assoc-type.rs
 M-435,validity__wrong-dyn-trait-generic,validity,B05,M-435,M-435.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/wrong-dyn-trait-generic.rs
 M-436,validity__wrong-dyn-trait,validity,B21,M-436,M-436.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/wrong-dyn-trait.rs
-M-437,weak_memory__weak_uninit,weak_memory,B03,M-437,M-437.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/weak_memory/weak_uninit.rs
+M-437,weak_memory__weak_uninit,weak_memory,B03,M-437,M-437.default,direct,specified,—,—,Miragent-Miri/upstream/tests/fail/weak_memory/weak_uninit.rs
 M-438,zst_local_oob,_root,B21,M-438,M-438.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/zst_local_oob.rs

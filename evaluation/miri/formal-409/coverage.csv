@@ -1,8 +1,12 @@
 id,batch,category,scope,dual_end,ui,inherited,keep,observations,keep_tests,state,ui_to_checks
 M-005,B01,alloc,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-005.default→旧:default-strict 新:default-strict
-M-011,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-011.stack→旧:stacked-borrows 新:stacked-borrows; M-011.tree→旧:tree-borrows 新:tree-borrows
+M-011,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,4,2,specified,M-011.stack→旧:stacked-borrows 新:stacked-borrows; M-011.tree→旧:tree-borrows 新:tree-borrows
 M-013,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-013.stack→旧:stacked-borrows 新:stacked-borrows; M-013.tree→旧:tree-borrows 新:tree-borrows
+M-015,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-015.stack→旧:stacked-borrows 新:stacked-borrows; M-015.tree→旧:tree-borrows 新:tree-borrows
+M-017,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-017.stack→旧:stacked-borrows 新:stacked-borrows; M-017.tree→旧:tree-borrows 新:tree-borrows
 M-019,B00,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,3,3,accepted,M-019.stack→旧:stacked-borrows 新:stacked-borrows; M-019.tree→旧:tree-borrows 新:tree-borrows
+M-023,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-023.stack→旧:stacked-borrows 新:stacked-borrows; M-023.tree→旧:tree-borrows 新:tree-borrows
+M-024,B04,both_borrows,direct,是,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,0,1,queued,M-024.stack→旧:stacked-borrows 新:stacked-borrows; M-024.tree→旧:tree-borrows 新:tree-borrows
 M-036,B01,both_borrows,structural,否（原版只有非法路径）,2,stacked-borrows|tree-borrows,stacked-borrows|tree-borrows,1,1,accepted,M-036.stack→旧:stacked-borrows 新:stacked-borrows; M-036.tree→旧:tree-borrows 新:tree-borrows
 M-055,B01,concurrency,structural,否（原版只有非法路径）,1,official-no-stacked|default-strict,official-no-stacked|default-strict,1,1,accepted,"M-055.default→旧:official-no-stacked,default-strict 新:official-no-stacked,default-strict"
 M-079,B01,data_race,structural,否（原版只有非法路径）,1,official-deterministic|default-strict,official-deterministic|default-strict,1,1,accepted,"M-079.default→旧:official-deterministic,default-strict 新:official-deterministic,default-strict"
@@ -36,21 +40,21 @@ M-155,B00,intrinsics,structural,否（原版只有非法路径）,1,default-stri
 M-199,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-199.default→旧:default-strict 新:default-strict
 M-200,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-200.default→旧:default-strict 新:default-strict
 M-207,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-207.default→旧:default-strict 新:default-strict
-M-209,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,specified,M-209.default→旧:default-strict 新:default-strict
+M-209,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-209.default→旧:default-strict 新:default-strict
 M-210,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-210.default→旧:default-strict 新:default-strict
-M-211,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,specified,M-211.default→旧:default-strict 新:default-strict
-M-247,B03,_root,structural,否（原版只有非法路径）,1,official-no-validation|default-strict,official-no-validation|default-strict,1,1,specified,"M-247.default→旧:official-no-validation,default-strict 新:official-no-validation,default-strict"
+M-211,B03,intrinsics,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-211.default→旧:default-strict 新:default-strict
+M-247,B03,_root,structural,否（原版只有非法路径）,1,official-no-validation|default-strict,official-no-validation|default-strict,1,1,accepted,"M-247.default→旧:official-no-validation,default-strict 新:official-no-validation,default-strict"
 M-249,B03,_root,direct,是,1,official-no-validation|default-strict,official-no-validation|default-strict,2,2,specified,"M-249.default→旧:official-no-validation,default-strict 新:official-no-validation,default-strict"
 M-258,B03,provenance,structural,否（原版只有非法路径）,1,official-checks-disabled|default-strict,official-checks-disabled|default-strict,1,1,accepted,"M-258.default→旧:official-checks-disabled,default-strict 新:official-checks-disabled,default-strict"
 M-269,B03,_root,structural,否（原版只有非法路径）,1,default-strict,default-strict,3,3,accepted,M-269.default→旧:default-strict 新:default-strict
 M-274,B01,stacked_borrows,structural,否（原版只有非法路径）,1,official-permissive|default-strict,official-permissive|default-strict,1,1,accepted,"M-274.default→旧:official-permissive,default-strict 新:official-permissive,default-strict"
 M-292,B03,stacked_borrows,structural,否（原版只有非法路径）,1,official-no-validation|default-strict,official-no-validation|default-strict,1,1,specified,"M-292.default→旧:official-no-validation,default-strict 新:official-no-validation,default-strict"
 M-309,B03,_root,structural,否（原版只有非法路径）,1,official-no-stacked|default-strict,official-no-stacked|default-strict,2,2,specified,"M-309.default→旧:official-no-stacked,default-strict 新:official-no-stacked,default-strict"
-M-313,B03,_root,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,specified,M-313.default→旧:default-strict 新:default-strict
-M-315,B03,tail_calls,direct,是,1,default-strict,default-strict,0,1,queued,M-315.default→旧:default-strict 新:default-strict
+M-313,B03,_root,structural,否（原版只有非法路径）,1,default-strict,default-strict,1,1,accepted,M-313.default→旧:default-strict 新:default-strict
+M-315,B03,tail_calls,structural,否（原版只有非法路径）,1,default-strict,default-strict,2,2,specified,M-315.default→旧:default-strict 新:default-strict
 M-347,B01,tree_borrows,structural,否（原版只有非法路径）,1,tree-permissive|strict-address-preserving,tree-permissive|strict-address-preserving,1,1,accepted,"M-347.default→旧:tree-permissive,strict-address-preserving 新:tree-permissive,strict-address-preserving"
 M-361,B01,tree_borrows,structural,否（原版只有非法路径）,1,tree-permissive|strict-address-preserving,tree-permissive|strict-address-preserving,1,1,accepted,"M-361.default→旧:tree-permissive,strict-address-preserving 新:tree-permissive,strict-address-preserving"
 M-370,B00,unaligned_pointers,direct,是,1,default-strict,default-strict,3,3,accepted,M-370.default→旧:default-strict 新:default-strict
 M-371,B00,unaligned_pointers,direct,是,1,default-strict,default-strict,3,3,accepted,M-371.default→旧:default-strict 新:default-strict
 M-375,B00,unaligned_pointers,direct,是,1,official-weakened|default-strict,official-weakened|default-strict,6,5,accepted,"M-375.default→旧:official-weakened,default-strict 新:official-weakened,default-strict"
-M-437,B03,weak_memory,direct,是,1,official-fixed|default-strict,official-fixed|default-strict,0,1,queued,M-437.default→旧:official-fixed 新:official-fixed
+M-437,B03,weak_memory,direct,是,1,official-fixed|default-strict,official-fixed,2,2,specified,"M-437.default→旧:official-fixed,default-strict 新:official-fixed"

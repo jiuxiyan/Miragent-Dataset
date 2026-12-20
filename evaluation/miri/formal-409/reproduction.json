@@ -1,12 +1,12 @@
 {
-  "accepted": 42,
+  "accepted": 46,
   "all_match": true,
-  "compared": 42,
-  "r1_receipts": 2424,
-  "rebuild_receipts": 2256,
+  "compared": 46,
+  "r1_receipts": 2568,
+  "rebuild_receipts": 2390,
   "sandbox": "sandbox-exec (deny network*)",
   "schema": "miragent-miri-409-release/1",
-  "sealed_receipts": 2424,
+  "sealed_receipts": 2568,
   "sealed_round": "sealed",
   "tasks": [
     {
@@ -439,6 +439,19 @@
       "sealed_match": true
     },
     {
+      "id": "M-209",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 42,
+        "rebuild": 40,
+        "sealed": 42
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-210",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -447,6 +460,32 @@
         "r1": 42,
         "rebuild": 40,
         "sealed": 42
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-211",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 39,
+        "rebuild": 37,
+        "sealed": 39
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-247",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 36,
+        "rebuild": 32,
+        "sealed": 36
       },
       "sealed": "calibrated",
       "sealed_match": true
@@ -486,6 +525,19 @@
         "r1": 71,
         "rebuild": 67,
         "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-313",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 27,
+        "rebuild": 25,
+        "sealed": 27
       },
       "sealed": "calibrated",
       "sealed_match": true
