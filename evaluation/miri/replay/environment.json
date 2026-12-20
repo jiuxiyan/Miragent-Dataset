@@ -1,0 +1,42 @@
+{
+  "files": {
+    "bin/cargo-miri": "496fd0da199ea5988d5c4bd260b8af51e86ff013f58bfa93bd4ec05b08b988ea",
+    "bin/miri": "0ba59d0d58c226ef6ec9e07baa63f9edde8f96f4e4a59533057a7f690c3c5953",
+    "bin/rustc": "bed0f155c0088f48105d4572e8908d075343a533ef74fc8c27aa3a64bf7df105",
+    "lib/librustc_driver-57cad450f3a76454.dylib": "9900fe9e90f5190a91e748340ccae3519c0c83d78a09015300f2bd90501eb074"
+  },
+  "host": "aarch64-apple-darwin",
+  "kernel": "24.6.0",
+  "logs": {
+    "r1/host": "9bec0bc3146602cb4b9641400f762fbd1f941913a0ce966cfb74800f7d50989f",
+    "r1/i686": "a528a8b0fa5b14b80659c376beb8c813b7a6fa9a3589c7f866710d92253455ad",
+    "r2/host": "b32df957431413145e70a6ace8e489e9f25e30bc8eebec3ba7358c7481dce8fc",
+    "r2/i686": "e71af4af3a7ade1daadc4c3b1b2f3ed2b542651f83cd950f1713d27fca3d8f48",
+    "r3/host": "f98327d2a9ef80cf45c43c9535f8673cf5009d2d82f59429c65d62fac92119ab",
+    "r3/i686": "3d21b6aaceda52078c9bda8433bbcadd0192123f3a9b4ecbda1d7025fef665e6",
+    "rebuild/host": "cf4cb519930c6ee48940893845c4dda49f46ce83c00cdfc337afbce5dceb978b",
+    "rebuild/i686": "fccb2fa7dd3044602f069c16bc7943289b52cf5df38798612f2ead4f4aa34418"
+  },
+  "miri": "miri 0.1.0 (80381278a0 2026-03-01)",
+  "programs": {
+    "bin/record": "aa7a9666319188ca0363fdd7fa2c82fe53578b9ae0dd1c6b9666d8fa4e907cc3",
+    "rebuild/ui/target/debug/fixed-fixtures": "3252de406d6498edc8ef1d4a4924c0bb93b80eaf3adf086a7344a2f127a93a30",
+    "tools/endpoints.py": "5d90ebcc2609c86679511c03307da1e03b535306b84becdb93d7eca0cdda6f19",
+    "tools/local.py": "f9d774a429293b96d05c0627c90bc095fadd487c0e03a0ee050e1b23fbb4dfc1",
+    "tools/official.py": "88b44d5f75dfd94147d0511148a0f47087054b90c5cbd4a724e84de38144346d",
+    "tools/rebuild.py": "ac498b14bfc982d843b62f0792091c7953d722bdfd0a8b19bdd8a250149c9794",
+    "ui/Cargo.lock": "6a5436d4ea65c65fe1941d754c2385c9a3ee25b73848b14170ec6f1858b15640",
+    "ui/Cargo.toml": "4540e4a02b1fb3bbdd1e3b62fb65c15f508b7af3cea1d75aa61197a0b47213fc",
+    "ui/src/main.rs": "47c22cbdbc9934c02149badc50b8934d15bf15011b7e3cc54c1758c1048b7173",
+    "ui/target/debug/fixed-fixtures": "cc2b8c77f3cdf7993bc2ea9b356b073f507ba1e656e0c5e4db4ba828ffd23c03"
+  },
+  "rustc": "rustc 1.96.0-nightly (80381278a 2026-03-01)\nbinary: rustc\ncommit-hash: 80381278a08582356c13b0f52af92d27c567c230\ncommit-date: 2026-03-01\nhost: aarch64-apple-darwin\nrelease: 1.96.0-nightly\nLLVM version: 22.1.0",
+  "rustc_target": "ba1567989ee7774a1fb53aa680a8e4e8daa0f519",
+  "sysroots": {
+    "aarch64-apple-darwin": "df53ee5b103a91f48e7f976278b2630730dfa4a433cf987f88b87e12e859b032",
+    "i686-unknown-linux-gnu": "77576fd517eea2259f7759f5a8680e83aac4d98b5ed2f41757449347fb3d8e28"
+  },
+  "toolchain": "nightly-2026-03-02",
+  "ui_test": "0.30.3",
+  "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
+}
