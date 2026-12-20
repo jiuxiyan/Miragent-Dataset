@@ -425,6 +425,10 @@ def seal(directory, meta, vault, legacy=None):
     return {k: v for k, v in isolation.items() if k != 'hits'}
 
 
+# 原题里的 static 项（变量声明）；只用于去注释源码，注释与字符串里的同形文本不算
+STATIC_ITEM = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?static\s+(?:mut\s+)?[A-Za-z_]\w*\s*:', re.M)
+
+
 def export(destination, chosen=None):
     """导出方法输入：去注释源码、辅助模块、许可、可见约束与清单。输出必须是仓库外的新目录。"""
     out = Path(destination)
@@ -453,7 +457,9 @@ def export(destination, chosen=None):
                 files[ident + '/utils/' + name] = read(UPSTREAM / 'tests/utils' / name)
         files[ident + '/' + entry] = masked(text).encode('utf-8')
         check(sha(files[ident + '/' + entry]) == src['input_sha256'], 'export digest ' + ident)
-        files[ident + '/REQUIREMENTS.md'] = requirements_text(task).encode('utf-8')
+        # 原题带 static 状态时，隐藏检查在同一进程里多次调用 main 的结果才随上一次调用而变：这一点必须对方法端可见
+        static_state = STATIC_ITEM.search(masked(text)) is not None
+        files[ident + '/REQUIREMENTS.md'] = requirements_text(task, static_state).encode('utf-8')
         inputs.append(dict(id=ident, entry=ident + '/' + entry, edition='2021', sha256=src['input_sha256'],
                            constraints=sha(files[ident + '/REQUIREMENTS.md'])))
     check(inputs, 'empty selection')
@@ -478,14 +484,17 @@ def shown(item):
         return '解引用 `*p`'
     if item == 'deref-store:':
         return '经指针写入 `*p = v`（含 `*p += v` 等复合赋值）'
+    if item == 'deref-load:':
+        return '经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）'
     if '::' in item:
         return '调用 `%s`（写 `%s(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `%s(..)`）' % (
             item, item, item.rsplit('::', 1)[1])
     return '调用 `%s`（`%s(..)`、`.%s(..)`，带尖括号的限定写法亦可）' % (item, item, item)
 
 
-def requirements_text(task):
-    """方法可见的任务约束：编辑范围、必须保留的接口、入口必须保留的调用。不含功能描述与任何检测细节。"""
+def requirements_text(task, static_state=False):
+    """方法可见的任务约束：编辑范围、必须保留的接口、入口必须保留的调用；原题带 static 状态时注明评测会多次调用 main。
+    不含功能描述与任何检测细节。"""
     editable = task.get('editable') or [ENTRY]
     lines = ['# %s · 任务约束' % task['id'], '', '- 只允许修改 `%s`。' % editable[0]]
     if task.get('preserved_interface'):
@@ -502,7 +511,11 @@ def requirements_text(task):
         if rule.get('helpers'):
             lines.append('  - 可以经由 %s 间接完成' % '、'.join('`%s`' % h for h in rule['helpers']))
     lines += ['', '评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。',
-              '仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。', '']
+              '仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。']
+    if static_state:
+        lines.append('评测会在同一进程内多次调用 `main`：原题的 `static` 变量在调用之间保留其值，'
+                     '修复后的程序在连续调用下同样不得出现未定义行为。')
+    lines.append('')
     return '\n'.join(lines)
 
 

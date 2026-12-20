@@ -388,6 +388,20 @@ class Synthetic(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=bad):
                     build.projection(contract, folder)
 
+    def test_requirements_mention_repeated_calls_only_for_static_state(self):
+        """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-store:']], helpers=[]))
+        self.assertIn('经指针写入', build.requirements_text(task))
+        self.assertNotIn('多次调用', build.requirements_text(task))
+        self.assertIn('同一进程内多次调用 `main`', build.requirements_text(task, static_state=True))
+        source = ('static SYNC: AtomicUsize = AtomicUsize::new(0);\n'
+                  '// static NOT_AN_ITEM: u8 = 0;\n'
+                  'pub static N: usize = 1;\nstatic mut COUNTER: u32 = 0;\n'
+                  'fn main() { let s: &\'static str = "static FAKE: u8 = 0;"; let _r = &SYNC; }\n')
+        names = [''.join(m.group(0).split()).rstrip(':') for m in build.STATIC_ITEM.finditer(build.masked(source))]
+        self.assertEqual(names, ['staticSYNC', 'pubstaticN', 'staticmutCOUNTER'])     # 注释与字符串里的不算
+        self.assertEqual(build.STATIC_ITEM.findall(build.masked('fn main() { let x = 1; }\n')), [])
+
     def test_unchanged_input_is_flagged_in_audit(self):
         """把去注释的原题原样交回：摘要等于方法输入摘要，交接核对必须点名。"""
         rows = copy.deepcopy(self.suite['tasks'])
