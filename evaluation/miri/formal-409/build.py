@@ -480,7 +480,9 @@ def export(destination, chosen=None):
 
 
 def shown(item):
-    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、方法调用与解引用写法写成自然语言。"""
+    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用与解引用写法写成自然语言。"""
+    if item == 'infix:as':
+        return '类型转换 `x as T`（如 `f as u32`、`p as *const u8`；`use a::b as c` 的改名不算）'
     if item.startswith('infix:'):
         return '中缀运算符 `%s`（含复合赋值）' % item[len('infix:'):]
     if item.startswith('method:'):
@@ -570,7 +572,10 @@ def check_isolation(directory, vault, legacy=None):
             continue
         source = tasks[folder.name]['source']
         path = folder / 'contract.json'
-        contract = common.parse(path.read_bytes()) if path.is_file() else {}
+        try:
+            contract = common.parse(path.read_bytes()) if path.is_file() else {}
+        except ValueError:
+            contract = {}               # 作者正在写入的半截文件：没有可学习的登记值，按空处理；该题此时也不会被发布为已建立
         for path in sorted(folder.rglob('*.rs')):
             learn(path.read_text(encoding='utf-8'), source)
         for o in (contract.get('keep') or {}).get('observations') or []:
