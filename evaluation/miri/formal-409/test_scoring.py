@@ -402,6 +402,12 @@ class Synthetic(unittest.TestCase):
         names = [''.join(m.group(0).split()).rstrip(':') for m in build.STATIC_ITEM.finditer(build.masked(source))]
         self.assertEqual(names, ['staticSYNC', 'pubstaticN', 'staticmutCOUNTER'])     # 注释与字符串里的不算
         self.assertEqual(build.STATIC_ITEM.findall(build.masked('fn main() { let x = 1; }\n')), [])
+        # 原题有意不释放分配的题（Box::leak、mem::forget 等）注明隐藏检查报泄漏；其余题不提
+        self.assertNotIn('未释放的堆分配', build.requirements_text(task))
+        self.assertIn('不得留下未释放的堆分配', build.requirements_text(task, leak_prone=True))
+        leaking = 'let x: &u8 = Box::leak(Box::new(1)); std::mem::forget(x); let y = b.into_raw();\n'
+        self.assertEqual(len(build.LEAKING.findall(build.masked(leaking))), 3)
+        self.assertEqual(build.LEAKING.findall(build.masked('fn main() { let v = vec![1]; v.push(2); }\n')), [])
 
     def test_unchanged_input_is_flagged_in_audit(self):
         """把去注释的原题原样交回：摘要等于方法输入摘要，交接核对必须点名。"""

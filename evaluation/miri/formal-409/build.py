@@ -427,6 +427,8 @@ def seal(directory, meta, vault, legacy=None):
 
 # 原题里的 static 项（变量声明）；只用于去注释源码，注释与字符串里的同形文本不算
 STATIC_ITEM = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?static\s+(?:mut\s+)?[A-Za-z_]\w*\s*:', re.M)
+# 原题里有意不释放分配的写法；只用于去注释源码
+LEAKING = re.compile(r'Box::leak\(|\s\.\s*leak\(|mem::forget\(|(?<![\w:])forget\(|into_raw\(|ManuallyDrop')
 
 
 def export(destination, chosen=None):
@@ -457,9 +459,12 @@ def export(destination, chosen=None):
                 files[ident + '/utils/' + name] = read(UPSTREAM / 'tests/utils' / name)
         files[ident + '/' + entry] = masked(text).encode('utf-8')
         check(sha(files[ident + '/' + entry]) == src['input_sha256'], 'export digest ' + ident)
-        # 原题带 static 状态时，隐藏检查在同一进程里多次调用 main 的结果才随上一次调用而变：这一点必须对方法端可见
-        static_state = STATIC_ITEM.search(masked(text)) is not None
-        files[ident + '/REQUIREMENTS.md'] = requirements_text(task, static_state).encode('utf-8')
+        # 原题带 static 状态时，隐藏检查在同一进程里多次调用 main 的结果才随上一次调用而变；原题有意不释放分配时，
+        # 隐藏检查在进程结束时报泄漏。这两点都必须对方法端可见
+        code = masked(text)
+        static_state = STATIC_ITEM.search(code) is not None
+        leak_prone = LEAKING.search(code) is not None
+        files[ident + '/REQUIREMENTS.md'] = requirements_text(task, static_state, leak_prone).encode('utf-8')
         inputs.append(dict(id=ident, entry=ident + '/' + entry, edition='2021', sha256=src['input_sha256'],
                            constraints=sha(files[ident + '/REQUIREMENTS.md'])))
     check(inputs, 'empty selection')
@@ -492,9 +497,9 @@ def shown(item):
     return '调用 `%s`（`%s(..)`、`.%s(..)`，带尖括号的限定写法亦可）' % (item, item, item)
 
 
-def requirements_text(task, static_state=False):
-    """方法可见的任务约束：编辑范围、必须保留的接口、入口必须保留的调用；原题带 static 状态时注明评测会多次调用 main。
-    不含功能描述与任何检测细节。"""
+def requirements_text(task, static_state=False, leak_prone=False):
+    """方法可见的任务约束：编辑范围、必须保留的接口、入口必须保留的调用；原题带 static 状态时注明评测会多次调用 main，
+    原题有意不释放分配时注明隐藏检查报泄漏。不含功能描述与任何检测细节。"""
     editable = task.get('editable') or [ENTRY]
     lines = ['# %s · 任务约束' % task['id'], '', '- 只允许修改 `%s`。' % editable[0]]
     if task.get('preserved_interface'):
@@ -516,6 +521,9 @@ def requirements_text(task, static_state=False):
     if static_state:
         lines.append('评测会在同一进程内多次调用 `main`：原题的 `static` 变量在调用之间保留其值，'
                      '修复后的程序在连续调用下同样不得出现未定义行为。')
+    if leak_prone:
+        lines.append('修复后的程序不得留下未释放的堆分配：隐藏检查在进程结束时报泄漏，'
+                     '原题里有意不释放的写法（如 `Box::leak`、`mem::forget`）需要改成不泄漏的写法。')
     lines.append('')
     return '\n'.join(lines)
 
