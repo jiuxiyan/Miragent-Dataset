@@ -108,6 +108,8 @@ def projection(contract, folder, strict=True):
     reference = contract.get('reference') or {}
     return dict(
         scope=contract.get('scope', 'direct'), dual_end=contract.get('dual_end', True),
+        # 语义检查（继承检查与保持项）由哪种测试框架驱动：libtest（默认）或进程内运行器 in-crate（见 tools/CHANGELOG.md）
+        semantic_harness=contract.get('semantic_harness', 'libtest'),
         editable=list(contract.get('editable') or [ENTRY]),
         preserved_interface=[dict(path=p.get('path'), signature=p.get('signature'),
                                   location=visible_location(p.get('location'), p.get('path') or '') if strict else None)
@@ -245,6 +247,7 @@ def acceptance_row(ident, task, proj, version, verdict, keep_tests):
     r1 = verdict['rounds']['r1']
     return dict(
         id=ident, scope=proj['scope'], contract=version, origin=proj['origin'], reference=proj['reference'],
+        semantic_harness=proj.get('semantic_harness', 'libtest'),
         rounds={r: verdict['rounds'][r]['state'] for r in FORMAL_ROUNDS},
         comparisons={k: v['ok'] for k, v in verdict['comparisons'].items()},
         evidence=dict(receipts=len(verdict['evidence']), intact=verdict['evidence_intact'],

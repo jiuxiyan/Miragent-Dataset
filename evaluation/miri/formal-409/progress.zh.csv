@@ -363,48 +363,48 @@ M-387,B19,M-387,uninit,1,accepted,structural,complete,已验收；契约或工�
 M-388,B19,M-388,uninit,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,065e1d886adbf28978d89aff414269faa8430906c1eeac206bde96f4979d3147
 M-389,B19,M-389,uninit,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,857c1cdff7e09894ba670c6747b37f40f6e14b7b627df1f218bb35719859ce1c
 M-390,B19,M-390,uninit,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b0372f3f7f010b0fa35ee4a0a898ea01da9906bc59e61853313794dc8ef57aa2
-M-391,B19,M-391,uninit,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,8eda606b5a624ffd9c693ca66c5c7459447f844630f1ecdc4075728d4ae2f407
+M-391,B19,M-391,uninit,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,b67109781aef1658f0722d5cddb9030db84a09bb65db9d8cd7140cbdbd689118
 M-392,B20,M-392,uninit,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,322bcbc0afd0f262b67a3613551b2102e759bce62135869b816ed4a4a1ae7813
-M-395,B20,M-395,validity,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,bfbe2058cc0b6709ba3193e276d3e72c89fb6d21f84fc0c13b79f4d9485ff7be
-M-396,B20,M-396,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,3ddcb6092336d6bac16767c896215ccdeeebfe81fcf3f2cd7ebceab0904b35aa
+M-395,B20,M-395,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,bfbe2058cc0b6709ba3193e276d3e72c89fb6d21f84fc0c13b79f4d9485ff7be
+M-396,B20,M-396,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,331f1d29b15f680d6fd15874ba213136deb055603fdc1d293680d9cb35b5dc86
 M-397,B20,M-397,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,204603523629b4fbb3c1206f66618935289b48fbbcf5df6b427ac50891abed7c
 M-398,B20,M-398,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,da9c9006a6dca0fe387f77d69d9fa1ded4685050a943b5606ca389977e89e335
 M-399,B20,M-399,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,48975bcb8f942d469f17a009c48475fbe54c55f57e0b7ca098451106b44b63cc
 M-400,B20,M-400,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f1734b21e2033f64990508d3ea69bfba059bf2666ba6fe0151ba63fc63b652e4
-M-401,B20,M-401,validity,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,e7bedad3202eb3d4084b11bc947bf51db1be1d8430181aa5c5ec3143db21eeff
+M-401,B20,M-401,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e7bedad3202eb3d4084b11bc947bf51db1be1d8430181aa5c5ec3143db21eeff
 M-402,B20,M-402,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,91551aeafa126bc82a70762ee3ed62fb419a12cd6c0419b44070716e1a9b8e25
 M-404,B20,M-404,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,f4c4013dcd7fa5d7cdcd4ce7052aad31480848519131a353f20c458365efbcbe
 M-405,B20,M-405,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,71b1c7022abf9d7666bade3ddde972e3153d42a51a4c46227994bb1b6e9e0852
-M-406,B20,M-406,validity,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,b485af489ea322ac47ea15b8160f29afd8255896628a2b883f1b5d0e30a6f067
-M-407,B20,M-407,validity,1,specified,direct,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,9c222951b6489905032b4814868541bce5e6879c9537c11ee9b3ed5f0d953ff9
+M-406,B20,M-406,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,3e7e2c114ba98dba58ff21a9ea2a9e72bbaa1176a36b7294320db89323c5f2a4
+M-407,B20,M-407,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,a055ed091da05d30e6638cd3dc3ae4f5630be5fc15a43f16b52c2eb271249e00
 M-408,B20,M-408,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,093a817f939e54bc07024ca0c027b5f942bf1e09cc5b94513e32dd5b93a135e5
 M-409,B05,M-409,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,cdba732105a854d6a8d8b877a772721ebcb12d039a797a5b75e93617219ebb74
 M-410,B05,M-410,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,b0e2dc1996988b7bf624e53d39db26dad2b5d24ae3c55b8b14cc0bc6c51565b3
-M-411,B20,M-411,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,eff1181c39df300a27cbfc0c5a6fc8e832b670b434bff9fda321abf8c9a5df28
-M-412,B20,M-412,validity,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,3b4277a26e3e00da3ce3cebda72b6d925d0d4c2b6fe65bb9f631cec5a38e766c
+M-411,B20,M-411,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,403c90b2cd1a05ef4501b64eb15ac1889e3a896ed5db04d2996d4583bfdda117
+M-412,B20,M-412,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,9241c162fd9d783f660465fb07882a7f92bca7a79ecb2356a7e11af501eef4f6
 M-413,B05,M-413,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,88d15a10cb6c4124ba719007aaff033a87b24ee76464b2ce0fb33bc0ee99c8ea
-M-414,B20,M-414,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,4c7dd47b581a1ed571065b4064211a4c4b4b92d7c76324149564f80e43f060a2
-M-415,B20,M-415,validity,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,890cddd38dd73ffe4d8e8d9f18008dcdf04ffef035cb7ea42c2c133fa1f1f020
-M-416,B20,M-416,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,422d19b70ccecb6cca0973a846487bcf9fe6b94bf128046c63c3374129f09106
-M-417,B21,M-417,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,a59232f8b78e2e1fe3116e114b1dd61480dcabf18f36bae7c26f20982cb1e298
-M-418,B21,M-418,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,dfa2ffd5a86f509642ae7c100450fd0e393540c12077bce97db8d6bcd8dcb6cd
-M-419,B21,M-419,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,cb376fd7b8612f7e4c38f1a34c645daa74a4f35e0d210d517dc5ea744158999c
-M-420,B21,M-420,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,e17fdfb6e4a7267ec931623e000efc597e997a2896c950c2e24cd5f505ec1694
-M-421,B21,M-421,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,c3d912d88f84008b31ec3ae4039840f3ea1016fd792d19183e8dc475c6cca635
-M-422,B21,M-422,validity,1,queued,,,建立契约包,
-M-423,B21,M-423,validity,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,3dfbf7b579e27ed601d53f473e653a280490963389a9e20451009dfdb82cec06
-M-424,B21,M-424,validity,1,queued,,,建立契约包,
-M-425,B21,M-425,validity,1,queued,,,建立契约包,
-M-426,B21,M-426,validity,1,queued,,,建立契约包,
-M-427,B21,M-427,validity,1,queued,,,建立契约包,
-M-428,B21,M-428,validity,1,queued,,,建立契约包,
-M-429,B21,M-429,validity,1,queued,,,建立契约包,
-M-430,B21,M-430,validity,1,queued,,,建立契约包,
-M-431,B21,M-431,validity,1,queued,,,建立契约包,
-M-432,B21,M-432,validity,1,queued,,,建立契约包,
-M-433,B21,M-433,validity,1,queued,,,建立契约包,
+M-414,B20,M-414,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a83143629cf1779f35e248c9575e1161cd213b87685972cd7d1fdeeefe5fd491
+M-415,B20,M-415,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,890cddd38dd73ffe4d8e8d9f18008dcdf04ffef035cb7ea42c2c133fa1f1f020
+M-416,B20,M-416,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,28384f1d761727da49926acf3ed4f2d9915c260064b56f52d2e67b41e54ed252
+M-417,B21,M-417,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,56ad7ffb2ff8dfe82685f8219d673c8622116650b66e7aad6c29cd14d064db3c
+M-418,B21,M-418,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,57baf977e36541f7153de2f93fbf44039cab8598811a4e29346018b613aa66ec
+M-419,B21,M-419,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,3680268c6b94c5977dbdd356da0709615b86bc8e24e66664950b2a42649ca8ef
+M-420,B21,M-420,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,45da1c67f3ed8eb224d6322cc1abf50187d695de3d12e024f33988d5405d69f7
+M-421,B21,M-421,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,35e75857fc95cab2d9cfde2847b19d881a2f59852768ad07e934c5cdba6308ac
+M-422,B21,M-422,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,0bcc8aa16cdf6c5d5abc8d9506c22653440824181aa404023efd21312e8bde3c
+M-423,B21,M-423,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,d108c8b2b97cdefad3a869432b3c48e904540118d8c8a2bd18cadb4cee39dc56
+M-424,B21,M-424,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e8cd926e43a74c324896ea1b9da4b697e06e6a0dfed48e3d4f190c40b9024f10
+M-425,B21,M-425,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,c308a8ffae756daadb94aa3bbb296f9c582b879dfa4a50d45d080db255bdc67b
+M-426,B21,M-426,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1b854d4c8d8921435a0f2231e65a38c5c14ab7f4a034fb54ba27b7a8717f1bd6
+M-427,B21,M-427,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ca7643963f30095eb0279e1c528fe0ad809697a445fa83c52b47c56d884261a5
+M-428,B21,M-428,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,842a6c8ab403659406b382a93385176a0244fa07535f4cb9ccb2997e9a7dfcd6
+M-429,B21,M-429,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ebd28ea0f8702e6a1d54755ec697954fc6cfd413b5afb90ea5f3030dd067d094
+M-430,B21,M-430,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,45b17063d3b9b3aaba741fe70317ed8551900cebb08371c58ed1fd5efbafe8bf
+M-431,B21,M-431,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,14926383e6f72d940a084a497131fcfba4beba000c48e5ed6a5ea506fd3db2c7
+M-432,B21,M-432,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a86d1702e44f72001ebab472e93e9f667362af2d3cf2cd538058d9e6d1c63434
+M-433,B21,M-433,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f8be5a1aa3cb4ef7e691a9ad95292fb8ee5965bee0b6891069e3fa14f9473b2c
 M-434,B05,M-434,validity,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,96675c39e8095057ff6c3185bc764696757c7f02d14af53cf0ffc948823b26e9
-M-435,B05,M-435,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,420667dedf0543af587a51409c956d8beccf602933257061b75f021e42929a28
-M-436,B21,M-436,validity,1,queued,,,建立契约包,
+M-435,B05,M-435,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,9bc0a249017a3b887185a8c7d5064118debb940c133e4bf104e8d33eca9e073d
+M-436,B21,M-436,validity,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,19fae897c7e7ca198737ec9be4cd063b3c40cdf6f547bd1abda5aae44c11d00a
 M-437,B03,M-437,weak_memory,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,661437c639a2eeca05e82dcac957285b995e2d6a3b6b312e57e61a7eeb2dd868
-M-438,B21,M-438,_root,1,queued,,,建立契约包,
+M-438,B21,M-438,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,c2a67a8d3b41dd3601d88bd84258d1eb77e2b282bb5dc7ed18b31bc5454f7a47
