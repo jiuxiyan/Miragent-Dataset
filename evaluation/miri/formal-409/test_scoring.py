@@ -402,6 +402,12 @@ class Synthetic(unittest.TestCase):
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['type:MaybeUninit']], helpers=[]))
         self.assertIn('类型 `MaybeUninit`', build.requirements_text(task))
 
+    def test_requirements_render_pattern_form(self):
+        """`pattern:<变体路径>` 渲染成模式写法，不说成"调用"。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=['pattern:E::V1'], calls_any=[], helpers=[]))
+        self.assertIn('模式 `E::V1(..)`', build.requirements_text(task))
+        self.assertNotIn('调用 `E::V1`', build.requirements_text(task))
+
     def test_requirements_mention_repeated_calls_only_for_static_state(self):
         """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-store:']], helpers=[]))

@@ -481,7 +481,7 @@ def export(destination, chosen=None):
 
 
 def shown(item):
-    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用、下标表达式、类型记号与解引用写法写成自然语言。"""
+    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用、下标表达式、类型记号、变体模式与解引用写法写成自然语言。"""
     if item == 'infix:as':
         return '类型转换 `x as T`（如 `f as u32`、`p as *const u8`；`use a::b as c` 的改名不算）'
     if item.startswith('infix:as:*'):
@@ -501,6 +501,9 @@ def shown(item):
         if name == 'fn':
             return '函数指针类型 `fn(..)`（`main` 里仍要写出该类型，如 `let f: fn() = ..`、`x as fn()`）'
         return '类型 `%s`（`main` 里仍要写出以它开头的类型，如类型标注 `x: %s<..>`、转换目标 `x as %s<..>`）' % (name, name, name)
+    if item.startswith('pattern:'):
+        path = item[len('pattern:'):]
+        return '模式 `%s(..)`（在 `match`、`let` 等处仍写出该变体的模式，如 `%s(_) => ..`、`%s { .. }`；写成调用形式也算）' % (path, path, path)
     if item == 'deref:':
         return '解引用 `*p`'
     if item == 'deref-store:':
