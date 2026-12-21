@@ -388,6 +388,20 @@ class Synthetic(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=bad):
                     build.projection(contract, folder)
 
+    def test_requirements_render_index_form(self):
+        """`index:<变量名>` 渲染成方法可读的下标表达式写法。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['index:v']], helpers=[]))
+        self.assertIn('下标表达式 `v[i]`', build.requirements_text(task))
+        self.assertIn('至少其一', build.requirements_text(task))
+
+    def test_requirements_render_type_form(self):
+        """`type:<类型记号>` 渲染成方法可读的类型写法；`fn` 记号说明是函数指针类型。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['type:fn']], helpers=[]))
+        self.assertIn('函数指针类型 `fn(..)`', build.requirements_text(task))
+        self.assertNotIn('调用 `fn`', build.requirements_text(task))
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['type:MaybeUninit']], helpers=[]))
+        self.assertIn('类型 `MaybeUninit`', build.requirements_text(task))
+
     def test_requirements_mention_repeated_calls_only_for_static_state(self):
         """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-store:']], helpers=[]))

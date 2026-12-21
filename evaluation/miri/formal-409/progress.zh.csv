@@ -178,30 +178,30 @@ M-191,B12,M-191,intrinsics,1,accepted,structural,complete,已验收；契约或�
 M-192,B12,M-192,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,09fa66e3e7507f31c60e52411c6825d462ab8a051e6107548932e3044927f28f
 M-193,B12,M-193,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,cafb261dd820481e817a275459184a2103add1a2f8636395604e301a5e9ff9b4
 M-194,B12,M-194,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,77bb5c2e949830f911d8a723dae7032f49fb56a98562e58b04f68e72a7fe55fe
-M-195,B12,M-195,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,eedebdbac95dcf876aeed572f6fce65d702a8055470af6b54678a30ebd7796ee
+M-195,B12,M-195,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,eedebdbac95dcf876aeed572f6fce65d702a8055470af6b54678a30ebd7796ee
 M-196,B12,M-196,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,50d98997c720348905b4e53f36f4103c1b7c648b3ba771eb9ab2969a132c7bbf
-M-197,B12,M-197,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,6c5256b1cfb685e37a2f507ea6329c5afbcaccf0783ac33a5f6ca96b3d805ca1
+M-197,B12,M-197,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,58815eeb4b768431271572b0ec3f83944c1dc4ba65cc3389894c62094d93c9f0
 M-198,B07,M-198,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e8d264ca1b7ef16a537feeab964d63f20d7a1b462bfeb70cc0c95d483ccb375f
 M-199,B03,M-199,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e9ffa34a1c4000f362c25305311a26b2e70f354da9777e49a2a269213329ddcc
 M-200,B03,M-200,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b143dc5489586e4fee387e88aaddb55f95cf6bdb7aa9b57a6165f620f101f75d
-M-201,B12,M-201,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,3d90e505d148ddc911aeb4d5200c78e7f29c3a483c648113cef0dbf7be4e2b07
-M-202,B12,M-202,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,49a4cd1c55780a2b4b990dd15a1e25faa4acba7b3227899f82b610d9c30569eb
-M-203,B12,M-203,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,467981a49e8c81d02ad7f3ddca74d9ea997679a5153f01d6a85f30c48ba4c905
-M-204,B13,M-204,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,f099a987e7edf902c508df9b90bef58d05efb8ecb1aceb4afc9f89960d64a60a
-M-205,B13,M-205,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,6e38bc2ed04ea21367507545962ec361a2c9323de327aaca1ab7aa27e8d6fca7
-M-206,B13,M-206,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,4127753c32dc0e5b6f4a3a6bd47ac507d746c5eaa81355f28a59c3fdc5981c0f
+M-201,B12,M-201,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1101c1d0f113926a07b6f441537c5e5f73a3f740906698f1be5969c2bcde9731
+M-202,B12,M-202,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,bf161383f3ce030031e11d1cd7ad432889a03ac215f324915dafcc9c9d169a0a
+M-203,B12,M-203,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f3988ef4e6c0ab03ef331033e7d66a4dd35ac84be1401952c2be8df785379662
+M-204,B13,M-204,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,6ad1e7056b2886dc71c910aedf2fcd5856c973234d720169ad37a0f649ae4ab3
+M-205,B13,M-205,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1c662d1c8bf17cf1c83d842808e68ebdd4a57d3cf208889eaef1c77ff1aee1a8
+M-206,B13,M-206,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,07530c4cf6354e5ebcb965b5e5b44f89466922a9e36448e1567561e8c81b3209
 M-207,B03,M-207,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1bc1f719cfc2a295df8483d99aeffde1726cafc66a283497ef59c8d2722f1fc3
-M-208,B13,M-208,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,27950bdbebc0b5eb0823d10954f73cd4375815b6cab588589fd7684a9bb7ea37
+M-208,B13,M-208,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,f6e962d9f80d1f56154f469ff77873ea5335cc24f5dc4dab6e6adf4bd0f29570
 M-209,B03,M-209,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ad4c09890189f2372538ebca651a5daa618012b6f6b06a249c1f7cc8ee94ebf9
 M-210,B03,M-210,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,4e525e2a5148314ae0478cae3ba7bee519a7dfdc95c92620b148757a19b2bbb5
 M-211,B03,M-211,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ae3c7f4a67e427f8b46ddd2e138acf8a09565a4e12f26822f9cd81fe62c71876
-M-212,B13,M-212,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,6c03138a0a126b78a2f72182d0dfe498b55161a8d92fc675a3076d132797e8e1
-M-213,B13,M-213,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,0ef877fdc5dfec86064f006211044dfa027ab19910f59a1b0d25cbe05ec03cf9
-M-214,B13,M-214,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,ca7d9dd49c409ce85e4ced482f569584eb27d35bb944c5d824b58fffc36c57e7
-M-215,B13,M-215,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,d314da9c39dff6aeee3438dba60dd4b24b9757db92768015fa61c55c41996bae
-M-216,B13,M-216,intrinsics,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,6bdb2d6da56712d9287a0964f877b02a3919165a93dfebc06fbfe2d3a776fa4a
-M-217,B08,M-217,intrinsics,2,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,d0d30efb26cb15536c4495c671980e86ccf7c4530e8e4e45251c5781010fec2a
-M-218,B13,M-218,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,0cb4f2b4e73ce9a860d829606feb1493d63043f1d3d30773ea5c8c446a3efb8d
+M-212,B13,M-212,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,36e8705bda395f4fd9d4fa239ad57ecf7d3d0774f1a9af0e37eb425548661a76
+M-213,B13,M-213,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,71f5e75ef977f5b1523c354e630cdef12087df8788b8bf723fd15566c7705392
+M-214,B13,M-214,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,b5c8155b1a53086e0eb1e3574b72a04265ee6e2c99378441bd9f5811dac0d52c
+M-215,B13,M-215,intrinsics,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,98d8e28326acd0122534bbd86c70f4efb75e350a5c268a109a52bf83853e6ece
+M-216,B13,M-216,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,61e80a014e37bef3cecdf3c073f7a25e430a1adb92fd834fc613007f4913482c
+M-217,B08,M-217,intrinsics,2,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f64fdb16517f19d0e8c03538cff13e8fccf6cebb390d09317c8fcc77f0ead153
+M-218,B13,M-218,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,780f479aa5e8450da16c208b2146929d08af48c1c170cfb73365bbe0167bcca8
 M-219,B07,M-219,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,4e747fcd6136680c387cb0cf965d53f08f075d4a1563768a5bafec6036f4bc36
 M-220,B07,M-220,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,8d3c2b99f8aeb8a5cc6610bce9351dc906360a89490325d3d97fd23fed4f6db6
 M-221,B07,M-221,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,d4c899a54c11bc62fef15c7ca316c2adef2193b9fafcf8dcc9efd4b0a0ab2eba
@@ -212,34 +212,34 @@ M-225,B07,M-225,intrinsics,1,accepted,structural,complete,已验收；契约或�
 M-226,B07,M-226,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e8c8f6f546d21acb481f8bcb8d4a4f1af8b9128295a3d65385d907479fadd8c1
 M-227,B07,M-227,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a8f522dd14c573a42f0c4623ba5405ec760551a18698fed5852919f59272b1a2
 M-228,B07,M-228,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,d3d3b2ea335400fb8c0ebdb2fb3aa1d2f576667b77be6f02085e9ec37f10d1f2
-M-229,B13,M-229,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,f40d6fa4429a7b829aa112b62161da88a96df851dcc0362a21859924f06bd8a9
-M-230,B13,M-230,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,9b62574a2a7b37983a735dab2600ffa1c8a8b4676c6ce1461a53933e912d0259
-M-231,B13,M-231,intrinsics,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,716359b06226c2c37643587b350f71aa83066cc345d2d7c21ad14482d0fceedd
-M-232,B13,M-232,_root,1,queued,,,建立契约包,
+M-229,B13,M-229,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,9df1e7eca5638f403fbb35bfe69bf620345ecd68a50e2f6f87da72a8aacd21a1
+M-230,B13,M-230,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f7af082fd5696861a5845f5ac6b8b11dc23185e99e2b0cd009d8de0b2af95502
+M-231,B13,M-231,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,21794cbc5e12a63d14b9d62dc6e39999b53735e2ed170969e01f025d5e469b32
+M-232,B13,M-232,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,4d794fa6bb62759534783112be8e9ee1ed41a669326d4662a1804b1edbb2c52d
 M-234,B08,M-234,match,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a84305fd7e8642de20b8f0217b2cf9ff0a08baad708ccadd119a64829d91624f
-M-235,B13,M-235,match,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,e60c2e92e247fc69f26616d0f9360645443c58f27cd228f2e85cc2111a5d43f4
-M-236,B13,M-236,match,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,213758f6bd671d471ae90e2f8fe2a2c4bc4db87b74cb688a9770582b2fa41486
-M-237,B13,M-237,match,1,queued,,,建立契约包,
-M-238,B13,M-238,match,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,a516cc06395d2429f67ec3bb0aeb56ffcf743600e726da76ebabf073a0f39783
-M-239,B13,M-239,match,1,queued,,,建立契约包,
-M-240,B13,M-240,match,1,queued,,,建立契约包,
-M-241,B14,M-241,match,1,queued,,,建立契约包,
-M-245,B14,M-245,_root,1,queued,,,建立契约包,
-M-246,B14,M-246,_root,1,queued,,,建立契约包,
+M-235,B13,M-235,match,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,05ec1370df2c2d2f2ef51099ed3cbe7ff2d41d70f5bb648a296945fd987288b1
+M-236,B13,M-236,match,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,cbdfc7884a697a923f93a854817e767d2f513cad0821daa56834938a286d4b08
+M-237,B13,M-237,match,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,28943bd46515438706343f1c9ddc74da93e03f88ce32a70517c5a68ff8982d6e
+M-238,B13,M-238,match,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,8a0d4819b8f3817ee7ee901d136de16a1fa910406577f92e9aceafda6e1fb36a
+M-239,B13,M-239,match,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,5b6c61702842ea9eac5494caa41483c75c63d20a45d374ced894fa7ea59dd5dd
+M-240,B13,M-240,match,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,9e87d540719861425849d9116697b01492fdd6bfe74b2b5e1d5eeb5b498135d8
+M-241,B14,M-241,match,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,0db82d7f3e07870a270754be037628416844f2ec069ca4b0c6686d7df5f7fdfc
+M-245,B14,M-245,_root,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,1b4c482661491b61bae0dfb6a9fbac270eb0ed409317632e820021bb4d9771f3
+M-246,B14,M-246,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b6083105af6be754cfb1af10748741daa378662c6b9b4ecf3ea31d1bfe4abb72
 M-247,B03,M-247,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,8341f048e4732667a5597327aec74ac0f760380007266269424a45eb53279b32
-M-248,B14,M-248,_root,1,queued,,,建立契约包,
+M-248,B14,M-248,_root,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,078984cfc7201fc9002ca9183d6ec42a2be14e8c396792ca96188ba9dd273630
 M-249,B03,M-249,_root,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,c398204febe623095ab9c58d40bc70aa2e893865066a0ac206101612d60370ef
-M-250,B14,M-250,_root,1,queued,,,建立契约包,
-M-251,B14,M-251,_root,1,queued,,,建立契约包,
-M-252,B14,M-252,provenance,1,queued,,,建立契约包,
-M-253,B14,M-253,provenance,1,queued,,,建立契约包,
-M-254,B14,M-254,provenance,1,queued,,,建立契约包,
-M-255,B14,M-255,provenance,1,queued,,,建立契约包,
-M-256,B14,M-256,provenance,1,queued,,,建立契约包,
-M-257,B14,M-257,provenance,1,queued,,,建立契约包,
+M-250,B14,M-250,_root,1,queued,direct,package has 2 static problems,补齐契约包并使静态核对无问题,1889c770acc4a5ecde2758af0111929d5cf2b77ab4c8982e9536b23ac0602d60
+M-251,B14,M-251,_root,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,4eb19a19f9c9556c9a4ce591cd722a7b740a97f33f77ca0fba018737bb135ff2
+M-252,B14,M-252,provenance,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,acb16209cf304e5fd265afc54a87a8d0581e15d8abddb1382a56d1c3282314fb
+M-253,B14,M-253,provenance,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,7a6485dbf08e82a90e15e6bf4d14423a067c27bdf46d50a5900be83cc0f97ab2
+M-254,B14,M-254,provenance,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,d296345f3c6c17cb54d2011df346698c5a5e5906c6392c69f6ac55013a60fe43
+M-255,B14,M-255,provenance,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,e97a56e17a848025b685d6d820a6c563aa88089a770868ae95345352c216fa21
+M-256,B14,M-256,provenance,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,1e774b4221991b5f330482c470e6244d10eeb0f96c878052fd6c34bfad4d1929
+M-257,B14,M-257,provenance,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,ed1c53d68d4bc78af6907bd556d2f15558b6d8a6c4c94ae8c757ed5814671787
 M-258,B03,M-258,provenance,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,52382e6bce246d615d5a4785d4d5e93830a826c51fc53b6cffc40d2a2a551ef5
 M-259,B08,M-259,provenance,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,eb824ff11eed29aad4240f26f667ffe0a58353c5b7e4394b45a826bef485916a
-M-260,B14,M-260,provenance,1,queued,,,建立契约包,
+M-260,B14,M-260,provenance,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,367d376a010e4142791c708c7b3c7931053062f3b3e4c40103f52d32bd36cba9
 M-261,B14,M-261,provenance,1,queued,,,建立契约包,
 M-262,B14,M-262,provenance,1,queued,,,建立契约包,
 M-263,B14,M-263,provenance,1,queued,,,建立契约包,
