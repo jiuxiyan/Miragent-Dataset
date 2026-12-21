@@ -217,6 +217,22 @@ class Synthetic(unittest.TestCase):
         _, report = self.score([delivered('M-A')], {'M-A': m})
         self.assertEqual(self.results(report)['M-A']['outcome'], 'infra_error')
 
+    def test_pending_preserves_reason_for_the_entire_task(self):
+        for reason in ('invalid_measurement', 'infra_error', 'evaluator_timeout'):
+            record = dict(state=reason, report='measurement unavailable')
+            _, report = self.score([delivered('M-A')], {'M-A': record})
+            row = self.results(report)['M-A']
+            self.assertEqual((row['status'], row['outcome']), ('unresolved', reason))
+            self.assertEqual(set(row['checks'].values()), {reason})
+            self.assertIsNone(report['rate'])
+            self.assertIsNone(report['group_macro_rate'])
+
+    def test_pending_needs_nonempty_report_and_no_partial_targets(self):
+        base = dict(state='infra_error')
+        for bad in [base, dict(base, report='  '), dict(base, report=False), dict(base, report='ok', targets={})]:
+            with self.assertRaises(ValueError):
+                self.score([delivered('M-A')], {'M-A': bad})
+
     def test_missing_measurement_is_not_run(self):
         _, report = self.score([delivered('M-A')], {'M-A': None})
         self.assertEqual(self.results(report)['M-A']['outcome'], 'not_run')

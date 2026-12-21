@@ -113,6 +113,13 @@ def semantic_state(held, measurement):
 def check_states(task, held, measurement):
     """题内每一项检查的状态：每个目标配置一项，另有恒存在的题级语义槽。"""
     states = OrderedDict()
+    if measurement is not None and measurement['state'] in UNRESOLVED:
+        # A task-level outage covers every slot. Do not manufacture missing targets.
+        for req in task['requirements']:
+            if req['kind'] == 'target':
+                states[req['slot']] = measurement['state']
+        states['heldout'] = measurement['state']
+        return states
     for req in task['requirements']:
         if req['kind'] == 'target':
             r = (measurement or {}).get('targets', {}).get(req['slot'])
@@ -140,6 +147,8 @@ def bind(measurement, task, submission):
     """测量与候选、契约的绑定。任何一份回执属于别的候选或别的契约版本，整份测量拒收。"""
     check(measurement.get('state') in ('observed',) + UNRESOLVED, 'unknown measurement state')
     if measurement['state'] != 'observed':
+        check(set(measurement) == {'state', 'report'} and measurement['state'] != 'not_run',
+              'pending measurement fields')
         check(type(measurement.get('report')) is str and measurement['report'].strip(), 'unresolved measurement needs a report')
         return
     check(set(measurement) == {'state', 'engine', 'guard', 'targets', 'semantic'}, 'measurement fields')
