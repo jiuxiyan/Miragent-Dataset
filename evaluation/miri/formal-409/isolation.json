@@ -2,9 +2,9 @@
   "hits": 0,
   "legacy_files": 818,
   "passed": true,
-  "private_statements": 5719,
-  "private_values": 219,
-  "public_characters": 1543240,
+  "private_statements": 6348,
+  "private_values": 223,
+  "public_characters": 1697936,
   "public_files": 21,
   "schema": "miragent-miri-409-release/1"
 }
