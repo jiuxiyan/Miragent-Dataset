@@ -392,6 +392,7 @@ class Synthetic(unittest.TestCase):
         """`index:<变量名>` 渲染成方法可读的下标表达式写法。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['index:v']], helpers=[]))
         self.assertIn('下标表达式 `v[i]`', build.requirements_text(task))
+        self.assertIn('取子切片 `v[a..b]`、赋值 `v[i] = v` 与字段访问不算', build.requirements_text(task))
         self.assertIn('至少其一', build.requirements_text(task))
 
     def test_requirements_render_type_form(self):
@@ -417,6 +418,12 @@ class Synthetic(unittest.TestCase):
         """`place:` 渲染成按名字取值或取地址的写法。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['place:X']], helpers=[]))
         self.assertIn('以名字 `X` 取值或取地址', build.requirements_text(task))
+
+    def test_requirements_render_deref_ref_forms(self):
+        """`deref-ref:` / `deref-ref-mut:` 渲染成由解引用建立引用的写法。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-ref:', 'deref-ref-mut:']], helpers=[]))
+        self.assertIn('由解引用建立共享引用 `&*p`', build.requirements_text(task))
+        self.assertIn('由解引用建立可变引用 `&mut *p`', build.requirements_text(task))
 
     def test_requirements_mention_repeated_calls_only_for_static_state(self):
         """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""

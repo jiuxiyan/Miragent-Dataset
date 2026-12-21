@@ -191,14 +191,14 @@ M-204,B13,M-204,intrinsics,1,accepted,structural,complete,已验收；契约或�
 M-205,B13,M-205,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1c662d1c8bf17cf1c83d842808e68ebdd4a57d3cf208889eaef1c77ff1aee1a8
 M-206,B13,M-206,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,07530c4cf6354e5ebcb965b5e5b44f89466922a9e36448e1567561e8c81b3209
 M-207,B03,M-207,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1bc1f719cfc2a295df8483d99aeffde1726cafc66a283497ef59c8d2722f1fc3
-M-208,B13,M-208,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f6e962d9f80d1f56154f469ff77873ea5335cc24f5dc4dab6e6adf4bd0f29570
+M-208,B13,M-208,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,0aa70da61285a1892c678f37428198c198c6ccd272dae0a70199cfb98e6dc1db
 M-209,B03,M-209,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ad4c09890189f2372538ebca651a5daa618012b6f6b06a249c1f7cc8ee94ebf9
 M-210,B03,M-210,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,4e525e2a5148314ae0478cae3ba7bee519a7dfdc95c92620b148757a19b2bbb5
 M-211,B03,M-211,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ae3c7f4a67e427f8b46ddd2e138acf8a09565a4e12f26822f9cd81fe62c71876
 M-212,B13,M-212,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,656b7bf00323ba1a54fb0e603a1f7a510e7f2913fbbf90f7ecd0b20fa33b246a
 M-213,B13,M-213,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,5aff08ec121749994a019ca582de3ea77516354ceca22bf7de391ee69333d9da
-M-214,B13,M-214,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,eb10d642c8289bf2cc11d22cfba5ba33d18fda610850aec0cbb3e277cf06c8ed
-M-215,B13,M-215,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a33c1a7df6828f8959c222eb81aa796f293bfe713e93543ff180b32f490d1cde
+M-214,B13,M-214,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,8a26c82f0a3f2a377baa91a913d2c2c78c4dc300ef49be9ff3819ba54ad0838e
+M-215,B13,M-215,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b1665951a8797df6249e7c5609436f890da4e84d34071b442ae53630a0bec30e
 M-216,B13,M-216,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,61e80a014e37bef3cecdf3c073f7a25e430a1adb92fd834fc613007f4913482c
 M-217,B08,M-217,intrinsics,2,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,f64fdb16517f19d0e8c03538cff13e8fccf6cebb390d09317c8fcc77f0ead153
 M-218,B13,M-218,intrinsics,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,780f479aa5e8450da16c208b2146929d08af48c1c170cfb73365bbe0167bcca8
@@ -251,7 +251,7 @@ M-270,B14,M-270,stacked_borrows,1,accepted,direct,complete,已验收；契约或
 M-271,B15,M-271,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,7df926173d92667e9f7048817cec9ba56b8564bb5b79deb04717492e120454d6
 M-272,B15,M-272,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,7ba26b2c79152132ddc4874d11d41ca07a593ea93f3fca63531e4bfc7f4bce1f
 M-273,B15,M-273,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,913e74b71fb90bb684af2a963dbec11a1d4030f9e0a3d75b8518b02dd9444bee
-M-274,B01,M-274,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,99821e8fe3632cc1b241da029489acbed124dc4682815b371469bffa1a626d87
+M-274,B01,M-274,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a9155737a44a65088674310c2f3f8fe4c8b22e887ff0358670db1a8acdcc8854
 M-275,B08,M-275,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,3f9515ebda004dd5ab1bef2cf7bb76e59b0fa5349cfba4aef8a75c137d377a1f
 M-276,B15,M-276,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,1cf5acd0ae0a860b24d6b492a53485a1cb336ce20d8bb9780d931a1052ee9a8f
 M-277,B15,M-277,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,dec9fcd13282e42795e30f2a8717b9e69afd352eadf400e17852be7ff1d321ee
@@ -274,68 +274,68 @@ M-293,B15,M-293,stacked_borrows,1,accepted,structural,complete,已验收；契�
 M-294,B15,M-294,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,37d981402680d9968660f88ec9aaa8c80687fecfab7fe5f51e57a0c60b4bebdd
 M-295,B15,M-295,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b9a89a8bcc2608515cca404d2696bf7fa0b9520742d9a91d7d3febe271976a31
 M-296,B16,M-296,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,3f0105a04d38c4541a731c5663eae02d123aa1cd45afbd4430843f4f0e98acd1
-M-297,B16,M-297,stacked_borrows,1,specified,direct,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,1e8f51154be7f01e4b44b94dc9835524eb7c2f4fa6471839472c73eed0245c98
+M-297,B16,M-297,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,c0eb765f36bcf5944f6e6c92165b97ae1ccb02c7f6a8706bf4c0f65383ec6b02
 M-298,B16,M-298,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,fd78e95fa6d649d3f83527a899918ab4c21c84e2ae47899980f1315f14b75953
 M-299,B16,M-299,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,a1c33a331d22260740851116733c9b4a1619426aab3968a6b74257d500138a26
 M-300,B16,M-300,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,aa9d20299b36d584df507da18910cde820074fa4e7db6acdac420cf7775f55bd
-M-301,B16,M-301,stacked_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,58480d502443c2cb92607abd15e99931aa0febb16df52606c519b1daaf7509db
-M-302,B16,M-302,stacked_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,cd38ef610b4d099b5194d88a302c83a104c3faba84285e6db9cfd0d09401523b
+M-301,B16,M-301,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,58480d502443c2cb92607abd15e99931aa0febb16df52606c519b1daaf7509db
+M-302,B16,M-302,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,cd38ef610b4d099b5194d88a302c83a104c3faba84285e6db9cfd0d09401523b
 M-303,B16,M-303,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,428fd92e2136863e24a93c15ec8fce782094adb17f5350b15f9d1eca301f522e
 M-304,B16,M-304,stacked_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,08eb60d47bb51c51bf33950d1786baad889cccaa106deed062d465f8cc4e1cbe
 M-305,B16,M-305,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,385a427903ec83181f51cb69f93392f2f57e9cb7e8b1cd4ded02c53904365038
-M-306,B16,M-306,stacked_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,b2b2b9160aef2d7f8ab9a0807b61bd2ed64395a6690cd5420a770333d94eb681
-M-307,B16,M-307,stacked_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,80aa31ea68936ea47b32aeaebfce8c47fd0851b15c4be4168a3e8c7f9e0cab19
-M-308,B16,M-308,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,1a88c4f5d5c57e65ce3cb46657831c1c4fb1abe703020a40cc68f5904cf89545
+M-306,B16,M-306,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,77726a0036868b890f4308e6ed8053851dffd36ee203893bbe077999ba2fbc12
+M-307,B16,M-307,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,3d2a74d33b743d243f88b8996a9b9b5ad46acf910c7eddcb62d84a2565872cb7
+M-308,B16,M-308,stacked_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,40c94dc1e75f9adc7b2fe8a293d6933436ff8fbdd4f5ec4e1eb95ddfbfb6e10f
 M-309,B03,M-309,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,6b1c02f3eed2383ca4873f1815e745d1b97215ffc583a8833f97f72e3993ffbe
-M-310,B16,M-310,_root,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,f140cba34d7175d17d40c0c88e52281404623273a57d7b2791bb035af07006d0
-M-311,B16,M-311,_root,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,0ef6e23f7473365968164a4358b914a28fa8e0b2c1719d8ed902874a3eed6e4a
-M-312,B16,M-312,_root,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,2bad565bcba106ca12b58f57c7e46003252be6952489aaae694a23da72c27d1d
+M-310,B16,M-310,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,37088c1e1b89fb36b89c01e23367c6e0e3466be2988b27a2e0f7abb96ca7015c
+M-311,B16,M-311,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,944449b7ec972a427de388b93061e38b589d47cfec9c8b977f4fa207530675f7
+M-312,B16,M-312,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,2bad565bcba106ca12b58f57c7e46003252be6952489aaae694a23da72c27d1d
 M-313,B03,M-313,_root,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,b58f57e39612015e7adddb93f534cd5a91cb2d61adf36b70dfebb41389c52065
-M-314,B16,M-314,tail_calls,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,98f722486ea3f3401e035a7a541e3c765524ea466e5152156b7488f50c1a1409
+M-314,B16,M-314,tail_calls,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ee61fa2b010f9726288237b33823191e5a23371d64a587488c2d1aa29df66028
 M-315,B03,M-315,tail_calls,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,c11c59920dd5c641111dc921d497446d250de4a69bc540b00f5de901a8fb9b22
-M-316,B16,M-316,tail_calls,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,8b54024c3338b7fee12147125fe22389da045481f3fc3256f31d0b9319709741
-M-320,B16,M-320,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,b5ad776e8256fc68405de380093d382750390f7309a28a09e59e77e46b8ba697
+M-316,B16,M-316,tail_calls,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,562e9f03f7def5b963c3b9a38a1ce60504c6401b74a112134a77c28213e8a979
+M-320,B16,M-320,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,8474074691aaeb792db38819e13b05a4616fd330adc4e7d4cccac66a8fb8e685
 M-321,B08,M-321,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,bb3927fa1e5d206ce61c7a35e99d4feb50db71f497baf802b41da2a1c513ee7d
-M-322,B16,M-322,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,9fa4f554d504c08707958e1e71c6626e14bca6f636bf76f30b5416a027bece7a
+M-322,B16,M-322,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,da86e8f255ab633cd3bf88fac192dcb5f213e7a703ecb25e14c3b806fecd1267
 M-323,B08,M-323,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,a7685c647fb57376a7d607ef2677bb2e1a636cce46fdecb01f690fbc728eb4f0
-M-324,B17,M-324,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,1857448704b840d4932ebc7ee94486dd2c66bc19b86857f4ac0a2165e3324f83
-M-325,B17,M-325,tree_borrows,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,59d106ffe32369bbf2a29bdc665cdf7e0fccd5046c7d6948372e9a142f537094
-M-326,B17,M-326,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,d7a9c6d7afd2a5188fda9a5398feb11f3ade63310d584c546c0aaa0b246349fd
-M-327,B17,M-327,tree_borrows,1,queued,,,建立契约包,
-M-328,B17,M-328,tree_borrows,1,queued,direct,package has 7 static problems,补齐契约包并使静态核对无问题,b32d1f0f1310e75d96a753c46975317e7af95248afb156b64ff1792abc58a553
-M-329,B17,M-329,tree_borrows,1,queued,,,建立契约包,
+M-324,B17,M-324,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,98315a4dbbc6789fda227317fae38b671e4c1a028a7ec9887e818aec62d74ef6
+M-325,B17,M-325,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,fb04399c13faf85431aa33b52a36114f2e86245784a5b621b3c4bef9c35e74f1
+M-326,B17,M-326,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,c638b3da258507ee473ab9bf3314971f1b143bab126f9d78ed4b2f0321dd0a78
+M-327,B17,M-327,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,7bf194a18ad86696c0a13bfd5dd242458f0b836c81212207a30b78123c001145
+M-328,B17,M-328,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,3cbb1027d83d56bab8e076ec260db96b5457650710a6c2e77c711f004eb57a42
+M-329,B17,M-329,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,9ed79a13a71231d3cb07f5ac4b18ff025eb8f60be57b3647c990805465777885
 M-330,B08,M-330,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,fd69a9db7397e696f124c31b54c495f31dd046935f05742b3a1f824acfa3c7a0
 M-331,B08,M-331,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,ae4ef23306d794545dfc10d8c5d826ab7ca7e795e4f3ac1a24e7f0795d5e649e
 M-332,B08,M-332,tree_borrows,2,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,728bb6d2df55e564caf88dc574d42f7295df1ed2f981421a2efa89d8f55d978f
-M-333,B17,M-333,tree_borrows,1,queued,,,建立契约包,
-M-334,B17,M-334,tree_borrows,1,queued,,,建立契约包,
-M-335,B17,M-335,tree_borrows,1,queued,,,建立契约包,
-M-336,B17,M-336,tree_borrows,1,queued,,,建立契约包,
-M-337,B17,M-337,tree_borrows,1,queued,,,建立契约包,
-M-338,B17,M-338,tree_borrows,1,queued,,,建立契约包,
-M-339,B17,M-339,tree_borrows,1,queued,,,建立契约包,
-M-340,B17,M-340,tree_borrows,1,queued,,,建立契约包,
-M-341,B17,M-341,tree_borrows,1,queued,,,建立契约包,
-M-342,B17,M-342,tree_borrows,1,queued,,,建立契约包,
-M-343,B17,M-343,tree_borrows,1,queued,,,建立契约包,
-M-344,B17,M-344,tree_borrows,1,queued,,,建立契约包,
-M-345,B17,M-345,tree_borrows,1,queued,,,建立契约包,
-M-346,B17,M-346,tree_borrows,1,queued,,,建立契约包,
+M-333,B17,M-333,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,8c0bc1244b7dba624a6c880ec8f2e2bec224fe42530ede79a1662baa98025b06
+M-334,B17,M-334,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,485720fb539469c548ab4b3bef84261791b9bc50c75d01c9f5fefcba6b9088d6
+M-335,B17,M-335,tree_borrows,1,accepted,direct,complete,已验收；契约或工具变更后按影响范围重验,91e372c89c278b4f5b030c0fad3e81bb9f3204e95ed734c0db9be0d105ef8309
+M-336,B17,M-336,tree_borrows,1,specified,direct,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,d5fca4e0e3710a6e1d68512478735d8ba85f00f9f946ad19eeecc83eb293259d
+M-337,B17,M-337,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,08d1cba9d595cd9225b0aab7b878abf8f93e2aa0b883b30b792c1990c527a967
+M-338,B17,M-338,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,7a3e3336f96111258ec7a2671b3c1312e7e88763d3e2d1581de1e61b9c0d29f3
+M-339,B17,M-339,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,ff91e9ed19a8f25e59f5cec29f9f92f4d229b8fca2272bcedcc790eab496c7c0
+M-340,B17,M-340,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,10d783b4933c555818bb5f4e2205979232e72fcacc923ebf779f81a840f3e76b
+M-341,B17,M-341,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,2f31ae32541b5346cf3714b92cda88b5b4b95065fd793667c6d17823aad2b153
+M-342,B17,M-342,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,5d5d41e6fd0cb78171c2e385b75a2736db418ce08df0d3c4e2187f1f08f041e9
+M-343,B17,M-343,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,a850a2fb900a87213df0e78c99802bd2a04335d9136d0483d2bb9eb9dcf59d18
+M-344,B17,M-344,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,1dabab087024552be7f6c56e7687b6a54717913f7ba60947b7b6ed8f3e01d44e
+M-345,B17,M-345,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,cb2505765c60cf1eae7c0ceff708f7e0c0116764d2d474e8524e2a29efbe23c2
+M-346,B17,M-346,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,ab0bbcba5ff6336030c6992225f4c3d363a2da5369d15a0ae9819d0b6d8af88e
 M-347,B01,M-347,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,755735c957eb49719d22cc19d073bee38dafe9d7aa1ef9ac01f308d6f7a91cdd
-M-348,B18,M-348,tree_borrows,1,queued,,,建立契约包,
-M-349,B18,M-349,tree_borrows,1,queued,,,建立契约包,
-M-350,B18,M-350,tree_borrows,1,queued,,,建立契约包,
-M-351,B18,M-351,tree_borrows,1,queued,,,建立契约包,
-M-352,B18,M-352,tree_borrows,1,queued,,,建立契约包,
-M-353,B18,M-353,tree_borrows,1,queued,,,建立契约包,
-M-354,B18,M-354,tree_borrows,1,queued,,,建立契约包,
-M-355,B18,M-355,tree_borrows,1,queued,,,建立契约包,
-M-356,B18,M-356,tree_borrows,1,queued,,,建立契约包,
-M-357,B18,M-357,tree_borrows,1,queued,,,建立契约包,
+M-348,B18,M-348,tree_borrows,1,specified,structural,reference receipts incomplete,正式参考须先通过全部目标配置、继承检查与保持项,258096fc7cc213bc6226e86f10135d8256f56c069f4da04676d24b11e6522230
+M-349,B18,M-349,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,b1a744bb26e4380675da6855f5fbe174f6eb9a9408078d4b24c07e533605728b
+M-350,B18,M-350,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,5213f9d56ff504de7f0fc1fad25267b92b3043fcbb38ceeba4e0a06ec7ea70ac
+M-351,B18,M-351,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,9e78cd670aa33eb846b1f8969fe323d25953eda51aa33159383f8c9de4b7f65d
+M-352,B18,M-352,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,2c252af15471148b22c966a52ae6afe3f55d8bad084bce340b93050c278a36d7
+M-353,B18,M-353,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,3d3881405371dc7d92b070ba8a9b48e4c9ba9ff819caccf8b0d97ae6053a77c5
+M-354,B18,M-354,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,4bf8ba5cfa8c2d037411f531bf4f672368a1773635cbbf2e2a3baf2ee75ba128
+M-355,B18,M-355,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,fcdabbe21905bfb42a52b2694b23555219ec63305786c12d9a6fb246b3dee45b
+M-356,B18,M-356,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,0316eabcc1499c8f0fc1017e581d20814c2c4790f6a59b4a1284256890b1b8cb
+M-357,B18,M-357,tree_borrows,1,queued,structural,package has 7 static problems,补齐契约包并使静态核对无问题,63d764b4b9e130fdc6ad036c868961afee28fead54a41d2e2dae355aa657372d
 M-358,B18,M-358,tree_borrows,1,queued,,,建立契约包,
 M-359,B18,M-359,tree_borrows,1,queued,,,建立契约包,
 M-360,B18,M-360,tree_borrows,1,queued,,,建立契约包,
-M-361,B01,M-274,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,5923ad2a7c1d066b422a547ef7d6e2388531a15bd273d9c664b1a1ae99108b0f
+M-361,B01,M-274,tree_borrows,1,accepted,structural,complete,已验收；契约或工具变更后按影响范围重验,e690b11376293b30dc14939597562b076fafaef566ce27b4f2570300c3221140
 M-362,B18,M-362,tree_borrows,1,queued,,,建立契约包,
 M-363,B18,M-363,tree_borrows,1,queued,,,建立契约包,
 M-364,B18,M-364,tree_borrows,1,queued,,,建立契约包,

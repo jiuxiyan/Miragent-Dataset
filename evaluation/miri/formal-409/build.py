@@ -495,7 +495,7 @@ def shown(item):
         return '方法调用 `.%s(..)`' % item[len('method:'):]
     if item.startswith('index:'):
         name = item[len('index:'):]
-        return '下标表达式 `%s[i]`（对变量 `%s` 按下标取值或赋值，如 `let x = %s[3];`；字段访问不算）' % (name, name, name)
+        return '下标表达式 `%s[i]`（对变量 `%s` 按下标取值，如 `let x = %s[3];`、`if %s[i] == 2`；取子切片 `%s[a..b]`、赋值 `%s[i] = v` 与字段访问不算）' % ((name,) * 6)
     if item.startswith('type:'):
         name = item[len('type:'):]
         if name == 'fn':
@@ -513,6 +513,10 @@ def shown(item):
     if item.startswith('place:'):
         name = item[len('place:'):]
         return '以名字 `%s` 取值或取地址（如 `let x = &%s;`、`assert_eq!(%s, ..)`、`addr_of!(%s)`、作实参；只定义不使用不算）' % (name, name, name, name)
+    if item == 'deref-ref:':
+        return '由解引用建立共享引用 `&*p`（经裸指针 / 引用解引用出位置再取共享引用，如 `let r = &*p;`）'
+    if item == 'deref-ref-mut:':
+        return '由解引用建立可变引用 `&mut *p`（经裸指针 / 引用解引用出位置再取可变引用，如 `let r = &mut *p;`）'
     if item == 'deref-load:':
         return '经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）'
     if item.startswith('become:'):
