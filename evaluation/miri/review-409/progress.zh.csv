@@ -1,10 +1,10 @@
 seq,batch,id,track,group,ui,flags,state
-1,R00,M-019,E,M-019,M-019.stack|M-019.tree,FP|REF24|MULTI,queued
-2,R00,M-109,E,M-109,M-109.default,FP|REF24,queued
-3,R00,M-370,E,M-370,M-370.default,FP|REF24|ADAPT,queued
-4,R00,M-147,A,M-147,M-147.default,FP|REF24|OPERAND,queued
-5,R00,M-155,A,M-155,M-155.default,FP|REF24|OPERAND,queued
-6,R00,M-159,A,M-159,M-159.default,FP|REF24|OPERAND,queued
+1,R00,M-019,E,M-019,M-019.stack|M-019.tree,FP|REF24|MULTI,accepted
+2,R00,M-109,E,M-109,M-109.default,FP|REF24,accepted
+3,R00,M-370,E,M-370,M-370.default,FP|REF24|ADAPT,accepted
+4,R00,M-147,A,M-147,M-147.default,FP|REF24|OPERAND,accepted
+5,R00,M-155,A,M-155,M-155.default,FP|REF24|OPERAND,accepted
+6,R00,M-159,A,M-159,M-159.default,FP|REF24|OPERAND,accepted
 7,R01,M-321,A,M-321,M-321.default,REF24|PATH,queued
 8,R01,M-330,A,M-330,M-330.default,REF24|PATH,queued
 9,R01,M-331,A,M-331,M-331.default,REF24|PATH,queued

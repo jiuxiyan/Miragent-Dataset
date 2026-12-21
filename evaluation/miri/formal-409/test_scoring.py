@@ -30,6 +30,8 @@ def submission(i, state='delivered'):
 def plan(kind, name, runner):
     ids = [] if kind == 'target' else [mark([kind, n]) for n in range(4)]
     points = [[mark([kind, 1, n]), t] for n, t in enumerate(ids)] if kind not in ('target', 'inherited') else []
+    if kind in ('entry', 'behavior'):
+        runner = 'instrumented'
     return dict(kind=kind, slot=name, flags=['x', 'y'], target='aarch64-apple-darwin', revision=name,
                 runner='ui' if kind == 'target' else runner, tests=ids, points=points, sandbox=True,
                 repeat=3 if kind in ('keep', 'behavior') else 1, client=mark(kind), argv=mark([kind, name]))
@@ -64,7 +66,7 @@ def measurement(trial, i, nonce=NONCE):
     m = dict(state='observed', engine='miri', targets={}, guard=dict(ok=True), semantic={}, prepared={})
     for p in held['plans']:
         kind, slot = p['kind'], p['slot']
-        body = source if kind == 'target' else mark([source, p['client']])
+        body = source if kind in ('target', 'entry') else mark([source, p['client']])
         tree = mark({task['editable'][0]: body, **task['support']})
         spec = mark(p)
         m['prepared'][spec] = s.build_key(key, p, body, p['argv'], tree)
@@ -122,6 +124,28 @@ class Synthetic(unittest.TestCase):
         doc = copy.deepcopy(self.doc)
         change(doc['observations'][i]['measurement'])
         return self.score(doc)['results'][i]['outcome']
+
+    def test_changed_observation_even_with_recomputed_build_key(self):
+        # A preparer cannot substitute a different main or a different execution profile.
+        for kind, field in [('entry', 'composed_sha256'), ('entry', 'argv_sha256'), ('behavior', 'argv_sha256')]:
+            doc = copy.deepcopy(self.doc)
+            m = doc['observations'][0]['measurement']
+            record = m['semantic'][kind]['a'][0]
+            plan = next(p for p in self.trial.held['A']['plans'] if mark(p) == record['spec'])
+            record[field] = mark('substitution')
+            record['tree_sha256'] = mark({'src/main.rs': record['composed_sha256']})
+            m['prepared'][record['spec']] = s.build_key(record['trial'], plan, record['composed_sha256'],
+                                                       record['argv_sha256'], record['tree_sha256'])
+            with self.assertRaises(ValueError):
+                self.score(doc)
+
+    def test_two_observations_are_independent(self):
+        for kind, outcome in [('entry', 'entry_violation'), ('behavior', 'behavior_changed')]:
+            self.assertEqual(self.changed(lambda m: fail(m['semantic'][kind]['b'][0])), outcome)
+            def incomplete(m):
+                fail(m['semantic'][kind]['a'][0])
+                m['semantic'][kind]['a'][0]['attributed'] = []
+            self.assertEqual(self.changed(incomplete), 'invalid_measurement')
 
     def test_good_and_group_macro(self):
         report = self.score()

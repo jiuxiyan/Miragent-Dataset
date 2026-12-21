@@ -86,6 +86,7 @@ def controlled(vault, legacy=None, deep=False):
     progress = index(table(ROOT / 'progress.zh.csv'))
     check(current.keys() == q.keys() and all(current[i]['state'] == progress[i]['state'] for i in q), 'controlled ledger')
     admitted = load(ROOT / 'admission.json')
+    held = index(records(ROOT / 'heldout.jsonl'))
     receipts = 0
     for i in q:
         folder = ledger / 'cases' / i
@@ -96,6 +97,14 @@ def controlled(vault, legacy=None, deep=False):
             files += [d['file'] for d in (group if isinstance(group, list) else [group])]
         check(all(Path(n).name == n for n in files), 'invalid file')
         check(mark({n: sha(read(folder / n)) for n in files}) == tasks[i]['contract'], 'legacy package changed ' + i)
+        extension = ledger / 'extensions' / i
+        stamp = mark({p.name: sha(read(p)) for p in extension.iterdir()}) if extension.is_dir() else None
+        plan_hash = mark([tasks[i]['contract'], q[i]['entry_path'], stamp, held[i]['plans']])
+        check(plan_hash == held[i]['contract'], 'evidence package changed ' + i)
+        if stamp is not None:
+            spec = load(extension / 'spec.json')
+            check(spec['id'] == i and spec['class'] == held[i]['evidence_class']
+                  and spec['input'] == tasks[i]['input_sha256'], 'extension mismatch ' + i)
         if i in admitted:
             path = ledger / 'accepted' / i / (admitted[i]['evidence'] + '.json')
             check(sha(read(path)) == admitted[i]['evidence'], 'admission proof ' + i)
@@ -187,6 +196,19 @@ def isolation_scan(vault, legacy, replacements=None):
             for piece in build.fragments_of(raw.decode()):
                 if piece not in upstream[i]:
                     fragments.add(piece)
+        extra = vault / 'formal-409/extensions' / i
+        if extra.exists():
+            rule = read(extra / 'rule.py')
+            hashes.add(sha(rule))
+            fragments.update(''.join(line.split()) for line in rule.decode().splitlines()
+                             if len(''.join(line.split())) >= 42 and not line.strip().startswith('#'))
+            spec = load(extra / 'spec.json')
+            for probe in [spec['entry'], *spec['behavior']]:
+                for item in probe['points']:
+                    for name in ['expected', 'wrong']:
+                        encoded = common.canonical(item[name]).decode()
+                        if len(encoded) >= 12:
+                            values.add(encoded)
         for observation in contract['keep']['observations']:
             for key in ('expected', 'wrong'):
                 v = ''.join(str(observation[key]).split())

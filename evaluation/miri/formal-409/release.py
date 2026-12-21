@@ -82,8 +82,19 @@ def validate_row(i, row, task, base, q, replay):
     check([p['slot'] for p in keep] == base['keep']['profiles']
           and all(len(p['tests']) == base['keep']['tests'] for p in keep), 'keep profile roster ' + i)
     check(len({p['runner'] for p in inherited + keep}) == 1, 'runner mismatch ' + i)
+    entries = [p for p in plans if p['kind'] == 'entry']
+    behavior = [p for p in plans if p['kind'] == 'behavior']
     if row['evidence_class'] != 'structural':
-        check({'entry', 'behavior'} <= {p['kind'] for p in plans}, 'runtime evidence missing ' + i)
+        check(entries and behavior and all(p['runner'] == 'instrumented' for p in entries + behavior),
+              'runtime evidence missing ' + i)
+        check([(p['revision'], p['flags']) for p in entries] == [(p['revision'], p['flags']) for p in ui],
+              'entry configuration coverage ' + i)
+        check(len(behavior) % len(keep) == 0 and [p['flags'] for p in behavior] ==
+              [p['flags'] for p in keep] * (len(behavior) // len(keep)), 'behavior configuration coverage ' + i)
+    else:
+        check(not entries and not behavior, 'unregistered runtime evidence ' + i)
+    if row['evidence_class'] == 'interface':
+        check(task.get('postcondition'), 'missing visible interface ' + i)
 
 
 def derive(held, versions, admissions, purpose, interfaces):

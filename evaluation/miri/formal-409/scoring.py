@@ -98,6 +98,10 @@ def check_receipt(r, sub, task, plan, ordinal, prepared, nonce, seen):
           'compiled source or arguments differ from the prepared build')
     if plan['kind'] == 'target':
         check(r['composed_sha256'] == sub['source_sha256'] and r['argv_sha256'] == plan['argv'], 'official build')
+    if plan['runner'] == 'instrumented':
+        check(r['argv_sha256'] == plan['argv'], 'observation arguments')
+        if plan['kind'] == 'entry':
+            check(r['composed_sha256'] == sub['source_sha256'], 'instrumented entry changed candidate bytes')
     check(type(r['code']) is int or r['code'] is None, 'exit code')
     check(type(r['outcome']) is str and re.fullmatch(r'ok|compile_error|test_fail|timeout|miri:\w+|exit:(-?\d+|None)', r['outcome']),
           'outcome')
