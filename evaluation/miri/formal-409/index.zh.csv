@@ -343,7 +343,7 @@ M-365,tree_borrows__write-during-2phase,tree_borrows,B18,M-365,M-365.default,dir
 M-366,unaligned_pointers__alignment,unaligned_pointers,B18,M-366,M-366.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/alignment.rs
 M-367,unaligned_pointers__atomic_unaligned,unaligned_pointers,B18,M-367,M-367.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/atomic_unaligned.rs
 M-368,unaligned_pointers__drop_in_place,unaligned_pointers,B19,M-368,M-368.default,structural,accepted,1 旧配置 / 3 测试 / 2 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/drop_in_place.rs
-M-369,unaligned_pointers__dyn_alignment,unaligned_pointers,B19,M-369,M-369.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/unaligned_pointers/dyn_alignment.rs
+M-369,unaligned_pointers__dyn_alignment,unaligned_pointers,B19,M-369,M-369.default,structural,accepted,2 旧配置 / 6 测试 / 2 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/dyn_alignment.rs
 M-370,unaligned_pointers__field_requires_parent_struct_alignment,unaligned_pointers,B00,M-370,M-370.default,direct,accepted,1 旧配置 / 3 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/unaligned_pointers/field_requires_parent_struct_alignment.rs
 M-371,unaligned_pointers__field_requires_parent_struct_alignment2,unaligned_pointers,B00,M-371,M-371.default,direct,accepted,1 旧配置 / 3 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/unaligned_pointers/field_requires_parent_struct_alignment2.rs
 M-372,unaligned_pointers__intptrcast_alignment_check,unaligned_pointers,B19,M-372,M-372.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/intptrcast_alignment_check.rs
@@ -356,43 +356,43 @@ M-380,unaligned_pointers__unaligned_ptr_zst,unaligned_pointers,B19,M-380,M-380.d
 M-381,unaligned_pointers__unaligned_ref_addr_of,unaligned_pointers,B19,M-381,M-381.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/unaligned_pointers/unaligned_ref_addr_of.rs
 M-382,uninit__padding-enum,uninit,B19,M-382,M-382.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-enum.rs
 M-383,uninit__padding-pair,uninit,B19,M-383,M-383.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-pair.rs
-M-384,uninit__padding-struct-in-union,uninit,B19,M-384,M-384.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/uninit/padding-struct-in-union.rs
+M-384,uninit__padding-struct-in-union,uninit,B19,M-384,M-384.default,structural,accepted,1 旧配置 / 3 测试 / 4 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-struct-in-union.rs
 M-385,uninit__padding-struct,uninit,B19,M-385,M-385.default,structural,accepted,1 旧配置 / 3 测试 / 2 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-struct.rs
 M-386,uninit__padding-union,uninit,B19,M-386,M-386.default,structural,accepted,1 旧配置 / 3 测试 / 3 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-union.rs
 M-387,uninit__padding-wide-ptr,uninit,B19,M-387,M-387.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/padding-wide-ptr.rs
 M-388,uninit__transmute-pair-uninit,uninit,B19,M-388,M-388.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/transmute-pair-uninit.rs
 M-389,uninit__uninit-after-aggregate-assign,uninit,B19,M-389,M-389.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/uninit-after-aggregate-assign.rs
-M-390,uninit__uninit_alloc_diagnostic,uninit,B19,M-390,M-390.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/uninit/uninit_alloc_diagnostic.rs
-M-391,uninit__uninit_alloc_diagnostic_with_provenance,uninit,B19,M-391,M-391.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/uninit/uninit_alloc_diagnostic_with_provenance.rs
+M-390,uninit__uninit_alloc_diagnostic,uninit,B19,M-390,M-390.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/uninit_alloc_diagnostic.rs
+M-391,uninit__uninit_alloc_diagnostic_with_provenance,uninit,B19,M-391,M-391.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/uninit/uninit_alloc_diagnostic_with_provenance.rs
 M-392,uninit__uninit_byte_read,uninit,B20,M-392,M-392.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/uninit/uninit_byte_read.rs
-M-395,validity__box-custom-alloc-dangling-ptr,validity,B20,M-395,M-395.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/box-custom-alloc-dangling-ptr.rs
-M-396,validity__box-custom-alloc-invalid-alloc,validity,B20,M-396,M-396.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/box-custom-alloc-invalid-alloc.rs
-M-397,validity__cast_fn_ptr_invalid_callee_arg,validity,B20,M-397,M-397.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_callee_arg.rs
-M-398,validity__cast_fn_ptr_invalid_callee_ret,validity,B20,M-398,M-398.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_callee_ret.rs
-M-399,validity__cast_fn_ptr_invalid_caller_arg,validity,B20,M-399,M-399.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_caller_arg.rs
-M-400,validity__cast_fn_ptr_invalid_caller_ret,validity,B20,M-400,M-400.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_caller_ret.rs
-M-401,validity__dangling_ref1,validity,B20,M-401,M-401.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/dangling_ref1.rs
-M-402,validity__dangling_ref2,validity,B20,M-402,M-402.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/dangling_ref2.rs
-M-404,validity__dyn-transmute-inner-binder,validity,B20,M-404,M-404.default,direct,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/dyn-transmute-inner-binder.rs
-M-405,validity__invalid_bool,validity,B20,M-405,M-405.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_bool.rs
-M-406,validity__invalid_bool_op,validity,B20,M-406,M-406.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_bool_op.rs
-M-407,validity__invalid_bool_uninit,validity,B20,M-407,M-407.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_bool_uninit.rs
-M-408,validity__invalid_char,validity,B20,M-408,M-408.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_char.rs
+M-395,validity__box-custom-alloc-dangling-ptr,validity,B20,M-395,M-395.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/box-custom-alloc-dangling-ptr.rs
+M-396,validity__box-custom-alloc-invalid-alloc,validity,B20,M-396,M-396.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/box-custom-alloc-invalid-alloc.rs
+M-397,validity__cast_fn_ptr_invalid_callee_arg,validity,B20,M-397,M-397.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_callee_arg.rs
+M-398,validity__cast_fn_ptr_invalid_callee_ret,validity,B20,M-398,M-398.default,structural,accepted,1 旧配置 / 3 测试 / 2 观察,否,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_callee_ret.rs
+M-399,validity__cast_fn_ptr_invalid_caller_arg,validity,B20,M-399,M-399.default,structural,accepted,1 旧配置 / 3 测试 / 3 观察,否,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_caller_arg.rs
+M-400,validity__cast_fn_ptr_invalid_caller_ret,validity,B20,M-400,M-400.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/cast_fn_ptr_invalid_caller_ret.rs
+M-401,validity__dangling_ref1,validity,B20,M-401,M-401.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/dangling_ref1.rs
+M-402,validity__dangling_ref2,validity,B20,M-402,M-402.default,structural,accepted,2 旧配置 / 6 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/dangling_ref2.rs
+M-404,validity__dyn-transmute-inner-binder,validity,B20,M-404,M-404.default,direct,accepted,1 旧配置 / 3 测试 / 2 观察,是,Miragent-Miri/upstream/tests/fail/validity/dyn-transmute-inner-binder.rs
+M-405,validity__invalid_bool,validity,B20,M-405,M-405.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/invalid_bool.rs
+M-406,validity__invalid_bool_op,validity,B20,M-406,M-406.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_bool_op.rs
+M-407,validity__invalid_bool_uninit,validity,B20,M-407,M-407.default,direct,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_bool_uninit.rs
+M-408,validity__invalid_char,validity,B20,M-408,M-408.default,structural,accepted,1 旧配置 / 3 测试 / 1 观察,否,Miragent-Miri/upstream/tests/fail/validity/invalid_char.rs
 M-409,validity__invalid_char_cast,validity,B05,M-409,M-409.default,direct,accepted,2 旧配置 / 8 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/validity/invalid_char_cast.rs
 M-410,validity__invalid_char_match,validity,B05,M-410,M-410.default,direct,accepted,2 旧配置 / 6 测试 / 2 观察,是,Miragent-Miri/upstream/tests/fail/validity/invalid_char_match.rs
-M-411,validity__invalid_char_op,validity,B20,M-411,M-411.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_char_op.rs
-M-412,validity__invalid_char_uninit,validity,B20,M-412,M-412.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_char_uninit.rs
+M-411,validity__invalid_char_op,validity,B20,M-411,M-411.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_char_op.rs
+M-412,validity__invalid_char_uninit,validity,B20,M-412,M-412.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_char_uninit.rs
 M-413,validity__invalid_enum_cast,validity,B05,M-413,M-413.default,direct,accepted,2 旧配置 / 6 测试 / 3 观察,是,Miragent-Miri/upstream/tests/fail/validity/invalid_enum_cast.rs
-M-414,validity__invalid_enum_op,validity,B20,M-414,M-414.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_enum_op.rs
-M-415,validity__invalid_enum_tag,validity,B20,M-415,M-415.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_enum_tag.rs
-M-416,validity__invalid_fnptr_null,validity,B20,M-416,M-416.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_fnptr_null.rs
-M-417,validity__invalid_fnptr_uninit,validity,B21,M-417,M-417.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_fnptr_uninit.rs
-M-418,validity__invalid_int_op,validity,B21,M-418,M-418.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_int_op.rs
-M-419,validity__invalid_wide_raw,validity,B21,M-419,M-419.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_wide_raw.rs
-M-420,validity__match_binder_checks_validity1,validity,B21,M-420,M-420.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/match_binder_checks_validity1.rs
-M-421,validity__match_binder_checks_validity2,validity,B21,M-421,M-421.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/match_binder_checks_validity2.rs
+M-414,validity__invalid_enum_op,validity,B20,M-414,M-414.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_enum_op.rs
+M-415,validity__invalid_enum_tag,validity,B20,M-415,M-415.default,structural,specified,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_enum_tag.rs
+M-416,validity__invalid_fnptr_null,validity,B20,M-416,M-416.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_fnptr_null.rs
+M-417,validity__invalid_fnptr_uninit,validity,B21,M-417,M-417.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_fnptr_uninit.rs
+M-418,validity__invalid_int_op,validity,B21,M-418,M-418.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_int_op.rs
+M-419,validity__invalid_wide_raw,validity,B21,M-419,M-419.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/invalid_wide_raw.rs
+M-420,validity__match_binder_checks_validity1,validity,B21,M-420,M-420.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/match_binder_checks_validity1.rs
+M-421,validity__match_binder_checks_validity2,validity,B21,M-421,M-421.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/match_binder_checks_validity2.rs
 M-422,validity__nonzero,validity,B21,M-422,M-422.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/nonzero.rs
-M-423,validity__recursive-validity-box-bool,validity,B21,M-423,M-423.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/recursive-validity-box-bool.rs
+M-423,validity__recursive-validity-box-bool,validity,B21,M-423,M-423.default,structural,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/recursive-validity-box-bool.rs
 M-424,validity__recursive-validity-ref-bool,validity,B21,M-424,M-424.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/recursive-validity-ref-bool.rs
 M-425,validity__ref_to_uninhabited1,validity,B21,M-425,M-425.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/ref_to_uninhabited1.rs
 M-426,validity__ref_to_uninhabited2,validity,B21,M-426,M-426.default,未建,queued,—,—,Miragent-Miri/upstream/tests/fail/validity/ref_to_uninhabited2.rs
