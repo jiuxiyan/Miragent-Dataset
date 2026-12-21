@@ -1,12 +1,12 @@
 {
-  "accepted": 325,
+  "accepted": 351,
   "all_match": true,
-  "compared": 325,
-  "r1_receipts": 17804,
-  "rebuild_receipts": 16650,
+  "compared": 351,
+  "r1_receipts": 19578,
+  "rebuild_receipts": 18324,
   "sandbox": "sandbox-exec (deny network*)",
   "schema": "miragent-miri-409-release/1",
-  "sealed_receipts": 17804,
+  "sealed_receipts": 19578,
   "sealed_round": "sealed",
   "tasks": [
     {
@@ -4014,6 +4014,19 @@
       "sealed_match": true
     },
     {
+      "id": "M-334",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 42,
+        "rebuild": 40,
+        "sealed": 42
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-335",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -4027,6 +4040,32 @@
       "sealed_match": true
     },
     {
+      "id": "M-336",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 61,
+        "rebuild": 57,
+        "sealed": 61
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-337",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-338",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -4035,6 +4074,19 @@
         "r1": 66,
         "rebuild": 62,
         "sealed": 66
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-339",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 56,
+        "rebuild": 52,
+        "sealed": 56
       },
       "sealed": "calibrated",
       "sealed_match": true
@@ -4079,6 +4131,32 @@
       "sealed_match": true
     },
     {
+      "id": "M-343",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-344",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 76,
+        "rebuild": 72,
+        "sealed": 76
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-345",
       "r1": "calibrated",
       "rebuild": "calibrated",
@@ -4092,7 +4170,189 @@
       "sealed_match": true
     },
     {
+      "id": "M-346",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 96,
+        "rebuild": 92,
+        "sealed": 96
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
       "id": "M-347",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-348",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-349",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 66,
+        "rebuild": 62,
+        "sealed": 66
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-350",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-351",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 76,
+        "rebuild": 72,
+        "sealed": 76
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-352",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 66,
+        "rebuild": 62,
+        "sealed": 66
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-353",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 76,
+        "rebuild": 72,
+        "sealed": 76
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-354",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 66,
+        "rebuild": 62,
+        "sealed": 66
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-355",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-356",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 76,
+        "rebuild": 72,
+        "sealed": 76
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-357",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-358",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 81,
+        "rebuild": 77,
+        "sealed": 81
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-359",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-360",
       "r1": "calibrated",
       "rebuild": "calibrated",
       "rebuild_match": true,
@@ -4113,6 +4373,84 @@
         "r1": 71,
         "rebuild": 67,
         "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-362",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 52,
+        "rebuild": 48,
+        "sealed": 52
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-363",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 66,
+        "rebuild": 62,
+        "sealed": 66
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-364",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 71,
+        "rebuild": 67,
+        "sealed": 71
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-365",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 64,
+        "rebuild": 60,
+        "sealed": 64
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-366",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 39,
+        "rebuild": 37,
+        "sealed": 39
+      },
+      "sealed": "calibrated",
+      "sealed_match": true
+    },
+    {
+      "id": "M-367",
+      "r1": "calibrated",
+      "rebuild": "calibrated",
+      "rebuild_match": true,
+      "receipts": {
+        "r1": 76,
+        "rebuild": 72,
+        "sealed": 76
       },
       "sealed": "calibrated",
       "sealed_match": true
