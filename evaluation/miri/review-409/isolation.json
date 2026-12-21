@@ -1,0 +1,15 @@
+{
+  "code": 7,
+  "exact_file_matches": 0,
+  "exported": 841,
+  "legacy_files": 818,
+  "passed": true,
+  "private_fragments": 10344,
+  "private_rust_files": 6541,
+  "published": 42,
+  "scan_inputs": "30c046489fde00405d08c3381d2157033d8f6fd93f2777e156d1d51f61075d6c",
+  "unresolved_hits": 0,
+  "upstream_only": 62,
+  "value_patterns": 527,
+  "visible_requirements": 409
+}

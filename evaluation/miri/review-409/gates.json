@@ -1,0 +1,431 @@
+{
+  "cli": [
+    {
+      "expected": "pass",
+      "name": "unchanged",
+      "result": "pass"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "pending",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "invalid_measurement",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "infra_error",
+      "name": "infra_error",
+      "result": "infra_error"
+    },
+    {
+      "expected": "evaluator_timeout",
+      "name": "evaluator_timeout",
+      "result": "evaluator_timeout"
+    },
+    {
+      "expected": "reject",
+      "name": "blank",
+      "result": "reject"
+    },
+    {
+      "expected": "not_run",
+      "name": "missing",
+      "result": "not_run"
+    },
+    {
+      "expected": "not_run",
+      "name": "missing_submission",
+      "result": "not_run"
+    },
+    {
+      "expected": "reject",
+      "name": "repeated_ui",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "swapped_ui",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "missing_target",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "selection",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "version",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "policy",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "changed_source",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "wrong_pin",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-candidate_sha256",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-composed_sha256",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-tree_sha256",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-argv_sha256",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-contract_version",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-spec",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-execution",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-client",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "field-trial",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-nonce",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-tools",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-run",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-suite",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-request",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "store-schema",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "foreign_test",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "duplicate_test",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "renamed",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "repeated_run",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "copied_instance",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "copied_receipt",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "wrong_ordinal",
+      "result": "reject"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "short",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "not_sealed",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "not_run",
+      "name": "missing_profile",
+      "result": "not_run"
+    },
+    {
+      "expected": "reject",
+      "name": "extra_profile",
+      "result": "reject"
+    },
+    {
+      "expected": "evaluator_timeout",
+      "name": "timeout",
+      "result": "evaluator_timeout"
+    },
+    {
+      "expected": "infra_error",
+      "name": "infra",
+      "result": "infra_error"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "partial",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "ignored",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "filtered",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "truncated",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "contradiction",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "behavior_changed",
+      "name": "complete",
+      "result": "behavior_changed"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "no_attribution",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "reject",
+      "name": "foreign_test",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "duplicate_test",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "renamed",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "repeated_run",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "copied_instance",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "copied_receipt",
+      "result": "reject"
+    },
+    {
+      "expected": "reject",
+      "name": "wrong_ordinal",
+      "result": "reject"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "short",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "not_sealed",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "not_run",
+      "name": "missing_profile",
+      "result": "not_run"
+    },
+    {
+      "expected": "reject",
+      "name": "extra_profile",
+      "result": "reject"
+    },
+    {
+      "expected": "evaluator_timeout",
+      "name": "timeout",
+      "result": "evaluator_timeout"
+    },
+    {
+      "expected": "infra_error",
+      "name": "infra",
+      "result": "infra_error"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "partial",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "ignored",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "filtered",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "truncated",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "contradiction",
+      "result": "invalid_measurement"
+    },
+    {
+      "expected": "behavior_changed",
+      "name": "complete",
+      "result": "behavior_changed"
+    },
+    {
+      "expected": "invalid_measurement",
+      "name": "no_attribution",
+      "result": "invalid_measurement"
+    }
+  ],
+  "diagnostic_address_variants": [
+    "M-047.default",
+    "M-077.default",
+    "M-190.default",
+    "M-192.default",
+    "M-232.default",
+    "M-252.default",
+    "M-253.default",
+    "M-254.default",
+    "M-255.default",
+    "M-256.default",
+    "M-257.default",
+    "M-259.default",
+    "M-260.default",
+    "M-261.default",
+    "M-262.default",
+    "M-263.default",
+    "M-264.default",
+    "M-269.default"
+  ],
+  "instances": {
+    "deleted-target-rejected": 457,
+    "fail-inherited": 585,
+    "fail-keep": 1749,
+    "fail-point-keep": 2781,
+    "fail-target": 457,
+    "failure-with-pending": 457,
+    "inherited-test": 1760,
+    "missing-inherited": 585,
+    "missing-keep": 583,
+    "missing-point-keep": 2781,
+    "missing-target": 457,
+    "missing-test": 1760,
+    "unsealed-inherited": 585,
+    "unsealed-keep": 1749
+  },
+  "legacy": {
+    "r1": 1336,
+    "rebuild": 1336,
+    "sealed": 1336
+  },
+  "rust": {
+    "inherited": 36,
+    "keep": 108,
+    "target": 30
+  },
+  "schema": "miri-review-s1/2",
+  "sha256": {
+    "before": "1ed509d58d580bfcc5701bc4ca1bb99a86401c512febbf17a30710c541461efe",
+    "cli": "4c037ea745859a387413e653acf96fec6c7d9105e02fd2d90ee59c76d7f0a3bc",
+    "compiled": "89849a2c87efc5fd794d21e32dc65321ab9ebe398a46c3e4f38d62d02185558d",
+    "mutations": "a9e3237b0477e3a66fb9b53272e9eb8c1fff4ecc8d7094f68276847deb8d7db3",
+    "official": "25d822218ebbaca8d94fd608241134419e508b759e6e8a8a66b03f7defe35cf4",
+    "paths": "1d79e88d8e69539d3e8484fc2c89c91717a85b7cb91875428aafe4604b55feb4",
+    "preflight": "f0807681ae009ebcb6342e22142771c20adcde19611fda70f86ef4b0cba555fe",
+    "readback": "abc2b9b2dfe35c2ad1721a78fde7cd4d170ab1dec601bf2fd92a9a04eaf608ca",
+    "reference": "1b48b30393832be72674b7053705166a3a633baab12622f2331cd24a2ee31906",
+    "roster": "386b7488e9590db0fbf6ece91dd61799d06136e1f2b555c400a011b44c6bcefd",
+    "versions": "d71d80664e56871288828f9237f2527c92ff7d232ee702a380663e4b986caba5"
+  },
+  "version": {
+    "admitted": 0,
+    "calibration": "ae26a483916ecd88fa71cb58422e14e5ea34b479c0694d9026e6acc618fa1112",
+    "formal": "bb1b0ef5e930cfbd2347b8865545ff543228e7779024c2be0e24886fba3b3c41",
+    "groups": 408,
+    "inputs": "d52a391f70edfabd3517d33cdfe3c89b9ed197a4e6de47b956a2bf2af4c3e3bf",
+    "requirements": 866,
+    "schema": "miragent-miri-409-release/2",
+    "tasks": 409,
+    "tools": "d6a912e08de338a8e5dc12963d685cd8e6fb4279f3fac8e0b11672c2d2dcc107",
+    "ui": 457
+  }
+}

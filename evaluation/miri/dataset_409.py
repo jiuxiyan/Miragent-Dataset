@@ -5,9 +5,10 @@
     python3 -I -B evaluation/miri/dataset_409.py verify [--deep] [--controlled "$MIRI_VAULT" --legacy "$PRIVATE_SUITE"]
     python3 -I -B evaluation/miri/dataset_409.py export --out ../miri409-inputs [--id M-019 ...]
     python3 -I -B evaluation/miri/dataset_409.py prepare --histories "$HISTORY" --out "$REQUEST"
-    python3 -I -B evaluation/miri/dataset_409.py handoff --histories "$HISTORY" --request "$REQUEST" --out "$BUNDLE"
+    python3 -I -B evaluation/miri/dataset_409.py handoff --histories "$HISTORY" --request "$REQUEST" --inputs "$INPUTS" --out "$BUNDLE"
     python3 -I -B evaluation/miri/dataset_409.py score --histories "$HISTORY" [--evaluator "$STORE" --pin "$DIGEST"] [--out "$REPORT"]
 
+正式评分默认使用新版准入。校准时在 prepare、handoff、score 同时指定 --calibration。
 只需 Python 3.9+ 标准库。在仓库根目录运行。维护端另有 `publish --controlled "$MIRI_VAULT"` 重建公开发布表。
 """
 import argparse
@@ -20,17 +21,11 @@ import build
 import common
 import verify
 from common import check, packed, parse, read
+import release as release_tables
 from scoring import Round
 
 
-def release():
-    """现行发布表：套件（含重算核对过的套件标识）与语义记录。"""
-    check((common.HERE / 'suite.json').is_file(), 'formal-409 has not been published yet')
-    suite = common.load(common.HERE / 'suite.json')
-    stored = suite.pop('suite')
-    check(common.mark(suite) == stored, 'suite identity')
-    suite['suite'] = stored
-    return suite, common.records(common.HERE / 'heldout.jsonl')
+from release import ROOT as REVIEW, release
 
 
 def save(path, obj):
@@ -49,16 +44,29 @@ def histories(path):
     return doc
 
 
-def deliver(destination, trial, request, audit):
+def deliver(destination, trial, request, audit, inputs=None):
     """交接目录：请求、已交付候选的源码文件与核对结果。必须是仓库外尚不存在的新目录。"""
     out = Path(destination)
     target = out.resolve()
     check(not out.is_symlink() and target != common.ROOT and common.ROOT not in target.parents
           and not target.exists() and target.parent.is_dir(), 'handoff needs a new directory outside the checkout')
+    chosen = {i for i, sub in trial.submissions.items() if sub['state'] == 'delivered'}
+    visible = {}
+    if chosen:
+        tasks = release_tables.visible_tasks()
+        if inputs is None:
+            visible, _ = build.method_files(tasks, chosen)
+        else:
+            exported = common.records(inputs / 'inputs.jsonl')
+            ids = set(common.index(exported))
+            check(chosen <= ids, 'export missing submitted task')
+            visible, _ = build.method_files(tasks, ids)
+            build.check_tree(inputs, {k: common.sha(v) for k, v in visible.items()})
     target.mkdir(mode=0o700)
     (target / 'candidates').mkdir(mode=0o700)
 
     def write(rel, payload):
+        (target / rel).parent.mkdir(parents=True, exist_ok=True)
         with (target / rel).open('xb') as f:
             f.write(payload)
         check((target / rel).read_bytes() == payload, 'handoff mismatch ' + rel)
@@ -66,7 +74,14 @@ def deliver(destination, trial, request, audit):
     write('request.json', packed(request))
     for ident, v in sorted(trial.submissions.items()):
         if v['state'] == 'delivered':
-            write('candidates/%s.rs' % ident, v['source'].encode('utf-8'))
+            task = trial.tasks[ident]
+            base = 'candidates/' + ident + '/'
+            entry = task['editable'][0]
+            for path in ['REQUIREMENTS.md', *task['support']]:
+                write(base + path, visible[ident + '/' + path])
+            write(base + entry, v['source'].encode('utf-8'))
+            build.check_tree(target / base, {entry: v['source_sha256'], 'REQUIREMENTS.md': task['constraints'],
+                                             **task['support']})
     write('audit.json', packed(audit))
     return dict(directory=str(target), delivered=sum(v['state'] == 'delivered' for v in trial.submissions.values()))
 
@@ -98,21 +113,22 @@ def main():
     sco.add_argument('--evaluator', type=Path)
     sco.add_argument('--pin')
     sco.add_argument('--out', type=Path)
+    off.add_argument('--inputs', type=Path, help='recheck the real export before assembly')
+    for action in (prep, off, sco):
+        action.add_argument('--calibration', action='store_true', help='use the separate calibration suite')
     a = cli.parse_args()
     if a.command == 'summary':
-        sys.stdout.buffer.write(packed(common.load(common.HERE / 'manifest.json')))
+        sys.stdout.buffer.write(packed(common.load(REVIEW / 'manifest.json')))
         return
     if a.command == 'verify':
         result = verify.run(a.controlled, a.deep, a.legacy)
     elif a.command == 'export':
+        release()
         result = build.export(a.out, set(a.chosen) if a.chosen else None)
     elif a.command == 'publish':
-        public, meta = build.collect(a.controlled, a.legacy)
-        build.write(common.HERE, public)
-        result = dict(published=sorted(public), isolation=build.seal(common.HERE, meta, a.controlled, a.legacy),
-                      **verify.run(a.controlled, True, a.legacy))
+        result = verify.publish(a.controlled, a.legacy)
     else:
-        release_state, heldout = release()
+        release_state, heldout = release('calibration' if a.calibration else 'formal')
         trial = Round(histories(a.histories), release_state, heldout)
         if a.command == 'prepare':
             save(a.out, trial.request)
@@ -124,12 +140,12 @@ def main():
             audit = trial.audit()
             result = {k: audit[k] for k in ('suite', 'run', 'request', 'submissions', 'missing', 'delivered', 'no_patch',
                                              'method_timeout', 'unchanged_input')}
-            result['bundle'] = deliver(a.out, trial, request, audit)
+            result['bundle'] = deliver(a.out, trial, request, audit, a.inputs)
         else:
             report = trial.score(a.evaluator, a.pin)
             if a.out:
                 save(a.out, report)
-            result = {k: report[k] for k in ('suite', 'run', 'request', 'denominator', 'fixed', 'failed', 'unresolved', 'rate',
+            result = {k: report[k] for k in ('purpose', 'suite', 'run', 'request', 'no_patch', 'method_timeout', 'denominator', 'fixed', 'failed', 'unresolved', 'rate',
                                               'group_count', 'group_macro_rate', 'by_scope', 'store')}
     sys.stdout.buffer.write(packed(result))
 

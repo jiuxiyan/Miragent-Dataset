@@ -1,5 +1,8 @@
 # Miri v1 的来源、筛选与核验
 
+[409 题新版评测入口与准入进度](review-409/PROGRESS.md) · 功能评测复验中，旧版计数仅供对照。
+
+
 [读取与导出](../../Miragent-Miri/README.md) · [逐题表](v1/index.zh.csv) · [离线查看页](v1/index.html) · [统计](v1/summary.json) · [排除记录](v1/exclusions.csv) · [校验和](v1/SHA256SUMS)
 
 ## 上游版本

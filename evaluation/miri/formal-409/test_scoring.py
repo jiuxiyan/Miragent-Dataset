@@ -1,392 +1,276 @@
 #!/usr/bin/env python3
-"""Miragent Miri 409 正式评分器的回归测试。只用 Python 3.9+ 标准库；不执行任何 Rust 代码。
-
-合成用例不依赖任何私有数据，任何人都可以运行：
-    python3 -I -B evaluation/miri/formal-409/test_scoring.py
-受控回读演练需要评测端的回归存储（由受控工具 regress 用已验收题的演练候选实测生成）：
-    python3 -I -B evaluation/miri/formal-409/test_scoring.py --vault "$MIRI_VAULT"
-"""
+"""Offline v2 regression. Synthetic fixtures do not count as runtime validation."""
 import copy
-import hashlib
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 import build
-import scoring
-from common import SCHEMA_HISTORY, SCHEMA_STORE, check, mark, packed, records, sha
+import scoring as s
+from common import SCHEMA_HISTORY, SCHEMA_STORE, check, load, mark, packed, sha
 
 VAULT = None
 if '--vault' in sys.argv:
     at = sys.argv.index('--vault')
-    VAULT = sys.argv[at + 1]
+    VAULT = Path(sys.argv[at + 1])
     del sys.argv[at:at + 2]
 
-
-def dig(text):
-    return hashlib.sha256(text.encode()).hexdigest()
+NONCE = mark('synthetic instance')
 
 
-def receipt(task, source, outcome='ok', code=0, tests=None, rejects=()):
-    """一份合成的测量回执：字段集合与评测端产出的公开字段完全相同。"""
-    tests = dict(tests or {})
-    summary = [sum(v == 'ok' for v in tests.values()), sum(v == 'FAILED' for v in tests.values()),
-               sum(v == 'ignored' for v in tests.values()), 0, 0] if tests else None
-    return dict(code=code, timed_out=outcome == 'timeout', memory_waited=False, outcome=outcome, summary=summary,
-                tests=tests, rejects=list(rejects), candidate_sha256=dig(source),
-                composed_sha256=dig('composed' + source + outcome + str(sorted(tests))),
-                contract_version=dict(sha=task['contract']), sandbox=True, duration_ns=1000,
-                stdout_sha256=dig('out'), stderr_sha256=dig('err'))
+def submission(i, state='delivered'):
+    return dict(id=i, state=state, source='fn main() {}' if state == 'delivered' else None,
+                selection=dict(sequence=1))
 
 
-def make_task(ident, targets, inherited, keep_profiles, keep_tests=2, group=None, scope='direct', calibrated=True):
-    """合成一道题：套件行与（已校准时）语义记录。"""
-    reqs = [dict(binding=dig('target-' + ident + s), kind='target', slot=s) for s in targets]
-    held = None
-    if calibrated:
-        held = dict(id=ident, scope=scope, dual_end=scope == 'direct', entry=dict(calls=[], calls_any=[], helpers=[]),
-                    inherited=[dict(profile=p, flags=[], tests=n) for p, n in inherited],
-                    keep=dict(profiles=list(keep_profiles), tests=keep_tests,
-                              observations=[dict(id='obs1', behavior_class='返回值')]),
-                    calibrated=True)
-        held['binding'] = mark(held)
-        reqs.append(dict(binding=held['binding'], kind='semantic', slot='heldout'))
-    task = dict(id=ident, group=group or ident, contract=dig('contract-' + ident), input=dig('input-' + ident),
-                old=dig('old-' + ident), reference=dig('ref-' + ident), scope=scope if calibrated else None,
-                state='accepted' if calibrated else 'specified', editable=['src/main.rs'], requirements=reqs)
+def plan(kind, name, runner):
+    ids = [] if kind == 'target' else [mark([kind, n]) for n in range(4)]
+    points = [[mark([kind, 1, n]), t] for n, t in enumerate(ids)] if kind not in ('target', 'inherited') else []
+    return dict(kind=kind, slot=name, flags=['x', 'y'], target='aarch64-apple-darwin', revision=name,
+                runner='ui' if kind == 'target' else runner, tests=ids, points=points, sandbox=True,
+                repeat=3 if kind in ('keep', 'behavior') else 1, client=mark(kind), argv=mark([kind, name]))
+
+
+def fixture(i, runner, group, scope):
+    plans = [plan('target', i + '.' + x, runner) for x in ['left', 'right']]
+    plans += [plan(k, p, runner) for k in ('inherited', 'keep', 'entry', 'behavior') for p in ['a', 'b']]
+    held = dict(id=i, plans=plans, contract=mark([i, 'contract']), entry=dict(calls=[], helpers=[], calls_any=[]))
+    held['binding'] = mark(held)
+    requirements = [dict(kind='target', slot=p['slot'], binding=mark(p)) for p in plans[:2]]
+    requirements.append(dict(kind='semantic', slot='heldout', binding=held['binding']))
+    task = dict(id=i, input=mark(i), input_tree=mark([i]), contract=held['contract'], requirements=requirements,
+                group=group, scope=scope, editable=['src/main.rs'], support={}, admission=None)
     return task, held
 
 
-def make_suite(tasks):
-    suite = dict(schema='miragent-miri-409-suite/1', tasks=tasks)
+def world(purpose='calibration'):
+    tasks, held = zip(fixture('A', 'libtest', 'one', 'direct'), fixture('B', 'in-crate', 'two', 'structural'),
+                      fixture('C', 'libtest', 'one', 'direct'))
+    suite = dict(schema='miragent-miri-409-suite/2', tools=mark('test tools'), purpose=purpose, tasks=list(tasks))
     suite['suite'] = mark(suite)
-    return suite
+    history = dict(schema=SCHEMA_HISTORY, suite=suite['suite'], run='synthetic',
+                   method=dict(version='v1', policy='first'), submissions=[submission(i) for i in 'ABC'])
+    return history, suite, list(held)
 
 
-def envelope(suite, subs, run='run-1'):
-    return dict(schema=SCHEMA_HISTORY, suite=suite['suite'], run=run, submissions=subs)
+def measurement(trial, i, nonce=NONCE):
+    task, held = trial.tasks[i], trial.held[i]
+    sub = trial.submissions[i]
+    source, key = sub['source_sha256'], sub['trial']
+    m = dict(state='observed', engine='miri', targets={}, guard=dict(ok=True), semantic={}, prepared={})
+    for p in held['plans']:
+        kind, slot = p['kind'], p['slot']
+        body = source if kind == 'target' else mark([source, p['client']])
+        tree = mark({task['editable'][0]: body, **task['support']})
+        spec = mark(p)
+        m['prepared'][spec] = s.build_key(key, p, body, p['argv'], tree)
+        runs = []
+        for ordinal in range(p['repeat']):
+            exe = s.execution_key(nonce, key, spec, ordinal)
+            tests = p['tests']
+            runs.append(dict(code=0, timed_out=False, memory_waited=False, outcome='ok', ordinal=ordinal, trial=key,
+                             instance=mark([exe, 'instance']), execution=exe, raw_sha256=mark([exe, 'raw']),
+                             tests=dict.fromkeys(tests, 'ok'), order=tests.copy(), diagnostic=False,
+                             summary=[len(tests), 0, 0, 0, 0] if tests else None,
+                             events=[[oid, True] for oid, _ in p['points']], rejects=[], attributed=[],
+                             contract_version=task['contract'], candidate_sha256=source, composed_sha256=body,
+                             sandbox=True, duration_ns=1, stdout_sha256=mark('same'), stderr_sha256=mark('same'),
+                             client=p['client'], spec=spec, tree_sha256=tree, argv_sha256=p['argv']))
+        if kind == 'target':
+            m['targets'][slot] = runs[0]
+        else:
+            m['semantic'].setdefault(kind, {})[slot] = runs
+    return m
 
 
-def delivered(ident, source='fn main() {}'):
-    return dict(id=ident, state='delivered', source=source, selection=dict())
+def manifest(trial):
+    obs = [dict(id=i, trial=sub['trial'], source=sub['source_sha256'], contract=trial.tasks[i]['contract'],
+                binding=mark(trial.tasks[i]['requirements']), measurement=measurement(trial, i))
+           for i, sub in trial.submissions.items() if sub['state'] == 'delivered']
+    return dict(schema=SCHEMA_STORE, suite=trial.suite['suite'], run=trial.run, tools=trial.suite['tools'],
+                nonce=NONCE, request=mark(trial.request), observations=obs)
 
 
-def measurement(task, held, source, targets=None, inherited=None, keep=None, guard=True):
-    """合成一份全部通过的测量；个别槽位可替换为别的回执。"""
-    targets = targets or {req['slot']: receipt(task, source) for req in task['requirements'] if req['kind'] == 'target'}
-    sem = None
-    if held is not None:
-        inherited = inherited or {p['profile']: receipt(task, source, tests={'%s::t%d' % (p['profile'], i): 'ok'
-                                                                           for i in range(p['tests'])})
-                                  for p in held['inherited']}
-        keep = keep or {name: [receipt(task, source, tests={'keep::t%d' % i: 'ok' for i in range(held['keep']['tests'])})
-                               for _ in range(3)] for name in held['keep']['profiles']}
-        sem = dict(inherited=inherited, keep=keep)
-    return dict(state='observed', engine='miri', guard=dict(ok=guard), targets=targets, semantic=sem)
-
-
-def store(trial, measurements, directory):
-    """按评测端的格式落一份测量存储，返回 (目录, pin)。measurements 为 None 的题不出观测行。"""
-    rows = []
-    for ident, sub in sorted(trial.submissions.items()):
-        if sub['state'] == 'delivered' and measurements.get(ident) is not None:
-            task = trial.tasks[ident]
-            rows.append(dict(id=ident, trial=sub['trial'], source=sub['source_sha256'], contract=task['contract'],
-                             binding=mark(task['requirements']), measurement=measurements[ident]))
-    raw = packed(dict(schema=SCHEMA_STORE, suite=trial.suite['suite'], run=trial.run, request=mark(trial.request),
-                      observations=rows))
-    folder = Path(directory).resolve()          # 系统临时目录可能经符号链接，先解析成真实路径
-    (folder / 'manifest.json').write_bytes(raw)
-    return folder, sha(raw)
-
-
-def world():
-    """四道合成题：A 与 C 同输入组，B 是 structural，D 尚未校准。"""
-    a, ha = make_task('M-A', ['A.stack', 'A.tree'], [('sb', 4), ('tb', 4)], ['sb', 'tb'], keep_tests=3, group='G1')
-    b, hb = make_task('M-B', ['B.default'], [('default-strict', 3)], ['default-strict'], keep_tests=1, group='G2',
-                      scope='structural')
-    c, hc = make_task('M-C', ['C.default'], [('sb', 2)], ['sb'], group='G1')
-    d, hd = make_task('M-D', ['D.default'], [('sb', 2)], ['sb'], group='G3', calibrated=False)
-    suite = make_suite([a, b, c, d])
-    return suite, {'M-A': ha, 'M-B': hb, 'M-C': hc, 'M-D': hd}
+def fail(r, n=0):
+    owner = r['order'][n]
+    r['tests'][owner] = 'FAILED'
+    r.update(code=101, outcome='test_fail', summary=[len(r['order'])-1, 1, 0, 0, 0], attributed=[owner])
+    if r['events']:
+        r['events'][n][1] = False
+        r['rejects'] = [r['events'][n][0]]
 
 
 class Synthetic(unittest.TestCase):
-    """评分规则的合成回归。"""
-
     def setUp(self):
-        self.suite, self.held = world()
-        self.measured = measurement(self.suite['tasks'][0], self.held['M-A'], 'fn main() {}')
+        self.args = world()
+        self.trial = s.Round(*self.args)
+        self.doc = manifest(self.trial)
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name).resolve()
 
-    def score(self, subs, measurements, run='run-1', mutate=None):
-        trial = scoring.Round(envelope(self.suite, subs, run), self.suite, held_of(self.held))
-        with tempfile.TemporaryDirectory() as tmp:
-            folder, pin = store(trial, measurements, tmp)
-            if mutate:
-                mutate(folder)
-                pin = sha((folder / 'manifest.json').read_bytes())
-            return trial, trial.score(folder, pin)
+    def score(self, doc=None, trial=None, pin=None):
+        payload = packed(self.doc if doc is None else doc)
+        (self.folder / 'manifest.json').write_bytes(payload)
+        return (trial or self.trial).score(self.folder, sha(payload) if pin is None else pin)
 
-    def results(self, report):
-        return {r['id']: r for r in report['results']}
+    def changed(self, change, i=0):
+        doc = copy.deepcopy(self.doc)
+        change(doc['observations'][i]['measurement'])
+        return self.score(doc)['results'][i]['outcome']
 
-    def test_all_checks_pass(self):
-        meas = {i: measurement(t, self.held[i], 'fn main() {}') for i, t in tasks_of(self.suite).items()}
-        _, report = self.score([delivered(i) for i in meas], meas)
-        rows = self.results(report)
-        self.assertEqual([rows[i]['status'] for i in ('M-A', 'M-B', 'M-C')], ['pass'] * 3)
-        self.assertEqual(rows['M-D']['status'], 'unresolved')
-        self.assertEqual(rows['M-A']['checks'], {'A.stack': 'pass', 'A.tree': 'pass', 'heldout': 'pass'})
-        self.assertEqual((report['denominator'], report['fixed'], report['unresolved']), (4, 3, 1))
-        self.assertIsNone(report['rate'])
-
-    def test_target_rejections(self):
-        for outcome, code, want in (('compile_error', 1, 'build_rejected'), ('miri:ub', 1, 'target_rejected'),
-                                    ('exit:101', 101, 'target_rejected'), ('miri:unsupported', 1, 'target_rejected')):
-            m = measurement(self.suite['tasks'][0], self.held['M-A'], 'fn main() {}',
-                            targets={'A.stack': receipt(self.suite['tasks'][0], 'fn main() {}', outcome, code),
-                                     'A.tree': receipt(self.suite['tasks'][0], 'fn main() {}')})
-            _, report = self.score([delivered('M-A')], {'M-A': m})
-            row = self.results(report)['M-A']
-            self.assertEqual((row['status'], row['outcome'], row['checks']['A.stack']), ('failed', want, want))
-
-    def test_semantic_rejections(self):
-        task, held = self.suite['tasks'][0], self.held['M-A']
-        base = lambda **kw: measurement(task, held, 'fn main() {}', **kw)
-        cases = dict(
-            guard=base(guard=False),
-            inherited=dict(base(inherited={'sb': receipt(task, 'fn main() {}', 'test_fail', 101, {'sb::t0': 'FAILED'}),
-                                           'tb': receipt(task, 'fn main() {}', tests={'tb::t%d' % i: 'ok' for i in range(4)})})),
-            keep=base(keep={'sb': [receipt(task, 'fn main() {}', 'test_fail', 101, {'keep::t1': 'FAILED'})],
-                            'tb': [receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(3)})]}),
-            ub=base(keep={'sb': [receipt(task, 'fn main() {}', 'miri:ub', 1, {'keep::t%d' % i: 'ok' for i in range(3)})],
-                          'tb': [receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(3)})]}))
-        for name, m in cases.items():
-            _, report = self.score([delivered('M-A')], {'M-A': m})
-            row = self.results(report)['M-A']
-            want = dict(guard='entry_violation', inherited='behavior_changed', keep='behavior_changed', ub='undefined_behavior')[name]
-            self.assertEqual((row['status'], row['outcome'], row['checks']['heldout']), ('failed', want, want), name)
-
-    def test_compile_failure_is_not_a_behavior_change(self):
-        task, held = self.suite['tasks'][0], self.held['M-A']
-        m = measurement(task, held, 'fn main() {}',
-                        inherited={'sb': receipt(task, 'fn main() {}', 'compile_error', 1),
-                                   'tb': receipt(task, 'fn main() {}', tests={'tb::t%d' % i: 'ok' for i in range(4)})})
-        _, report = self.score([delivered('M-A')], {'M-A': m})
-        row = self.results(report)['M-A']
-        self.assertEqual((row['status'], row['outcome']), ('failed', 'build_rejected'))
-
-    def test_unfinished_or_incomplete_runs_are_invalid(self):
-        task, held = self.suite['tasks'][0], self.held['M-A']
-        partial = receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(2)})     # 少跑一个测试
-        ignored = receipt(task, 'fn main() {}', tests={'keep::t0': 'ok', 'keep::t1': 'ignored', 'keep::t2': 'ok'})
-        for bad in (partial, ignored):
-            m = measurement(task, held, 'fn main() {}',
-                            keep={'sb': [bad], 'tb': [receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(3)})]})
-            _, report = self.score([delivered('M-A')], {'M-A': m})
-            self.assertEqual(self.results(report)['M-A']['outcome'], 'invalid_measurement')
-
-    def test_rejected_observation_is_a_behavior_change(self):
-        task, held = self.suite['tasks'][0], self.held['M-A']
-        m = measurement(task, held, 'fn main() {}',
-                        keep={'sb': [receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(3)},
-                                         rejects=['obs1'])],
-                              'tb': [receipt(task, 'fn main() {}', tests={'keep::t%d' % i: 'ok' for i in range(3)})]})
-        _, report = self.score([delivered('M-A')], {'M-A': m})
-        self.assertEqual(self.results(report)['M-A']['outcome'], 'behavior_changed')
-
-    def test_unresolved_dominates(self):
-        task = self.suite['tasks'][0]
-        m = measurement(task, self.held['M-A'], 'fn main() {}',
-                        targets={'A.stack': receipt(task, 'fn main() {}', 'timeout', None),
-                                 'A.tree': receipt(task, 'fn main() {}', 'miri:ub', 1)})
-        _, report = self.score([delivered('M-A')], {'M-A': m})
-        row = self.results(report)['M-A']
-        self.assertEqual((row['status'], row['outcome']), ('unresolved', 'evaluator_timeout'))
-        self.assertIsNone(report['rate'])
-        self.assertIsNone(report['group_macro_rate'])
-
-    def test_memory_wait_is_infra_error(self):
-        task = self.suite['tasks'][0]
-        r = receipt(task, 'fn main() {}')
-        r.update(memory_waited=True, code=None, outcome='exit:0')
-        m = measurement(task, self.held['M-A'], 'fn main() {}', targets={'A.stack': r, 'A.tree': receipt(task, 'fn main() {}')})
-        _, report = self.score([delivered('M-A')], {'M-A': m})
-        self.assertEqual(self.results(report)['M-A']['outcome'], 'infra_error')
+    def test_good_and_group_macro(self):
+        report = self.score()
+        self.assertEqual((report['fixed'], report['rate'], report['group_macro_rate']), (3, 1, 1))
+        self.doc['observations'][0]['measurement']['guard']['ok'] = False
+        report = self.score()
+        self.assertEqual((report['fixed'], report['rate'], report['group_macro_rate']), (2, 2/3, .75))
 
     def test_pending_preserves_reason_for_the_entire_task(self):
-        for reason in ('invalid_measurement', 'infra_error', 'evaluator_timeout'):
-            record = dict(state=reason, report='measurement unavailable')
-            _, report = self.score([delivered('M-A')], {'M-A': record})
-            row = self.results(report)['M-A']
+        for reason in s.PENDING:
+            self.doc['observations'][0]['measurement'] = dict(state=reason, report='measurement unavailable')
+            report = self.score()
+            row = report['results'][0]
             self.assertEqual((row['status'], row['outcome']), ('unresolved', reason))
             self.assertEqual(set(row['checks'].values()), {reason})
+            self.assertEqual((report['fixed'], report['failed'], report['unresolved']), (2, 0, 1))
             self.assertIsNone(report['rate'])
             self.assertIsNone(report['group_macro_rate'])
+            self.assertEqual(report['by_scope']['structural']['rate'], 1.0)
 
     def test_pending_needs_nonempty_report_and_no_partial_targets(self):
         base = dict(state='infra_error')
         for bad in [base, dict(base, report='  '), dict(base, report=False), dict(base, report='ok', targets={})]:
+            self.doc['observations'][0]['measurement'] = bad
             with self.assertRaises(ValueError):
-                self.score([delivered('M-A')], {'M-A': bad})
+                self.score()
 
-    def test_missing_measurement_is_not_run(self):
-        _, report = self.score([delivered('M-A')], {'M-A': None})
-        self.assertEqual(self.results(report)['M-A']['outcome'], 'not_run')
+    def test_missing_and_non_delivery(self):
+        hist, suite, held = self.args
+        hist['submissions'] = [submission('A', 'no_patch'), submission('B', 'method_timeout')]
+        trial = s.Round(hist, suite, held)
+        rep = trial.score()
+        self.assertEqual([rep[k] for k in ['fixed', 'failed', 'unresolved', 'no_patch', 'method_timeout']], [0, 2, 1, 1, 1])
+        self.assertEqual(rep['results'][2]['submission'], 'missing')
+        self.assertEqual(self.trial.score()['unresolved'], 3)
+        self.doc['observations'].pop(0)
+        self.assertEqual(self.score()['results'][0]['outcome'], 'not_run')
 
-    def test_no_patch_and_method_timeout_are_failures(self):
-        subs = [dict(id='M-A', state='no_patch', source=None, selection={}),
-                dict(id='M-B', state='method_timeout', source=None, selection={})]
-        _, report = self.score(subs, {})
-        rows = self.results(report)
-        self.assertEqual((rows['M-A']['status'], rows['M-A']['submission']), ('failed', 'no_patch'))
-        self.assertEqual((rows['M-B']['status'], rows['M-B']['submission']), ('failed', 'method_timeout'))
-        self.assertEqual((report['fixed'], report['failed'], report['unresolved']), (0, 2, 2))
+    def test_independent_calibration_cannot_grant_admission(self):
+        trial = s.Round(*world('formal'))
+        self.assertEqual(self.score(manifest(trial), trial)['outcomes'], {'not_admitted': 3})
+        with self.assertRaises(ValueError):
+            self.score(trial=trial)
 
-    def test_fixed_denominator_and_group_macro(self):
-        subs = [delivered('M-A'), delivered('M-C'), dict(id='M-B', state='no_patch', source=None, selection={})]
-        meas = {i: measurement(t, self.held[i], 'fn main() {}') for i, t in (('M-A', self.suite['tasks'][0]),
-                                                                           ('M-C', self.suite['tasks'][2]))}
-        _, report = self.score(subs, meas)
-        self.assertEqual((report['denominator'], report['fixed'], report['failed'], report['unresolved']), (4, 2, 1, 1))
-        self.assertIsNone(report['rate'])
-        self.assertEqual(report['by_scope']['direct']['fixed'], 2)
-        self.assertEqual(report['by_scope']['structural']['fixed'], 0)
-        self.assertEqual(report['by_scope']['unspecified']['unresolved'], 1)
+    def test_wrong_pin_or_foreign_run(self):
+        with self.assertRaisesRegex(ValueError, 'trusted digest'):
+            self.score(pin=mark('wrong'))
+        for key in ['schema', 'suite', 'request', 'run', 'nonce', 'tools']:
+            with self.assertRaises(ValueError, msg=key):
+                self.score(dict(self.doc, **{key: mark('wrong')}))
+        for key in ['id', 'trial', 'source', 'contract', 'binding']:
+            doc = copy.deepcopy(self.doc)
+            doc['observations'][1][key] = mark('wrong')
+            with self.assertRaises(ValueError, msg=key):
+                self.score(doc)
+        with self.assertRaises(ValueError):
+            self.score(dict(self.doc, observations=self.doc['observations'] * 2))
 
-    def test_rates_when_nothing_is_unresolved(self):
-        self.suite = make_suite(self.suite['tasks'][:3])
-        self.held.pop('M-D')
-        subs = [delivered('M-A'), delivered('M-B'), delivered('M-C')]
-        meas = {i: measurement(t, self.held[i], 'fn main() {}') for i, t in tasks_of(self.suite).items()}
-        _, report = self.score(subs, meas)
-        self.assertEqual((report['denominator'], report['group_count']), (3, 2))
-        self.assertEqual(report['rate'], 1.0)
-        self.assertEqual(report['group_macro_rate'], 1.0)
-        bad = measurement(self.suite['tasks'][2], self.held['M-C'], 'fn main() {}', guard=False)
-        _, report = self.score(subs, dict(meas, **{'M-C': bad}))
-        self.assertEqual(report['rate'], 2 / 3)
-        self.assertEqual(report['group_macro_rate'], (0.5 + 1.0) / 2)
+    def test_foreign_receipt_or_build_rejected(self):
+        for field in ('candidate_sha256', 'composed_sha256', 'tree_sha256', 'argv_sha256', 'contract_version',
+                      'spec', 'execution', 'trial', 'client'):
+            with self.assertRaises(ValueError, msg=field):
+                self.changed(lambda m: m['semantic']['inherited']['a'][0].update({field: mark('wrong')}))
+        def swap(m):
+            left, right = m['targets'].values()
+            m['targets'].update({'A.left': right, 'A.right': left})
+        for mutate in [swap, lambda m: m['targets'].update({'A.right': m['targets']['A.left']}),
+                       lambda m: m['targets'].pop('A.left'), lambda m: m['semantic']['keep']['a'].reverse(),
+                       lambda m: m['semantic']['keep']['a'].__setitem__(2, m['semantic']['keep']['a'][0]),
+                       lambda m: m['semantic']['keep'].update(extra=[]),
+                       lambda m: m['targets']['A.right'].update(instance=m['targets']['A.left']['instance']),
+                       lambda m: m['targets']['A.right'].update(extra='bad')]:
+            with self.assertRaises(ValueError):
+                self.changed(mutate)
 
-    def test_uncalibrated_task_cannot_pass(self):
-        task_d = self.suite['tasks'][3]
-        m = dict(state='observed', engine='miri', guard=dict(ok=True),
-                 targets={'D.default': receipt(task_d, 'fn main() {}')}, semantic=None)
-        _, report = self.score([delivered('M-D')], {'M-D': m})
-        row = self.results(report)['M-D']
-        self.assertEqual((row['status'], row['outcome'], row['checks']['heldout']), ('unresolved', 'not_run', 'not_run'))
+    def test_complete_and_incomplete_failures_both_runners(self):
+        for i in (0, 1):
+            for kind in ('keep', 'inherited', 'entry', 'behavior'):
+                def run(change):
+                    return self.changed(lambda m: change(m['semantic'][kind]['a'][0]), i)
+                want = 'entry_violation' if kind == 'entry' else 'behavior_changed'
+                self.assertEqual(run(fail), want)
+                for mutate in [lambda r: r['tests'].pop(r['order'][2]),
+                               lambda r: r['tests'].update({r['order'][2]: 'ignored'}),
+                               lambda r: r.update(summary=[2, 1, 0, 0, 1]),
+                               lambda r: r.update(summary=[4, 0, 0, 0, 0]),
+                               lambda r: r.update(summary=None), lambda r: r.update(attributed=[]),
+                               lambda r: r.update(sandbox=False), lambda r: r.update(code=0)]:
+                    self.assertEqual(run(lambda r: (fail(r), mutate(r))), 'invalid_measurement')
+                for mutate in [lambda r: r.update(tests=dict.fromkeys('wxyz', 'ok')),
+                               lambda r: r['order'].append(r['order'][0]),
+                               lambda r: r['tests'].update(foreign='ok')]:
+                    with self.assertRaises(ValueError):
+                        run(mutate)
+                self.assertEqual(self.changed(lambda m: m['semantic'][kind].pop('b'), i), 'not_run')
+                if kind in ('keep', 'behavior'):
+                    self.assertEqual(self.changed(lambda m: m['semantic'][kind]['a'].__delitem__(slice(1, None)), i),
+                                     'invalid_measurement')
+                    self.assertEqual(run(lambda r: r['events'].pop()), 'invalid_measurement')
+                    self.assertEqual(run(lambda r: r.update(rejects=[r['events'][0][0]])), 'invalid_measurement')
 
-    def test_binding_rejects_foreign_receipts(self):
-        task = self.suite['tasks'][0]
+    def test_terminal_states_and_precedence(self):
+        for code, out, diagnostic, want in [(1, 'compile_error', True, 'build_rejected'), (1, 'miri:ub', True, 'target_rejected'),
+                                            (101, 'exit:101', False, 'target_rejected'), (0, 'exit:9', False, 'invalid_measurement'),
+                                            (1, 'miri:ub', False, 'invalid_measurement')]:
+            self.assertEqual(self.changed(lambda m: m['targets']['A.left'].update(code=code, outcome=out, diagnostic=diagnostic)), want)
+        self.assertEqual(self.changed(lambda m: m['semantic']['keep']['a'][0].update(code=1, outcome='miri:ub', diagnostic=True)),
+                         'undefined_behavior')
+        for flags, want in [({'timed_out': True}, 'evaluator_timeout'), ({'memory_waited': True}, 'infra_error')]:
+            def edit(m):
+                m['guard']['ok'] = False
+                m['targets']['A.right'].update(flags)
+            self.assertEqual(self.changed(edit), want)
 
-        def other_candidate(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'][0]['measurement']['targets']['A.stack']['candidate_sha256'] = dig('someone else')
-            (folder / 'manifest.json').write_bytes(packed(doc))
+    def test_envelope_and_selection(self):
+        hist, suite, held = self.args
+        for key, value in [('run', '../bad'), ('suite', mark('other')), ('schema', 'old'), ('method', {})]:
+            with self.assertRaises(ValueError):
+                s.Round(dict(hist, **{key: value}), suite, held)
+        for key, value in [('id', 'Z'), ('state', 'other'), ('source', '\x00'), ('selection', {}), ('extra', None),
+                           ('state', 'no_patch')]:
+            with self.assertRaises(ValueError):
+                s.Round(dict(hist, submissions=[dict(submission('A'), **{key: value})]), suite, held)
+        with self.assertRaises(ValueError):
+            s.Round(dict(hist, submissions=[submission('A')] * 2), suite, held)
+        for mutate in [lambda e: e['method'].update(version='v2'), lambda e: e['method'].update(policy='different'),
+                       lambda e: e['submissions'][0]['selection'].update(sequence=2),
+                       lambda e: e['submissions'][0].update(source='fn main(){ }')]:
+            changed = copy.deepcopy(hist)
+            mutate(changed)
+            trial = s.Round(changed, suite, held)
+            self.assertNotEqual(self.trial.request, trial.request)
+            with self.assertRaises(ValueError):
+                self.score(trial=trial)
+        row = self.trial.request['requests'][0]
+        for key in ('source', 'selection', 'method', 'tests', 'expected'):
+            self.assertNotIn(key, row)
 
-        def other_contract(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'][0]['measurement']['semantic']['keep']['sb'][2]['contract_version']['sha'] = dig('old')
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        def other_requirements(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'][0]['binding'] = dig('other requirement set')
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        def other_trial(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'][0]['trial'] = dig('other trial')
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        def dropped_slot(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            del doc['observations'][0]['measurement']['targets']['A.tree']
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        def unrequested(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'].append(dict(doc['observations'][0], id='M-B'))
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        def extra_field(folder):
-            doc = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
-            doc['observations'][0]['measurement']['targets']['A.stack']['expected_log'] = []
-            (folder / 'manifest.json').write_bytes(packed(doc))
-
-        for name, mutate in (('candidate', other_candidate), ('contract', other_contract),
-                             ('requirements', other_requirements), ('trial', other_trial), ('slot', dropped_slot),
-                             ('unrequested', unrequested), ('extra field', extra_field)):
-            with self.assertRaises(ValueError, msg=name):
-                self.score([delivered('M-A')], {'M-A': measurement(task, self.held['M-A'], 'fn main() {}')}, mutate=mutate)
-
-    def test_pin_must_match_the_store(self):
-        trial = scoring.Round(envelope(self.suite, [delivered('M-A')]), self.suite, held_of(self.held))
-        with tempfile.TemporaryDirectory() as tmp:
-            folder, pin = store(trial, {'M-A': measurement(self.suite['tasks'][0], self.held['M-A'], 'fn main() {}')}, tmp)
-            with self.assertRaisesRegex(ValueError, 'trusted digest'):
-                trial.score(folder, dig('a digest of something else'))
-            (folder / 'manifest.json').write_bytes((folder / 'manifest.json').read_bytes() + b' ')
-            with self.assertRaisesRegex(ValueError, 'trusted digest'):
-                trial.score(folder, pin)
-
-    def test_store_must_belong_to_this_run_and_request(self):
-        m = {'M-A': measurement(self.suite['tasks'][0], self.held['M-A'], 'fn main() {}')}
-        trial = scoring.Round(envelope(self.suite, [delivered('M-A')]), self.suite, held_of(self.held))
-        with tempfile.TemporaryDirectory() as tmp:
-            folder, pin = store(trial, m, tmp)
-            other_run = scoring.Round(envelope(self.suite, [delivered('M-A')], run='run-2'), self.suite, held_of(self.held))
-            with self.assertRaisesRegex(ValueError, 'another suite, run or request'):
-                other_run.score(folder, pin)
-            other_source = scoring.Round(envelope(self.suite, [delivered('M-A', 'fn main() { std::process::exit(0); }')]),
-                                         self.suite, held_of(self.held))
-            with self.assertRaisesRegex(ValueError, 'another suite, run or request'):
-                other_source.score(folder, pin)
-
-    def test_without_store_everything_is_unresolved(self):
-        trial = scoring.Round(envelope(self.suite, [delivered('M-A'), delivered('M-B')]), self.suite, held_of(self.held))
-        report = trial.score()
-        self.assertEqual((report['fixed'], report['failed'], report['unresolved'], report['rate'], report['store']),
-                         (0, 0, 4, None, None))
-        self.assertEqual(self.results(report)['M-A']['outcome'], 'not_run')
-
-    def test_envelope_is_validated(self):
-        base = envelope(self.suite, [delivered('M-A')])
-        held = held_of(self.held)
-        bad = dict(
-            schema=dict(base, schema='other/1'),
-            extra=dict(base, note=''),
-            suite=dict(base, suite=dig('another suite')),
-            run=dict(base, run='../escape'),
-            unknown=envelope(self.suite, [delivered('M-Z')]),
-            repeated=envelope(self.suite, [delivered('M-A'), delivered('M-A')]),
-            state=envelope(self.suite, [dict(id='M-A', state='crashed', source=None, selection={})]),
-            source=envelope(self.suite, [dict(id='M-A', state='no_patch', source='fn main() {}', selection={})]),
-            control=envelope(self.suite, [delivered('M-A', 'fn main() {}\x00')]),
-            fields=envelope(self.suite, [dict(id='M-A', state='delivered', source='fn main() {}', selection={}, extra=1)]))
-        for name, doc in bad.items():
-            with self.assertRaises(ValueError, msg=name):
-                scoring.Round(doc, self.suite, held)
-        self.assertEqual(scoring.Round(envelope(self.suite, []), self.suite, held).audit()['missing'], 4)
-
-    def test_request_carries_only_visible_constraints(self):
-        subs = [delivered('M-A'), delivered('M-D'), dict(id='M-B', state='no_patch', source=None, selection={})]
-        trial = scoring.Round(envelope(self.suite, subs), self.suite, held_of(self.held))
-        request = trial.request
-        self.assertEqual(set(request), {'schema', 'suite', 'run', 'requests'})
-        for row in request['requests']:
-            self.assertEqual(set(row), {'id', 'trial', 'state', 'source_sha256', 'contract', 'binding', 'editable', 'entry'})
-            self.assertNotIn('source', row)
-        by_id = {r['id']: r for r in request['requests']}
-        self.assertEqual(by_id['M-A']['entry'], self.held['M-A']['entry'])
-        self.assertIsNone(by_id['M-D']['entry'])
-        self.assertIsNone(by_id['M-B']['entry'])
-        audit = trial.audit()
-        self.assertEqual((audit['delivered'], audit['no_patch'], audit['missing']), (2, 1, 1))
-        self.assertEqual(audit['unchanged_input'], [])
+    def test_changed_semantic_binding(self):
+        hist, suite, held = self.args
+        for key, value in [('revision', 'foreign'), ('flags', ['y', 'x']), ('runner', 'in-crate'),
+                           ('target', 'i686-unknown-linux-gnu'), ('repeat', 2)]:
+            data = copy.deepcopy(held)
+            data[0]['plans'][0][key] = value
+            with self.assertRaises(ValueError):
+                s.Round(hist, suite, data)
+            data[0]['binding'] = s.unseal(data[0], 'binding')
+            with self.assertRaises(ValueError):
+                s.Round(hist, suite, data)
 
     def test_interface_location_cannot_mention_private_checks(self):
         """接口的位置说明会原样交给方法端：提到隐藏测试或评测器的措辞必须让发布失败。"""
@@ -463,85 +347,11 @@ class Synthetic(unittest.TestCase):
         self.assertEqual(build.LEAKING.findall(build.masked('fn main() { let v = vec![1]; v.push(2); }\n')), [])
 
     def test_unchanged_input_is_flagged_in_audit(self):
-        """把去注释的原题原样交回：摘要等于方法输入摘要，交接核对必须点名。"""
-        rows = copy.deepcopy(self.suite['tasks'])
-        rows[0]['input'] = dig('fn main() {}')
-        suite = make_suite(rows)
-        trial = scoring.Round(envelope(suite, [delivered('M-A'), delivered('M-C')]), suite, held_of(self.held))
-        self.assertEqual(trial.audit()['unchanged_input'], ['M-A'])
+        hist, suite, held = self.args
+        suite['tasks'][0]['input'] = sha(hist['submissions'][0]['source'].encode())
+        hist['suite'] = suite['suite'] = s.unseal(suite, 'suite')
+        self.assertEqual(s.Round(hist, suite, held).audit()['unchanged_input'], ['A'])
 
-
-def tasks_of(suite):
-    return {t['id']: t for t in suite['tasks']}
-
-
-def held_of(held):
-    """语义记录列表；尚未校准的题没有记录。"""
-    return [h for h in held.values() if h is not None]
-
-
-class ControlledReadback(unittest.TestCase):
-    """受控回读演练：评测端对已验收题的演练候选做过真实测量，公开评分器须按预期判分。"""
-
-    @classmethod
-    def setUpClass(cls):
-        if VAULT is None:
-            raise unittest.SkipTest('controlled readback needs --vault')
-        cls.root = Path(VAULT) / 'formal-409/stores/regression'
-        check((cls.root / 'anchors.json').is_file(), 'regression store missing: run the controlled tool regress first')
-        cls.anchors = json.loads((cls.root / 'anchors.json').read_text(encoding='utf-8'))
-        cls.release, cls.heldout = build.mini_suite(cls.anchors['anchors'])
-        cls.accepted = {a['id']: a for a in json.loads((HERE / 'acceptance.json').read_text(encoding='utf-8'))['tasks']}
-
-    def score(self, tag):
-        folder = self.root / tag
-        trial = scoring.Round(json.loads((folder / 'envelope.json').read_text(encoding='utf-8')), self.release, self.heldout)
-        raw = (folder / 'manifest.json').read_bytes()
-        return trial, trial.score(folder, sha(raw))
-
-    def test_real_measurements_score_as_expected(self):
-        for tag, info in sorted(self.anchors['roles'].items()):
-            role = info['role']
-            submitted = {s['id'] for s in json.loads((self.root / tag / 'envelope.json').read_text(encoding='utf-8'))['submissions']}
-            _, report = self.score(tag)
-            # 没有该演练角色的锚点题不在信封里：按 not_run 计入未决，分母不变
-            self.assertEqual(report['denominator'], len(self.anchors['anchors']), tag)
-            self.assertEqual(report['unresolved'], len(self.anchors['anchors']) - len(submitted), tag)
-            want = 'pass' if role in ('reference', 'equiv') else 'failed'
-            self.assertEqual(report['fixed'], len(submitted) if want == 'pass' else 0, tag)
-            for row in (r for r in report['results'] if r['id'] in submitted):
-                self.assertEqual(row['status'], want, (tag, row['id']))
-                if role == 'original':
-                    self.assertEqual(row['outcome'], 'target_rejected', tag)
-                elif role == 'wrong':
-                    self.assertEqual(row['outcome'], 'behavior_changed', tag)
-                elif role == 'omit':
-                    kind = self.accepted[row['id']]['drill_kinds']['omit'][info['index']]['kind']
-                    if kind == 'entry-bypasses-interface':
-                        self.assertEqual(row['outcome'], 'entry_violation', tag)
-                        self.assertEqual({k: v for k, v in row['checks'].items() if k != 'heldout'},
-                                         {k: 'pass' for k in row['checks'] if k != 'heldout'}, tag)
-                    else:
-                        # 其余遗漏实现须被登记的拒绝路径拒绝；structural 题允许只由入口守卫拒绝
-                        self.assertIn(row['outcome'], scoring.REJECTED, tag)
-
-    def test_tampered_real_store_is_rejected(self):
-        tag = 'reference'
-        trial, _ = self.score(tag)
-        raw = (self.root / tag / 'manifest.json').read_bytes()
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp).resolve()
-            doc = json.loads(raw)
-            measured = doc['observations'][0]['measurement']
-            measured['targets'][next(iter(measured['targets']))]['candidate_sha256'] = dig('another candidate')
-            (folder / 'manifest.json').write_bytes(packed(doc))
-            with self.assertRaisesRegex(ValueError, 'trusted digest'):
-                trial.score(folder, sha(raw))
-            with self.assertRaisesRegex(ValueError, 'rejected measurement'):
-                trial.score(folder, sha((folder / 'manifest.json').read_bytes()))
-
-
-HERE = Path(__file__).resolve().parent
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,171 +1,234 @@
-"""Miragent Miri 409 正式评测集的离线核验。只读公开文件；不执行任何 Rust 代码。
-
-公开核验覆盖：文件摘要、套件标识重算、成员与计数、方法输入摘要、绑定重算、导出回读。
-持有受控目录时另核对：契约版本、判定状态、三轮回执完整性、隔离核查；深度核验另跑评分回归。
-"""
+"""Offline v2 checks. All private inputs are data. No candidate or maintenance code is imported."""
+from pathlib import Path
 import collections
+import re
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
 
 import build
 import common
-from common import COUNTS, check, digest, index, load, mark, records, sha, table
+import release
+import scoring
+from common import HERE, MIRI, check, digest, index, load, mark, packed, read, records, sha, table
+
+ROOT = release.ROOT
+TABLES = ('suite.json', 'tasks.jsonl', 'heldout.jsonl', 'versions.json', 'interfaces.json', 'requirements.csv',
+          'admission.json', 'manifest.json')
+PRIVATE_PATH = re.compile(rb'/(?:Users|private/var|home)/|[.]codex[/]|BEGIN (?:OPENSSH |RSA )?PRIVATE KEY')
+
+
+def public_paths():
+    paths = [MIRI / name for name in release.CODE] + [MIRI / 'README.md', HERE / 'test_scoring.py',
+             common.ROOT / 'Miragent-Miri/README.md']
+    for folder in (HERE, ROOT):
+        for p in folder.rglob('*'):
+            if p == ROOT / 'SHA256SUMS' or '__pycache__' in p.parts:
+                continue
+            check(not p.is_symlink(), 'publication symlink')
+            if p.is_file():
+                paths.append(p)
+    return {p.relative_to(common.ROOT).as_posix(): p for p in sorted(set(paths))}
+
+
+def digests():
+    return ''.join('%s  %s\n' % (sha(read(p)), name) for name, p in public_paths().items()).encode()
+
+
+def projected(folder):
+    held = records(folder / 'heldout.jsonl')
+    check([x['id'] for x in held] == sorted(x['id'] for x in held), 'catalog order')
+    data = release.project(held, load(folder / 'versions.json'), load(folder / 'admission.json'),
+                           load(folder / 'interfaces.json'))
+    check(set(data) == set(TABLES) and all(read(folder / name) == raw for name, raw in data.items()),
+          'projection differs from release inputs')
+    return data
 
 
 def public():
-    here = common.HERE
-    listed = {}
-    for line in common.read(here / 'SHA256SUMS').decode('utf-8').splitlines():
-        d, name = line.split('  ', 1)
-        check(digest(d) and name not in listed and '/' not in name and name != 'SHA256SUMS', 'SHA256SUMS line')
-        listed[name] = d
-    expected = {p.name for p in build.published_files(here)} | set(build.SEALED) | {'isolation.json'}
-    check(set(listed) == expected - {'SHA256SUMS'}, 'SHA256SUMS must cover every published file')
-    check(all((here / name).is_file() for name in build.HANDWRITTEN), 'handwritten release file missing')
-    for name, d in listed.items():
-        check(sha(common.read(here / name)) == d, 'digest mismatch ' + name)
-    manifest = load(here / 'manifest.json')
-    check(set(manifest) == {'schema', 'generated_from_progress', 'suite', 'baseline', 'environment', 'counts', 'states',
-                            'built_by_scope', 'accepted_by_scope', 'files'}, 'manifest fields')
-    check(set(manifest['files']) == set(listed) - {'manifest.json'}, 'manifest file list')
-    for name, d in manifest['files'].items():
-        check(listed[name] == d, 'manifest digest ' + name)
-
-    suite = load(here / 'suite.json')
-    stored = suite.pop('suite')
-    check(mark(suite) == stored == manifest['suite'], 'suite identity')
-    tasks = index(records(here / 'tasks.jsonl'))
-    queue_ids = {r['id'] for r in common.queue()}
-    check(len(tasks) == COUNTS['tasks'] and set(tasks) == queue_ids, 'task membership')
-    v1 = index(records(common.V1 / 'cases.jsonl'))
-    variants = collections.defaultdict(list)
-    for v in records(common.V1 / 'variants.jsonl'):
-        if v['id'] in queue_ids:
-            variants[v['id']].append(v)
-    heldout = index(records(here / 'heldout.jsonl'))
-    suite_tasks = index(suite['tasks'])
-    total_ui = 0
-    for i, t in tasks.items():
-        c = v1[i]
-        check(t['case_id'] == c['case_id'] and t['source_sha256'] == c['sha256'] and t['input_sha256'] == c['input_sha256']
-              and t['source'] == 'Miragent-Miri/upstream/' + c['source'] and t['category'] == c['category'], 'identity ' + i)
-        check(t['state'] in common.STATES, 'state ' + i)
-        check([u['slot'] for u in t['ui']] == [i + '.' + (v['revision'] or 'default') for v in variants[i]]
-              and [u['flags'] for u in t['ui']] == [v['flags'] for v in variants[i]], 'ui configurations ' + i)
-        total_ui += len(t['ui'])
-        st = suite_tasks[i]
-        check(st['group'] == t['input_group'] and st['input'] == t['input_sha256'] and st['old'] == t['source_sha256']
-              and st['state'] == t['state'] and st.get('scope') == t.get('scope') and st.get('contract') == t.get('contract')
-              and st['editable'] == (t.get('editable') or [common.ENTRY]), 'suite task ' + i)
-        want = [dict(binding=build.target_binding(t, u), kind='target', slot=u['slot']) for u in t['ui']]
-        mature = t['state'] in ('calibrated', 'rebuilt', 'accepted')
-        check((i in heldout) == mature, 'calibrated tasks must have a semantic record, others must not ' + i)
-        if t.get('contract'):
-            check(t.get('scope') in common.SCOPES and digest(t['reference']['sha256']), 'built task fields ' + i)
-        if i in heldout:
-            h = heldout[i]
-            check(h['calibrated'] and h['scope'] == t['scope'] and h['entry'] == t['entry'], 'heldout row ' + i)
-            check(h['binding'] == mark({k: v for k, v in h.items() if k != 'binding'}), 'heldout binding ' + i)
-            check(all(type(p['tests']) is int and p['tests'] > 0 for p in h['inherited']) and h['keep']['profiles']
-                  and type(h['keep']['tests']) is int and h['keep']['tests'] > 0, 'check counts ' + i)
-            want.append(dict(binding=h['binding'], kind='semantic', slot='heldout'))
-        check(st['requirements'] == want, 'requirements ' + i)
-    check(total_ui == COUNTS['ui'] and len({t['input_group'] for t in tasks.values()}) == COUNTS['groups'], 'counts')
-    reqs = table(common.HERE / 'requirements.csv')
-    check(len(reqs) == COUNTS['ui'] + COUNTS['tasks'], 'requirement rows')
-    bindings = {(r['id'], r['slot']): r['binding'] for r in reqs}
-    check(len(bindings) == len(reqs), 'duplicate requirement slot')
-    for i, st in suite_tasks.items():
-        for req in st['requirements']:
-            check(bindings[(i, req['slot'])] == req['binding'], 'requirement binding %s %s' % (i, req['slot']))
-        check(any(req['slot'] == 'heldout' for req in st['requirements']) == (i in heldout), 'semantic requirement ' + i)
-    units = table(common.HERE / 'units.csv')
-    check(len(units) == COUNTS['groups'] and sorted(i for u in units for i in u['ids'].split('|')) == sorted(tasks), 'units')
-    for u in units:
-        check(all(tasks[i]['input_group'] == u['group'] for i in u['ids'].split('|')) and int(u['size']) == len(u['ids'].split('|')),
-              'unit ' + u['group'])
-    coverage = index(table(common.HERE / 'coverage.csv'))
-    check(set(coverage) == {i for i, t in tasks.items() if t.get('contract')}, 'coverage rows')
-    acceptance = load(common.HERE / 'acceptance.json')
-    acc = index(acceptance['tasks'])
-    check(set(acc) == {i for i, t in tasks.items() if t['state'] == 'accepted'} and acceptance['accepted'] == len(acc),
-          'acceptance rows')
-    check(acceptance['by_scope'] == manifest['accepted_by_scope'] and acceptance['by_state'] == manifest['states'],
-          'acceptance counts')
-    for i, a in acc.items():
-        check(a['rounds'] == {r: 'calibrated' for r in build.FORMAL_ROUNDS} and all(a['comparisons'].values())
-              and a['evidence']['intact'] and a['mutants']['detected'] == a['mutants']['total'] > 0
-              and a['positive']['consistent'] and all(d['expected_met'] for d in a['drills'].values())
-              and a['scope'] == tasks[i]['scope'] and a['contract'] == tasks[i]['contract'], 'acceptance evidence ' + i)
-        if a['scope'] == 'direct':
-            check(a['positive']['dual_end'] and a['positive']['runs'] >= 4, 'direct task needs both ends ' + i)
-    reproduction = load(common.HERE / 'reproduction.json')
-    check(reproduction['all_match'] and reproduction['compared'] == len(acc) == reproduction['accepted'], 'reproduction')
-    progress = index(table(common.HERE / 'progress.zh.csv'))
-    check(set(progress) == set(tasks) and all(progress[i]['state'] == tasks[i]['state'] for i in tasks), 'progress rows')
-    isolation = load(common.HERE / 'isolation.json')
-    check(isolation['passed'] is True and isolation['hits'] == 0, 'isolation record')
+    check(digests() == read(ROOT / 'SHA256SUMS'), 'public file list or digest changed')
+    projected(ROOT)
+    meta = load(ROOT / 'manifest.json')
+    check(meta['formal'] != meta['calibration'], 'calibration scope')
+    q, _, _, _ = release.base_data()
+    progress = index(table(ROOT / 'progress.zh.csv'))
+    check(list(progress) == list(q) and all(progress[i]['state'] in common.STATES
+          and all(progress[i][k] == q[i][k] for k in ('batch', 'track', 'seq', 'flags'))
+          and progress[i]['ui'] == q[i]['ui_slots'] and progress[i]['group'] == q[i]['input_group'] for i in q),
+          'review progress roster')
+    check({i for i, r in progress.items() if r['state'] == 'accepted'} == set(load(ROOT / 'admission.json')),
+          'published admission mismatch')
     with tempfile.TemporaryDirectory() as tmp:
         out = build.export(Path(tmp) / 'inputs')
-        check(out['cases'] == COUNTS['tasks'] and digest(out['inventory_sha256']), 'export')
-    return dict(files=len(listed), tasks=len(tasks), ui=total_ui, groups=len(units), requirements=len(reqs),
-                calibrated=len(heldout), accepted=len(acc), suite=manifest['suite'])
+        check(out['inventory_sha256'] == meta['inputs'] and out['files'] == 841, 'export inventory')
+    isolation = load(ROOT / 'isolation.json')
+    check(isolation['passed'] is True and isolation['unresolved_hits'] == 0 and isolation['visible_requirements'] == 409
+          and isolation['exported'] == 841, 'isolation scope')
+    return dict(meta, files=len(public_paths()), priority=sum(p['track'] == 'A' and p['state'] == 'accepted'
+                                                               for p in progress.values()))
 
 
-def controlled(vault, legacy=None):
-    """持有受控目录：契约版本、判定状态、回执完整性、隔离。"""
+def tool_hash(vault):
+    path = Path(vault) / 'formal-409/tools'
+    files = {p.name: sha(read(p)) for p in sorted(path.glob('*.py')) if not p.name.startswith('test_')}
+    check(files and all(n in files for n in ('f409measure.py', 'f409core.py', 'f409flow.py')), 'controlled tools missing')
+    return mark(files)
+
+
+def controlled(vault, legacy=None, deep=False):
     vault = Path(vault)
     ledger = vault / 'formal-409'
-    runs = ledger / 'runs'
-    tasks = index(records(common.HERE / 'tasks.jsonl'))
-    receipts = checked = 0
-    in_flight = []
-    for i, t in tasks.items():
-        contract, version, verdict, _ = build.read_verdict(ledger / 'cases', ledger / 'verdicts', i)
-        if contract is None:
-            check(t['state'] == 'queued' and not t.get('contract'), 'unbuilt task must be queued ' + i)
-            continue
-        checked += 1
-        if t['state'] != 'accepted' and (version != t['contract'] or (verdict and verdict['state'] != t['state'])):
-            # 尚未验收的题可能正被作者改写或预检：建表与核对之间契约版本、判定状态都可以变化，不算发布错误；
-            # 已验收的题照常严格核对（验收期间没有进程改写契约包）。
-            in_flight.append(i)
-            continue
-        check(version == t['contract'], 'published contract version ' + i)
-        if verdict is None:
-            check(t['state'] == 'specified', 'task without a verdict for the current contract ' + i)
-            continue
-        check(verdict['state'] == t['state'], 'published state ' + i)
-        for e in verdict['evidence']:
-            raw = (runs / e['round'] / i / version[:12] / e['file']).read_bytes()
-            check(sha(raw) == e['sha256'], 'receipt altered %s %s %s' % (i, e['round'], e['file']))
-            receipts += 1
-    isolation = build.check_isolation(common.HERE, vault, legacy)
-    check(isolation['passed'], 'private content found in public files: %s'
-          % [(h['kind'], h['task']) for h in isolation['hits']][:8])
-    published = load(common.HERE / 'isolation.json')
-    check(all(published[k] == isolation[k] for k in ('public_files', 'public_characters', 'private_statements',
-                                                     'private_values', 'legacy_files')), 'isolation record is stale')
-    return dict(contracts=checked, receipts=receipts, in_flight=sorted(in_flight), private_statements=isolation['private_statements'],
-                private_values=isolation['private_values'], legacy_files=isolation['legacy_files'])
+    check(tool_hash(vault) == load(ROOT / 'versions.json')['controlled'], 'controlled version differs')
+    check(all(read(ledger / 'projection' / name) == read(ROOT / name) for name in TABLES), 'stale controlled projection')
+    q, tasks, _, _ = release.base_data()
+    events = records(ledger / 'progress.jsonl')
+    current = {r['id']: r for r in events}
+    progress = index(table(ROOT / 'progress.zh.csv'))
+    check(current.keys() == q.keys() and all(current[i]['state'] == progress[i]['state'] for i in q), 'controlled ledger')
+    admitted = load(ROOT / 'admission.json')
+    receipts = 0
+    for i in q:
+        folder = ledger / 'cases' / i
+        contract = load(folder / 'contract.json')
+        files = ['contract.json'] + [contract[k]['file'] for k in ('reference', 'inherited', 'keep')]
+        for role in common.DRILL_ROLES:
+            group = contract['drills'].get(role) or []
+            files += [d['file'] for d in (group if isinstance(group, list) else [group])]
+        check(all(Path(n).name == n for n in files), 'invalid file')
+        check(mark({n: sha(read(folder / n)) for n in files}) == tasks[i]['contract'], 'legacy package changed ' + i)
+        if i in admitted:
+            path = ledger / 'accepted' / i / (admitted[i]['evidence'] + '.json')
+            check(sha(read(path)) == admitted[i]['evidence'], 'admission proof ' + i)
+            proof = load(path)
+            check(proof['id'] == i and proof['contract'] == admitted[i]['contract']
+                  and proof['rounds'] == ['r1', 'rebuild', 'sealed'] and proof['receipts'], 'admission detail')
+            for rel, expected in proof['receipts'].items():
+                file = vault / rel
+                check(vault in file.resolve().parents and sha(read(file)) == expected, 'controlled evidence ' + i)
+                receipts += 1
+    if legacy is not None:
+        check(isolation_scan(vault, legacy) == load(ROOT / 'isolation.json'), 'isolation record changed')
+    result = dict(packages=len(q), admissions=len(admitted), receipts=receipts, isolation_rescanned=legacy is not None)
+    if deep:
+        result['regression'] = controlled_regression(ledger)
+    return result
 
 
-def regression(vault=None):
-    """评分器回归测试。给出受控目录时另用评测端的回归存储做回读演练。返回 unittest 汇总行。"""
-    cmd = [sys.executable, '-I', '-B', str(common.HERE / 'test_scoring.py')]
-    if vault is not None:
-        cmd += ['--vault', str(vault)]
-    code = subprocess.run(cmd, capture_output=True, text=True)
-    check(code.returncode == 0, 'scoring regression failed:\n' + code.stderr[-3000:])
-    return [line for line in code.stderr.strip().splitlines() if line.strip()][-2:]
+def controlled_regression(ledger):
+    """The anchor receipt lives outside the store, emitted by the evaluator during execution."""
+    run = load(ledger / 'regression.json')
+    suite, held = release.release('calibration')
+    check(run['suite'] == suite['suite'], 'regression is stale')
+    check(re.fullmatch(r'[a-zA-Z0-9._-]+', run['run']), 'regression run')
+    tag = run['run']
+    pin = load(ledger / 'pins' / (tag + '.json'))
+    check(pin['pin'] == run['pin'] and pin['store'] == tag, 'regression pin')
+    history = load(ledger.parent / 'trials' / tag / 'history.json')
+    trial = scoring.Round(history, suite, held)
+    want = {r['id'] for r in table(release.QUEUE) if 'REF24' in r['flags'].split('|')}
+    check(set(trial.submissions) == want and len(want) == 24, 'calibration roster')
+    report = trial.score(ledger / 'stores' / tag, pin['pin'])
+    check([report[k] for k in ('fixed', 'failed', 'unresolved', 'rate', 'group_macro_rate')] ==
+          [24, 0, 385, None, None], 'controlled reference calibration')
+    return dict(fixed=24, failed=0, unresolved=385, suite=suite['suite'])
+
+
+def scan_matches(text, patterns):
+    """Prefix-indexed normalized fragment search without crossing file boundaries."""
+    if not patterns:
+        return set()
+    prefix = collections.defaultdict(list)
+    for p in patterns:
+        prefix[p[:6]].append(p)
+    hits = set()
+    for n in range(max(len(text) - 5, 0)):
+        possible = prefix.get(text[n:n + 6])
+        if possible:
+            for p in possible:
+                if text.startswith(p, n):
+                    hits.add(p)
+    return hits
+
+
+def isolation_scan(vault, legacy, replacements=None):
+    """Limit the claim to the release, the evaluation code, its documentation and the actual export."""
+    vault = Path(vault)
+    check(legacy is not None, 'legacy suite required to scan')
+    q, tasks, _, _ = release.base_data()
+    bodies = {name: read(p) for name, p in public_paths().items() if p != ROOT / 'isolation.json'}
+    for name, raw in (replacements or {}).items():
+        bodies[(ROOT / name).relative_to(common.ROOT).as_posix()] = raw
+    files, inputs = build.method_files(release.visible_tasks(
+        common.parse(replacements['interfaces.json']) if replacements else None))
+    check(len(files) == 841 and len(inputs) == 409, 'incomplete export')
+    bodies.update({'export/' + n: raw for n, raw in files.items()})
+    upstream = {i: ''.join(read(common.ROOT / t['source']).decode().split()) for i, t in tasks.items()}
+    # Every exclusion must match the frozen, comment-stripped file byte for byte at its own path.
+    visible_originals = set()
+    for row in inputs:
+        i, name = row['id'], row['entry']
+        check(name == i + '/' + q[i]['entry_path'] and sha(files[name]) == tasks[i]['input_sha256'],
+              'unverified input projection ' + i)
+        visible_originals.add('export/' + name)
+    normalized = {name: ''.join(raw.decode().split()) for name, raw in bodies.items()}
+    untrusted = {sha(raw) for raw in bodies.values()}
+    fragments, values, hashes = set(), set(), set()
+    inherited = count = 0
+    for i in q:
+        folder = Path(vault) / 'formal-409/cases' / i
+        contract = load(folder / 'contract.json')
+        old_files = sorted((Path(legacy) / 'cases' / q[i]['case_id']).glob('*.rs'))
+        inherited += len(old_files)
+        paths = list(folder.rglob('*.rs')) + list((vault / 'formal-409/extensions' / i).rglob('*.rs')) + old_files
+        for p in paths:
+            raw = read(p)
+            count += 1
+            hashes.add(sha(raw))
+            for piece in build.fragments_of(raw.decode()):
+                if piece not in upstream[i]:
+                    fragments.add(piece)
+        for observation in contract['keep']['observations']:
+            for key in ('expected', 'wrong'):
+                v = ''.join(str(observation[key]).split())
+                if len(v) >= 4 and v not in upstream[i]:
+                    values.add('"' + v + '"')
+                    if len(v) >= 8:
+                        values.add(v)
+    check(inherited == 818, 'incomplete legacy scan')
+    # The raw upstream projection is already public. Record such overlaps, never reclassify private additions as upstream.
+    text = '\0'.join(normalized.values())
+    patterns = values | fragments
+    found = scan_matches(text, patterns)
+    hits = {p for p in found if any(p in body for name, body in normalized.items() if name not in visible_originals)}
+    paths = sum(bool(PRIVATE_PATH.search(raw)) for raw in bodies.values())
+    exact = len(hashes & untrusted)
+    if hits or paths or exact:
+        raise ValueError('isolation review needed (fragments=%d, paths=%d, full files=%d)' % (len(hits), paths, exact))
+    return dict(passed=True, unresolved_hits=0, published=len(bodies) - len(files), exported=len(files),
+                code=sum(n.endswith('.py') for n in bodies), visible_requirements=len(inputs), legacy_files=inherited,
+                private_rust_files=count, private_fragments=len(fragments), value_patterns=len(values),
+                upstream_only=len(found - hits), exact_file_matches=exact, scan_inputs=mark({k: sha(v) for k, v in bodies.items()}))
+
+
+def publish(vault, legacy):
+    """Materialize only reconstructed whitelisted data. Do not republish the previous protocol."""
+    projection = Path(vault) / 'formal-409/projection'
+    data = projected(projection)
+    check(tool_hash(vault) == load(projection / 'versions.json')['controlled'], 'stale tool projection')
+    scan = isolation_scan(vault, legacy, data)
+    for name, raw in data.items():
+        (ROOT / name).write_bytes(raw)
+    (ROOT / 'isolation.json').write_bytes(packed(scan))
+    (ROOT / 'SHA256SUMS').write_bytes(digests())
+    return dict(public=public(), isolation=scan)
 
 
 def run(controlled_root=None, deep=False, legacy=None):
     report = dict(public=public())
     if controlled_root is not None:
-        report['controlled'] = controlled(controlled_root, legacy)
+        report['controlled'] = controlled(controlled_root, legacy, deep)
     if deep:
-        report['regression'] = regression(controlled_root)
+        proc = subprocess.run([sys.executable, '-I', '-B', str(HERE / 'test_scoring.py')], capture_output=True, text=True)
+        check(proc.returncode == 0, 'scoring regression failed: ' + proc.stderr[-2000:])
+        report['regression'] = [line for line in proc.stderr.splitlines() if line.strip()][-2:]
     return report

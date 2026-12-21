@@ -1,5 +1,8 @@
 # Miragent Miri Dataset · v1
 
+[409 题新版评测入口与准入进度](../evaluation/miri/review-409/PROGRESS.md) · 功能评测复验中，旧版计数仅供对照。
+
+
 [逐题索引 CSV](../evaluation/miri/v1/index.zh.csv) · [离线查看页](../evaluation/miri/v1/index.html) · [438 题清单](../evaluation/miri/v1/cases.jsonl) · [423 题语义子集](../evaluation/miri/v1/semantic.jsonl) · [排除记录](../evaluation/miri/v1/exclusions.csv) · [统计与版本](../evaluation/miri/v1/summary.json)
 
 这套数据用于研究 Rust 程序修复。题目来自 [rust-lang/miri 的失败测试](https://github.com/rust-lang/miri/tree/2cab98f640cf916892286079ba58949d71fc639b/tests/fail)。每个 Rust 源文件算一道题，多种测试配置共享题号。Miri 与仓库内的 119 道 real-world 工程题分开统计。

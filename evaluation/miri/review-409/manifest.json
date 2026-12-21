@@ -1,0 +1,12 @@
+{
+  "admitted": 0,
+  "calibration": "ae26a483916ecd88fa71cb58422e14e5ea34b479c0694d9026e6acc618fa1112",
+  "formal": "bb1b0ef5e930cfbd2347b8865545ff543228e7779024c2be0e24886fba3b3c41",
+  "groups": 408,
+  "inputs": "d52a391f70edfabd3517d33cdfe3c89b9ed197a4e6de47b956a2bf2af4c3e3bf",
+  "requirements": 866,
+  "schema": "miragent-miri-409-release/2",
+  "tasks": 409,
+  "tools": "d6a912e08de338a8e5dc12963d685cd8e6fb4279f3fac8e0b11672c2d2dcc107",
+  "ui": 457
+}
