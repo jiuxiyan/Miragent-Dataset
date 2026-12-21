@@ -1,13 +1,13 @@
 {
-  "accepted": 351,
+  "accepted": 368,
   "by_scope": {
     "direct": 78,
-    "structural": 273
+    "structural": 290
   },
   "by_state": {
-    "accepted": 351,
-    "queued": 56,
-    "specified": 2
+    "accepted": 368,
+    "queued": 38,
+    "specified": 3
   },
   "schema": "miragent-miri-409-release/1",
   "tasks": [
@@ -41554,7 +41554,7 @@
         "rebuild": true,
         "sealed": true
       },
-      "contract": "69c3e0cbcee0dfb63a64a0db853adb51ca70831608db37937b7c52500293afce",
+      "contract": "6c4da4e06af9b8f885c6550dff0b2f7a535a3928896a611cd7257295f584bf1d",
       "drill_kinds": {
         "equiv": [
           {
@@ -41576,6 +41576,14 @@
           {
             "expected_rejection": [],
             "kind": "transmute-at-pointer-type"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "with-exposed-provenance-mut-recover"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "addr-map-addr-as-ref"
           }
         ],
         "omit": [
@@ -41634,6 +41642,16 @@
           "labels": [],
           "passed": true
         },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
         "omit": {
           "expected_met": true,
           "labels": [
@@ -41676,12 +41694,12 @@
       },
       "evidence": {
         "by_round": {
-          "r1": 37,
-          "rebuild": 35,
-          "sealed": 37
+          "r1": 43,
+          "rebuild": 41,
+          "sealed": 43
         },
         "intact": true,
-        "receipts": 109
+        "receipts": 127
       },
       "id": "M-255",
       "inherited_profiles": 1,
@@ -41714,7 +41732,7 @@
         "rebuild": true,
         "sealed": true
       },
-      "contract": "d9d88906f8316732209f1e7beb02d432c88c3b71800c1f7a97aa4ac77fedca6b",
+      "contract": "514b4ec92427c3fa03923f78f09345749c7b77cd568ff15aa6de51a1c74ddb60",
       "drill_kinds": {
         "equiv": [
           {
@@ -41740,6 +41758,10 @@
           {
             "expected_rejection": [],
             "kind": "as-ref-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "map-addr-deref-read"
           }
         ],
         "omit": [
@@ -41797,6 +41819,11 @@
           "labels": [],
           "passed": true
         },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
         "omit": {
           "expected_met": true,
           "labels": [
@@ -41832,12 +41859,12 @@
       },
       "evidence": {
         "by_round": {
-          "r1": 36,
-          "rebuild": 34,
-          "sealed": 36
+          "r1": 39,
+          "rebuild": 37,
+          "sealed": 39
         },
         "intact": true,
-        "receipts": 106
+        "receipts": 115
       },
       "id": "M-256",
       "inherited_profiles": 1,
@@ -41870,7 +41897,7 @@
         "rebuild": true,
         "sealed": true
       },
-      "contract": "301ca731e7613e63186addb2578d9dfed2cda4e09a6c130c76d239da6168348b",
+      "contract": "db4e9f402d564e9435ca3b329a49b2a04f616d4ba601bb176a0dadf32dcfd732",
       "drill_kinds": {
         "equiv": [
           {
@@ -41884,6 +41911,10 @@
           {
             "expected_rejection": [],
             "kind": "addr-with-addr-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "addr-map-addr-deref"
           }
         ],
         "omit": [
@@ -41924,6 +41955,11 @@
           "labels": [],
           "passed": true
         },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
         "omit": {
           "expected_met": true,
           "labels": [
@@ -41958,12 +41994,12 @@
       },
       "evidence": {
         "by_round": {
-          "r1": 27,
-          "rebuild": 25,
-          "sealed": 27
+          "r1": 30,
+          "rebuild": 28,
+          "sealed": 30
         },
         "intact": true,
-        "receipts": 79
+        "receipts": 88
       },
       "id": "M-257",
       "inherited_profiles": 1,
@@ -42699,7 +42735,7 @@
         "rebuild": true,
         "sealed": true
       },
-      "contract": "e474510226fad85720c2f88bd2ec828f10775e519b2514be5ac4a116b0d757b4",
+      "contract": "f9985e9a49c14e489479372702c2d3ad4e47ce73b7cd5f4a149b9f881ea4020e",
       "drill_kinds": {
         "equiv": [
           {
@@ -42721,6 +42757,10 @@
           {
             "expected_rejection": [],
             "kind": "qualified-path-with-addr-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "addr-map-addr-deref"
           }
         ],
         "omit": [
@@ -42779,6 +42819,11 @@
           "labels": [],
           "passed": true
         },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
         "omit": {
           "expected_met": true,
           "labels": [
@@ -42821,12 +42866,12 @@
       },
       "evidence": {
         "by_round": {
-          "r1": 36,
-          "rebuild": 34,
-          "sealed": 36
+          "r1": 39,
+          "rebuild": 37,
+          "sealed": 39
         },
         "intact": true,
-        "receipts": 106
+        "receipts": 115
       },
       "id": "M-262",
       "inherited_profiles": 1,
@@ -42846,6 +42891,169 @@
       "reference": {
         "lineage": "legacy",
         "sha256": "016bbf3604c5fdcbf7f1734f84ed7dae632ec8069c8588abee00de3fd86ecb4c"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "8069d6e1cb42b1c5c1f0c051d378b632a72308f33ab487c520bc613e35bea3a6",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "expose-with-exposed-provenance-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "as-usize-with-exposed-provenance-mut-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "addr-qualified-with-addr-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "as-usize-with-addr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "addr-map-addr-read"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "access-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "address-round-trip-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "recovery-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "unfixed-original"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 36,
+          "rebuild": 34,
+          "sealed": 36
+        },
+        "intact": true,
+        "receipts": 106
+      },
+      "id": "M-263",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy",
+        "sha256": "2844342e0da9d0a5084295281a94b3d37995c0b23dcd424f97badc39af05cc5a"
       },
       "rounds": {
         "r1": "calibrated",
@@ -60254,6 +60462,188 @@
         "rebuild": true,
         "sealed": true
       },
+      "contract": "eb18ab42b18fb63f9e327d7c401c7215df1f74c273086492ffc5f9116a1b3ac0",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "minimal-fix-original-shape"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-value-full-path"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "element-array-module-path"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "renamed-module-bare-name"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "ownership-drop"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "drop-trigger-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "unaligned-access-kept"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "drop-replaced-by-panic"
+          }
+        ],
+        "wrong": [
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "type-layout-changed"
+          },
+          {
+            "expected_rejection": [
+              "keep"
+            ],
+            "kind": "field-order-swapped"
+          }
+        ]
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "wrong": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "wrong-1": {
+          "expected_met": true,
+          "labels": [
+            "keep"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 40,
+          "rebuild": 38,
+          "sealed": 40
+        },
+        "intact": true,
+        "receipts": 118
+      },
+      "id": "M-368",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 2,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 2,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy",
+        "sha256": "90b2ead384488a6bd8028c0063798c34b210ca9ac2cc1ac89de22a34fcc7a249"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
       "contract": "2c0325a5e88b63fe134bfd02950b4dcd41f5721f587a2bd46f9f7b81f8d0f301",
       "drill_kinds": {
         "equiv": [
@@ -60513,6 +60903,177 @@
         "rebuild": true,
         "sealed": true
       },
+      "contract": "b7b86c6ceadc38ff19fa82bca7d0e9be6d155d7a9942695123a6c000771464e4",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "write-unaligned-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-method-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-full-path-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-type-renamed-module-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "legacy-reference-verbatim"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "exposed-provenance-write-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-integer-cast-kept"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "store-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "unaligned-access-kept"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "store-replaced-by-panic"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 66,
+          "rebuild": 62,
+          "sealed": 66
+        },
+        "intact": true,
+        "receipts": 194
+      },
+      "id": "M-372",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "cade9fa8a845b236800a228faef465cbfab194d2ed345ef872ac1dd8915c8de9"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
       "contract": "57bdc962cf2c5900b930e9788499ec3d31d9946ed52428aa006735e30ab240bd",
       "drill_kinds": {
         "equiv": [
@@ -60648,6 +61209,2305 @@
         "sealed": "calibrated"
       },
       "scope": "direct"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "61bd10d71b1a6dbd56e8a74aa25d65edf4dd2d2bef345af64380a61fa878dcae",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "read-unaligned-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "legacy-reference-verbatim"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-access-kept"
+          },
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "provenance-out-of-bounds"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "read-replaced-by-panic"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 61,
+          "rebuild": 57,
+          "sealed": 61
+        },
+        "intact": true,
+        "receipts": 179
+      },
+      "id": "M-376",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "9f850e20ca963b93d4c77cc367347d91e8ecd999ca81fcd9c12fbec902bc0239"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "840eb04769784d7c123f4bd439722ccc5b0eb098ee5299972fcb3886ccb5ddfa",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "read-unaligned-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-read-method"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-full-path-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "bare-name-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "full-path-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-as-ref"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-deref-kept"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-read-kept"
+          },
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-reference-kept"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "read-replaced-by-panic"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "other-aligned-element-asserted"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "omit-4": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-5": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 81,
+          "rebuild": 77,
+          "sealed": 81
+        },
+        "intact": true,
+        "receipts": 239
+      },
+      "id": "M-377",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy",
+        "sha256": "d40881ca50a9cfd0c5aa8abb843acd19462c05fb6b383c4e13ba98c64d5dc3c8"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "714a7df317cfc0f66cdf9b40de142aed3496e9b4dc337e5c71b52170b732c280",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-type-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "unaligned-read-through-array-pointer"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-pointer-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "legacy-reference-verbatim"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "load-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-deref-kept"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-path-read-kept"
+          },
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "unaligned-load-outside-reference-range"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 61,
+          "rebuild": 57,
+          "sealed": 61
+        },
+        "intact": true,
+        "receipts": 179
+      },
+      "id": "M-378",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "new",
+        "sha256": "a9b2b54f32b1fb9f5cc598f4fb903cabcf52953c58523233fa2859a462848c30"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "d200951cea0b763dd82ab95724eac24a99d245d9a7468496fd909a275bdebe70",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "alternative-legal-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "alternative-legal-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "alternative-legal-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "alternative-legal-fix"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "unaligned-access-kept"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 46,
+          "rebuild": 42,
+          "sealed": 46
+        },
+        "intact": true,
+        "receipts": 134
+      },
+      "id": "M-379",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "04f72cc5880666223525277c67d435b0bb8b4176cebe2c0dbf9cb9291c438ebc"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "5a612e7b07f295396a88dfe7db5e265ce0d8ee1b67c301799683a9caea8f77b5",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "read-unaligned-fix"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-deref-load"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-as-ref"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-load-kept-deref"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "misaligned-load-kept-ptr-read"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard",
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "read-replaced-by-panic"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard",
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 56,
+          "rebuild": 52,
+          "sealed": 56
+        },
+        "intact": true,
+        "receipts": 164
+      },
+      "id": "M-380",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy",
+        "sha256": "928235d0505528a903e1f6ff2969706c4ccdb79866c597032b696cb86de15ae3"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "147390eb83d9f6eab013a4791a76c0ababfbf24042d372a65bc3803ce6c18aea",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-deref-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-deref-load"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "unaligned-storage-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "aligned-storage-as-ref"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "unaligned-ref-kept"
+          },
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "narrow-ref-read-unaligned"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 56,
+          "rebuild": 52,
+          "sealed": 56
+        },
+        "intact": true,
+        "receipts": 164
+      },
+      "id": "M-381",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "3ec953238ee6ee7de48aac1e9630bd21c31ec57a342481eefca14adf85224eec"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "8789833532499bd8f93ac9bc4c0d1a9db6261213d1fd475f40f7a771e1395783",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "write-by-deref-store"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-by-method-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-by-std-ptr-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-by-ptr-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-by-bare-name-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "minimal-fix-write-unaligned"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "padding-read-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "write-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-initialized-after-read"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 36,
+          "rebuild": 34,
+          "sealed": 36
+        },
+        "intact": true,
+        "receipts": 106
+      },
+      "id": "M-382",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "be299babde3ce053ea3ad0817f959abe841c6fb206cc288eb1704b09349d2862"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "1c804a464bd4de4690877d673f395fc29690f1fd2ec9f0afb5ce14a663a7994c",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "read-via-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-via-deref-store"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-via-std-ptr-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-via-ptr-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-via-bare-write"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-via-write-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "field-wise-write-keeps-padding"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "write-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-initialized-after-read"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-7": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-8": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 45,
+          "rebuild": 43,
+          "sealed": 45
+        },
+        "intact": true,
+        "receipts": 133
+      },
+      "id": "M-383",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "new",
+        "sha256": "0334189956af57e9b44d22bad5f9744a33ce7598c0a0d6baf6984dda9cf0ce2b"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "73939362edfc00903592185006c663b963cf11e3d6d8799b355eb772ead72ae7",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "read-via-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "minimal-fix-init-before-address"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-still-uninitialized"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "initialized-after-read"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "pointer-kept-read-removed"
+          }
+        ],
+        "wrong": [
+          {
+            "expected_rejection": [
+              "keep"
+            ],
+            "kind": "type-layout-changed"
+          }
+        ]
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "wrong": {
+          "expected_met": true,
+          "labels": [
+            "keep"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 37,
+          "rebuild": 35,
+          "sealed": 37
+        },
+        "intact": true,
+        "receipts": 109
+      },
+      "id": "M-385",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 2,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 2,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "f6786de8e53043c2e5748a14a84522591244b7952eb1d1d46f8f10a5c02f9ad1"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "9c610d42fa55fd37e50ba52421f60ce2b80b3c4b2f1710e9498d1a5387da2aae",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "union-literal-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "transmute-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "union-literal-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "transmute-bytewise-init"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "whole-read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-still-uninitialized"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "zeroed-then-read"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "whole-read-replaced-by-field-read"
+          }
+        ],
+        "wrong": [
+          {
+            "expected_rejection": [
+              "inherited",
+              "keep"
+            ],
+            "kind": "layout-attribute-changed"
+          }
+        ]
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "wrong": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 38,
+          "rebuild": 36,
+          "sealed": 38
+        },
+        "intact": true,
+        "receipts": 112
+      },
+      "id": "M-386",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 2,
+      "mutants": {
+        "detected": 3,
+        "total": 3
+      },
+      "observations": 3,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "new",
+        "sha256": "28a817d33d4a80e5f07ffe0e667b996ff33366ccb9bdd1d9ab23fc7d9a06f244"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "a131a9a34fcbf3672ccc6edecaec994bd649d5b9490f3140ca3ed2cc2a1ce882",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "method-write-keep-deref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "full-path-write-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "use-ptr-write-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "renamed-module-write-as-ref-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "deref-store-keep-deref"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-read-kept-uninitialized"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "all-reads-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "write-removed"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 33,
+          "rebuild": 31,
+          "sealed": 33
+        },
+        "intact": true,
+        "receipts": 97
+      },
+      "id": "M-387",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "317c72cbd01baa8387ea9cf27374a948c165abcabfc920feb7a3316ed5a5e42e"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "065e1d886adbf28978d89aff414269faa8430906c1eeac206bde96f4979d3147",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "padding-initialized-in-place"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "safe-overflowing-add-pair-ptr-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "as-ref"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "reads-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-still-uninitialized"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "padding-initialized-after-read"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 30,
+          "rebuild": 28,
+          "sealed": 30
+        },
+        "intact": true,
+        "receipts": 88
+      },
+      "id": "M-388",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "0200b04c04d3bcbadaeb24f747bfe1356d45f852d87a294b3ac5f5698b676d04"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "857c1cdff7e09894ba670c6747b37f40f6e14b7b627df1f218bb35719859ce1c",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "aggregate-first-then-byte-fill"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "field-writes-only"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "std-ptr-write-calls"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "bare-write-via-renamed-module"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "write-unaligned-calls"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "std-ptr-read-call"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-unaligned-call"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "rewritten-without-custom-mir"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "write-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "uninitialized-read-kept"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-5": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-6": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 42,
+          "rebuild": 40,
+          "sealed": 42
+        },
+        "intact": true,
+        "receipts": 124
+      },
+      "id": "M-389",
+      "inherited_profiles": 1,
+      "inherited_tests": 3,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 1,
+        "total": 1
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 3
+      },
+      "reference": {
+        "lineage": "new",
+        "sha256": "c65f0b8a838a7ee91cf4985d0993c10217ac8945c7d7479ddbcfe2b3cbb06752"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
+    },
+    {
+      "comparisons": {
+        "rebuild": true,
+        "sealed": true
+      },
+      "contract": "322bcbc0afd0f262b67a3613551b2102e759bce62135869b816ed4a4a1ae7813",
+      "drill_kinds": {
+        "equiv": [
+          {
+            "expected_rejection": [],
+            "kind": "legacy-fix-verbatim-index-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-ptr-method-read"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-read-unaligned"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "read-via-as-ref"
+          },
+          {
+            "expected_rejection": [],
+            "kind": "spare-capacity-initialized-in-place"
+          }
+        ],
+        "omit": [
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "read-removed"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "read-still-uninitialized"
+          },
+          {
+            "expected_rejection": [
+              "target",
+              "inherited",
+              "keep"
+            ],
+            "kind": "initialized-after-read"
+          },
+          {
+            "expected_rejection": [
+              "entry_guard"
+            ],
+            "kind": "reference-only-no-value-read"
+          }
+        ],
+        "wrong": []
+      },
+      "drills": {
+        "equiv": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-1": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-2": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-3": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "equiv-4": {
+          "expected_met": true,
+          "labels": [],
+          "passed": true
+        },
+        "omit": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "omit-1": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-2": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        },
+        "omit-3": {
+          "expected_met": true,
+          "labels": [
+            "entry_guard"
+          ],
+          "passed": false
+        },
+        "original": {
+          "expected_met": true,
+          "labels": [
+            "inherited",
+            "keep",
+            "target"
+          ],
+          "passed": false
+        }
+      },
+      "evidence": {
+        "by_round": {
+          "r1": 61,
+          "rebuild": 57,
+          "sealed": 61
+        },
+        "intact": true,
+        "receipts": 179
+      },
+      "id": "M-392",
+      "inherited_profiles": 2,
+      "inherited_tests": 6,
+      "keep_tests": 1,
+      "mutants": {
+        "detected": 2,
+        "total": 2
+      },
+      "observations": 1,
+      "origin": "新登记",
+      "positive": {
+        "consistent": true,
+        "dual_end": false,
+        "runs": 6
+      },
+      "reference": {
+        "lineage": "legacy-maint-r1",
+        "sha256": "f4bbe383c02e196910588170dda4e86dfb0fc3b49c78bf39aa2736cda483f1f0"
+      },
+      "rounds": {
+        "r1": "calibrated",
+        "rebuild": "calibrated",
+        "sealed": "calibrated"
+      },
+      "scope": "structural"
     },
     {
       "comparisons": {
