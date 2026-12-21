@@ -1,7 +1,7 @@
 {
-  "admitted": 47,
-  "calibration": "cd9dd176bcfc809bfac22cd3b22eb131bbe1187d93fb77786b3f965f930d2821",
-  "formal": "82ddf7ea086ac4a181e0a876377967dae23b309264174851408b705e1de33201",
+  "admitted": 62,
+  "calibration": "365d087ec6ceb3220f6143436548a90b09886f4c695747480ee6eeb8d5b16ae8",
+  "formal": "dbf8f739bbb6eb7fb3022f5578c6a7d65782e7e2f33d8472c6f5052705d07751",
   "groups": 408,
   "inputs": "d52a391f70edfabd3517d33cdfe3c89b9ed197a4e6de47b956a2bf2af4c3e3bf",
   "requirements": 866,
