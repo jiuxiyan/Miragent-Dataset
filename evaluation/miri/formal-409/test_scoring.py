@@ -408,6 +408,16 @@ class Synthetic(unittest.TestCase):
         self.assertIn('模式 `E::V1(..)`', build.requirements_text(task))
         self.assertNotIn('调用 `E::V1`', build.requirements_text(task))
 
+    def test_requirements_render_index_store_form(self):
+        """`index-store:` 渲染成经下标写入的写法。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['index-store:']], helpers=[]))
+        self.assertIn('经下标写入 `buf[i] = v`', build.requirements_text(task))
+
+    def test_requirements_render_place_form(self):
+        """`place:` 渲染成按名字取值或取地址的写法。"""
+        task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['place:X']], helpers=[]))
+        self.assertIn('以名字 `X` 取值或取地址', build.requirements_text(task))
+
     def test_requirements_mention_repeated_calls_only_for_static_state(self):
         """原题带 static 状态的题，方法可见约束注明评测在同一进程内多次调用 main；其余题不提这一句。"""
         task = dict(id='M-X', preserved_interface=[], entry=dict(calls=[], calls_any=[['deref-store:']], helpers=[]))

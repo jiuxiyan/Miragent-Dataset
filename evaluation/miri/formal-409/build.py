@@ -481,7 +481,7 @@ def export(destination, chosen=None):
 
 
 def shown(item):
-    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用、下标表达式、类型记号、变体模式与解引用写法写成自然语言。"""
+    """入口约束一项的方法可读写法：路径写成调用并列出同样认可的写法，运算符、类型转换、方法调用、下标表达式、类型记号、变体模式、解引用、下标写入与按名字取位置写法写成自然语言。"""
     if item == 'infix:as':
         return '类型转换 `x as T`（如 `f as u32`、`p as *const u8`；`use a::b as c` 的改名不算）'
     if item.startswith('infix:as:*'):
@@ -508,6 +508,11 @@ def shown(item):
         return '解引用 `*p`'
     if item == 'deref-store:':
         return '经指针写入 `*p = v`（含 `*p += v` 等复合赋值）'
+    if item == 'index-store:':
+        return '经下标写入 `buf[i] = v`（含 `v[i] += 1` 等复合赋值）'
+    if item.startswith('place:'):
+        name = item[len('place:'):]
+        return '以名字 `%s` 取值或取地址（如 `let x = &%s;`、`assert_eq!(%s, ..)`、`addr_of!(%s)`、作实参；只定义不使用不算）' % (name, name, name, name)
     if item == 'deref-load:':
         return '经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）'
     if item.startswith('become:'):
