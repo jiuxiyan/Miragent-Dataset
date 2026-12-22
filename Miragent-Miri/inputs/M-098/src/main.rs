@@ -1,26 +1,30 @@
 
 
 
-use std::sync::atomic::*;
-use std::thread;
+use std::thread::spawn;
+
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
+
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
 
 fn main() {
-    let data = AtomicI32::new(0);
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
+    let c = EvilSend(b);
+    unsafe {
+        let j1 = spawn(move || {
+            let c = c;
+            *c.0 = 32;
+        });
 
-    thread::scope(|s| {
-        s.spawn(|| unsafe {
-            let _val = (&raw const data).read();
-            let _val = (&raw const data).cast::<AtomicI8>().as_ref_unchecked().compare_exchange(
-                0,
-                1,
-                Ordering::Relaxed,
-                Ordering::Relaxed,
-            );
-            thread::yield_now();
-            unreachable!();
+        let j2 = spawn(move || {
+            let c = c;
+            *c.0 = 64;
         });
-        s.spawn(|| {
-            let _val = data.load(Ordering::Relaxed);
-        });
-    });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
+    }
 }

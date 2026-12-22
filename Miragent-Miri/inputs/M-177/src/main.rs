@@ -1,9 +1,10 @@
-#![feature(core_intrinsics)]
 
-use std::intrinsics::float_to_int_unchecked;
+
 
 fn main() {
+    let ptr = Box::into_raw(Box::new(0u32));
+
     unsafe {
-        float_to_int_unchecked::<f64, u128>(f64::MAX);
+        let _val = (1 as *mut u8).offset(ptr as isize);
     }
 }

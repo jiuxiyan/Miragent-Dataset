@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn valid_bool_encodings(){unsafe{assert!(!std::mem::transmute::<u8,bool>(0));assert!(std::mem::transmute::<u8,bool>(1));}}#[test]fn bool_layout(){assert_eq!(std::mem::size_of::<bool>(),1);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=42i32;let y:&dyn std::fmt::Debug=&x;assert_eq!(format!("{:?}",y),"42");}

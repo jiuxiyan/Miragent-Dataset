@@ -1,32 +1,18 @@
-#[repr(C)]
-#[derive(Debug, Copy, Clone)]
-struct Foo {
-    val16: u16,
 
-    val32: u32,
-}
+
+
+
+use std::mem;
 
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
-struct Bar {
-    bytes: [u8; 8],
-}
-
-#[repr(C)]
-union FooBar {
-    foo: Foo,
-    bar: Bar,
+pub enum Foo {
+    A,
+    B,
+    C,
+    D,
 }
 
 fn main() {
-
-    let mut foobar = FooBar { bar: Bar { bytes: [0u8; 8] } };
-
-    let _val = unsafe { (foobar.foo, foobar.bar) };
-
-
-    foobar.foo = Foo { val16: 1, val32: 2 };
-
-    let _val = unsafe { (foobar.foo, foobar.bar) };
-
+    let f = unsafe { std::mem::transmute::<i32, Foo>(42) };
+    let _val = mem::discriminant(&f);
 }

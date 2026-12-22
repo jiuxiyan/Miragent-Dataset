@@ -97,3 +97,10 @@ def index(rows, key='a_id'):
 
 def ids(path, key='a_id'):
     return index(records(path), key)
+
+
+def series(task_id):
+    """Source cohort for each contiguous Real-world ID, independent of the scoring group."""
+    check(isinstance(task_id, str) and re.fullmatch(r'R-[0-9]{3}', task_id)
+          and 'R-001' <= task_id <= 'R-119', 'unknown Real-world ID')
+    return 'A' if task_id <= 'R-090' else 'L'

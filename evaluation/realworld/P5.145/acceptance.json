@@ -1,15 +1,16 @@
 {
+  "base_commit": "7263f400b5c5fc0feeae75f309666c53f2055cdd",
   "calibration": {
     "by_scope": {
-      "专项补充": 8,
-      "常规观察": 163,
-      "相邻行为": 1
+      "adjacent": 1,
+      "focus": 8,
+      "ordinary": 163
     },
     "contrast_processes": 360,
     "detected": 360,
     "disputed": [
-      "A-005",
-      "L-054"
+      "R-003",
+      "R-114"
     ],
     "false_rejections": 0,
     "fresh_builds": 252,
@@ -20,13 +21,13 @@
     "paired_assertions": 180,
     "positive_processes": 756,
     "reference_only": [
-      "A-001",
-      "A-037",
-      "L-005"
+      "R-001",
+      "R-032",
+      "R-091"
     ],
     "registered": 172,
     "separate_corrections": [
-      "A-089"
+      "R-061"
     ]
   },
   "controlled": true,
@@ -52,7 +53,6 @@
     "target_bindings": 456,
     "tasks": 119
   },
-  "default_scorer": "fr-7",
   "final_reproduction": {
     "different": 0,
     "endpoints": 254,
@@ -76,6 +76,8 @@
     "paired_pass": 756
   },
   "frozen_prefix_checks": 35,
+  "historical": true,
+  "historical_default_scorer": "fr-7",
   "historical_verifiers": true,
   "method_repair_rate": null,
   "method_trials": 0,

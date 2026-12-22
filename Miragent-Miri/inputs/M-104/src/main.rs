@@ -1,52 +1,27 @@
 
 
+use std::mem;
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread::spawn;
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
 
-static SYNC: AtomicUsize = AtomicUsize::new(0);
+
+#[derive(Copy, Clone, PartialEq)]
+enum Foo {
+    Var1,
+    Var2(bool),
+    Var3,
+}
 
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
-
-
-
-
-
-
-
-
     unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            *c.0 = 1;
-            SYNC.store(1, Ordering::Release);
+        assert!(Foo::Var2(false) == mem::transmute(0u8));
+        assert!(Foo::Var2(true) == mem::transmute(1u8));
+        assert!(Foo::Var1 == mem::transmute(2u8));
+        assert!(Foo::Var3 == mem::transmute(4u8));
 
+        let invalid: Foo = mem::transmute(3u8);
+        assert!(matches!(invalid, Foo::Var2(_)));
 
-
-
-
-            SYNC.store(2, Ordering::Relaxed);
-        });
-
-        let j2 = spawn(move || {
-            let c = c;
-            if SYNC.load(Ordering::Acquire) == 2 {
-                *c.0
-            } else {
-                0
-            }
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
     }
 }

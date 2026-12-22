@@ -1,11 +1,30 @@
-# M-210 · 任务约束
+# M-210 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；原题另在 crate 根定义 SIMD 向量类型 i32x2（#[repr(simd)]，两个 i32 lane），没有其他函数、方法或 impl）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：调用 `std::intrinsics::simd::simd_shl`（写 `std::intrinsics::simd::simd_shl(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_shl(..)`）、调用 `core::intrinsics::simd::simd_shl`（写 `core::intrinsics::simd::simd_shl(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_shl(..)`）、中缀运算符 `<<`（含复合赋值）、调用 `Shl::shl`（写 `Shl::shl(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `shl(..)`）、方法调用 `.shl(..)`
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. The core operation is a single call in an `unsafe` block inside `main`. There are no other functions, methods or types.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `unchecked_shl(..)` or `.unchecked_shl(..)`. Angle-bracket qualification is allowed.
+  - Use the infix operator `<<`. Compound assignment also counts.
+  - Call `Shl::shl(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `shl(..)`.
+  - Call `i8::shl(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `shl(..)`.
+  - Call the method `.shl(..)`.
+  - Call `checked_shl(..)` or `.checked_shl(..)`. Angle-bracket qualification is allowed.
+  - Call `wrapping_shl(..)` or `.wrapping_shl(..)`. Angle-bracket qualification is allowed.
+  - Call `overflowing_shl(..)` or `.overflowing_shl(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

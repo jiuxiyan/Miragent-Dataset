@@ -1,19 +1,19 @@
 # Miragent Real-world 119
 
-公开版包含 119 道正式题，覆盖 106 个 crate、111 个计分组和 172 个目标。两版共用 456 项目标配置与 119 个题级语义槽。每题所有必检项都通过才记成功。方法修复率需要真实提交及独立测量，公开验收和合成回归均不产生方法成绩。
+The release covers **119 tasks, 106 crates, 111 scoring groups and 172 goals**. Both protocols require the same 456 target configurations and one semantic slot per task. A task earns credit only when every required check passes. The method repair rate requires actual submissions and independent measurements.
 
-| 入口 | 冻结表 | 保持项 | 纠正项 | 语义子项总数 |
+| Entry point | Release | Preservation checks | Corrections | Semantic checks |
 |---|---|---:|---:|---:|
-| [dataset.py](dataset.py) 或 [dataset_fr8.py](dataset_fr8.py) 默认 fr-8 | [P5.145](P5.145/) | 248 | 3 | 251 |
-| [dataset_fr7.py](dataset_fr7.py) 显式 fr-7 | [P5.139](P5.139/) | 122 | 2 | 124 |
+| [dataset.py](dataset.py) or [dataset_fr8.py](dataset_fr8.py), default fr-8 | [P5.145](P5.145/) | 248 | 3 | 251 |
+| [dataset_fr7.py](dataset_fr7.py), explicit fr-7 | [P5.139](P5.139/) | 122 | 2 | 124 |
 
-**[本地安装与实测](runner/README.md)**　公开版带有[全部 251 项语义测试](runner/semantic/)，可使用原包校准，或在还原后的候选树上运行。完整修复率还要检查 456 项目标配置。当前 L-038 的 6 项随原包提供，其他 450 项由独立评测端交付[同一请求的回执](runner/targets/)。缺测时仍可查看单独的语义报告。
+[Install and run the evaluator](runner/README.md) to calibrate the [251 semantic checks](runner/semantic/) on the original packages or measure restored candidates. The public release includes all six target configurations for R-105. The remaining 450 require [measurements from an independent evaluator](runner/targets/) bound to the same request. A separate semantic report is available even when the full repair rate is unresolved.
 
-## 复核公开版
+## Verify the public release
 
-从仓库根目录运行，使用 Python 3.9 及以上版本的标准库。下列命令无需联网，不运行模型、Rust 编译器、Miri 或候选代码。
+Run these commands from the repository root with Python 3.9 or later. They use only the standard library, work offline and do not execute a model, Rust compiler, Miri or candidate code.
 
-```sh
+~~~sh
 D=evaluation/realworld/dataset.py
 E=evaluation/realworld/dataset_fr7.py
 shasum -a 256 -c evaluation/realworld/SHA256SUMS
@@ -21,52 +21,52 @@ python3 -I -B "$D" summary
 python3 -I -B "$D" verify --deep
 python3 -I -B "$E" verify --deep
 python3 -I -B "$D" check-split evaluation/realworld/folds.csv
-```
+~~~
 
-- [SHA256SUMS](SHA256SUMS) 的路径以仓库根为基准，覆盖本目录和两个兼容脚本。请从已核实的提交获取摘要清单。
-- 两个入口的 `verify` 都检查两套冻结表、两份原表的可逆路径迁移、任务合同、目标绑定、切分和目录清单。还会核对 [111 份原始源码归档](../../Miragent-RealWorld/sources/) 的摘要与源码树，再按冻结的字节区间重新投影，与 [2,901 份方法输入](../../Miragent-RealWorld/inputs/) 逐文件比较。返回的计数按所选版本展示。
-- `--deep` 另跑六组公开离线回归，包括投影及切分反例、两版全部 119 题的合成编辑与交接、历史命令行输出摘要比对以及 952 种合成判定。测试中模拟的编辑、解析状态和缺测均不代表真实方法表现。
-- `suite` 输出本版完整合同，`summary` 输出版本与规模。两者可带 `--out` 写入新的绝对路径文件。公开摘要中的 `controlled`、`historical_verifiers` 为 false，详见下方历史核验范围。
+- [SHA256SUMS](SHA256SUMS) lists paths relative to the repository root. It covers this directory and the two compatibility scripts. Obtain the list from a trusted commit.
+- Both entry points check the two pinned catalogs, contracts, target bindings, split assignments and file inventories. Verification checks the digests and source trees of [111 original archives](../../Miragent-RealWorld/sources/), applies the frozen masks and [English projection](rw119/english.py), and compares all [2,901 input files](../../Miragent-RealWorld/inputs/). Counts in the result refer to the selected protocol.
+- `--deep` also runs six offline regression suites covering invalid projections and splits, synthetic edits and handoffs across all 119 tasks in both versions, command-line output digests and 952 synthetic decisions. These tests do not measure method performance.
+- `suite` outputs the complete contract. `summary` reports version and size. Both accept `--out` with a new absolute file path. Public verification sets `controlled` and `historical_verifiers` to false.
 
-## 导出方法输入
+## Export method inputs
 
-```sh
-python3 -I -B "$D" export --out ../rw-example --id A-001
+~~~sh
+python3 -I -B "$D" export --out ../rw-example --id R-001
 python3 -I -B "$D" export --out ../rw-all
-```
+~~~
 
-输出目录必须位于仓库外，父目录已存在，目标目录尚未创建。`--id` 可重复，省略时导出全部 119 题。两版导出完全相同。每题仅含脱敏 Rust 文件，评测端保留原包及受保护字节。分发原始或投影材料前请核对[来源与许可](../../Miragent-RealWorld/NOTICES.md)。
+Use a new directory outside the checkout whose parent already exists. Repeat `--id` to select multiple tasks or omit it for all 119. Both versions export identical masked Rust files. Keep the original archives and protected bytes with the evaluator. Review [sources and licenses](../../Miragent-RealWorld/NOTICES.md) before redistributing any material.
 
-盲评时只把当前题的导出目录交给方法。隔离评测仓库、原包、其他题、检查表、检索缓存、测量环境、日志及候选反馈，记录方法和检索库版本以及可能的预先接触。公开输入可能与既有开源代码重合，切分检查无法排除预训练污染。
+For blind evaluation, expose only the current task’s export to the method. Isolate the checkout, archives, other tasks, checks, retrieval caches, measurement environment, logs and candidate feedback. Record method and retrieval-corpus versions and any known prior exposure. Public code may overlap pretraining data. Split checks cannot rule this out.
 
-## 题间切分
+## Validate splits
 
-[默认五折](folds.csv) 每折 23 或 24 题。全量计分固定为 119 题，A 系列 90 题、L 系列 29 题。111 个正式计分组与切分单元分别统计。
+The [five optional folds](folds.csv) each contain 23 or 24 tasks. The official denominator is 119, with 90 tasks from cohort A and 29 from cohort L. The 111 scoring groups are distinct from the units used for splitting.
 
-- 传入含且仅含 `a_id,split` 两列的 CSV，每题一行，标签非空。默认 `--policy crate` 将同组、同原包、同原树、同投影、同结果树或同 crate 的题按传递闭包合并为 104 个单元。
-- `--policy source` 省去 crate 名合并，得到 107 个单元。同一单元跨集合会被拒绝。按题训练或调参时优先使用严格的 crate 切分，留出结果与全量回归分列。
+- Supply a CSV with exactly two columns, `a_id,split`, one row per task and a nonempty label. The `a_id` field contains an R-series task ID. The default `--policy crate` merges tasks sharing a scoring group, archive, original tree, visible input, verified result tree or crate name. Transitive closure yields 104 units.
+- `--policy source` omits crate-name matching and yields 107 units. Both policies reject a unit split across sets. For training or tuning on a subset of tasks, prefer the stricter crate policy. Report held-out results separately from full-suite regression results.
 
-## 接收提交与独立测量
+## Prepare submissions and ingest measurements
 
-[fr-7 交接协议](P5.139/PROTOCOL.zh.md) 说明输入历史、选择逻辑与评测对象格式。[fr-8 交接协议](P5.145/PROTOCOL.zh.md) 说明新增的约束、测量字段和版本隔离。每轮选定同一入口，使用对应的 suite。不同版本的请求、候选标识和测量清单不可互换。
+The [fr-7 protocol](P5.139/PROTOCOL.md) defines histories, selection and evidence formats. The [fr-8 protocol](P5.145/PROTOCOL.md) adds mandatory checks and measurement fields. Select one protocol for a run and use the corresponding suite. Requests, trial IDs and measurements cannot be exchanged across versions.
 
-以下变量均由评测端提供。HISTORY 为已封存的历史 JSON 绝对路径，REQUEST 和 REPORT 是尚不存在的绝对路径文件。VAULT 指向独立评测目录，TRUSTED_DIGEST 为从可信渠道取得的 manifest.json 原始字节 SHA-256。
+The evaluator supplies all path variables as canonical absolute paths. `HISTORY` is the sealed history JSON. `REQUEST` and `REPORT` must be new files. `VAULT` points to the independent evaluator’s store. Obtain `TRUSTED_DIGEST`, the SHA-256 of its raw `manifest.json` bytes, through a separate trusted channel.
 
-```sh
+~~~sh
 D=evaluation/realworld/dataset.py
 python3 -I -B "$D" suite
 python3 -I -B "$D" prepare --histories "$HISTORY" --out "$REQUEST"
 python3 -I -B "$D" handoff --submissions "$HISTORY" --request "$REQUEST"
 python3 -I -B "$D" score --histories "$HISTORY"
 python3 -I -B "$D" score --histories "$HISTORY" --evaluator "$VAULT" --pin "$TRUSTED_DIGEST" --out "$REPORT"
-```
+~~~
 
-`prepare` 封装候选请求，`handoff` 在内存中恢复编辑并核对摘要，二者均不执行提交。独立评测端负责实际运行并保存原始测量。省略 `--evaluator` 和 `--pin` 时可查看交付与未决情况。方法明确无补丁记失败，缺题、缺测、评测设施故障保留未决。受未决影响的 `rate` 和 `group_macro_rate` 为 null。摘要只能证明所读字节与指定摘要相符，评测端身份需要独立建立信任。
+`prepare` constructs the request. `handoff` restores edits in memory and checks digests. Neither executes a submission. The independent evaluator runs the checks and retains raw measurements. Omit both `--evaluator` and `--pin` to inspect delivery and unresolved tasks. A confirmed absence of a patch counts as failure. Missing tasks, missing measurements and infrastructure faults remain unresolved. In any affected scope, `rate` and `group_macro_rate` are `null`. The digest authenticates the supplied bytes only to the extent that the source of the digest is trusted.
 
-兼容命令行 [score.py](../execution/repair/score.py) 和 [handoff.py](../execution/repair/handoff.py) 同样默认使用 fr-8。需要 fr-7 时请显式传入 `--release fr-7` 或改用 [dataset_fr7.py](dataset_fr7.py)。旧 Python 模块仍提供 fr-7 的底层解析器，供 fr-8 继承检查使用。
+The compatibility commands [score.py](../execution/repair/score.py) and [handoff.py](../execution/repair/handoff.py) also default to fr-8. For fr-7, pass `--release fr-7` or use [dataset_fr7.py](dataset_fr7.py). The Python modules retain the lower-level fr-7 parsers used by the inherited checks.
 
-## 历史核验范围
+## Historical verification
 
-[冻结摘要](rw119/pins.py) 对应 [58efa1a 的原发布内容](https://github.com/jiuxiyan/Miragent-Dataset/tree/58efa1aafea21570a6847677a7b57bb3607e54f1/evaluation/realworld)。两份 tasks.jsonl 仅将 archive 路径改为统一的 Miragent-RealWorld/sources/。核验时会在内存恢复旧路径并比对完整原表摘要。两版 suite、requirements、heldout、units 和 CSV 评审表保持原始字节。fr-8 离线浏览页仅更新了默认版本说明。
+The [pinned release files](rw119/pins.py) cover the current R-series catalogs. Compared with [the preceding release](https://github.com/jiuxiyan/Miragent-Dataset/tree/7263f400b5c5fc0feeae75f309666c53f2055cdd/evaluation/realworld), task IDs, derived bindings and both suite digests have changed. The English views preserve the line numbers and editable regions of the original projections. Use the current `suite` output to start a new evaluation.
 
-[fr-8 历史验收摘要](P5.145/acceptance.json) 记录原受控环境的结果。当前仓库已包含语义测试源码和新环境构建脚本，历史受控日志、参考修复和原始评测环境独立保存。历史建库、旧版验证器及 `verify --deep --controlled` 需独立检出上述原提交并配备原受控材料。请勿把历史回读或当前公开验收当作新方法实测。
+The [fr-8 historical acceptance summary](P5.145/acceptance.json) records earlier controlled validation. It does not certify a new execution of the renumbered suites. This checkout includes semantic clients and environment setup scripts. Historical logs, reference repairs and the original environment are maintained separately. To inspect the original construction workflow or run the historical `verify --deep --controlled` checks, use the [construction archive](https://github.com/jiuxiyan/Miragent-Dataset/tree/58efa1aafea21570a6847677a7b57bb3607e54f1/evaluation/realworld) with the corresponding controlled materials. Neither controlled replay nor public verification establishes a method score.

@@ -1,17 +1,12 @@
-use std::cell::UnsafeCell;
 
+
+
+use std::mem::transmute;
+
+#[allow(mutable_transmutes)]
 fn main() {
     unsafe {
-        let c = &UnsafeCell::new(UnsafeCell::new(0));
-        let inner_uniq = &mut *c.get();
-
-
-        let inner_shr = &*inner_uniq;
-
-
-        *c.get() = UnsafeCell::new(1);
-
-
-        let _val = *inner_shr.get();
+        let bs = b"this is a test";
+        transmute::<&[u8], &mut [u8]>(bs)[4] = 42;
     }
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){assert!([false,true].into_iter().any(|x|x));assert!(![false,false].into_iter().any(|x|x));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::unchecked_div(-30000i16,-2)},15000);}

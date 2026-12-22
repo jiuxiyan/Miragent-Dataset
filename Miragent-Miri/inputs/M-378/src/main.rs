@@ -1,13 +1,10 @@
-
-
-
+#![allow(unnecessary_transmutes)]
 fn main() {
+    assert!(std::char::from_u32(-1_i32 as u32).is_none());
+    let _val = match unsafe { std::mem::transmute::<i32, char>(-1) } {
 
-    for _ in 0..20 {
-        let x = [2u16, 3, 4, 5];
-        let x = &x[0] as *const _ as *const *const u8;
-
-
-        let _x = unsafe { *x };
-    }
+        'a' => true,
+        'b' => false,
+        _ => true,
+    };
 }

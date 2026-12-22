@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn sequential_effects(){for initial in [0u8,1,255]{let mut x=initial;let p=SendPtr(&mut x);thread_1(p);assert_eq!(x,initial);thread_2(p);assert_eq!(x,5);}}#[test]fn independent_values(){let(mut a,mut b)=(1u8,2u8);thread_2(SendPtr(&mut a));thread_2(SendPtr(&mut b));assert_eq!((a,b),(5,5));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_live_allocation(){main();}

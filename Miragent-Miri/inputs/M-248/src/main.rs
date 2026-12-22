@@ -1,12 +1,13 @@
 
 
+fn inner(x: &mut i32, f: fn(&mut i32)) {
 
-#![feature(never_type)]
-
-struct Human;
+    f(x)
+}
 
 fn main() {
-    let _x: ! = unsafe {
-        std::mem::transmute::<Human, !>(Human)
-    };
+    inner(Box::leak(Box::new(0)), |x| {
+        let raw = x as *mut _;
+        drop(unsafe { Box::from_raw(raw) });
+    });
 }

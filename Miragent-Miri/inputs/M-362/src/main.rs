@@ -1,15 +1,27 @@
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
 
+use std::intrinsics::mir::*;
+use std::ptr;
 
+#[repr(C)]
+struct S(u8, u16);
 
-fn inner(x: &mut i32, f: fn(usize)) {
-
-
-
-    f(x as *mut i32 as usize)
-}
-
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    inner(Box::leak(Box::new(0)), |raw| {
-        drop(unsafe { Box::from_raw(raw as *mut i32) });
-    });
+    mir! {
+        let s: S;
+        let sptr;
+        let sptr2;
+        let _val;
+        {
+            sptr = ptr::addr_of_mut!(s);
+            sptr2 = sptr as *mut [u8; 4];
+            *sptr2 = [0; 4];
+            *sptr = S(0, 0);
+            _val = *sptr2;
+
+            Return()
+        }
+    }
 }

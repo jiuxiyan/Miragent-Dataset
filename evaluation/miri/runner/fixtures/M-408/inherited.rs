@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn invalid_scalar_is_rejected(){assert!(char::from_u32(u32::MAX).is_none());}#[test]fn valid_boundaries_work(){assert_eq!(char::from_u32(0),Some('\0'));assert_eq!(char::from_u32(char::MAX as u32),Some(char::MAX));}

@@ -1,12 +1,29 @@
 
 
 
-use std::mem::transmute;
 
-#[allow(mutable_transmutes)]
-fn main() {
+
+
+
+
+
+
+fn write_to_mut(m: &mut u8, other_ptr: *const u8) {
     unsafe {
-        let bs = b"this is a test";
-        transmute::<&[u8], &mut [u8]>(bs)[4] = 42;
+        std::hint::black_box(*other_ptr);
+    }
+
+
+
+
+    *m = 42;
+}
+
+fn main() {
+    let root = 42u8;
+    unsafe {
+        let intermediary = &root;
+        let data = &mut *(core::ptr::addr_of!(*intermediary) as *mut u8);
+        write_to_mut(data, core::ptr::addr_of!(root));
     }
 }

@@ -1,15 +1,48 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口：读出的字节与打印都只在 main 内部，
-// 外部只能观察修复后的入口能否重复完成。
-// 若入口仍在填充字节未初始化时读取，Miri 报告 UB，该次调用不会正常完成；
-// 若载荷字节的断言失败，该次调用 panic。该测试都会失败。
+// Preservation tests for M-383.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_cast_leaves_each_variant_unchanged() {
+    let values = [E::A, E::B, E::C];
+    for value in &values {
+        cast(value);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe(
+        "obs1",
+        [values[0] as u32, values[1] as u32, values[2] as u32],
+        [0, 1, 2],
+        [1, 1, 1],
+    );
+}
+
+
+#[test]
+fn keep_cast_leaves_heap_and_interior_values_unchanged() {
+    let boxed = Box::new(E::C);
+    cast(&*boxed);
+    let values = [E::B, E::A, E::B];
+    for index in 0..values.len() {
+        cast(values.as_ptr().wrapping_add(index));
+    }
+    __miragent_observe(
+        "obs2",
+        ([values[0] as u32, values[1] as u32, values[2] as u32], *boxed as u32),
+        ([1, 0, 1], 2),
+        ([1, 1, 1], 1),
+    );
+}
+
+
+#[test]
+fn keep_cast_repeats_without_effect() {
+    let values = [E::C, E::A, E::B];
+    for _ in 0..8 {
+        for index in 0..values.len() {
+            cast(&values[index]);
+        }
+    }
+    __miragent_observe("obs3", values.map(|value| value as u32), [2, 0, 1], [2, 0, 2]);
 }

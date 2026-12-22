@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){fn f(x:&mut u8){*x=7}let mut x=0;let p:fn(&mut u8)=f;p(&mut x);assert_eq!(x,7);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn aggregate_copy_repeats(){for _ in 0..10{main();}}#[test]fn payload_shape(){assert_eq!(std::mem::size_of::<([u8;1],)>(),1);}

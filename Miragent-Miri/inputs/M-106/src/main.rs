@@ -1,25 +1,34 @@
 
 
 
-use std::thread;
 
-#[derive(Copy, Clone)]
-struct MakeSend(*const i32);
-unsafe impl Send for MakeSend {}
 
+
+#![feature(custom_mir, core_intrinsics)]
+use std::intrinsics::mir::*;
+
+#[allow(unused)]
+pub struct S(i32);
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    race(0);
+    mir! {
+        let _unit: ();
+        {
+            let staging = S(42);
+            let _non_copy = staging;
+
+
+            Call(_non_copy = callee(Move(_non_copy)), ReturnTo(after_call), UnwindContinue())
+
+
+        }
+        after_call = {
+            Return()
+        }
+    }
 }
 
-
-fn race(local: i32) {
-    let ptr = MakeSend(&local as *const i32);
-    thread::spawn(move || {
-        let ptr = ptr;
-        let _val = unsafe { *ptr.0 };
-    });
-
-    thread::yield_now();
-
-
+fn callee(x: S) -> S {
+    x
 }

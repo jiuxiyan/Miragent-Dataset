@@ -1,18 +1,17 @@
 
 
 
-
-use std::cell::RefCell;
-use std::{mem, ptr};
-
 #[rustfmt::skip]
 fn main() {
-    let rc = RefCell::new(0);
-    let mut refmut = rc.borrow_mut();
-    let xref: &mut i32 = &mut *refmut;
-    let xshr = &rc;
-    let _val = *xref;
-    mem::forget(unsafe { ptr::read(xshr) });
+    let mut x = 15;
+    let xraw = &mut x as *mut _;
+    let xref = unsafe { &mut *xraw };
+    callee(xraw);
     let _val = *xref;
 
+}
+
+#[track_caller]
+fn callee(xraw: *mut i32) {
+    let _val = unsafe { *xraw };
 }

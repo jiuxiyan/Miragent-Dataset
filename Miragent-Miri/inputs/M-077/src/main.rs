@@ -1,26 +1,33 @@
 
 
 
-static mut LEAK: usize = 0;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::spawn;
 
-fn fill(v: &mut i32) {
-    unsafe {
-        LEAK = v as *mut _ as usize;
-    }
-}
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
 
-fn evil() {
-    let _ref = unsafe { &mut *(LEAK as *mut i32) };
-}
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
 
 fn main() {
-    let _y;
-    {
-        let mut x = 0i32;
-        fill(&mut x);
-        _y = x;
+    let mut a = AtomicUsize::new(0);
+    let b = &mut a as *mut AtomicUsize;
+    let c = EvilSend(b);
+    unsafe {
+        let j1 = spawn(move || {
+            let c = c;
+            let atomic_ref = &mut *c.0;
+            atomic_ref.store(64, Ordering::SeqCst);
+        });
+
+        let j2 = spawn(move || {
+            let c = c;
+            let atomic_ref = &mut *c.0;
+            *atomic_ref.get_mut() = 32;
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
     }
-
-
-    evil();
 }

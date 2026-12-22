@@ -1,12 +1,25 @@
-# M-407 · 任务约束
+# M-407 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `MyUninit`：union MyUninit { init: (), uninit: [bool; 1] }（crate 根；位于 main 之前）
-  - `main`：fn main()（crate 根）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：模式 `MyUninit(..)`（在 `match`、`let` 等处仍写出该变体的模式，如 `MyUninit(_) => ..`、`MyUninit { .. }`；写成调用形式也算）、调用 `std::mem::zeroed`（写 `std::mem::zeroed(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `zeroed(..)`）、调用 `mem::zeroed`（写 `mem::zeroed(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `zeroed(..)`）、调用 `zeroed`（`zeroed(..)`、`.zeroed(..)`，带尖括号的限定写法亦可）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. Pointer construction and the dereference read occur directly inside `main`. There are no other top-level items.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Read a value through a pointer with `*p`, as in `let v = *p;`. A write such as `*p = v` or a borrow such as `&*p` does not count.
+  - Call `read(..)` or `.read(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.as_ref(..)`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

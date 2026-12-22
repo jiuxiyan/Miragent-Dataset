@@ -7,7 +7,7 @@ import re
 import sys
 
 from . import fr_core as fr, fr7
-from .common import check as require, index as keyed, packed as encoded, sha
+from .common import series, check as require, index as keyed, packed as encoded, sha
 
 EMPTY = sha(b"")
 MAX = 128 * 1024**2
@@ -148,7 +148,7 @@ def evidence_status(t, r, storage, current=False, part=None):
         require(fr.valid(meta["report"]), "no failure record")
         raw_stream(storage, meta["report"])
         return meta["state"]
-    legacy = current and t["a_id"].startswith("L-")
+    legacy = current and series(t["a_id"]) == "L"
     if legacy and r["slot"] == "heldout" and part is None:
         return fr7.semantic_result(t, r, lambda t, x, p: evidence_status(t, x, storage, True, p))
     fr.fields(
@@ -270,7 +270,7 @@ def score(tasks, histories, storage=None, pin=None):
     if aggregate["suite"] == fr7.PIN:
         result["by_source"] = {}
         for prefix in ("A", "L"):
-            part = [t for t in tasks if t["a_id"].startswith(prefix + "-")]
+            part = [t for t in tasks if series(t["a_id"]) == prefix]
             present = [(bound[t["a_id"]], observed.get(t["a_id"], []))
                        for t in part if t["a_id"] in bound]
             state = grouped(part, fr.aggregate(part, present, run))

@@ -1,12 +1,9 @@
 
 
 
+
+#![allow(unnecessary_transmutes)]
 fn main() {
-
-    for _ in 0..20 {
-        let x = [2u16, 3, 4];
-        let x = &x[0] as *const _ as *const u32;
-
-        let _x = unsafe { *x };
-    }
+    let b = unsafe { std::mem::transmute::<u8, bool>(2) };
+    let _x = b == std::hint::black_box(true);
 }

@@ -1,24 +1,34 @@
+#![allow(internal_features)]
+#![feature(core_intrinsics, custom_mir)]
 
+use std::intrinsics::mir::*;
+use std::num::NonZero;
+use std::ptr;
 
-
-#[repr(C)]
-pub struct S {
-    x: u8,
-    y: u32,
+fn f(c: u32) {
+    println!("{c}");
 }
 
-unsafe fn foo(x: *const S) -> u8 {
-    unsafe { (*x).x }
+
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn call(f: fn(NonZero<u32>)) {
+    mir! {
+        let _res: ();
+        {
+            let c = 0;
+            let tmp = ptr::addr_of!(c);
+            let ptr = tmp as *const NonZero<u32>;
+
+            Call(_res = f(*ptr), ReturnTo(retblock), UnwindContinue())
+        }
+        retblock = {
+            Return()
+        }
+    }
 }
 
 fn main() {
-    unsafe {
-        let mem = [0u64; 16];
-        let odd_ptr = std::ptr::addr_of!(mem).cast::<u8>().add(1);
-
-
-
-
-        foo(odd_ptr.cast());
-    }
+    let f: fn(NonZero<u32>) = unsafe { std::mem::transmute(f as fn(u32)) };
+    call(f);
 }

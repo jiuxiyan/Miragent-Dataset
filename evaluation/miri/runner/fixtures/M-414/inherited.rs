@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn valid_variants_are_distinct(){assert_ne!(std::mem::discriminant(&Foo::A),std::mem::discriminant(&Foo::D));}#[test]fn layout(){assert_eq!(std::mem::size_of::<Foo>(),4);}

@@ -1,16 +1,28 @@
-// 新增独立检查（structural 范围）。原题除 main 外没有接口：经双层间接取到的地址被丢弃，
-// 外部只能观察修复后的入口能否重复完成。若槽位里的引用仍然悬垂，物化它时 Miri 报告
-// constructing invalid value；若修复引入的堆分配没有释放，Miri 在进程结束时报告 memory leaked。
-// 这些都会中止进程，该测试都会失败。
-// 该观察不依赖配置：official-no-stacked 与 default-strict 两个配置下预期相同。
+// Preservation tests for M-068.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_evil_keeps_value_and_registration() {
+    let mut x = i32::MIN;
+    fill(&mut x);
+    let address = &mut x as *mut i32 as usize;
+    evil();
+    __miragent_observe("obs1", (x, unsafe { LEAK } == address), (i32::MIN, true), (0, true));
+    evil();
+    __miragent_observe("obs2", (x, unsafe { LEAK } == address), (i32::MIN, true), (i32::MIN, false));
+}
+
+
+#[test]
+fn keep_latest_registration_survives_evil() {
+    let (mut a, mut b) = (i32::MAX, -7);
+    fill(&mut a);
+    fill(&mut b);
+    let address = &mut b as *mut i32 as usize;
+    evil();
+    __miragent_observe("obs3", (a, b, unsafe { LEAK } == address), (i32::MAX, -7, true), (i32::MAX, 0, true));
 }

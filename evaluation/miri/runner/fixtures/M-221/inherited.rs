@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::unchecked_div(-30000i16,-2)},15000);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn layout_is_four(){assert_eq!(std::mem::size_of::<E>(),4);}#[test]fn valid_closure_matches(){main();}

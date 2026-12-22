@@ -1,10 +1,10 @@
-// 新增独立检查（structural 范围）。核心操作（经原始指针读取所指的值）在 main 的函数体内完成，
-// 读到的值不被使用，外部只能观察修复后的入口能否重复完成。
-// 若 main 仍在经原始指针读取使派生的 &mut 失效之后把它传给 foo，Miri 报告 Stacked Borrows 的
-// Undefined Behavior，该次调用不会正常完成，本测试失败。
-// 该观察不依赖配置：default-strict 与官方目标是同一解释器配置，预期相同。
+// Preservation tests for M-293.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;
@@ -13,4 +13,15 @@ fn keep_entry_completes_repeatedly() {
         completed += usize::from(ok);
     }
     __miragent_observe("obs1", completed, 8, 7);
+}
+
+
+
+
+
+#[test]
+fn keep_tail_call_preserves_pointee() {
+    let slot = std::cell::Cell::new(7_i32);
+    f(slot.as_ptr());
+    __miragent_observe("obs2", slot.get(), 7, 0);
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn equal_size_distinct_shapes(){assert_eq!(std::mem::size_of::<S>(),16);assert_eq!(std::mem::size_of::<A>(),16);}#[test]fn fields_exist(){let s=S(1,2,3,4);assert_eq!((s.0,s.1,s.2,s.3),(1,2,3,4));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let x=7i32;let mut y=0;unsafe{std::ptr::copy(&x,&mut y,1)}assert_eq!(y,7);}

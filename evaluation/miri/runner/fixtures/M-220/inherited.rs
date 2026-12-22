@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{(-10i16).unchecked_add(3)},-7);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn live_pair_capture(){for _ in 0..8{main();}}#[test]fn pair_values(){let(a,b)=(21,37);assert_eq!((*&a,*&b),(21,37));}

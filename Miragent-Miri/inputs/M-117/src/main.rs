@@ -1,34 +1,16 @@
+use std::num::NonZero;
 
+#[repr(C)]
+struct S1(NonZero<i32>);
 
+#[repr(C)]
+struct S2(i32);
 
+fn callee(_s: S2) {}
 
-
-
-#![feature(custom_mir, core_intrinsics)]
-use std::intrinsics::mir::*;
-
-#[allow(unused)]
-pub struct S(i32);
-
-#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    mir! {
-        let _unit: ();
-        {
-            let staging = S(42);
-            let _non_copy = staging;
+    let fnptr: fn(S2) = callee;
+    let fnptr: fn(S1) = unsafe { std::mem::transmute(fnptr) };
+    fnptr(S1(NonZero::new(1).unwrap()));
 
-
-            Call(_non_copy = callee(Move(_non_copy)), ReturnTo(after_call), UnwindContinue())
-
-
-        }
-        after_call = {
-            Return()
-        }
-    }
-}
-
-fn callee(x: S) -> S {
-    x
 }

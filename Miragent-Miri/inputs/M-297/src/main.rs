@@ -1,31 +1,27 @@
 
 
-#[derive(Copy, Clone)]
-struct SendPtr(*mut u8);
+use core::ptr::addr_of_mut;
 
-unsafe impl Send for SendPtr {}
 
-fn thread_1(p: SendPtr) {
-    let p = p.0;
-    unsafe {
-        let _r = &*p;
-    }
-}
-
-fn thread_2(p: SendPtr) {
-    let p = p.0;
-    unsafe {
-        *p = 5;
-    }
-}
 
 fn main() {
-    let mut x = 0;
-    let p = std::ptr::addr_of_mut!(x);
-    let p = SendPtr(p);
+    unsafe {
+        let data = &mut [0u8; 16];
 
-    let t1 = std::thread::spawn(move || thread_1(p));
-    let t2 = std::thread::spawn(move || thread_2(p));
-    let _ = t1.join();
-    let _ = t2.join();
+
+        let rmut = &mut *addr_of_mut!(data[0..6]);
+        rmut[3] += 1;
+        rmut[4] += 1;
+        rmut[5] += 1;
+
+
+        let _v = data[3];
+        let _v = data[4];
+        let _v = data[5];
+        data[4] = 1;
+        data[5] = 1;
+
+
+        rmut[5] += 1;
+    }
 }

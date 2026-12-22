@@ -3,7 +3,7 @@ from collections import defaultdict
 from copy import deepcopy
 import re
 
-from ..common import check, index, mark, sha
+from ..common import series, check, index, mark, sha
 from .controls import transcript
 from .release import FR7, PIN, fr, registry, sc
 from .. import handoff as parent_handoff
@@ -196,7 +196,7 @@ class Round:
             r['trial'] = self.bound[i]['id']
             r['evidence'] = mark([PIN, r['trial'], r['evidence']])
         for prefix in ('A', 'L'):
-            group = aggregate([i for i in self.tasks if i.startswith(prefix + '-')])
+            group = aggregate([i for i in self.tasks if series(i) == prefix])
             report['by_source'][prefix] = {k: group[k] for k in
                 ('denominator', 'fixed', 'failed', 'unresolved', 'rate', 'group_count', 'group_macro_rate')}
         return report

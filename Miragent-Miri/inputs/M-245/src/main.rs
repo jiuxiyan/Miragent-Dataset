@@ -1,11 +1,20 @@
 
 
 
-#![allow(invalid_reference_casting)]
+use std::ptr;
+use std::rc::{Rc, Weak};
+
 
 fn main() {
-    let x = &1;
-    let y = unsafe { &mut *(x as *const i32 as *mut i32) };
-    *y = 42;
-    assert_eq!(*x, 42);
+    let strong = Rc::new(Box::new(42));
+    let weak = Rc::downgrade(&strong);
+
+    assert!(ptr::eq(&*strong, Weak::as_ptr(&weak)));
+
+    assert_eq!(42, **unsafe { &*Weak::as_ptr(&weak) });
+
+    drop(strong);
+
+
+    assert_eq!(42, **unsafe { &*Weak::as_ptr(&weak) });
 }

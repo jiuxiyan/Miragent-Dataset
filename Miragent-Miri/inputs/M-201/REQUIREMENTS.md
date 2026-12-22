@@ -1,11 +1,60 @@
-# M-201 · 任务约束
+# M-201 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；没有其他函数、方法、类型定义或 impl，向量类型 i32x4 来自 std::simd）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：调用 `std::intrinsics::simd::simd_extract`（写 `std::intrinsics::simd::simd_extract(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_extract(..)`）、调用 `core::intrinsics::simd::simd_extract`（写 `core::intrinsics::simd::simd_extract(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_extract(..)`）、方法调用 `.extract(..)`、调用 `Simd::extract`（写 `Simd::extract(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `extract(..)`）、方法调用 `.as_array(..)`、调用 `Simd::as_array`（写 `Simd::as_array(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `as_array(..)`）、方法调用 `.to_array(..)`、调用 `Simd::to_array`（写 `Simd::to_array(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `to_array(..)`）、方法调用 `.as_mut_array(..)`、调用 `Simd::as_mut_array`（写 `Simd::as_mut_array(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `as_mut_array(..)`）、调用 `Index::index`（写 `Index::index(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `index(..)`）、方法调用 `.index(..)`、下标表达式 `v[i]`（对变量 `v` 按下标取值，如 `let x = v[3];`、`if v[i] == 2`；取子切片 `v[a..b]`、赋值 `v[i] = v` 与字段访问不算）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `invalid_array` — `fn invalid_array()`
+  Crate root, called directly by `main`
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `invalid_array(..)` or `.invalid_array(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `std::intrinsics::typed_swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `typed_swap_nonoverlapping(..)`.
+  - Call `typed_swap_nonoverlapping(..)` or `.typed_swap_nonoverlapping(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap_nonoverlapping(..)`.
+  - Call `ptr::swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap_nonoverlapping(..)`.
+  - Call `swap_nonoverlapping(..)` or `.swap_nonoverlapping(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `ptr::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `std::mem::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `mem::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `swap_with_slice(..)` or `.swap_with_slice(..)`. Angle-bracket qualification is allowed.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `write(..)` or `.write(..)`. Angle-bracket qualification is allowed.
+  - Call `write_unaligned(..)` or `.write_unaligned(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `std::intrinsics::typed_swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `typed_swap_nonoverlapping(..)`.
+  - Call `typed_swap_nonoverlapping(..)` or `.typed_swap_nonoverlapping(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap_nonoverlapping(..)`.
+  - Call `ptr::swap_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap_nonoverlapping(..)`.
+  - Call `swap_nonoverlapping(..)` or `.swap_nonoverlapping(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `ptr::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `std::mem::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `mem::swap(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `swap(..)`.
+  - Call `swap_with_slice(..)` or `.swap_with_slice(..)`. Angle-bracket qualification is allowed.
+  - Read a value through a pointer with `*p`, as in `let v = *p;`. A write such as `*p = v` or a borrow such as `&*p` does not count.
+  - Call `read(..)` or `.read(..)`. Angle-bracket qualification is allowed.
+  - Call `read_unaligned(..)` or `.read_unaligned(..)`. Angle-bracket qualification is allowed.
+
+You may perform these operations indirectly through `invalid_array`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

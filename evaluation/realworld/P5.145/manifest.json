@@ -1,4 +1,5 @@
 {
+  "base_commit": "7263f400b5c5fc0feeae75f309666c53f2055cdd",
   "counts": {
     "additional_corrections": 1,
     "correct": 3,
@@ -23,11 +24,11 @@
   "default_scorer": "fr-8",
   "files": {
     "folds": "../folds.csv",
-    "goals": "coverage.zh.csv",
+    "goals": "coverage.csv",
     "input_recipe": "../P5.139/masks.jsonl",
     "inputs": "../../../Miragent-RealWorld/inputs",
-    "protocol": "PROTOCOL.zh.md",
-    "review": "index.zh.csv",
+    "protocol": "PROTOCOL.md",
+    "review": "index.csv",
     "semantic": "heldout.jsonl",
     "sources": "../../../Miragent-RealWorld/sources",
     "suite": "suite.json",
@@ -35,13 +36,13 @@
     "tasks": "tasks.jsonl",
     "units": "units.csv"
   },
-  "frozen_commit": "58efa1aafea21570a6847677a7b57bb3607e54f1",
   "method_repair_rate": null,
   "method_trials": 0,
-  "parent_suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0",
+  "parent_suite": "e2e97c06ce6dc4fc2eb9c05b4d2660513955cb171779ed813bc8376f59e8edb3",
   "release": "P5.145",
   "schema": "miragent-fr-v1",
   "scorer": "fr-8",
   "status": "default",
-  "suite": "81de5994e9e586550a89778d883847ce0d7978a3497901782c8006d9052313d3"
+  "suite": "a2a5ffaa9c79f52164d453f824aebab45c6f380715f51c7c337303c1c018e194",
+  "upstream_commit": "58efa1aafea21570a6847677a7b57bb3607e54f1"
 }

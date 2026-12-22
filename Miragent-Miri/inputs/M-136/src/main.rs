@@ -1,7 +1,5 @@
+#![feature(core_intrinsics)]
 fn main() {
-    fn f() {}
 
-    let g = unsafe { std::mem::transmute::<fn(), fn(i32)>(f) };
-
-    g(42)
+    unsafe { std::intrinsics::exact_div(2, 0) };
 }

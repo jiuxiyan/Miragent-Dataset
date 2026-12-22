@@ -1,15 +1,17 @@
-#![feature(core_intrinsics, repr_simd)]
+#![feature(core_intrinsics, portable_simd)]
 
-use std::intrinsics::simd::simd_div;
-
-#[repr(simd)]
-#[allow(non_camel_case_types)]
-struct i32x2([i32; 2]);
+use std::intrinsics::simd::*;
+use std::simd::*;
 
 fn main() {
     unsafe {
-        let x = i32x2([1, 1]);
-        let y = i32x2([1, 0]);
-        simd_div(x, y);
+        let mut buf = [0u32; 5];
+
+        simd_masked_store::<_, _, _, { SimdAlign::Element }>(
+            i32x4::splat(-1),
+
+            buf.as_mut_ptr().byte_offset(1),
+            i32x4::splat(0),
+        );
     }
 }

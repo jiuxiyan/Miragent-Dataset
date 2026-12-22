@@ -1,64 +1,25 @@
 
 
 
+#![allow(dead_code, unused_variables)]
 
+use std::{mem, ptr};
 
+#[repr(packed)]
+struct Foo {
+    x: i32,
+    y: i32,
+}
 
-pub fn main() {
-    let mut x: u32 = 42;
+unsafe fn raw_to_ref<'a, T>(x: *const T) -> &'a T {
+    mem::transmute(x)
+}
 
-    let ref1 = &mut x;
-    let int1 = ref1 as *mut u32 as usize;
+fn main() {
 
-    let ref2 = &mut *ref1;
-
-    let ref3 = &mut *ref2;
-    let _int3 = ref3 as *mut u32 as usize;
-
-
-    *ref3 = 43;
-
-    let wild = int1 as *mut u32;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    unsafe { wild.write(42) };
-
-
-
-
-    let _x = *ref2;
-
-
-
-
-
-
-
-    unsafe { wild.write(43) };
-
-
-    let _fail = *ref2;
+    for _ in 0..20 {
+        let foo = Foo { x: 42, y: 99 };
+        let p: &i32 = unsafe { raw_to_ref(ptr::addr_of!(foo.x)) };
+        let i = *p;
+    }
 }

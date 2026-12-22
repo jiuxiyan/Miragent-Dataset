@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn none_is_valid(){let x:T=None;assert!(x.is_none());}#[test]fn repeated_zero_rep(){for _ in 0..6{main();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn initialized_pointer_calls(){main();}#[test]fn union_layout(){assert_eq!(std::mem::size_of::<MyUninit>(),std::mem::size_of::<fn()>());}

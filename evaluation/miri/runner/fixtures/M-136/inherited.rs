@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn zero_arg_call_repeats(){for _ in 0..8{main();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::exact_div(-20i32,5)},-4);}

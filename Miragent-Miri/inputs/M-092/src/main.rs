@@ -1,25 +1,56 @@
 
 
 
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering, fence};
-use std::thread;
+use std::ptr::null_mut;
+use std::sync::atomic::{AtomicPtr, Ordering};
+use std::thread::{sleep, spawn};
 use std::time::Duration;
 
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
+
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
+
 fn main() {
-    static mut V: u32 = 0;
-    let a = Arc::new(AtomicUsize::default());
-    let b = a.clone();
-    thread::spawn(move || {
-        unsafe { V = 1 }
-        b.store(1, Ordering::SeqCst);
-    });
-    thread::sleep(Duration::from_millis(100));
-    fence(Ordering::SeqCst);
 
-    assert_eq!(a.load(Ordering::Relaxed), 1);
+    let pointer = AtomicPtr::new(null_mut::<usize>());
+    let ptr = EvilSend(&pointer as *const AtomicPtr<usize>);
 
 
 
-    unsafe { V = 2 }
+
+
+
+
+
+
+
+
+    unsafe {
+        let j1 = spawn(move || {
+            let ptr = ptr;
+
+
+
+            let pointer = &*ptr.0;
+
+            let mut stack_var = 0usize;
+
+            pointer.store(&mut stack_var as *mut _, Ordering::Release);
+
+            sleep(Duration::from_millis(200));
+
+            stack_var
+        });
+
+        let j2 = spawn(move || {
+            let ptr = ptr;
+            let pointer = &*ptr.0;
+            *pointer.load(Ordering::Acquire) = 3;
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
+    }
 }

@@ -1,36 +1,15 @@
 
 
 
-
-pub fn main() {
-    let mut x: u32 = 42;
-
-    let ptr_base = &mut x as *mut u32;
-    let ref1 = unsafe { &mut *ptr_base };
-    let ref2 = unsafe { &mut *ptr_base };
-
-    let int1 = ref1 as *mut u32 as usize;
-    let wild = int1 as *mut u32;
-
-    let reb3 = unsafe { &mut *wild };
+fn inner(x: &mut i32, f: fn(usize)) {
 
 
 
+    f(x as *mut i32 as usize)
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-    *ref2 = 13;
-
-    let _fail = *reb3;
+fn main() {
+    inner(Box::leak(Box::new(0)), |raw| {
+        drop(unsafe { Box::from_raw(raw as *mut i32) });
+    });
 }

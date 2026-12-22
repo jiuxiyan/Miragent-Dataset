@@ -1,7 +1,5 @@
+#![feature(core_intrinsics)]
 fn main() {
-    fn f(_: (i32, i32)) {}
 
-    let g = unsafe { std::mem::transmute::<fn((i32, i32)), fn(i32)>(f) };
-
-    g(42)
+    unsafe { std::intrinsics::disjoint_bitor(0b01101001_u8, 0b10001110) };
 }

@@ -1,17 +1,62 @@
-// 新增独立检查（structural 范围）。核心操作全部在 main 内部的三个线程闭包里完成，
-// 线程 3 的读取结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若读取没有与另一线程的写入排序，Miri 报告数据竞争；若有线程未被 join，Miri 报告
-// 死锁，该测试都会失败。
-// 该观察不依赖调度，也不依赖读取线程读到的同步状态：official-deterministic 与
-// default-strict 两个配置下预期相同。
+// Preservation tests for M-103.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_boundary_payloads_are_kept() {
+    let mut seen = [(false, 0); 4];
+    let values = [i32::MIN, -1, 1, i32::MAX];
+    for (slot, value) in seen.iter_mut().zip(values) {
+        let mut item = Option::Some(std::num::NonZero::new(value).unwrap());
+        set_discriminant(&mut item);
+        *slot = match item {
+            Option::Some(got) => (true, got.get()),
+            Option::None => (false, 0),
+        };
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe(
+        "obs1",
+        seen,
+        [(true, i32::MIN), (true, -1), (true, 1), (true, i32::MAX)],
+        [(false, 0), (false, 0), (false, 0), (false, 0)],
+    );
+}
+
+
+#[test]
+fn keep_repeated_calls_leave_state_unchanged() {
+    let mut item = Option::Some(std::num::NonZero::new(7).unwrap());
+    set_discriminant(&mut item);
+    set_discriminant(&mut item);
+    let after_two = match item {
+        Option::Some(got) => got.get(),
+        Option::None => 0,
+    };
+    item = Option::Some(std::num::NonZero::new(5).unwrap());
+    set_discriminant(&mut item);
+    let after_reassign = match item {
+        Option::Some(got) => got.get(),
+        Option::None => 0,
+    };
+    __miragent_observe("obs2", (after_two, after_reassign), (7, 5), (1, 1));
+}
+
+
+#[test]
+fn keep_set_after_each_reassignment() {
+    let mut item = Option::None;
+    let mut read_back = [0; 3];
+    for (step, value) in [2, -3, 11].into_iter().enumerate() {
+        item = Option::Some(std::num::NonZero::new(value).unwrap());
+        set_discriminant(&mut item);
+        read_back[step] = match item {
+            Option::Some(got) => got.get(),
+            Option::None => 0,
+        };
+    }
+    __miragent_observe("obs3", read_back, [2, -3, 11], [3, -2, 12]);
 }

@@ -2,15 +2,18 @@
 
 
 
-fn foo(_: (&i32, &i32)) {}
+fn foo(x: &mut (i32, i32)) -> Option<&i32> {
+    let xraw = x as *mut (i32, i32);
+    let ret = Some(unsafe { &(*xraw).1 });
+    unsafe { *xraw = (42, 23) };
+    ret
+
+
+}
 
 fn main() {
-    let x = &mut (42i32, 31i32);
-    let xraw0 = &mut x.0 as *mut _;
-    let xraw1 = &mut x.1 as *mut _;
-    let pair_xref = unsafe { (&*xraw0, &*xraw1) };
-    unsafe { *xraw0 = 42 };
-    foo(pair_xref);
-
-
+    match foo(&mut (1, 2)) {
+        Some(_x) => {}
+        None => {}
+    }
 }

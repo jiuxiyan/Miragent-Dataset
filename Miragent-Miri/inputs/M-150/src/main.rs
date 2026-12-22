@@ -1,9 +1,9 @@
 #![feature(core_intrinsics)]
 
-use std::intrinsics::*;
+use std::intrinsics::float_to_int_unchecked;
 
 fn main() {
     unsafe {
-        let _n = unchecked_div(1i64, 0);
+        float_to_int_unchecked::<f32, u32>((u32::MAX - 127) as f32);
     }
 }

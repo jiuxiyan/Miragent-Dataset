@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn equal_size_distinct_shapes(){assert_eq!(std::mem::size_of::<S>(),16);assert_eq!(std::mem::size_of::<A>(),16);}#[test]fn fields_exist(){let s=S(1,2,3,4);assert_eq!((s.0,s.1,s.2,s.3),(1,2,3,4));}

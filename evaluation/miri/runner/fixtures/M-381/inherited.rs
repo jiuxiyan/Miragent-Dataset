@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_entries(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let x=[7u32,8];let r=unsafe{&*x.as_ptr()};assert_eq!(*r,7);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn invalid_is_rejected(){assert!(char::from_u32(0xFFFFFF).is_none());}#[test]fn endpoints_decode(){assert_eq!(char::from_u32(0),Some('\0'));assert_eq!(char::from_u32(char::MAX as u32),Some(char::MAX));}

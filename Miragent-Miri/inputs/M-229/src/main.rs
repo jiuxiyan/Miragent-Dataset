@@ -1,6 +1,12 @@
+
+
+
 #![feature(never_type)]
 
-#[allow(deprecated, invalid_value)]
+struct Human;
+
 fn main() {
-    let _ = unsafe { std::mem::uninitialized::<!>() };
+    let _x: ! = unsafe {
+        std::mem::transmute::<Human, !>(Human)
+    };
 }

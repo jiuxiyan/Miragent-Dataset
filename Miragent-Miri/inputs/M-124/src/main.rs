@@ -1,38 +1,8 @@
 
 
 
-#![feature(core_intrinsics)]
-#![feature(custom_mir)]
-#![feature(explicit_tail_calls)]
-#![allow(incomplete_features)]
-
-use std::intrinsics::mir::*;
-
-#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    mir! {
-        {
-            let _x = 0;
-            let ptr = &raw mut _x;
+    let g = unsafe { std::mem::transmute::<usize, fn(i32)>(42) };
 
-
-            Call(_x = myfun(ptr), ReturnTo(after_call), UnwindContinue())
-        }
-
-        after_call = {
-            Return()
-        }
-    }
-}
-
-fn myfun(ptr: *mut i32) -> i32 {
-    become myfun2(ptr)
-}
-
-fn myfun2(ptr: *mut i32) -> i32 {
-
-    unsafe { ptr.write(0) };
-
-
-    13
+    g(42)
 }

@@ -1,13 +1,25 @@
-#![feature(core_intrinsics)]
-#![feature(rustc_attrs)]
+#![allow(deref_nullptr)]
 
-use std::intrinsics::typed_swap_nonoverlapping;
-use std::ptr::addr_of_mut;
+enum Never {}
 
 fn main() {
-    let mut a = 0_u8;
     unsafe {
-        let a = addr_of_mut!(a);
-        typed_swap_nonoverlapping(a, a);
+        match *std::ptr::null::<Result<Never, Never>>() {
+
+            Ok(_) => {
+                lol();
+            }
+            Err(_) => {
+                wut();
+            }
+        }
     }
+}
+
+fn lol() {
+    println!("lol");
+}
+
+fn wut() {
+    println!("wut");
 }

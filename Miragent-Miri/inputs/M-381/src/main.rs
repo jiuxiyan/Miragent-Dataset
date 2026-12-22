@@ -1,14 +1,11 @@
 
 
 
-#![allow(invalid_reference_casting)]
 
+#![allow(unnecessary_transmutes)]
 fn main() {
-
-    for _ in 0..20 {
-        let x = [2u16, 3, 4];
-        let x = &x[0] as *const _ as *const u32;
-
-        let _x = unsafe { &*x };
-    }
+    let c = 0xFFFFFFu32;
+    assert!(std::char::from_u32(c).is_none());
+    let c = unsafe { std::mem::transmute::<u32, char>(c) };
+    let _x = c == 'x';
 }

@@ -1,10 +1,9 @@
 
 
 
-use std::mem::MaybeUninit;
-use std::ptr::null_mut;
-use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::spawn;
+use std::mem;
+use std::thread::{sleep, spawn};
+use std::time::Duration;
 
 #[derive(Copy, Clone)]
 struct EvilSend<T>(pub T);
@@ -13,39 +12,28 @@ unsafe impl<T> Send for EvilSend<T> {}
 unsafe impl<T> Sync for EvilSend<T> {}
 
 fn main() {
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
+    let c = EvilSend(b);
 
-    let pointer = AtomicPtr::new(null_mut::<MaybeUninit<usize>>());
-    let ptr = EvilSend(&pointer as *const AtomicPtr<MaybeUninit<usize>>);
+    let join = unsafe {
+        spawn(move || {
+            let c = c;
+            *c.0 = 32;
+        })
+    };
+
+
+    mem::drop(join);
+    sleep(Duration::from_millis(200));
 
 
 
 
 
-
-
+    spawn(|| ()).join().unwrap();
 
     unsafe {
-        let j1 = spawn(move || {
-            let ptr = ptr;
-
-
-
-            let pointer = &*ptr.0;
-            pointer.store(Box::into_raw(Box::new_uninit()), Ordering::Relaxed);
-        });
-
-        let j2 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-
-
-            *pointer.load(Ordering::Relaxed)
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-
-
-        drop(Box::from_raw(pointer.load(Ordering::Relaxed)));
+        *c.0 = 64;
     }
 }

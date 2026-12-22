@@ -1,8 +1,5 @@
-
-
-
+#![feature(core_intrinsics)]
 fn main() {
-    let g = unsafe { std::mem::transmute::<usize, fn(i32)>(42) };
 
-    g(42)
+    unsafe { std::intrinsics::exact_div(i64::MIN, -1) };
 }

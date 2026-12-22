@@ -1,23 +1,39 @@
 
 
-use std::ptr::addr_of_mut;
 
-fn do_something(_: u8) {}
 
-unsafe fn access_after_sub_1(x: &mut u8, orig_ptr: *mut u8) {
+pub fn main() {
+    let mut x: u32 = 32;
+    let ref1 = &mut x;
 
-    do_something(*orig_ptr);
+    let ref2 = &mut *ref1;
+    let int2 = ref2 as *mut u32 as usize;
 
-    *(x as *mut u8).byte_sub(1) = 42;
-}
+    let wild = int2 as *mut u32;
+    let wild_ref = unsafe { &mut *wild };
 
-fn main() {
-    unsafe {
-        let mut alloc = [0u8, 0u8];
-        let orig_ptr = addr_of_mut!(alloc) as *mut u8;
-        let foo = &mut *orig_ptr;
+    let mut protect = |_arg: &mut u32| {
 
-        do_something(alloc[0]);
-        access_after_sub_1(&mut *(foo as *mut u8).byte_add(1), orig_ptr);
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        *ref1 = 13;
+    };
+
+
+    protect(wild_ref);
 }

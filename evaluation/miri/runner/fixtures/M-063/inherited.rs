@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let t=(5u8,6u8);let p=&t as*const(u8,u8);assert_eq!(unsafe{(*p).1},6);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let v=(4u32,5u32);let p=&v as*const(u32,u32);assert_eq!(unsafe{(*p).1},5);}

@@ -1,7 +1,9 @@
-#![feature(core_intrinsics, funnel_shifts)]
+#![feature(core_intrinsics)]
+
+use std::intrinsics::*;
 
 fn main() {
     unsafe {
-        std::intrinsics::unchecked_funnel_shr(1_u32, 2, 32);
+        let _n = unchecked_rem(3u32, 0);
     }
 }

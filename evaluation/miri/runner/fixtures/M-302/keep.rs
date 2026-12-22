@@ -1,16 +1,35 @@
-// 新增独立检查（structural 范围）。核心操作全部在 main 的函数体内完成：经共享引用 shr_rw 向 RefCell
-// 写入 1，再读回；读到的值在 main 内被使用后丢弃，外部只能观察修复后的入口能否重复完成。
-// 若 main 仍在写入之后经已被弹出借用栈的 y 读取，Miri 报告 Stacked Borrows 的
-// Undefined Behavior，该次调用不会正常完成，本测试失败。
-// 该观察不依赖配置：default-strict 与官方目标是同一解释器配置，预期相同。
+// Preservation tests for M-302.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_a_store_lands_in_callers_storage() {
+    let mut data = [3i32, -4, 5];
+    foo(&mut data[1]);
+    __miragent_observe("obs1", data, [3, 31, 5], [3, 0, 5]);
+}
+
+
+#[test]
+fn keep_b_store_overwrites_earlier_write() {
+    let x = &mut 42;
+    let xref = &mut *x;
+    *xref = 18;
+    foo(xref);
+    __miragent_observe("obs2", *x, 31, 18);
+}
+
+
+#[test]
+fn keep_c_repeated_calls_across_elements() {
+    let mut data = [11i32, -22, 33];
+    for round in 0..24 {
+        let slot = &mut data[round % 3];
+        foo(slot);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs3", data, [31, 31, 31], [31, 31, 33]);
 }

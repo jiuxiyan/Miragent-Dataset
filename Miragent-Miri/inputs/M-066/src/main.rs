@@ -1,7 +1,5 @@
-
-
-
 fn main() {
-    let x = 16usize as *const u32;
-    let _y = unsafe { &*x as *const u32 };
+    let mut v: Vec<u16> = vec![1, 2];
+
+    unsafe { *v.as_mut_ptr().wrapping_byte_add(5) = 0 };
 }

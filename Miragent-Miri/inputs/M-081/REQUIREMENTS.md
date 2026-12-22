@@ -1,14 +1,37 @@
-# M-081 · 任务约束
+# M-081 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；两个线程体是 main 内部的闭包，不是顶层函数）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：调用 `spawn`（`spawn(..)`、`.spawn(..)`，带尖括号的限定写法亦可）、调用 `spawn_scoped`（`spawn_scoped(..)`、`.spawn_scoped(..)`，带尖括号的限定写法亦可）
-  - 至少其一：经指针写入 `*p = v`（含 `*p += v` 等复合赋值）、调用 `store`（`store(..)`、`.store(..)`，带尖括号的限定写法亦可）
-  - 至少其一：方法调用 `.load(..)`、调用 `AtomicUsize::load`（写 `AtomicUsize::load(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `load(..)`）
-  - 至少其一：方法调用 `.join(..)`、调用 `thread::scope`（写 `thread::scope(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `scope(..)`）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. Both thread bodies are closures inside `main`, with no top-level function for either thread.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `spawn(..)` or `.spawn(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `store(..)` or `.store(..)`. Angle-bracket qualification is allowed.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange(..)` or `.compare_exchange(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange_weak(..)` or `.compare_exchange_weak(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `load(..)` or `.load(..)`. Angle-bracket qualification is allowed.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange(..)` or `.compare_exchange(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange_weak(..)` or `.compare_exchange_weak(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

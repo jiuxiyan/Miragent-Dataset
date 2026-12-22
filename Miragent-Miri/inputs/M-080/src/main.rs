@@ -3,7 +3,8 @@
 
 use std::ptr::null_mut;
 use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::spawn;
+use std::thread::{sleep, spawn};
+use std::time::Duration;
 
 #[derive(Copy, Clone)]
 struct EvilSend<T>(pub T);
@@ -23,27 +24,29 @@ fn main() {
 
 
 
+
     unsafe {
         let j1 = spawn(move || {
             let ptr = ptr;
-
-
-
             let pointer = &*ptr.0;
-            pointer
-                .store(Box::into_raw(Box::<usize>::new_uninit()) as *mut usize, Ordering::Relaxed);
+            {
+                let mut stack_var = 0usize;
+
+                pointer.store(&mut stack_var as *mut _, Ordering::Release);
+
+                sleep(Duration::from_millis(200));
+
+
+            }
         });
 
         let j2 = spawn(move || {
             let ptr = ptr;
             let pointer = &*ptr.0;
-            *pointer.load(Ordering::Relaxed) = 2;
+            *pointer.load(Ordering::Acquire)
         });
 
         j1.join().unwrap();
         j2.join().unwrap();
-
-
-        drop(Box::from_raw(pointer.load(Ordering::Relaxed)));
     }
 }

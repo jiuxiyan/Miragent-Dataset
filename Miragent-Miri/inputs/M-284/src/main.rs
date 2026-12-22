@@ -1,22 +1,12 @@
 
 
 
-use std::cell::Cell;
-use std::ptr;
 
 fn main() {
+    let mut x = 42;
+    let raw = &mut x as *mut i32 as usize as *mut i32;
+    let _ptr = &mut x;
     unsafe {
-        let x = &mut Cell::new(0);
-        let raw = x as *mut Cell<i32>;
-        let x = &mut *raw;
-        let _shr = &*x;
-
-
-
-
-
-
-        let _val = ptr::read(raw);
-        let _val = *x.get_mut();
+        *raw = 13;
     }
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(7.5f32-2.25,5.25);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn ordinary_representable_casts(){assert_eq!(0.0f64 as u32,0u32);assert_eq!(1.99f64 as u32,1u32);assert_eq!(42.75f64 as u32,42u32);}

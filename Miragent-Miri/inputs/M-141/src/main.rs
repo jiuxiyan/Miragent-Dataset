@@ -1,10 +1,7 @@
-
-
+#![feature(core_intrinsics)]
 
 fn main() {
-    let x = Box::new(42);
     unsafe {
-        let f = std::mem::transmute::<Box<i32>, fn()>(x);
-        f()
+        let _x: f32 = core::intrinsics::frem_fast(f32::NAN, 3.2);
     }
 }

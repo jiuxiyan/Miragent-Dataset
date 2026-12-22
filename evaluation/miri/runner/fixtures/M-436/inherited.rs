@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=42i32;let y:&dyn std::fmt::Debug=&x;assert_eq!(format!("{:?}",y),"42");}

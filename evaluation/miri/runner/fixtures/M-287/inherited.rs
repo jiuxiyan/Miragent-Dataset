@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_live_domain(){for _ in 0..7{main();}}#[test]fn independent_live_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn static_is_unchanged(){main();assert_eq!(X,5);}#[test]fn repeatable(){for _ in 0..8{main();}}

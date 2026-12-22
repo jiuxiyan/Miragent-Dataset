@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7i32;let mut b=[0u8;32];unsafe{b.as_mut_ptr().add(1).cast::<*const i32>().write_unaligned(&x);let p=b.as_ptr().add(1).cast::<*const i32>().read_unaligned();assert_eq!(*p,7);}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_live_domain(){for _ in 0..7{main();}}#[test]fn independent_live_domain(){main();}

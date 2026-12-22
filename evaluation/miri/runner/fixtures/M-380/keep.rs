@@ -1,15 +1,31 @@
-// 新增独立检查（structural 范围：程序没有 main 之外的接口，只能观察入口完成性）。
-// 原题经对齐 1 的指针加载 [u32; 0]，Miri 报告 Undefined Behavior 并中止，该测试失败；
-// 修复后的入口每次调用都应正常返回。入口 panic 时 catch_unwind 捕获到 panic，completed 小于 8。
-// 该观察只依赖每个程序都有的 main，不引用任何其他名字；两个配置下预期相同。
+// Preservation tests for M-380.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
+fn keep_accepts_scalar_value_boundaries() {
     let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
+    for value in ['\u{D7FF}', '\u{E000}', '\u{FFFD}', '\u{10000}'] {
+        let ok = std::panic::catch_unwind(|| switch_int(&value)).is_ok();
         completed += usize::from(ok);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs1", completed, 4, 3);
+}
+
+
+
+#[test]
+fn keep_takes_explicit_raw_pointers() {
+    let a = '\u{7F}';
+    let b = '\u{80}';
+    let pa: *const char = &a;
+    let pb: *const char = std::ptr::from_ref(&b);
+    switch_int(pa);
+    switch_int(pb);
+    __miragent_observe("obs2", (a as u32, b as u32), (0x7F, 0x80), (0xFFFD, 0x80));
 }

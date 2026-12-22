@@ -1,9 +1,11 @@
-# 默认 fr-8
+# fr-8 default protocol
 
-[运行说明](../README.md) · [交接协议](PROTOCOL.zh.md) · [离线浏览](index.html) · [逐题表](index.zh.csv) · [覆盖表](coverage.zh.csv) · [机器清单](tasks.jsonl) · [逐配置表](requirements.csv) · [语义规则](heldout.jsonl) · [合同](suite.json) · [切分](units.csv) · [版本](manifest.json)
+[Evaluation guide](../README.md) · [Handoff protocol](PROTOCOL.md) · [Offline browser](index.html) · [Task index](index.csv) · [Goal coverage](coverage.csv) · [Catalog](tasks.jsonl) · [Configurations](requirements.csv) · [Semantic rules](heldout.jsonl) · [Suite](suite.json) · [Splits](units.csv) · [Release](manifest.json)
 
-沿用 [fr-7](../P5.139/) 全部 119 题、111 个计分组、输入和 456 个目标配置。每个 heldout 的 inherited 保留原有判据，supplements 增加 127 个必检子项。合计 248 个保持项、3 个纠正项，仍按每题一个语义槽计分。108 题各有 2 项，9 题各有 3 项，A-089 与 L-014 各有 4 项。纠正项分属 A-089、L-014 和 L-015。
+fr-8 retains all 119 [fr-7](../P5.139/) tasks, 111 scoring groups, input files and 456 target configurations. Each semantic slot keeps its original criteria under `inherited`. The `supplements` lists add 127 required checks, bringing the total to **248 preservation checks and three corrections**.
 
-[原受控验收摘要](acceptance.json) 保留原始字节。该历史回读覆盖 124 个继承子项与 127 个新增子项，没有运行方法候选，也没有独立人工复核。受控材料和原验证器请参考[历史说明](../README.md#历史核验范围)。
+Each task still has one semantic slot. There are 108 tasks with two checks each, nine with three, and two with four (R-061 and R-096). Corrections apply to R-061, R-096 and R-097.
 
-通过仅表示满足所列行为约束。A-001 的另一种取出顺序、A-037 的完整解码和 L-005 的另一种紧凑输入只有参考端证据。A-037 的现有检查限于指令对象。A-005 的失败区直接重试与 L-054 的复合编辑仍有争议。
+The [historical acceptance summary](acceptance.json) covers the 124 inherited and 127 additional checks from the original controlled release. It reports no method trials or independent human review. See [historical verification](../README.md#historical-verification) for the scope of that record.
+
+Passing a check establishes only the listed behavior. Evidence for another removal order in R-001, full decoding in R-032 and another compact input in R-091 came from the reference version alone. The current R-032 check covers the instruction object. Retrying the failed region directly in R-003 and combining edits in R-114 remain disputed.

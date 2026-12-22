@@ -1,30 +1,20 @@
 
 
 
-use std::thread::spawn;
+trait T1 {
+    #[allow(dead_code)]
+    fn method1(self: Box<Self>);
+}
+trait T2 {
+    fn method2(self: Box<Self>);
+}
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
-
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+impl T1 for i32 {
+    fn method1(self: Box<Self>) {}
+}
 
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
-    unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            let _val = *c.0;
-        });
-
-        let j2 = spawn(move || {
-            let c = c;
-            *c.0 = 64;
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-    }
+    let r = Box::new(0) as Box<dyn T1>;
+    let r2: Box<dyn T2> = unsafe { std::mem::transmute(r) };
+    r2.method2();
 }

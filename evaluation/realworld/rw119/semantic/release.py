@@ -7,7 +7,7 @@ from ..pins import FROZEN
 
 VERSION = 'fr-8'
 FR7 = sc.fr7.PIN
-PIN = '81de5994e9e586550a89778d883847ce0d7978a3497901782c8006d9052313d3'
+PIN = 'a2a5ffaa9c79f52164d453f824aebab45c6f380715f51c7c337303c1c018e194'
 
 
 def registry():

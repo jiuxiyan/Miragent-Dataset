@@ -1,11 +1,15 @@
 
 
+use std::ptr::{self, addr_of_mut};
+
+
+
+
 
 fn main() {
-    let p = {
-        let b = Box::new(42);
-        &*b as *const i32
-    };
-    let x = unsafe { *p };
-    panic!("this should never print: {}", x);
+    let mut inner = ptr::without_provenance::<i32>(24);
+    let outer = addr_of_mut!(inner).cast::<Box<i32>>();
+
+
+    let _val = unsafe { addr_of_mut!(**outer) };
 }

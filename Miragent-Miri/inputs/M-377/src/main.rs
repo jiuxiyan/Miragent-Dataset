@@ -1,12 +1,10 @@
+#![allow(invalid_value)]
 
-
+union MyUninit {
+    init: (),
+    uninit: [bool; 1],
+}
 
 fn main() {
-
-
-    let x = [2u32, 3];
-    let x = (x.as_ptr() as *const u8).wrapping_offset(3) as *const u32;
-
-
-    let _x = unsafe { *x };
+    let _b = unsafe { MyUninit { init: () }.uninit };
 }

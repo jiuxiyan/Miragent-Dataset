@@ -1,8 +1,17 @@
+#![feature(core_intrinsics, portable_simd)]
+
+use std::intrinsics::simd::*;
+use std::simd::*;
+
 fn main() {
-    let x = &[0i32; 2];
-    let x = x.as_ptr().wrapping_add(1);
+    unsafe {
+        let buf = [0u32; 5];
 
-    let _ = unsafe { x.byte_offset(usize::MAX as isize) };
+        simd_masked_load::<_, _, _, { SimdAlign::Element }>(
+            i32x4::splat(-1),
 
-    let _ = unsafe { x.byte_add(usize::MAX) };
+            buf.as_ptr().byte_offset(1),
+            i32x4::splat(0),
+        );
+    }
 }

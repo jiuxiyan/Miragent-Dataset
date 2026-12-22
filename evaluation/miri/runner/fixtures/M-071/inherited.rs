@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let mut x=9;unsafe{*(&mut x as*mut i32)=0};assert_eq!(x,0);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..5{main();}}#[test]fn independent_ordered_effect(){let mut b=Box::new(0usize);*b=2;assert_eq!(*b,2);}

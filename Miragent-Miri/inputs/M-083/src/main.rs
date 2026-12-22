@@ -1,33 +1,25 @@
 
 
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread::spawn;
-
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
-
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering, fence};
+use std::thread;
+use std::time::Duration;
 
 fn main() {
-    let mut a = AtomicUsize::new(0);
-    let b = &mut a as *mut AtomicUsize;
-    let c = EvilSend(b);
-    unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            let atomic_ref = &mut *c.0;
-            atomic_ref.store(32, Ordering::SeqCst)
-        });
+    static mut V: u32 = 0;
+    let a = Arc::new(AtomicUsize::default());
+    let b = a.clone();
+    thread::spawn(move || {
+        unsafe { V = 1 }
+        b.store(1, Ordering::SeqCst);
+    });
+    thread::sleep(Duration::from_millis(100));
+    fence(Ordering::SeqCst);
 
-        let j2 = spawn(move || {
-            let c = c;
-            let atomic_ref = &mut *c.0;
-            *atomic_ref.get_mut()
-        });
+    assert_eq!(a.load(Ordering::Relaxed), 1);
 
-        j1.join().unwrap();
-        j2.join().unwrap();
-    }
+
+
+    unsafe { V = 2 }
 }

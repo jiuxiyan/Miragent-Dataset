@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){for x in [-1i32,0,41]{let m=std::mem::MaybeUninit::new([x]);let a=unsafe{m.assume_init()};assert_eq!(a[0]+1,x+1);}}

@@ -1,23 +1,23 @@
-# Real-world 语义检查
+# Real-world semantic checks
 
-这个目录供评测端使用。公开客户端包含具体断言，不得放入方法输入或用于同轮候选选择。请按[总说明](../../README.md)配置独立运行目录，在评测端封存历史后执行测量。方法端只接收单题导出文件。
+This directory belongs to the evaluator. The public clients contain concrete assertions. Keep them out of method inputs and candidate selection. Follow the [runner guide](../README.md) to set up an isolated workspace and seal histories before measurement. The method should receive only the current task’s export.
 
-## 251 个子项
+## All 251 components
 
-| 范围 | 数量 | 来源与调用方式 |
+| Scope | Count | Source and invocation |
 |---|---:|---|
-| 继承 A 系列 | 90 | `cases/<ID>/inherited/main.rs`，原客户端普通运行，核对输出的完整字节摘要 |
-| 继承 L 系列 | 34 | 33 个独立测试调用共用 31 份源文件，另有 L-038 的原包内置测试子集。运行参数见 [legacy.json](legacy.json) |
-| 新增主检查 | 119 | 每题的 `primary.rs`，无参数执行 |
-| 新增专项 | 7 | 对应题的 `focus.rs`，无参数执行 |
-| 新增纠正 | 1 | A-089 的 `ownership.rs`，无参数执行 |
+| Inherited cohort A | 90 | Run `cases/<ID>/inherited/main.rs` normally and compare the digest of the complete output |
+| Inherited cohort L | 34 | 33 test invocations use 31 client files. R-105 uses a subset of its in-package tests. See [legacy.json](legacy.json) for arguments |
+| Additional primary checks | 119 | Run each task’s `primary.rs` without arguments |
+| Additional focused checks | 7 | Run the applicable task’s `focus.rs` without arguments |
+| Additional correction | 1 | Run `ownership.rs` for R-061 without arguments |
 
-每个客户端都与[冻结合同](../../P5.145/heldout.jsonl)中的 client 摘要关联。L-038 使用原包内置测试，先列出清单，按登记的名称摘要排除原目标并核对剩余四项，再执行普通测试。L-014 和 L-015 复用同一份客户端分别做原生保持检查和解释器纠正检查。三项纠正检查要求满足纠正后的语义，原始源码在这些检查上会失败。
+Each client is bound to its digest in the [registered contract](../../P5.145/heldout.jsonl). For R-105, the runner lists the tests in the original package, identifies the excluded target by the digest of its name, checks the remaining four names and runs those four ordinary tests. In R-096 and R-097, each task reuses a client for a native preservation check and an interpreter correction check. The original sources should fail all three correction checks.
 
-## 构建与证据
+## Builds and evidence
 
-- 每题目录的 Cargo.toml 和 Cargo.lock 用于新增子项。继承子项优先使用 `inherited/` 中的同名文件，否则复用题目录文件。L-038 以候选本身为工程。所有构建使用当前候选，依赖按锁筛选，禁止运行时联网更新。
-- A-066、A-091、A-094 的旧清单声明了其他历史二进制。当前只提供并选择 `control_private`。A-097 和 A-107 旧清单锁定注册表发布包，运行时用 Cargo 的 `paths` 将该依赖指向候选，沿用新增客户端的 `--cap-lints=warn`，避免原有注册表依赖切换到路径依赖后因警告升级而拒绝构建。每次原生编译前都用 Cargo metadata 检查候选与客户端入口。
-- [environments.json](environments.json) 保存历史环境标识及工具摘要。默认重测锁定编译工具和依赖，宿主与重建的解释器支持文件以本轮环境清单为准。严格模式还核对登记的宿主信息和相应支持文件，缺失或不匹配时无法给出通过结论。
-- [verify()](bundle.py) 核对逐题输入、环境、处理顺序和总量。它只做静态检查。[measure(ctx, held)](__init__.py) 在新工作目录内构建并运行，从当前进程获取退出状态与原始输出，返回 [fr-8 交接协议](../../P5.145/PROTOCOL.zh.md) 的完整 `all_of` 对象。历史成功记录不参与候选判定。任一子项未决，整槽未决。
-- 新增客户端保留了冻结源码中用于校准的参数处理。候选测量只允许空参数，目录不含独立校准样本、历史日志和参考修复。通过仅表示满足已登记的普通行为约束，正式计分还需要该题所有目标配置的独立结果。
+- Each task’s `Cargo.toml` and `Cargo.lock` apply to its additional components. Inherited checks use the corresponding files in `inherited/` if present, otherwise the task-level files. For R-105 the candidate itself is the project. Every build uses the current candidate and locked dependencies. Runtime dependency updates are disabled.
+- The old manifests for R-052, R-063 and R-065 declare additional historical binaries. Only `control_private` is provided and selected for those inherited checks. The old manifests for R-068 and R-078 lock registry releases. Cargo `paths` overrides point these dependencies to the candidate. The runner keeps the additional clients’ `--cap-lints=warn` setting so the transition from registry to path dependency does not promote warnings to build errors. Cargo metadata checks both the candidate and client entry point before each native build.
+- [environments.json](environments.json) records historical environment IDs and tool digests. Default remeasurement pins build tools and dependencies. The current environment inventory identifies the host and rebuilt interpreter support files. Strict mode additionally checks the registered host and support files. A missing or mismatched required component prevents a pass.
+- [verify()](bundle.py) statically checks task inputs, environments, ordering and counts. [measure(ctx, held)](__init__.py) builds and runs in a fresh workspace, reads current process status and raw streams, and returns the complete `all_of` object defined by the [fr-8 protocol](../../P5.145/PROTOCOL.md). Historical successes do not enter candidate verdicts. An unresolved component leaves the entire slot unresolved.
+- Additional clients preserve their original argument handling for calibration. Candidate measurement always passes an empty argument list. This directory contains no separate calibration corpus, historical logs or reference repairs. Passing establishes only the listed behaviors. Official scoring also requires independent results for every target configuration.

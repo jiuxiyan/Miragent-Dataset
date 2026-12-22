@@ -1,9 +1,9 @@
 #![feature(core_intrinsics)]
 
+use std::intrinsics::float_to_int_unchecked;
+
 fn main() {
     unsafe {
-        use std::intrinsics::*;
-
-        ctlz_nonzero(0u8);
+        float_to_int_unchecked::<f32, u32>(-f32::NAN);
     }
 }

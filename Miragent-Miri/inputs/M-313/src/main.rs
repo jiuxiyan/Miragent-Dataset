@@ -1,17 +1,37 @@
-#![feature(core_intrinsics, custom_mir)]
-use std::intrinsics::mir::*;
 
-#[custom_mir(dialect = "runtime")]
-fn main() {
-    mir! {
-        let val: i32;
-        let _val2: i32;
-        {
-            StorageLive(val);
-            val = 42;
-            StorageLive(val);
-            _val2 = val;
-            Return()
-        }
-    }
+
+
+
+pub fn main() {
+    let mut x: u32 = 42;
+
+    let ptr_base = &mut x as *mut u32;
+    let ref1 = unsafe { &mut *ptr_base };
+    let ref2 = unsafe { &mut *ptr_base };
+
+    let int1 = ref1 as *mut u32 as usize;
+    let wild = int1 as *mut u32;
+
+    let reb = unsafe { &mut *wild };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    *reb = 13;
+
+    let _fail = *ref2;
 }

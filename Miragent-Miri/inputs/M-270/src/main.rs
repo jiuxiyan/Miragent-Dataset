@@ -1,13 +1,12 @@
 
 
-fn inner(x: &mut i32, f: fn(&mut i32)) {
 
-    f(x)
-}
 
 fn main() {
-    inner(Box::leak(Box::new(0)), |x| {
-        let raw = x as *mut _;
-        drop(unsafe { Box::from_raw(raw) });
-    });
+    let x = &mut 42;
+    let xraw = x as *mut _;
+    let xref = unsafe { &mut *xraw };
+    let xref_in_mem = Box::new(xref);
+    let _val = unsafe { *xraw };
+    let _val = *xref_in_mem;
 }

@@ -1,16 +1,38 @@
-// 新增独立检查（structural 范围）。核心操作全部在 race 内部的线程闭包里完成，
-// 读取结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若读取线程没有被等待，它对 local 的读取与 race 返回时的栈帧释放构成数据竞争，
-// Miri 报告 UB，该测试失败；读取若落到释放之后同样被 Miri 拒绝。
-// 该观察不依赖调度：official-deterministic 与 default-strict 两个配置下预期相同。
+// Preservation tests for M-106.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_identity_on_fresh_values() {
+    let out = [callee(S(-753)).0, callee(S(991)).0, callee(S(1)).0, callee(S(-2)).0];
+    __miragent_observe("obs1", out, [-753, 991, 1, -2], [-752, 992, 2, -1]);
+}
+
+
+#[test]
+fn keep_moved_local_keeps_payload() {
+    let staging = S(42);
+    let non_copy = staging;
+    let returned = callee(non_copy);
+    __miragent_observe("obs2", returned.0, 42, 0);
+}
+
+
+#[test]
+fn keep_neighbors_of_extremes_and_sequence() {
+    let low = callee(S(i32::MIN + 1)).0;
+    let high = callee(S(i32::MAX - 1)).0;
+    let mut chain = callee(S(5));
+    let mut seq = [0i32; 4];
+    for slot in seq.iter_mut() {
+        chain = callee(chain);
+        *slot = chain.0;
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe(
+        "obs3",
+        (low, high, seq),
+        (-2147483647, 2147483646, [5, 5, 5, 5]),
+        (-2147483647, 2147483646, [6, 7, 8, 9]),
+    );
 }

@@ -1,3 +1,3 @@
 #[test] fn repaired_entry_completes(){main();}
-#[test] fn accepts_and_preserves_pairs(){for pair in [(-1,0),(0,42),(i32::MAX,i32::MIN)]{let(a,b)=pair;foo((&a,&b));assert_eq!((a,b),pair);}}
-#[test] fn repeated_valid_calls_are_noops(){let(a,b)=(7,9);for _ in 0..8{foo((&a,&b));assert_eq!((a,b),(7,9));}}
+#[test] fn returns_some_second_field(){for pair in [(0,1),(-7,9),(i32::MIN,i32::MAX)]{let mut value=pair;assert_eq!(foo(&mut value).copied(),Some(pair.1));assert_eq!(value,pair);}}
+#[test] fn never_returns_none_on_valid_input(){let mut value=(4,5);for _ in 0..8{assert_eq!(foo(&mut value),Some(&5));}}

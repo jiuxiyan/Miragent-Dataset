@@ -1,4 +1,21 @@
+
+
+
+
+
+
+
 fn main() {
 
-    let _val = unsafe { 40000u16.unchecked_add(30000) };
+    let x: &&u32 = unsafe {
+        let x: u32 = 42;
+        &&*&raw const x
+    };
+
+
+    let _ = || {
+        match x {
+            &&_y => {}
+        }
+    };
 }

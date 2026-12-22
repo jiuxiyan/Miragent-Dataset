@@ -1,10 +1,15 @@
+#![feature(core_intrinsics, repr_simd)]
 
+use std::intrinsics::simd::simd_rem;
 
+#[repr(simd)]
+#[allow(non_camel_case_types)]
+struct i32x2([i32; 2]);
 
 fn main() {
-    let ptr = Box::into_raw(Box::new(0u32));
-
     unsafe {
-        let _val = (1 as *mut u8).offset(ptr as isize);
+        let x = i32x2([1, 1]);
+        let y = i32x2([1, 0]);
+        simd_rem(x, y);
     }
 }

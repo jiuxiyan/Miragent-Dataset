@@ -2,14 +2,15 @@
 
 
 
-fn foo(_: Option<&i32>) {}
+fn foo(x: &mut (i32, i32)) -> &i32 {
+    let xraw = x as *mut (i32, i32);
+    let ret = unsafe { &(*xraw).1 };
+    unsafe { *xraw = (42, 23) };
+    ret
+
+
+}
 
 fn main() {
-    let x = &mut 42;
-    let xraw = x as *mut _;
-    let some_xref = unsafe { Some(&*xraw) };
-    unsafe { *xraw = 42 };
-    foo(some_xref);
-
-
+    foo(&mut (1, 2));
 }

@@ -1,15 +1,41 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，取地址的结果只在 main 内部使用，
-// 外部只能观察修复后的入口能否重复完成。
-// 若访问 `**outer` 时 inner 里仍是没有来源（provenance）的悬垂值，物化出的 Box 是悬垂的 Box，
-// Miri 报告 constructing invalid value；若入口 panic、断言失败或分配未被释放，该测试同样失败。
-// 该观察与是否开启 Stacked Borrows 无关：official-no-stacked 与 default-strict 下预期相同。
+// Preservation tests for M-067.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        completed += usize::from(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok());
+fn keep_array_element_identity() {
+    let mut data = [10, 20, 30];
+    let p = &mut data[1] as *mut i32;
+    let r = unsafe { make_ref(p) };
+    let same_address = r as *mut i32 == p;
+    let before = *r;
+    *r = 22;
+    __miragent_observe("obs1", (same_address, before, data), (true, 20, [10, 22, 30]), (true, 20, [22, 20, 30]));
+}
+
+
+#[test]
+fn keep_read_back_after_write() {
+    let mut x = 7;
+    let p = &mut x as *mut i32;
+    let r = unsafe { make_ref(p) };
+    *r = 40;
+    let read_back = *r;
+    __miragent_observe("obs2", (read_back, x), (40, 40), (40, 7));
+}
+
+
+#[test]
+fn keep_reads_track_storage() {
+    let mut seen = [0i32; 4];
+    for (slot, initial) in seen.iter_mut().zip([i32::MIN + 1, -8, 8, i32::MAX - 1]) {
+        let mut x = initial;
+        let r = unsafe { make_ref(&mut x) };
+        *slot = *r;
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs3", seen, [-2147483647, -8, 8, 2147483646], [-8, -2147483647, 8, 2147483646]);
 }

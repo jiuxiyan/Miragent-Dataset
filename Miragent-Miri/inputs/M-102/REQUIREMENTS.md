@@ -1,17 +1,62 @@
-# M-102 · 任务约束
+# M-102 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；三个线程的线程体是 main 内部的闭包，不是顶层函数）
-  - `SYNC`：static SYNC: AtomicUsize（crate 根的静态变量；初值 0，三个线程经它传递信号）
-- 修复后的 `main` 仍须完成核心操作：
-  - 必须：调用 `spawn`（`spawn(..)`、`.spawn(..)`，带尖括号的限定写法亦可）
-  - 至少其一：经指针写入 `*p = v`（含 `*p += v` 等复合赋值）、方法调用 `.write(..)`、调用 `write`（`write(..)`、`.write(..)`，带尖括号的限定写法亦可）
-  - 至少其一：经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）、调用 `read`（`read(..)`、`.read(..)`，带尖括号的限定写法亦可）
-  - 至少其一：调用 `store`（`store(..)`、`.store(..)`，带尖括号的限定写法亦可）、调用 `swap`（`swap(..)`、`.swap(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange`（`compare_exchange(..)`、`.compare_exchange(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange_weak`（`compare_exchange_weak(..)`、`.compare_exchange_weak(..)`，带尖括号的限定写法亦可）
-  - 至少其一：调用 `load`（`load(..)`、`.load(..)`，带尖括号的限定写法亦可）、调用 `swap`（`swap(..)`、`.swap(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange`（`compare_exchange(..)`、`.compare_exchange(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange_weak`（`compare_exchange_weak(..)`、`.compare_exchange_weak(..)`，带尖括号的限定写法亦可）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
-评测会在同一进程内多次调用 `main`：原题的 `static` 变量在调用之间保留其值，修复后的程序在连续调用下同样不得出现未定义行为。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `Foo` — `trait Foo: PartialEq<i32> + std::fmt::Debug + Send + Sync`
+  Crate root
+
+- `Foo::a` — `fn a(&self) -> i32 { 10 }`
+  Default method of trait Foo at the crate root, declared with `#[allow(dead_code)]`
+
+- `Foo::z` — `fn z(&self) -> i32 { 11 }`
+  Default method of trait Foo at the crate root, declared with `#[allow(dead_code)]`
+
+- `Foo::y` — `fn y(&self) -> i32 { 12 }`
+  Default method of trait Foo at the crate root, declared with `#[allow(dead_code)]`
+
+- `Bar` — `trait Bar: Foo`
+  Crate root
+
+- `Bar::b` — `fn b(&self) -> i32 { 20 }`
+  Default method of trait Bar at the crate root, declared with `#[allow(dead_code)]`
+
+- `Bar::w` — `fn w(&self) -> i32 { 21 }`
+  Default method of trait Bar at the crate root, declared with `#[allow(dead_code)]`
+
+- `Baz` — `trait Baz: Bar`
+  Crate root
+
+- `Baz::c` — `fn c(&self) -> i32 { 30 }`
+  Default method of trait Baz at the crate root, declared with `#[allow(dead_code)]`
+
+- `<i32 as Foo>::a` — `fn a(&self) -> i32 { 100 }`
+  impl Foo for `i32` at the crate root
+
+- `<i32 as Bar>::b` — `fn b(&self) -> i32 { 200 }`
+  impl Bar for `i32` at the crate root
+
+- `<i32 as Baz>::c` — `fn c(&self) -> i32 { 300 }`
+  impl Baz for `i32` at the crate root
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `a(..)` or `.a(..)`. Angle-bracket qualification is allowed.
+  - Call `z(..)` or `.z(..)`. Angle-bracket qualification is allowed.
+  - Call `y(..)` or `.y(..)`. Angle-bracket qualification is allowed.
+  - Call `eq(..)` or `.eq(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

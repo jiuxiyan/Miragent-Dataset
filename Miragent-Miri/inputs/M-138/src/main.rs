@@ -1,9 +1,5 @@
-
-
-
+#![feature(core_intrinsics)]
 fn main() {
-    let b = Box::new(42);
-    let g = unsafe { std::mem::transmute::<&Box<usize>, &fn(i32)>(&b) };
 
-    (*g)(42)
+    unsafe { std::intrinsics::exact_div(-19i8, 2) };
 }

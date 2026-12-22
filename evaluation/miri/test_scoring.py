@@ -315,7 +315,7 @@ class ReleasedTasks(unittest.TestCase):
         self.assertNotEqual(self.suite['suite'], self.suite['measurement_suite'])
 
     def test_no_patch_and_method_timeout(self):
-        rows = [submission(t['id'], 'method_timeout' if t['id'] == 'M-019' else 'no_patch')
+        rows = [submission(t['id'], 'method_timeout' if t['id'] == 'M-017' else 'no_patch')
                 for t in self.suite['tasks']]
         out = s.Round(self.history(rows), self.suite, self.held).score()
         self.assertEqual((out['denominator'], out['group_count'], out['failed']), (407, 406, 407))
@@ -325,14 +325,14 @@ class ReleasedTasks(unittest.TestCase):
                          {'dual': 82, 'specified': 325})
 
     def test_no_result_for_missing_case(self):
-        rows = [submission(t['id'], 'no_patch') for t in self.suite['tasks'] if t['id'] != 'M-019']
+        rows = [submission(t['id'], 'no_patch') for t in self.suite['tasks'] if t['id'] != 'M-017']
         out = s.Round(self.history(rows), self.suite, self.held).score()
         self.assertEqual((out['unresolved'], out['failed']), (1, 406))
         self.assertIsNone(out['rate'])
         self.assertIsNone(out['group_macro_rate'])
 
     def test_shared_choice_and_independent_evaluation(self):
-        rows = [submission(i) for i in ['M-274', 'M-361']]
+        rows = [submission(i) for i in ['M-252', 'M-336']]
         trial = s.Round(self.history(rows), self.suite, self.held)
         a, b = trial.request['requests']
         self.assertEqual(a['source_sha256'], b['source_sha256'])
@@ -345,13 +345,13 @@ class ReleasedTasks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 s.Round(self.history(bad), self.suite, self.held)
         cases = {i: dict(status='pass', outcome='pass') for i in trial.tasks}
-        cases['M-274'] = dict(status='failed', outcome='entry_violation')
+        cases['M-252'] = dict(status='failed', outcome='entry_violation')
         report = s.aggregate(cases, trial.groups)
         self.assertEqual((report['rate'], report['group_macro_rate']), (406 / 407, 405.5 / 406))
 
     def test_unlisted_task_and_foreign_release(self):
         with self.assertRaises(ValueError):
-            s.Round(self.history([submission('M-000')]), self.suite, self.held)
+            s.Round(self.history([submission('INVALID')]), self.suite, self.held)
         history = dict(self.history([]), suite=self.suite['measurement_suite'])
         with self.assertRaises(ValueError):
             s.Round(history, self.suite, self.held)
@@ -362,7 +362,7 @@ class ReleasedTasks(unittest.TestCase):
         from common import read
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp).resolve()
-            ids = ['M-321', 'M-330', 'M-331', 'M-347']
+            ids = ['M-296', 'M-305', 'M-306', 'M-322']
             files = release.method_files(set(ids))
             dataset.write_tree(tmp / 'inputs', files)
             trial = s.Round(self.history([submission(i) for i in ids]), self.suite, self.held)
@@ -373,7 +373,7 @@ class ReleasedTasks(unittest.TestCase):
                 self.assertEqual(read(dest / trial.tasks[i]['editable'][0]), b'fn main() {}')
                 for name in trial.tasks[i]['support']:
                     self.assertEqual(read(dest / name), files[i + '/' + name])
-            for name in ('M-321/utils/mod.rs', 'M-321/REQUIREMENTS.md'):
+            for name in ('M-296/utils/mod.rs', 'M-296/REQUIREMENTS.md'):
                 (tmp / 'inputs' / name).write_bytes(b'changed\n')
                 with self.assertRaises(ValueError):
                     dataset.handoff(trial, trial.request, tmp / 'inputs', tmp / 'bad')
@@ -386,7 +386,7 @@ class ReleasedTasks(unittest.TestCase):
         for row in records(INPUTS / 'inputs.jsonl'):
             body = (INPUTS / row['id'] / 'REQUIREMENTS.md').read_text()
             self.assertIn(row['editable'][0], body)
-            self.assertIn('核心操作', body)
+            self.assertIn('core operation', body)
 
     def test_relative_input_path(self):
         import argparse
@@ -402,9 +402,9 @@ class ReleasedTasks(unittest.TestCase):
     def test_export_filter(self):
         import release
         self.assertEqual(len(release.method_files()), 837)
-        self.assertEqual(len(release.method_files({'M-019'})), 5)
+        self.assertEqual(len(release.method_files({'M-017'})), 5)
         with self.assertRaises(ValueError):
-            release.method_files({'M-000'})
+            release.method_files({'INVALID'})
 
 
 if __name__ == '__main__':

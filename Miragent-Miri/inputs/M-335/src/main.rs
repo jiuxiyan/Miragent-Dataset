@@ -1,15 +1,22 @@
 
 
 
-fn inner(x: &mut i32, f: fn(*mut i32)) {
+
+pub fn main() {
+    let mut x: u32 = 0;
+
+    let ref1 = &mut x;
+
+    let int = ref1 as *mut u32 as usize;
+    let wild = int as *mut u32;
+
+
+    unsafe { wild.write(41) };
 
 
 
-    f(x)
-}
+    let _y = x;
 
-fn main() {
-    inner(Box::leak(Box::new(0)), |raw| {
-        drop(unsafe { Box::from_raw(raw) });
-    });
+
+    unsafe { wild.write(0) };
 }

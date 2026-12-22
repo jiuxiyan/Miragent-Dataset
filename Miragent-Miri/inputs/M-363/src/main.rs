@@ -1,44 +1,23 @@
 
 
 
+#![allow(dropping_copy_types)]
 
-pub fn main() {
-    let mut x: u32 = 42;
+use std::alloc::{Layout, alloc, dealloc};
+use std::slice::from_raw_parts;
 
-    let ref_base = &mut x;
-
-    let int1 = ref_base as *mut u32 as usize;
-    let wild = int1 as *mut u32;
-
-    let reb = unsafe { &mut *wild };
-    let ptr_reb = reb as *mut u32;
-    let ref1 = unsafe { &mut *ptr_reb };
-    let ref2 = unsafe { &mut *ptr_reb };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    *ref1 = 13;
-
-    let _fail = *ref2;
+fn main() {
+    let layout = Layout::from_size_align(32, 8).unwrap();
+    unsafe {
+        let ptr = alloc(layout);
+        *ptr = 0x41;
+        *ptr.add(1) = 0x42;
+        *ptr.add(2) = 0x43;
+        *ptr.add(3) = 0x44;
+        *ptr.add(16) = 0x00;
+        let slice1 = from_raw_parts(ptr, 16);
+        let slice2 = from_raw_parts(ptr.add(16), 16);
+        drop(slice1.cmp(slice2));
+        dealloc(ptr, layout);
+    }
 }

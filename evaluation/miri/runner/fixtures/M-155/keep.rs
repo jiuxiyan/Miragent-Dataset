@@ -1,7 +1,10 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，减法结果被丢弃，
-// 只能观察修复后的入口能否重复完成；若入口泄漏内存，Miri 会在进程结束时报告。
+// Preservation tests for M-155.
 
-// 观察 1：入口连续调用 8 次都不 panic
+
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;

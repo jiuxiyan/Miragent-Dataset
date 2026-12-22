@@ -1,57 +1,31 @@
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
+
+use std::intrinsics::mir::*;
+use std::num::NonZero;
 
 
+#[allow(unused)]
+enum Option<T> {
+    None,
+    Some(T),
+}
+use Option::*;
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread::{sleep, spawn};
-use std::time::Duration;
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn set_discriminant(ptr: &mut Option<NonZero<i32>>) {
+    mir! {
+        {
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+            SetDiscriminant(*ptr, 1);
 
-static SYNC: AtomicUsize = AtomicUsize::new(0);
+            Return()
+        }
+    }
+}
 
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
-
-
-
-
-
-
-
-
-
-    unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            *c.0 = 1;
-            SYNC.store(1, Ordering::Release);
-            sleep(Duration::from_millis(200));
-            SYNC.store(3, Ordering::Relaxed);
-        });
-
-        let j2 = spawn(move || {
-
-            SYNC.store(2, Ordering::Relaxed);
-        });
-
-        let j3 = spawn(move || {
-            let c = c;
-            sleep(Duration::from_millis(500));
-            if SYNC.load(Ordering::Acquire) == 3 {
-                *c.0
-            } else {
-                0
-            }
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-        j3.join().unwrap();
-    }
+    let mut v = None;
+    set_discriminant(&mut v);
 }

@@ -1,7 +1,8 @@
-#![feature(core_intrinsics, funnel_shifts)]
-
 fn main() {
-    unsafe {
-        std::intrinsics::unchecked_funnel_shl(1_u32, 2, 32);
-    }
+    let x = &[0i32; 2];
+    let x = x.as_ptr().wrapping_add(1);
+
+    let _ = unsafe { x.byte_offset(usize::MAX as isize) };
+
+    let _ = unsafe { x.byte_add(usize::MAX) };
 }

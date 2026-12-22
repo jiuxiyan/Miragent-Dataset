@@ -1,16 +1,35 @@
-// 新增独立检查（structural 范围）。核心操作（对 f64 值调用 float_to_int_unchecked 转成 u32）
-// 全部在 main 里完成，转换结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若传给 intrinsic 的操作数仍在它的有定义域外（NaN、无穷或截断后超出 u32 范围），
-// Miri 报告 float_to_int_unchecked 的 UB，该测试失败；main panic 同样使它失败。
-// 该观察不依赖解释器配置。
+// Preservation tests for M-170.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_offset_subslice_and_empty_slice() {
+    let x = [3i32; 11];
+    let p: *const [i32] = &x[2..9];
+    let q: *const [i32] = &x[..0];
+    __miragent_observe(
+        "obs1",
+        (unsafe { deref_meta(&p) }, unsafe { deref_meta(&q) }),
+        (7, 0),
+        (6, 0),
+    );
+}
+
+
+#[test]
+fn keep_b_counts_elements_not_bytes() {
+    let data = [10i32, 20, 30, 40];
+    let p: *const [i32] = &data;
+    __miragent_observe("obs2", unsafe { deref_meta(&p) }, 4, 16);
+}
+
+
+#[test]
+fn keep_c_long_slice_is_not_truncated() {
+    let big = [0i32; 300];
+    let p: *const [i32] = &big;
+    let slot = std::mem::MaybeUninit::new(p);
+    __miragent_observe("obs3", unsafe { deref_meta(slot.as_ptr().cast()) }, 300, 44);
 }

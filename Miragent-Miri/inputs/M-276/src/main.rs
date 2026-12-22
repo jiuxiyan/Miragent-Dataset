@@ -1,21 +1,11 @@
 
-
-
-
-
-struct Thing<'a> {
-    sli: &'a mut [i32],
+fn foo(x: &mut (i32, i32)) -> &mut i32 {
+    let xraw = x as *mut (i32, i32);
+    let ret = unsafe { &mut (*xraw).1 };
+    let _val = unsafe { *xraw };
+    ret
 }
 
 fn main() {
-    let mut t = Thing { sli: &mut [0, 1, 2] };
-    let ptr = t.sli.as_ptr();
-    inner(&mut t);
-    unsafe {
-        let _oof = *ptr;
-    }
-}
-
-fn inner(t: &mut Thing) {
-    let _ = t.sli.as_mut_ptr();
+    foo(&mut (1, 2));
 }

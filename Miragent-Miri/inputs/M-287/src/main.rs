@@ -1,10 +1,12 @@
-#![allow(invalid_reference_casting)]
 
+
+
+static X: usize = 5;
+
+#[allow(mutable_transmutes)]
 fn main() {
-    let target = 42;
-
-    let r#ref = &target;
-    let ptr = r#ref as *const _ as *mut _;
-    unsafe { *ptr = 42 };
-    let _val = *r#ref;
+    unsafe {
+        *std::mem::transmute::<&usize, &mut usize>(&X) = 6;
+        assert_eq!(X, 6);
+    }
 }

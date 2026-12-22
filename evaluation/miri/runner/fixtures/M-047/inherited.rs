@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn both_branches(){assert_eq!(if true{"true !"}else{"false !"},"true !");assert_eq!(if false{"true !"}else{"false !"},"false !");}#[test]fn carrier_matches_two_pointers(){assert_eq!(std::mem::size_of::<TwoPtrs>(),2*std::mem::size_of::<usize>());}
+#[test]fn repaired_entry_completes(){main();}#[test]fn aligned_layout(){assert_eq!(std::mem::align_of::<AlignedI64>(),8);}#[test]fn writable_atomic(){let x=std::sync::atomic::AtomicI64::new(7);assert_eq!(x.load(std::sync::atomic::Ordering::Relaxed),7);}

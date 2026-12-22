@@ -1,1 +1,9 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..5{main();}}#[test]fn independent_ordered_effect(){let a=std::sync::atomic::AtomicU32::new(0);a.store(1,std::sync::atomic::Ordering::Release);assert_eq!(a.load(std::sync::atomic::Ordering::Acquire),1);}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn dynamic_dispatch_preserves_each_slot() {
+    let x=0i32; let baz:&dyn Baz=&x;
+    assert_eq!((baz.a(),baz.z(),baz.y(),baz.b(),baz.w(),baz.c()),(100,11,12,200,21,300));
+}
+#[test] fn direct_dispatch_matches_trait_objects() {
+    let x=7i32; assert_eq!((Foo::a(&x),Foo::z(&x),Foo::y(&x)),(100,11,12));
+    assert_eq!((Bar::b(&x),Bar::w(&x),Baz::c(&x)),(200,21,300));
+}

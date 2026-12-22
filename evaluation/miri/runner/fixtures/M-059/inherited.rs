@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){assert_eq!(std::mem::size_of::<!>(),0);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let mut x=7;let mut r=&mut x;let p=&mut r as*mut&mut i32;unsafe{**p=8};assert_eq!(x,8);}

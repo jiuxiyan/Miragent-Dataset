@@ -1,25 +1,4 @@
-
-
-
-#![allow(dead_code, unused_variables)]
-
-use std::{mem, ptr};
-
-#[repr(packed)]
-struct Foo {
-    x: i32,
-    y: i32,
-}
-
-unsafe fn raw_to_ref<'a, T>(x: *const T) -> &'a T {
-    mem::transmute(x)
-}
-
+#![allow(unnecessary_transmutes)]
 fn main() {
-
-    for _ in 0..20 {
-        let foo = Foo { x: 42, y: 99 };
-        let p: &i32 = unsafe { raw_to_ref(ptr::addr_of!(foo.x)) };
-        let i = *p;
-    }
+    let _b = unsafe { std::mem::transmute::<u8, bool>(2) };
 }

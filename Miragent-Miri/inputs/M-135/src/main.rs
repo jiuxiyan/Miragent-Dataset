@@ -1,7 +1,9 @@
+#![feature(core_intrinsics)]
+
+use std::intrinsics::*;
+
 fn main() {
-    fn f(_: (i32, i32)) {}
-
-    let g = unsafe { std::mem::transmute::<fn((i32, i32)), fn()>(f) };
-
-    g()
+    unsafe {
+        let _n = unchecked_div(1i64, 0);
+    }
 }

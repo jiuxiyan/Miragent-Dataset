@@ -1,10 +1,16 @@
+#![feature(explicit_tail_calls)]
+#![allow(incomplete_features)]
 
-fn foo(_: &mut i32) {}
+fn g(x: *const i32) {
+    let _val = unsafe { *x };
+}
+
+fn f(_x: *const i32) {
+    let local = 0;
+    let ptr = &local as *const i32;
+    become g(ptr)
+}
 
 fn main() {
-    let x = &mut 42;
-    let xraw = x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    let _val = unsafe { *xraw };
-    foo(xref);
+    f(std::ptr::null());
 }

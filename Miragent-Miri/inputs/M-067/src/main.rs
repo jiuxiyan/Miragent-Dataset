@@ -1,15 +1,14 @@
 
 
-use std::ptr::{self, addr_of_mut};
 
-
-
-
+unsafe fn make_ref<'a>(x: *mut i32) -> &'a mut i32 {
+    &mut *x
+}
 
 fn main() {
-    let mut inner = ptr::without_provenance::<i32>(24);
-    let outer = addr_of_mut!(inner).cast::<Box<i32>>();
-
-
-    let _val = unsafe { addr_of_mut!(**outer) };
+    unsafe {
+        let x = make_ref(&mut 0);
+        let val = *x;
+        println!("{}", val);
+    }
 }

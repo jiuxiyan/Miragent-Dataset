@@ -1,17 +1,42 @@
-// 新增独立检查（structural 范围：程序没有 main 之外的接口，写入与两次读取的结果都被丢弃，
-// 外部只能观察修复后的入口能否重复完成）。
-// 若写入落在 ref2 的外来一侧（ref2 仍是写入之前派生的兄弟节点，或是被暴露节点的后代），
-// Tree Borrows 在最后一次读取处报告 read access … is forbidden；若写入经不带来源的基指针落到
-// 兄弟结构上，则在第一次读取处被拒。两种情况下该测试都失败。
-// 该观察不依赖配置：tree-permissive 与 strict-address-preserving 下预期相同。
+// Preservation tests for M-364.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_all_values_at_both_end_fragments() {
+    let source = 0u16;
+    let last = std::mem::size_of::<*const ()>() - 1;
+    let mut matched = 0usize;
+    for val in 0..=255u8 {
+        let first = unsafe { byte_with_provenance(val, &source, 0).assume_init() };
+        let end = unsafe { byte_with_provenance(val, &source, last).assume_init() };
+        if first == val && end == val {
+            matched += 1;
+        }
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs1", matched, 256, 255);
+}
+
+
+#[test]
+fn keep_every_fragment_of_one_value() {
+    let source = 7i32;
+    let mut fragments = [0u8; std::mem::size_of::<*const ()>()];
+    for (idx, slot) in fragments.iter_mut().enumerate() {
+        *slot = unsafe { byte_with_provenance(0xa5, &source, idx).assume_init() };
+    }
+    __miragent_observe("obs2", fragments, [0xa5u8; 8], [0xa5, 0xa5, 0xa5, 0xa5, 0xa5, 0xa5, 0xa5, 0]);
+}
+
+
+#[test]
+fn keep_high_bit_values_keep_their_bits() {
+    let source = 0u64;
+    let first = unsafe { byte_with_provenance(0x80, &source, 3).assume_init() };
+    let second = unsafe { byte_with_provenance(0xfe, &source, 1).assume_init() };
+    let third = unsafe { byte_with_provenance(0xc3, &source, 6).assume_init() };
+    __miragent_observe("obs3", (first, second, third), (0x80, 0xfe, 0xc3), (0xff, 0xff, 0xff));
 }

@@ -1,10 +1,5 @@
-#![allow(invalid_value)]
-
-union MyUninit {
-    init: (),
-    uninit: [bool; 1],
-}
-
 fn main() {
-    let _b = unsafe { MyUninit { init: () }.uninit };
+
+    let x = &() as *const () as *const i8;
+    let _val = unsafe { *x };
 }

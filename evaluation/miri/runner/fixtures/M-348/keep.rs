@@ -1,14 +1,51 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，x 与读到的值都是 main 的局部变量，
-// 写入和读取的结果在 main 返回后不可观察，只能观察修复后的入口能否重复完成；
-// 若入口仍在引用被禁用之后经它读取，Miri 会报告 Undefined Behavior，该测试失败。
+// Preservation tests for M-348.
 
-// 观察 1：入口连续调用 8 次都正常完成
+// keep_identity_and_value_of_i32 → keep_interior_pointer_targets_that_element →
+// keep_successive_results_are_independent → keep_wide_type_value_and_identity →
+
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_identity_and_value_of_i32() {
+    let x = -7i32;
+    let r = unsafe { raw_to_ref(&x) };
+    __miragent_observe("obs1", (*r, std::ptr::eq(r, &x)), (-7, true), (-7, false));
+}
+
+
+#[test]
+fn keep_interior_pointer_targets_that_element() {
+    let data = [10, 20, 30, 40];
+    let middle = unsafe { raw_to_ref(data.as_ptr().add(1)) };
+    __miragent_observe("obs2", (*middle, std::ptr::eq(middle, &data[1])), (20, true), (30, true));
+    let last = unsafe { raw_to_ref(data.as_ptr().add(3)) };
+    __miragent_observe("obs3", (*last, std::ptr::eq(last, &data[3])), (40, true), (30, true));
+}
+
+
+#[test]
+fn keep_successive_results_are_independent() {
+    let (first, second) = (1i32, 2i32);
+    let a = unsafe { raw_to_ref(&first) };
+    let b = unsafe { raw_to_ref(&second) };
+    __miragent_observe("obs4", (*a, *b), (1, 2), (2, 2));
+}
+
+
+#[test]
+fn keep_wide_type_value_and_identity() {
+    let x = 4294967297u64;
+    let r = unsafe { raw_to_ref(&x) };
+    __miragent_observe("obs5", (*r, std::ptr::eq(r, &x)), (4294967297, true), (4294967297, false));
+}
+
+
+
+#[test]
+fn keep_x_field_lives_in_packed_foo() {
+    __miragent_observe("obs6", (std::mem::align_of::<Foo>(), std::mem::size_of::<Foo>()), (1, 8), (4, 8));
 }

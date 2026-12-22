@@ -1,25 +1,39 @@
-// 新增独立检查（direct 范围）。只经保留接口 retarget 观察“调用之后 *x 指向 target 所指对象、target 不变”。
-// 所有输入都在 retarget 的有定义范围内：调用之后只经存入的引用读取，不再经 target 访问所指位置，
-// 所以原版与参考都能运行（双端正对照）。观察按测试名排序后的执行顺序登记：obs1–obs3，然后 obs4。
+// Preservation tests for M-011.
 
-// 观察 1–3：旧目标与 target 的值不同
+
+
+
+
 #[test]
-fn keep_retarget_moves_to_target() {
-    let old = 123u32;
-    let mut alias = &old;
-    let mut target = 307u32;
-    retarget(&mut alias, &mut target);
-    __miragent_observe("obs1", *alias, 307, 123);
-    __miragent_observe("obs2", std::ptr::eq(alias, &target), true, false);
-    __miragent_observe("obs3", target, 307, 123);
+fn keep_adjacent_places_in_one_allocation() {
+    let mut data = [7, 8, 9, 10];
+
+    let (head, tail) = data.split_at_mut(2);
+    safe(&mut head[1], &mut tail[0]);
+    __miragent_observe("obs1", data, [7, 1, 2, 10], [7, 2, 1, 10]);
 }
 
-// 观察 4：旧目标与 target 的值相同，仍须指向 target
+struct Pair {
+    first: i32,
+    second: i32,
+}
+
+
 #[test]
-fn keep_retarget_retargets_equal_values() {
-    let old = 307u32;
-    let mut alias = &old;
-    let mut target = 307u32;
-    retarget(&mut alias, &mut target);
-    __miragent_observe("obs4", std::ptr::eq(alias, &target), true, false);
+fn keep_distinct_fields_of_one_struct() {
+    let mut pair = Pair { first: -5, second: 6 };
+    safe(&mut pair.first, &mut pair.second);
+    __miragent_observe("obs2", (pair.first, pair.second), (1, 2), (-5, 6));
+}
+
+
+#[test]
+fn keep_repeated_calls_on_same_places() {
+    let mut left = 100;
+    let mut right = -100;
+    safe(&mut left, &mut right);
+    left = 40;
+    right = -9;
+    safe(&mut left, &mut right);
+    __miragent_observe("obs3", (left, right), (1, 2), (40, -9));
 }

@@ -1,12 +1,13 @@
-#![feature(core_intrinsics, portable_simd)]
+#![feature(core_intrinsics)]
+#![feature(rustc_attrs)]
 
-use std::intrinsics::simd::simd_funnel_shl;
-use std::simd::*;
+use std::intrinsics::typed_swap_nonoverlapping;
+use std::ptr::addr_of_mut;
 
 fn main() {
+    let mut a = 0_u8;
     unsafe {
-        let x = i32x2::from_array([1, 1]);
-        let y = i32x2::from_array([100, 0]);
-        simd_funnel_shl(x, x, y);
+        let a = addr_of_mut!(a);
+        typed_swap_nonoverlapping(a, a);
     }
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn layouts_are_eight(){assert_eq!(std::mem::size_of::<Foo>(),8);assert_eq!(std::mem::size_of::<Bar>(),8);assert_eq!(std::mem::size_of::<FooBar>(),8);}#[test]fn payload_assignment(){let u=FooBar{foo:Foo{val16:7,val32:9}};let f=unsafe{u.foo};assert_eq!((f.val16,f.val32),(7,9));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_variants_are_distinct(){assert_ne!(std::mem::discriminant(&Foo::A),std::mem::discriminant(&Foo::D));}#[test]fn layout(){assert_eq!(std::mem::size_of::<Foo>(),4);}

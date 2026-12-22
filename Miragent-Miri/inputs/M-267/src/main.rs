@@ -1,20 +1,17 @@
-
-
-
-use std::ptr;
-use std::rc::{Rc, Weak};
-
+use std::cell::UnsafeCell;
 
 fn main() {
-    let strong = Rc::new(Box::new(42));
-    let weak = Rc::downgrade(&strong);
-
-    assert!(ptr::eq(&*strong, Weak::as_ptr(&weak)));
-
-    assert_eq!(42, **unsafe { &*Weak::as_ptr(&weak) });
-
-    drop(strong);
+    unsafe {
+        let c = &UnsafeCell::new(UnsafeCell::new(0));
+        let inner_uniq = &mut *c.get();
 
 
-    assert_eq!(42, **unsafe { &*Weak::as_ptr(&weak) });
+        let inner_shr = &*inner_uniq;
+
+
+        *c.get() = UnsafeCell::new(1);
+
+
+        let _val = *inner_shr.get();
+    }
 }

@@ -1,12 +1,21 @@
-use std::mem;
 
 
+
+
+
+struct Thing<'a> {
+    sli: &'a mut [i32],
+}
 
 fn main() {
-    let ptrs = [(&42, &42)];
+    let mut t = Thing { sli: &mut [0, 1, 2] };
+    let ptr = t.sli.as_ptr();
+    inner(&mut t);
+    unsafe {
+        let _oof = *ptr;
+    }
+}
 
-    let ints: [*const [usize]; 1] = unsafe { mem::transmute(ptrs) };
-
-    let ptr = (&raw const ints[0]).wrapping_byte_add(mem::size_of::<*const ()>()).cast::<&i32>();
-    let _val = unsafe { *ptr.read() };
+fn inner(t: &mut Thing) {
+    let _ = t.sli.as_mut_ptr();
 }

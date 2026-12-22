@@ -1,13 +1,17 @@
-fn inner(x: *mut i32, _y: &mut i32) {
+#![feature(core_intrinsics, custom_mir)]
+use std::intrinsics::mir::*;
 
-
-
-    let _val = unsafe { *x };
-}
-
+#[custom_mir(dialect = "runtime")]
 fn main() {
-    let mut x = 0;
-    let xraw = &mut x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    inner(xraw, xref);
+    mir! {
+        let val: i32;
+        let _val2: i32;
+        {
+            StorageLive(val);
+            val = 42;
+            StorageLive(val);
+            _val2 = val;
+            Return()
+        }
+    }
 }

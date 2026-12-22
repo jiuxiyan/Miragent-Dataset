@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn evil_preserves_validity(){for _ in 0..8{let mut x=Bool::True;evil(&mut x);assert!(std::mem::discriminant(&x)==std::mem::discriminant(&Bool::True));}}#[test]fn layout_and_tag(){assert_eq!(std::mem::size_of::<Bool>(),4);assert_eq!(Bool::True as u32,0);}

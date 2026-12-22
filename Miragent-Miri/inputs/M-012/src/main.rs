@@ -2,19 +2,19 @@
 
 use std::mem;
 
-fn safe(x: &mut i32, y: &mut i32) {
+fn safe(x: &i32, y: &mut i32) {
 
-    *x = 1;
+    let _v = *x;
     *y = 2;
 }
 
 fn main() {
     let mut x = 0;
-    let xraw: *mut i32 = unsafe { mem::transmute(&mut x) };
+    let xref = &mut x;
+    let xraw: *mut i32 = unsafe { mem::transmute_copy(&xref) };
+    let xshr = &*xref;
 
-
-
-    let safe_raw: fn(x: *mut i32, y: *mut i32) =
-        unsafe { mem::transmute::<fn(&mut i32, &mut i32), _>(safe) };
-    safe_raw(xraw, xraw);
+    let safe_raw: fn(x: *const i32, y: *mut i32) =
+        unsafe { mem::transmute::<fn(&i32, &mut i32), _>(safe) };
+    safe_raw(xshr, xraw);
 }

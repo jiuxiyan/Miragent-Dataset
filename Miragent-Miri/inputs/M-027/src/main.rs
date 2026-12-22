@@ -1,20 +1,13 @@
 
 
 
-use std::alloc::{Layout, alloc};
-
-fn inner(x: *mut i32, _y: &i32) {
 
 
-
-    unsafe { *x = 0 };
-
-
-}
+use std::ptr::NonNull;
 
 fn main() {
     unsafe {
-        let ptr = alloc(Layout::for_value(&0i32)) as *mut i32;
-        inner(ptr, &*ptr);
-    };
+        let ptr = NonNull::<i32>::dangling();
+        drop(Box::from_raw(ptr.as_ptr()));
+    }
 }

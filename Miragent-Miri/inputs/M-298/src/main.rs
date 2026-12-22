@@ -1,11 +1,29 @@
 
-fn foo(x: &mut (i32, i32)) -> &mut i32 {
-    let xraw = x as *mut (i32, i32);
-    let ret = unsafe { &mut (*xraw).1 };
-    let _val = unsafe { *xraw };
-    ret
-}
+
+
+
+
+
+
+
+
 
 fn main() {
-    foo(&mut (1, 2));
+    let mut x = 0i32;
+    let z = &mut x as *mut i32;
+    unsafe {
+        *z = 1;
+    }
+    x.do_bad();
+    unsafe {
+        *z = 2;
+    }
 }
+
+trait Bad {
+    fn do_bad(&mut self) {
+
+    }
+}
+
+impl Bad for i32 {}

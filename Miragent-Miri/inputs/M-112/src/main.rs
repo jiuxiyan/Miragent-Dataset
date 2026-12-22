@@ -1,31 +1,38 @@
+
+
+
 #![feature(core_intrinsics)]
 #![feature(custom_mir)]
+#![feature(explicit_tail_calls)]
+#![allow(incomplete_features)]
 
 use std::intrinsics::mir::*;
-use std::num::NonZero;
-
-
-#[allow(unused)]
-enum Option<T> {
-    None,
-    Some(T),
-}
-use Option::*;
 
 #[custom_mir(dialect = "runtime", phase = "optimized")]
-fn set_discriminant(ptr: &mut Option<NonZero<i32>>) {
+fn main() {
     mir! {
         {
+            let _x = 0;
+            let ptr = &raw mut _x;
 
 
-            SetDiscriminant(*ptr, 1);
+            Call(_x = myfun(ptr), ReturnTo(after_call), UnwindContinue())
+        }
 
+        after_call = {
             Return()
         }
     }
 }
 
-fn main() {
-    let mut v = None;
-    set_discriminant(&mut v);
+fn myfun(ptr: *mut i32) -> i32 {
+    become myfun2(ptr)
+}
+
+fn myfun2(ptr: *mut i32) -> i32 {
+
+    unsafe { ptr.write(0) };
+
+
+    13
 }

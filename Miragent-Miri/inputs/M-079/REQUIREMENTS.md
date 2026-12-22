@@ -1,15 +1,28 @@
-# M-079 · 任务约束
+# M-079 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；线程体是 main 内部的闭包，不是顶层函数）
-- 修复后的 `main` 仍须完成核心操作：
-  - 必须：调用 `spawn`（`spawn(..)`、`.spawn(..)`，带尖括号的限定写法亦可）
-  - 至少其一：调用 `store`（`store(..)`、`.store(..)`，带尖括号的限定写法亦可）、调用 `swap`（`swap(..)`、`.swap(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange`（`compare_exchange(..)`、`.compare_exchange(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange_weak`（`compare_exchange_weak(..)`、`.compare_exchange_weak(..)`，带尖括号的限定写法亦可）
-  - 至少其一：调用 `load`（`load(..)`、`.load(..)`，带尖括号的限定写法亦可）、调用 `swap`（`swap(..)`、`.swap(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange`（`compare_exchange(..)`、`.compare_exchange(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange_weak`（`compare_exchange_weak(..)`、`.compare_exchange_weak(..)`，带尖括号的限定写法亦可）
-  - 至少其一：解引用 `*p`、调用 `read`（`read(..)`、`.read(..)`，带尖括号的限定写法亦可）、方法调用 `.as_ref(..)`
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
-修复后的程序不得留下未释放的堆分配：隐藏检查在进程结束时报泄漏，原题里有意不释放的写法（如 `Box::leak`、`mem::forget`）需要改成不泄漏的写法。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. The program also defines `struct EvilSend<T>`(pub T) and `unsafe` impls of Send and Sync. These have no function bodies and only carry raw pointers into threads. They expose no callable interface.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `spawn(..)` or `.spawn(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `join(..)` or `.join(..)`. Angle-bracket qualification is allowed.
+  - Call `scope(..)` or `.scope(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call `store(..)` or `.store(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

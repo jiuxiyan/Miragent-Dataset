@@ -1,16 +1,37 @@
-// 新增独立检查（structural 范围）。核心操作全部写在 main 的 unsafe 块里，
-// 读取结果 _val 被丢弃，所指的 i32 是 main 内部的临时值，外部只能观察修复后的
-// 入口能否重复完成。若候选仍在读取之后经失效的引用写入（或有其他非法访问），
-// Miri 报告 Undefined Behavior 并中止进程，该测试失败；若入口 panic，该次调用不计入。
-// 该观察不依赖借用模型：stack-permissive 与 tree-permissive 两个配置下预期相同。
+// Preservation tests for M-021.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_store_is_seen_through_deriving_ref() {
+    let mut x = -371i32;
+    let xref = &mut x;
+    let p: *mut i32 = xref;
+    callee(p);
+    let through = *xref;
+    let direct = x;
+    __miragent_observe("obs1", (through, direct), (15i32, 15), (0i32, 0));
+}
+
+
+#[test]
+fn keep_b_store_lands_only_on_target() {
+    let mut data = [7i32, -1, 9];
+    let p: *mut i32 = &mut data[1];
+    callee(p);
+    __miragent_observe("obs2", data, [7i32, 15, 9], [7i32, -1, 15]);
+}
+
+
+#[test]
+fn keep_c_store_reaches_each_new_target() {
+    let mut a = 3i32;
+    let mut b = Box::new(4i32);
+    let p: *mut i32 = &mut a;
+    callee(p);
+    let q: *mut i32 = &mut *b;
+    callee(q);
+    __miragent_observe("obs3", (a, *b), (15i32, 15), (15i32, 4));
 }

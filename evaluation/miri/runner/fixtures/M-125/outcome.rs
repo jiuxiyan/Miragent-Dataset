@@ -1,1 +1,0 @@
-fn main(){let mut payload=[0u8;128];for j in 0..128{payload[j]=(j as u8).wrapping_add(43);}let mut out=S(-8,payload);let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||docall(&mut out)));println!("{}",result.is_err());}

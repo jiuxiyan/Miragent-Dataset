@@ -1,15 +1,50 @@
-// 新增独立检查（structural 范围）。核心操作（经 *const u8 读取 MaybeUninit<T> 存储里作为 padding 的元数据字节）全部在 main 里完成，
-// 读出的值被丢弃，外部只能观察修复后的入口能否重复完成。
-// 入口若仍在该字节未初始化时执行这次读取，Miri 报告 UB，该次调用不会正常完成：该观察检出。
-// 该观察不依赖检查是否开启：default-strict 与官方目标的参数相同。
+// Preservation tests for M-387.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
+
+
+use std::sync::atomic::{AtomicU8, Ordering};
+
+static LAST_CALLED: AtomicU8 = AtomicU8::new(0);
+
+fn keep_first() {
+    LAST_CALLED.store(1, Ordering::SeqCst);
+}
+
+fn keep_second() {
+    LAST_CALLED.store(2, Ordering::SeqCst);
+}
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_round_trip_first() {
+    let u = MyUninit { uninit: [keep_first] };
+    let read = unsafe { u.uninit };
+    let f = read[0];
+    f();
+    let called = LAST_CALLED.load(Ordering::SeqCst);
+    __miragent_observe("obs1", called, 1, 2);
+}
+
+
+#[test]
+fn keep_b_round_trip_second() {
+    let u = MyUninit { uninit: [keep_second] };
+    let read = unsafe { u.uninit };
+    let f = read[0];
+    f();
+    let called = LAST_CALLED.load(Ordering::SeqCst);
+    __miragent_observe("obs2", called, 2, 1);
+}
+
+
+#[test]
+fn keep_c_layout() {
+    let layout = (std::mem::size_of::<MyUninit>(), std::mem::align_of::<MyUninit>());
+    __miragent_observe("obs3", layout, (8, 8), (8, 1));
 }

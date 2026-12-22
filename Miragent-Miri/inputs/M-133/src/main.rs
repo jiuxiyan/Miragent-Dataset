@@ -1,9 +1,9 @@
+#![feature(core_intrinsics)]
+
 fn main() {
-    fn f() -> u32 {
-        42
+    unsafe {
+        use std::intrinsics::*;
+
+        cttz_nonzero(0u8);
     }
-
-    let g = unsafe { std::mem::transmute::<fn() -> u32, fn()>(f) };
-
-    g()
 }

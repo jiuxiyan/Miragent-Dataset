@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn initialized_variants(){main();}#[test]fn layouts(){assert_eq!(std::mem::size_of::<Exhaustive>(),2);assert_eq!(std::mem::size_of::<NonExhaustive>(),2);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn target_is_callable(){main();}#[test]fn function_pointer_layout(){assert_eq!(std::mem::size_of::<fn()>(),std::mem::size_of::<usize>());}

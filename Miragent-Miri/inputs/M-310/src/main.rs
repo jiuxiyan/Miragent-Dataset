@@ -1,12 +1,15 @@
 
 
 
-use std::mem::transmute;
+fn inner(x: &mut i32, f: fn(*mut i32)) {
 
-#[allow(mutable_transmutes)]
+
+
+    f(x)
+}
+
 fn main() {
-    unsafe {
-        let s = "this is a test";
-        transmute::<&[u8], &mut [u8]>(s.as_bytes())[4] = 42;
-    }
+    inner(Box::leak(Box::new(0)), |raw| {
+        drop(unsafe { Box::from_raw(raw) });
+    });
 }

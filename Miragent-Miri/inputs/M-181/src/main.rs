@@ -1,9 +1,8 @@
-#![feature(core_intrinsics)]
 
-use std::intrinsics::float_to_int_unchecked;
 
 fn main() {
-    unsafe {
-        float_to_int_unchecked::<f64, i128>(-240282366920938463463374607431768211455.0f64);
-    }
+    let v = [0i8; 4];
+    let x = &v as *const i8;
+    let x = unsafe { x.offset(isize::MIN) };
+    panic!("this should never print: {:?}", x);
 }

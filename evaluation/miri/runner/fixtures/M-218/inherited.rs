@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let(mut a,mut b)=(3u8,4u8);std::mem::swap(&mut a,&mut b);assert_eq!((a,b),(4,3));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn helpers_complete(){lol();wut();}#[test]fn never_layout(){assert_eq!(std::mem::size_of::<Never>(),0);}

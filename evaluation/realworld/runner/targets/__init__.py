@@ -5,13 +5,13 @@ import re
 import subprocess
 
 from rw119 import fr7
-from rw119.common import check, mark, packed, read, sha
+from rw119.common import series, check, mark, packed, read, sha
 from rw119.projection import package
 from .cargo import registered, run_l
 
-# L-038 ships this test in its own crate. The semantic check uses the same
+# R-105 ships this test in its own crate. The semantic check uses the same
 # dependency lock but runs a different test selection with a different engine.
-_EMBEDDED = 'L-038'
+_EMBEDDED = 'R-105'
 _LIB = 'src/compact1/number.rs'
 _LOCK = Path(__file__).resolve().parents[1] / 'semantic/cases' / _EMBEDDED / 'inherited/Cargo.lock'
 _COMMAND = ['miri', 'test', '--offline', '--locked', '--release', '--lib', '--',
@@ -63,7 +63,7 @@ def verify():
             if available(i, q):
                 _materials(q)
                 local += 1
-            status[i[0]] += 1
+            status[series(i)] += 1
         if local == len(slots) and slots:
             completed.add(i)
         status['local'] += local

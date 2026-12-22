@@ -3,14 +3,14 @@ from collections import Counter
 from pathlib import Path
 import re
 
-from rw119.common import check, mark, parse, read, sha
+from rw119.common import series, check, mark, parse, read, sha
 from rw119.semantic.release import registry
 
 HERE = Path(__file__).resolve().parent
 CASES = HERE / 'cases'
-TREE = '73b23417e3e02271e3e146f0db6fb3e9054a0e3a4e3a9d198e97e0df63f39508'
+TREE = '821a595be6a86545aa7a5790953a29cf4b0961e6aab375ed4ccd2ef4882765df'
 ENVIRONMENTS = '1fae91cd4df588f9e63f8e36b542283a36f1160ac31dcec6172848fbac9d6cfd'
-LEGACY = 'af267e2da34b597cba6000bf6dea2d6bbfe6c056ea8f299e1f2bbff09b2a6b0b'
+LEGACY = 'a6982c408db9187c6153e758b73233dedb3cfc16c4ede657dcc0bfeb4847eea1'
 
 
 def inputs(i, inherited):
@@ -29,7 +29,7 @@ def legacy_inputs(i, options, part):
     check(mark([options['miriflags'], options['rustflags']]) == part['configuration'],
           'changed interpreter flags ' + i)
     if part['mode'] == 'suite_subset':
-        check(i == 'L-038' and cmd == ['test', '--offline', '--locked', '--release', '--lib'],
+        check(i == 'R-105' and cmd == ['test', '--offline', '--locked', '--release', '--lib'],
               'unknown embedded suite')
         return {'subject/Cargo.lock': names['Cargo.lock']}
     name = cmd[cmd.index('--test') + 1]
@@ -45,7 +45,7 @@ def legacy_inputs(i, options, part):
 def native_inputs(i, part, inherited):
     data = inputs(i, inherited)
     if inherited:
-        check(part['mode'] == 'exact_stdout' and i.startswith('A-'), 'not an A client')
+        check(part['mode'] == 'exact_stdout' and series(i) == 'A', 'not an A client')
         path = CASES / i / 'inherited/main.rs'
     else:
         check(sha(data['Cargo.toml']) == part['manifest'], 'changed native manifest ' + i)
@@ -84,7 +84,7 @@ def verify():
             inventory[path.relative_to(CASES).as_posix()] = sha(read(path))
     check(mark(inventory) == TREE, 'changed semantic inputs')
     _, rules = registry()
-    check(set(legacy) == {i for i in rules if i.startswith('L-')}, 'wrong legacy roster')
+    check(set(legacy) == {i for i in rules if series(i) == 'L'}, 'wrong legacy roster')
     counts = Counter()
     for i, held in rules.items():
         old = held['inherited']['parts']

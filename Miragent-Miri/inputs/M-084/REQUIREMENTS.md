@@ -1,13 +1,54 @@
-# M-084 · 任务约束
+# M-084 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；两个线程体是 main 内部的闭包，不是顶层函数）
-- 修复后的 `main` 仍须完成核心操作：
-  - 必须：调用 `spawn`（`spawn(..)`、`.spawn(..)`，带尖括号的限定写法亦可）
-  - 至少其一：解引用 `*p`、调用 `read`（`read(..)`、`.read(..)`，带尖括号的限定写法亦可）、调用 `load`（`load(..)`、`.load(..)`，带尖括号的限定写法亦可）
-  - 至少其一：调用 `store`（`store(..)`、`.store(..)`，带尖括号的限定写法亦可）、调用 `swap`（`swap(..)`、`.swap(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange`（`compare_exchange(..)`、`.compare_exchange(..)`，带尖括号的限定写法亦可）、调用 `compare_exchange_weak`（`compare_exchange_weak(..)`、`.compare_exchange_weak(..)`，带尖括号的限定写法亦可）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `P` — `static P: AtomicPtr<u8> = AtomicPtr::new(core::ptr::null_mut());`
+  Static at the crate root
+
+- `spawn_thread` — `fn spawn_thread() -> JoinHandle<()>`
+  Private top-level function at the crate root. The worker thread runs a closure inside this function.
+
+- `finish` — `fn finish(t: JoinHandle<()>, val_ptr: *mut u8)`
+  Private top-level function at the crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `spawn_thread(..)` or `.spawn_thread(..)`. Angle-bracket qualification is allowed.
+- Call `finish(..)` or `.finish(..)`. Angle-bracket qualification is allowed.
+- Call `spawn(..)` or `.spawn(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `write(..)` or `.write(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `store(..)` or `.store(..)`. Angle-bracket qualification is allowed.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange(..)` or `.compare_exchange(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange_weak(..)` or `.compare_exchange_weak(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `load(..)` or `.load(..)`. Angle-bracket qualification is allowed.
+  - Call `swap(..)` or `.swap(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange(..)` or `.compare_exchange(..)`. Angle-bracket qualification is allowed.
+  - Call `compare_exchange_weak(..)` or `.compare_exchange_weak(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Read a value through a pointer with `*p`, as in `let v = *p;`. A write such as `*p = v` or a borrow such as `&*p` does not count.
+  - Call `read(..)` or `.read(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.as_ref(..)`.
+
+You may perform these operations indirectly through `spawn_thread`, `finish`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.
+
+The evaluator calls `main` repeatedly in the same process. The original `static` variables retain their values between calls. The repaired program must remain free of undefined behavior across successive calls.

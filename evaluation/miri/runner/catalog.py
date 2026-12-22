@@ -7,7 +7,7 @@ from common import DATA, ROOT, check, digest, index, mark, packed, read, records
 from toolchain import BASE, HOST
 from release import tree
 
-PROBES = 'dbb8e2eeff1176aa326b203be599951b7eac0176229a8f3102d52a3c472380c1'
+PROBES = '1128c131188853d8a008383d4be3d4710db7252198cacd52767dcd5184014c6c'
 
 
 def token(i, kind, name):
@@ -92,6 +92,17 @@ class Task:
                     for o in self.cfg['checks']]
                 check(p['client'] == required[path] and p['tests'] == names and p['points'] == pts
                       and p['argv'] == mark(norm_args(args, self, self.entry)), 'semantic binding ' + i)
+        # Some observations branch on the active entry configuration, including
+        # behavior probes that share their parameters with the entry rule.
+        revisions = {p['slot']: p['revision'] for p in by_kind['entry']}
+        for probe in [self.cfg['entry'], *self.cfg['behavior']]:
+            params = probe.get('params', {})
+            if 'slots' in params:
+                check(params['slots'] == revisions, 'entry revision references ' + i)
+            if 'additional' in params:
+                extra = [slot for slot, revision in revisions.items() if revision == 'with']
+                check(extra == ([] if params['additional'] is None else [params['additional']]),
+                      'additional entry reference ' + i)
         files = self.cfg['bindings']
         check(all(digest(d) for d in files.values()), 'client commitments ' + i)
         path = BASE / 'rules' / (files['rule.py'] + '.py')

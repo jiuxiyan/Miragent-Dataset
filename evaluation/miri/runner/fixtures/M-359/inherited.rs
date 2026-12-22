@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_live_allocation(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn union_layout(){assert_eq!(std::mem::size_of::<U>(),4);assert_eq!(std::mem::align_of::<U>(),2);}#[test]fn field_roundtrip(){for f in [(0u8,0u16),(1,2),(u8::MAX,u16::MAX)]{let u=U{field:f};assert_eq!(unsafe{u.field},f);}}

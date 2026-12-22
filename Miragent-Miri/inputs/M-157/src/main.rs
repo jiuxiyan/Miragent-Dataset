@@ -1,7 +1,9 @@
 #![feature(core_intrinsics)]
 
+use std::intrinsics::float_to_int_unchecked;
+
 fn main() {
     unsafe {
-        let _x: f32 = core::intrinsics::fdiv_fast(1.0, 0.0);
+        float_to_int_unchecked::<f64, i32>(2147483648.0f64);
     }
 }

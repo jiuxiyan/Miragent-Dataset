@@ -1,17 +1,47 @@
-#![feature(explicit_tail_calls)]
-#![allow(incomplete_features)]
-
-fn main() {
 
 
 
-    f(0);
 
+
+pub fn main() {
+    let mut x: u32 = 42;
+
+    let ref_base = &mut x;
+
+    let int0 = ref_base as *mut u32 as usize;
+    let wild = int0 as *mut u32;
+
+    let reb1 = unsafe { &mut *wild };
+
+    let reb2 = unsafe { &mut *wild };
+
+    let ref3 = &mut *reb1;
+    let _int3 = ref3 as *mut u32 as usize;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    *ref3 = 13;
+
+    let _fail = *reb2;
 }
-
-fn f(x: u32) {
-    let g = unsafe { std::mem::transmute::<fn(i32), fn(u32)>(g) };
-    become g(x);
-}
-
-fn g(_: i32) {}

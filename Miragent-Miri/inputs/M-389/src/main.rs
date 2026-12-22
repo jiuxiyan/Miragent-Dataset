@@ -1,27 +1,15 @@
-#![feature(core_intrinsics)]
-#![feature(custom_mir)]
-
-use std::intrinsics::mir::*;
-use std::ptr;
-
-#[repr(C)]
-struct S(u8, u16);
-
-#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    mir! {
-        let s: S;
-        let sptr;
-        let sptr2;
-        let _val;
-        {
-            sptr = ptr::addr_of_mut!(s);
-            sptr2 = sptr as *mut [u8; 4];
-            *sptr2 = [0; 4];
-            *sptr = S(0, 0);
-            _val = *sptr2;
-
-            Return()
+    #[derive(Copy, Clone)]
+    enum Void {}
+    union Uninit<T: Copy> {
+        value: T,
+        uninit: (),
+    }
+    unsafe {
+        let x: Uninit<Void> = Uninit { uninit: () };
+        match x.value {
+            #[allow(unreachable_patterns)]
+            _x => println!("hi from the void!"),
         }
     }
 }

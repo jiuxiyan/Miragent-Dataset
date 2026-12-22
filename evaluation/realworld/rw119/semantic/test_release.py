@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from rw119.common import DELIVERY, ids, index, mark, packed, read, sha, table
+from rw119.common import series, DELIVERY, ids, index, mark, packed, read, sha, table
 from rw119.semantic import acceptance, scoring
 from rw119.semantic.release import RELEASE, FR7, PIN, fr, registry, sc
 from rw119.semantic.scoring import Round, native_route, native_status
@@ -24,7 +24,7 @@ class Release(unittest.TestCase):
         cls.doc, cls.held = registry()
         cls.tasks = index(cls.doc['tasks'])
         cls.parent = index(sc.suite())
-        cls.single = envelope([fixture(cls.parent['A-089'])])
+        cls.single = envelope([fixture(cls.parent['R-061'])])
         cls.one = Round(cls.single)
 
     def setUp(self):
@@ -34,7 +34,7 @@ class Release(unittest.TestCase):
         (self.root / 'objects').mkdir()
         self.report = self.stream(b'synthetic evaluator issue')
         self.issue = dict(state='infra_error', report=self.report)
-        self.missing = self.make('A-089', self.one, self.issue)
+        self.missing = self.make('R-061', self.one, self.issue)
 
     def stream(self, raw):
         h = sha(raw)
@@ -67,10 +67,10 @@ class Release(unittest.TestCase):
         catalog = ids(RELEASE / 'tasks.jsonl')
         self.assertEqual(len(self.tasks), 119)
         self.assertEqual(sum(r['subchecks'] for r in catalog.values()), 251)
-        self.assertEqual({i for i, x in catalog.items() if x['correct']}, {'A-089', 'L-014', 'L-015'})
+        self.assertEqual({i for i, x in catalog.items() if x['correct']}, {'R-061', 'R-096', 'R-097'})
         self.assertEqual(len({r['group'] for r in catalog.values()}), 111)
-        a, l = [{t['group'] for i, t in catalog.items() if i.startswith(prefix)} for prefix in ('A-', 'L-')]
-        self.assertEqual((len(a), len(l), a & l), (84, 28, {'A-108'}))
+        a, l = [{t['group'] for i, t in catalog.items() if series(i) == prefix} for prefix in ('A', 'L')]
+        self.assertEqual((len(a), len(l), a & l), (84, 28, {'R-079'}))
         for i, task in self.tasks.items():
             fr.sealed(task)
             parent = self.parent[i]
@@ -86,13 +86,13 @@ class Release(unittest.TestCase):
 
     def test_goals_and_bindings(self):
         rows = table(RELEASE / 'requirements.csv')
-        goals = index(table(RELEASE / 'coverage.zh.csv'), '检查标识')
+        goals = index(table(RELEASE / 'coverage.csv'), 'observation')
         self.assertEqual(set(index(rows, 'binding')), set(index(table(DELIVERY/'requirements.csv'), 'binding')))
         self.assertEqual(len(rows), 456)
         self.assertEqual(len(goals), 172)
         self.assertEqual({q['observation'] for q in rows}, set(goals))
         self.assertTrue(all(q['contract'] == self.tasks[q['a_id']]['id']
-                            and q['goal'] == goals[q['observation']]['目标'] for q in rows))
+                            and q['goal'] == goals[q['observation']]['goal'] for q in rows))
         self.assertEqual(acceptance.decision_matrix(), 952)
 
     def test_all_routes(self):
@@ -107,13 +107,13 @@ class Release(unittest.TestCase):
         self.assertTrue(all(rnd.bound[i]['id'] != rnd.states[i]['id'] for i in rnd.bound))
         result = rnd.score()
         self.assertEqual(len(result['unresolved']), 119)
-        # Byte-level baselines from the 58efa1a public CLI on these synthetic histories.
+        # Pinned CLI digests for the English release and synthetic histories.
         self.assertEqual(sha(packed(rnd.request)),
-                         'dbc463718d1a6bf60791aa865120b5c0fd58c03d79427db05ce80d31aab2b633')
+                         '3383c91ab9bd62435ec7ea6b8acf8d93222331dd61814189c4e41ffe5b81db15')
         self.assertEqual(sha(packed(report)),
-                         '73c9729f9c35066847dbc0aaac4aac87976a5c69d7e7b2c47d4387d8e460b512')
+                         '62771f6cc8cce5acaf70d27c07ffed1df4506b0d4a81b16bab5485ba7e540032')
         self.assertEqual(sha(packed(result)),
-                         '289ea054f13abdc31e6fd3a5a59aaa7e7c6e951b0113f138f29aba852f1a931b')
+                         'b981682c40813cfd722ad2155566c5285af8c25fb7310e03c4a00910d84a91d5')
 
     def test_suite_and_request_not_interchangeable(self):
         with self.assertRaises(ValueError):
@@ -142,7 +142,7 @@ class Release(unittest.TestCase):
         self.assertIsNone(incomplete['rate'])
         self.assertIsNone(incomplete['group_macro_rate'])
         self.assertEqual(incomplete['results'][0]['unresolved'], ['heldout'])
-        self.assertEqual(incomplete['results'][0]['trial'], self.one.bound['A-089']['id'])
+        self.assertEqual(incomplete['results'][0]['trial'], self.one.bound['R-061']['id'])
         self.assertEqual(incomplete['suite'], PIN)
 
     def test_archive_trust(self):
@@ -162,7 +162,7 @@ class Release(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.one.score(self.root, self.write([self.missing, self.missing]))
         with self.assertRaises(ValueError):
-            self.one.score(self.root, self.write([dict(self.missing, binding=self.held['A-089']['inherited']['binding'])]))
+            self.one.score(self.root, self.write([dict(self.missing, binding=self.held['R-061']['inherited']['binding'])]))
         (self.root/'objects'/self.report).write_bytes(b'changed')
         with self.assertRaises(ValueError):
             self.one.score(self.root, self.write([self.missing]))
@@ -170,7 +170,7 @@ class Release(unittest.TestCase):
     def native(self):
         out = b'ok\t1\ttoken1\nok\t2\ttoken2\n'
         source = mark('synthetic source')
-        p = dict(self.held['A-001']['supplements'][0], expected=sha(out))
+        p = dict(self.held['R-001']['supplements'][0], expected=sha(out))
         meta = dict(native_route(p), engine='semantic', compiled_tree=source, after_tree=source,
                     checks_intact=True, postcondition=True, stdout=self.stream(out), stderr=sc.EMPTY,
                     state='observed', stage='run', code=0)
@@ -224,15 +224,15 @@ class Release(unittest.TestCase):
                     scoring.status(self.parent[i], h, dict(row, measurement=dict(doc, supplements=changed)), self.root)
             with self.assertRaises(ValueError):
                 scoring.status(self.parent[i], h, dict(row, measurement=dict(state='all_of', parts=[])), self.root)
-            if i.startswith('L-'):
+            if series(i) == 'L':
                 with self.assertRaises(ValueError):
                     scoring.status(self.parent[i], h, dict(row, measurement=dict(doc, inherited=dict(
                         state='all_of', parts=[]))), self.root)
 
     def test_one_failure_cannot_be_offset(self):
         # Test only propagation after verdicts. The controls exercise the real raw parsers separately.
-        required = self.one.tasks['A-089']['requirements']
-        rows = [self.make('A-089', self.one, self.issue, q['slot']) for q in required]
+        required = self.one.tasks['R-061']['requirements']
+        rows = [self.make('R-061', self.one, self.issue, q['slot']) for q in required]
         for target, sem, outcome in [('pass', 'pass', 'pass'), ('program_abort', 'pass', 'failed_target'),
                                      ('pass', 'wrong_result', 'failed_semantic'),
                                      ('pass', 'invalid_measurement', 'unresolved')]:

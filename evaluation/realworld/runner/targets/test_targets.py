@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from runner import runtime, targets
 from runner.targets import cargo
 from rw119 import fr7, score
-from rw119.common import index, mark, parse, sha
+from rw119.common import series, index, mark, parse, sha
 from rw119.semantic import release, scoring
 
 
@@ -28,7 +28,7 @@ class TargetTests(unittest.TestCase):
         result = targets.verify()
         self.assertEqual(result['configurations'], 456)
         self.assertEqual(result['external_by_series'], {'A': 256, 'L': 194})
-        self.assertEqual(result['local_tasks'], ['L-038'])
+        self.assertEqual(result['local_tasks'], ['R-105'])
         self.assertEqual(self.old.keys(), self.new.keys())
         unique = set()
         for i, task in self.new.items():
@@ -40,8 +40,8 @@ class TargetTests(unittest.TestCase):
 
     def test_upstream_command_identity(self):
         profiles = set()
-        for q in self.slots['L-038']:
-            self.assertTrue(targets.available('L-038', q))
+        for q in self.slots['R-105']:
+            self.assertTrue(targets.available('R-105', q))
             flags, lock, protected = targets._materials(q)
             self.assertTrue(protected.startswith(b'#[cfg(test)]'))
             self.assertEqual(q['lock'], sha(lock))
@@ -52,20 +52,20 @@ class TargetTests(unittest.TestCase):
                                     for m in ('SB', 'TB') for n in range(3)})
 
     def test_altered_or_foreign_registration_rejected(self):
-        q, other = self.slots['L-038'][:2]
+        q, other = self.slots['R-105'][:2]
         for key in ('binding', 'slot', 'client', 'environment', 'profile', 'recipe',
                     'lock', 'selector', 'inventory', 'count'):
             with self.subTest(key=key), self.assertRaises(ValueError):
-                targets.available('L-038', {**q, key: None})
+                targets.available('R-105', {**q, key: None})
         with self.assertRaises(ValueError):
-            targets.available('L-038', dict(q, binding='0' * 64))
+            targets.available('R-105', dict(q, binding='0' * 64))
         with self.assertRaises(ValueError):
-            targets.available('A-001', q)
+            targets.available('R-001', q)
         with self.assertRaises(ValueError):
-            targets.available('L-038', dict(q, recipe=other['recipe']))
+            targets.available('R-105', dict(q, recipe=other['recipe']))
 
     def test_existing_semantic_environment_routes(self):
-        inherited = [part for i, item in self.held.items() if i.startswith('L-')
+        inherited = [part for i, item in self.held.items() if series(i) == 'L'
                      for part in item['inherited']['parts']]
         profiles = Counter(cargo.registered(part['profile'], part['environment'])[0]
                            for part in inherited)

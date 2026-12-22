@@ -1,13 +1,39 @@
-# M-321 · 任务约束
+# M-321 · Task requirements
 
-- 只允许修改 `src/nested/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根）
-  - `Foo`：struct Foo { field1: u32, field2: Cell<u32> }（crate 根）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：解引用 `*p`、方法调用 `.as_ref(..)`
-  - 至少其一：调用 `set`（`set(..)`、`.set(..)`，带尖括号的限定写法亦可）、调用 `replace`（`replace(..)`、`.replace(..)`，带尖括号的限定写法亦可）、调用 `write`（`write(..)`、`.write(..)`，带尖括号的限定写法亦可）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `pub fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `alloc_zeroed(..)` or `.alloc_zeroed(..)`. Angle-bracket qualification is allowed.
+  - Call `alloc(..)` or `.alloc(..)`. Angle-bracket qualification is allowed.
+  - Call `allocate(..)` or `.allocate(..)`. Angle-bracket qualification is allowed.
+  - Call `GlobalAlloc::alloc(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `alloc(..)`.
+  - Call `into_raw(..)` or `.into_raw(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `write(..)` or `.write(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `dealloc(..)` or `.dealloc(..)`. Angle-bracket qualification is allowed.
+  - Call `deallocate(..)` or `.deallocate(..)`. Angle-bracket qualification is allowed.
+  - Call `GlobalAlloc::dealloc(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `dealloc(..)`.
+  - Call `from_raw(..)` or `.from_raw(..)`. Angle-bracket qualification is allowed.
+  - Call `from_raw_parts(..)` or `.from_raw_parts(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

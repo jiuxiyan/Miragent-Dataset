@@ -1,9 +1,10 @@
-use std::alloc::{Layout, alloc, dealloc, realloc};
+
+
+
+
 
 fn main() {
-    unsafe {
-        let x = alloc(Layout::from_size_align_unchecked(1, 1));
-        dealloc(x, Layout::from_size_align_unchecked(1, 1));
-        let _z = realloc(x, Layout::from_size_align_unchecked(1, 1), 1);
-    }
+    let x = 42;
+    let bad_box = unsafe { std::mem::transmute::<&i32, Box<i32>>(&x) };
+    drop(bad_box);
 }

@@ -1,16 +1,39 @@
-// 新增独立检查（structural 范围）。核心操作全部在 main 内部的两个线程闭包里完成，
-// 线程 1 读回的值随它的栈帧一起消失，外部只能观察修复后的入口能否重复完成。
-// 若线程 1 的第二次写入没有排在线程 2 的写入之后（写-写数据竞争）、线程 2 解引用尚未
-// 发布的 null 指针、线程 1 在线程 2 写完之前结束，Miri 都会报告 UB，该测试都会失败。
-// 该观察不依赖调度：official-deterministic 与 default-strict 两个配置下预期相同。
+// Preservation tests for M-108.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
+fn keep_call_completes_on_large_magnitudes() {
     let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
+    for x in [1000, -1000, 1 << 20, -(1 << 20), 65535, -65536, i32::MIN + 1, i32::MAX - 1] {
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| change_arg(S(x)))).is_ok();
         completed += usize::from(ok);
     }
     __miragent_observe("obs1", completed, 8, 7);
+}
+
+
+#[test]
+fn keep_call_completes_on_small_values() {
+    let mut completed = 0;
+    for x in [1, 2, 3, 4, 5, 6, 8, 9, -2, -3] {
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| change_arg(S(x)))).is_ok();
+        completed += usize::from(ok);
+    }
+    __miragent_observe("obs2", completed, 10, 9);
+}
+
+
+#[test]
+fn keep_caller_state_unchanged() {
+    let kept = S(5);
+    let mut completed = 0;
+    for x in [11, -11] {
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| change_arg(S(x)))).is_ok();
+        completed += usize::from(ok);
+    }
+    __miragent_observe("obs3", (completed, kept.0), (2, 5), (2, 0));
 }

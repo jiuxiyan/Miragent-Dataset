@@ -1,20 +1,35 @@
 
 
 
-trait T1 {
-    #[allow(dead_code)]
-    fn method1(self: Box<Self>);
-}
-trait T2 {
-    fn method2(self: Box<Self>);
-}
+#![feature(custom_mir, core_intrinsics)]
+use std::intrinsics::mir::*;
 
-impl T1 for i32 {
-    fn method1(self: Box<Self>) {}
-}
+pub struct S(i32);
 
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    let r = Box::new(0) as Box<dyn T1>;
-    let r2: Box<dyn T2> = unsafe { std::mem::transmute(r) };
-    r2.method2();
+    mir! {
+        let _unit: ();
+        {
+            let non_copy = S(42);
+            let ptr = std::ptr::addr_of_mut!(non_copy);
+
+            Call(_unit = change_arg(Move(*ptr), ptr), ReturnTo(after_call), UnwindContinue())
+        }
+        after_call = {
+            Return()
+        }
+
+    }
+}
+
+#[expect(unused_variables, unused_assignments)]
+fn change_arg(mut x: S, ptr: *mut S) {
+    x.0 = 0;
+
+
+    unsafe { ptr.read() };
+
+
+
 }

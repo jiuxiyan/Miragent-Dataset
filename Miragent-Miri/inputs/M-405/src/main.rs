@@ -1,4 +1,6 @@
-#![allow(unnecessary_transmutes)]
+use std::{fmt, mem};
+
 fn main() {
-    let _b = unsafe { std::mem::transmute::<u8, bool>(2) };
+    let x: &dyn Send = &0;
+    let _y: *const dyn fmt::Debug = unsafe { mem::transmute(x) };
 }

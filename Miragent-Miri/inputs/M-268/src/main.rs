@@ -1,17 +1,30 @@
+use std::cell::UnsafeCell;
+use std::mem;
 
 
-
-
-
-
-
-
-
-use std::mem::MaybeUninit;
+#[allow(mutable_transmutes)]
+unsafe fn unsafe_cell_get<T>(x: &UnsafeCell<T>) -> &'static mut T {
+    mem::transmute(x)
+}
 
 fn main() {
-    let uninit: MaybeUninit<i32> = MaybeUninit::uninit();
-    let bad_ref: &i32 = unsafe { uninit.assume_init_ref() };
-    let &(0 | _) = bad_ref;
+    unsafe {
+        let c = &UnsafeCell::new(UnsafeCell::new(0));
+        let inner_uniq = &mut *c.get();
+        let inner_shr = &*inner_uniq;
 
+
+        let _val = c.get().read();
+
+
+
+
+        let _val = *unsafe_cell_get(inner_shr);
+
+        *c.get() = UnsafeCell::new(0);
+
+
+
+        let _val = *inner_shr.get();
+    }
 }

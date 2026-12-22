@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn direct_calls_complete(){for _ in 0..8{f();}}#[test]fn unmodified_pointer_calls_complete(){let p:fn()=f;for _ in 0..8{p();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(8.0f32/2.0,4.0);}

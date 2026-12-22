@@ -1,15 +1,38 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，写入的值与释放的结果都被丢弃，
-// 只能观察修复后的入口能否重复完成；若入口仍经 wildcard 释放，Miri 会立即报告
-// deallocation through <wildcard> ... is forbidden，若入口重复释放或泄漏内存，Miri 同样会报告。
-// 该观察不依赖来源检查的模式：tree-permissive 与 strict-address-preserving 两个配置下预期相同。
+// Preservation tests for M-346.
 
-// 观察 1：入口连续调用 8 次都正常返回
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_invariants_of_type_layout() {
+    __miragent_observe(
+        "obs1",
+        (
+            std::mem::align_of::<Aligned>(),
+            std::mem::size_of::<Aligned>(),
+            std::mem::offset_of!(Aligned, packed.x),
+            std::mem::align_of::<Packed>(),
+        ),
+        (16, 32, 16, 1),
+        (1, 17, 16, 1),
+    );
+}
+
+
+#[test]
+fn keep_reads_nested_x_among_distinct_bytes() {
+    let value = Aligned {
+        _pad: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        packed: Packed { _pad: [21, 22, 23, 24, 25], x: 26 },
+    };
+    __miragent_observe("obs2", unsafe { foo(&value) }, 26, 25);
+}
+
+
+#[test]
+fn keep_selects_pointed_element_of_array() {
+    let mut mem = [Aligned { _pad: [0; 11], packed: Packed { _pad: [0; 5], x: 5 } }; 4];
+    mem[2].packed = Packed { _pad: [9; 5], x: 200 };
+    __miragent_observe("obs3", unsafe { foo(&mem[2]) }, 200, 5);
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let v=[10,11,12,13,14,15,16,17,18];assert_eq!([v[8],v[3],v[0],v[7]],[18,13,10,17]);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{(-10i16).unchecked_add(3)},-7);}

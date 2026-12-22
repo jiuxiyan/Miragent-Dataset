@@ -1,59 +1,28 @@
+#![feature(custom_mir, core_intrinsics)]
+use std::intrinsics::mir::*;
 
+pub struct S(i32);
 
-
-use std::ptr::null_mut;
-use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::{sleep, spawn};
-use std::time::Duration;
-
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
-
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
-
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
+    mir! {
+        let _unit: ();
+        let _observe: i32;
+        {
+            let non_copy = S(42);
 
-    let pointer = AtomicPtr::new(null_mut::<usize>());
-    let ptr = EvilSend(&pointer as *const AtomicPtr<usize>);
+            Call(_unit = change_arg(Move(non_copy)), ReturnTo(after_call), UnwindContinue())
+        }
+        after_call = {
 
+            _observe = non_copy.0;
+            Return()
+        }
 
-
-
-
-
-
-
-
-
-
-    unsafe {
-        let j1 = spawn(move || {
-            let ptr = ptr;
-
-
-
-            let pointer = &*ptr.0;
-
-            let mut stack_var = 0usize;
-
-            pointer.store(&mut stack_var as *mut _, Ordering::Release);
-
-            sleep(Duration::from_millis(200));
-
-            stack_var = 1usize;
-
-
-            stack_var
-        });
-
-        let j2 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            *pointer.load(Ordering::Acquire) = 3;
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
     }
+}
+
+#[expect(unused_variables, unused_assignments)]
+fn change_arg(mut x: S) {
+    x.0 = 0;
 }

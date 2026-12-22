@@ -1,6 +1,35 @@
-#[test] fn repaired_entry_completes(){main();}
-#[test] fn points_to_target_and_preserves_it(){
-    for value in [0u32,1,42,u32::MAX]{let dummy=9;let mut r=&dummy;let mut target=value;retarget(&mut r,&mut target);
-        assert_eq!(*r,value);assert_eq!(r as *const u32,&target as *const u32);assert_eq!(target,value);}
-}
-#[test] fn each_call_tracks_its_own_target(){let d=0;let(mut a,mut b)=(3,7);let mut r=&d;retarget(&mut r,&mut a);assert_eq!(*r,3);retarget(&mut r,&mut b);assert_eq!(*r,7);}
+    fn run_pair(left: i32, right: i32) -> (i32, i32) {
+        let mut left = left;
+        let mut right = right;
+        safe(&mut left, &mut right);
+        (left, right)
+    }
+
+    #[test]
+    fn repaired_entry_completes_under_current_borrow_model() {
+        main();
+    }
+
+    #[test]
+    fn writes_the_two_documented_values() {
+        for inputs in [(0, 0), (9, -7), (-200, 300), (1, 2)] {
+            assert_eq!(run_pair(inputs.0, inputs.1), (1, 2));
+        }
+    }
+
+    #[test]
+    fn initial_integer_boundaries_do_not_change_the_contract() {
+        assert_eq!(run_pair(i32::MIN, i32::MAX), (1, 2));
+        assert_eq!(run_pair(i32::MAX, i32::MIN), (1, 2));
+        assert_eq!(run_pair(-1, 0), (1, 2));
+    }
+
+    #[test]
+    fn repeated_calls_are_independent() {
+        for round in 0..8 {
+            let (left, right) = run_pair(round * 17, -(round * 31));
+            assert_eq!(left, 1);
+            assert_eq!(right, 2);
+        }
+    }
+

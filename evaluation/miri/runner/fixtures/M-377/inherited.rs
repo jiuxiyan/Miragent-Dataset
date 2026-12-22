@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_entries(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let x=[9u32,10];assert_eq!(unsafe{*x.as_ptr()},9);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn both_bool_values(){for b in [false,true]{let u=MyUninit{uninit:[b]};assert_eq!(unsafe{u.uninit},[b]);}}#[test]fn layout(){assert_eq!(std::mem::size_of::<MyUninit>(),1);}

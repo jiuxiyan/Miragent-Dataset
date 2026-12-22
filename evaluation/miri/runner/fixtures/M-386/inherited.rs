@@ -1,1 +1,2 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn union_layout(){assert_eq!(std::mem::size_of::<U>(),4);assert_eq!(std::mem::align_of::<U>(),2);}#[test]fn field_roundtrip(){for f in [(0u8,0u16),(1,2),(u8::MAX,u16::MAX)]{let u=U{field:f};assert_eq!(unsafe{u.field},f);}}
+fn probe(x:i32)->i32{x+1}
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_function_pointer(){let f:fn(i32)->i32=probe;for x in [-1,0,41]{assert_eq!(f(x),x+1);}}#[test]fn pointer_is_non_null(){assert_ne!(probe as usize,0);}

@@ -39,7 +39,7 @@ def toolset(ctx, plans, original, native):
         check(mark(spec) == original['environment'], 'changed parent profile')
         if isinstance(spec, list):
             triple = [HOST, '2021-03-01', {k: record['tools'][k] for k in ('cargo', 'rustc', 'rustdoc')}]
-            check(ctx.i == 'A-105' and mark(triple) == spec[0], 'archived rustc mismatch')
+            check(ctx.i == 'R-076' and mark(triple) == spec[0], 'archived rustc mismatch')
             ld = ctx.toolchain('nightly') / 'lib/rustlib' / HOST / 'bin'
             check(all(sha((ld / name).read_bytes()) == h for name, h in spec[2].items()),
                   'archived linker mismatch')
@@ -64,8 +64,8 @@ def toolset(ctx, plans, original, native):
         flags = flags.replace('$NIGHTLY', str(other))
     # Cargo normally caps lints for registry dependencies. A path override has
     # path-dependency lint semantics, so retain the frozen native cap for both
-    # registry-release clients. A-105 needs its original historical linker.
-    if original and ctx.i not in ('A-097', 'A-107', 'A-105'):
+    # registry-release clients. R-076 needs its original historical linker.
+    if original and ctx.i not in ('R-068', 'R-078', 'R-076'):
         flags = ''
     return tc, flags
 
@@ -111,11 +111,11 @@ def run_native(ctx, held, part, plans, *, inherited=False):
         frozen = tree(client)
         vendor = ctx.vendor_for(data['Cargo.lock'])
         config = cargo / 'config.toml'
-        # A-097 and A-107 retain their historical registry lock. Cargo path overrides
+        # R-068 and R-078 retain their historical registry lock. Cargo path overrides
         # put the candidate in the build without modifying a vendored package or checksum.
         prefix = ''
         if inherited and part['profile'] == 'registry_release':
-            check(ctx.i in ('A-097', 'A-107'), 'unexpected registry client')
+            check(ctx.i in ('R-068', 'R-078'), 'unexpected registry client')
             prefix = 'paths = [' + json.dumps(str(subject), ensure_ascii=False) + ']\n'
         text = (prefix + '[source.crates-io]\nreplace-with="local"\n[source.local]\ndirectory='
                 + json.dumps(str(vendor), ensure_ascii=False) + '\n')

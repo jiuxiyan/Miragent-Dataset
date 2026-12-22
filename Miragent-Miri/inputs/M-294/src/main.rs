@@ -1,20 +1,17 @@
-static mut PTR: *mut u8 = 0 as *mut _;
-
-fn fun1(x: &mut u8) {
-    unsafe {
-        PTR = x;
-    }
-}
-
-fn fun2() {
-
-    let _x = unsafe { *PTR };
-}
+#![feature(explicit_tail_calls)]
+#![allow(incomplete_features)]
 
 fn main() {
-    let mut val = 0;
-    let val = &mut val;
-    fun1(val);
-    *val = 2;
-    fun2();
+
+
+
+    f(0);
+
 }
+
+fn f(x: u32) {
+    let g = unsafe { std::mem::transmute::<fn(i32), fn(u32)>(g) };
+    become g(x);
+}
+
+fn g(_: i32) {}

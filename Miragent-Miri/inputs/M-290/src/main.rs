@@ -1,30 +1,14 @@
-use std::cell::UnsafeCell;
-use std::mem;
+#![feature(core_intrinsics, custom_mir)]
+use std::intrinsics::mir::*;
 
-
-#[allow(mutable_transmutes)]
-unsafe fn unsafe_cell_get<T>(x: &UnsafeCell<T>) -> &'static mut T {
-    mem::transmute(x)
-}
-
+#[custom_mir(dialect = "runtime")]
 fn main() {
-    unsafe {
-        let c = &UnsafeCell::new(UnsafeCell::new(0));
-        let inner_uniq = &mut *c.get();
-        let inner_shr = &*inner_uniq;
-
-
-        let _val = c.get().read();
-
-
-
-
-        let _val = *unsafe_cell_get(inner_shr);
-
-        *c.get() = UnsafeCell::new(0);
-
-
-
-        let _val = *inner_shr.get();
+    mir! {
+        let val: i32;
+        {
+            val = 42;
+            StorageLive(val);
+            Return()
+        }
     }
 }

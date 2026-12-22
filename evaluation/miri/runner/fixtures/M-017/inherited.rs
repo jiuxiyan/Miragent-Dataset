@@ -1,4 +1,18 @@
-unsafe fn run(initial:i32,y:i32)->i32{let raw=Box::into_raw(Box::new(initial));let boxed=Box::from_raw(raw);let got=test(boxed,&y);assert_eq!(*raw,5);drop(Box::from_raw(raw));got}
-#[test] fn repaired_entry_completes(){main();}
-#[test] fn writes_box_and_returns_distinct_y(){for pair in [(-1,0),(0,42),(99,i32::MIN)]{assert_eq!(unsafe{run(pair.0,pair.1)},pair.1);}}
-#[test] fn calls_use_independent_allocations(){assert_eq!(unsafe{(run(1,7),run(2,9))},(7,9));}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn lengths_and_contents_match_every_boundary() {
+    for mid in 0..=5 {
+        let mut data=[10,20,30,40,50]; let before=data;
+        let (left,right)=safe::split_at_mut(&mut data,mid);
+        assert_eq!(left,&before[..mid]); assert_eq!(right,&before[mid..]);
+        assert_eq!((left.len(),right.len()),(mid,5-mid));
+    }
+}
+#[test] fn writes_are_disjoint_and_cover_the_source() {
+    let mut data=[0,1,2,3,4,5]; let (left,right)=safe::split_at_mut(&mut data,2);
+    left.copy_from_slice(&[8,9]); right.copy_from_slice(&[10,11,12,13]);
+    assert_eq!(data,[8,9,10,11,12,13]);
+}
+#[test] fn out_of_range_mid_panics() {
+    let mut data=[1,2,3]; let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||{let _=safe::split_at_mut(&mut data,4);}));
+    assert!(result.is_err());
+}

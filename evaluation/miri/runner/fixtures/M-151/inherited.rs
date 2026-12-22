@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::exact_div(-20i32,5)},-4);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn ordinary_representable_casts(){assert_eq!(0.0f32 as i32,0i32);assert_eq!(1.99f32 as i32,1i32);assert_eq!(42.75f32 as i32,42i32);}

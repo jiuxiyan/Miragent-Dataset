@@ -1,7 +1,6 @@
 
 
 
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread::spawn;
 
 #[derive(Copy, Clone)]
@@ -11,20 +10,29 @@ unsafe impl<T> Send for EvilSend<T> {}
 unsafe impl<T> Sync for EvilSend<T> {}
 
 fn main() {
-    let mut a = AtomicUsize::new(0);
-    let b = &mut a as *mut AtomicUsize;
+
+    let t1 = spawn(|| ());
+    let t2 = spawn(|| ());
+    let t3 = spawn(|| ());
+    let t4 = spawn(|| ());
+    t1.join().unwrap();
+    t2.join().unwrap();
+    t3.join().unwrap();
+    t4.join().unwrap();
+
+
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
     let c = EvilSend(b);
     unsafe {
         let j1 = spawn(move || {
             let c = c;
-            let atomic_ref = &mut *c.0;
-            atomic_ref.load(Ordering::SeqCst)
+            *c.0 = 32;
         });
 
         let j2 = spawn(move || {
             let c = c;
-            let atomic_ref = &mut *c.0;
-            *atomic_ref.get_mut() = 32;
+            *c.0 = 64;
         });
 
         j1.join().unwrap();

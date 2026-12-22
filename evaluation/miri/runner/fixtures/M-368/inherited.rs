@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn declared_layout(){assert_eq!(std::mem::align_of::<PartialDrop>(),2);assert!(std::mem::size_of::<PartialDrop>()>=2);}#[test]fn repeated_aligned_drops(){for _ in 0..5{main();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}

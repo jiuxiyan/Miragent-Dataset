@@ -1,30 +1,33 @@
 
 
+#![feature(custom_mir, core_intrinsics)]
+use std::intrinsics::mir::*;
 
-use std::thread::spawn;
+pub struct S(i32);
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
-
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
-
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
-    unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            *c.0 = 32;
-        });
+    mir! {
+        let _unit: ();
+        {
+            let non_copy = S(42);
+            let ptr = std::ptr::addr_of_mut!(non_copy);
 
-        let j2 = spawn(move || {
-            let c = c;
-            *c.0 = 64;
-        });
 
-        j1.join().unwrap();
-        j2.join().unwrap();
+            Call(_unit = callee(Move(*ptr), ptr), ReturnTo(after_call), UnwindContinue())
+        }
+        after_call = {
+            Return()
+        }
     }
+}
+
+fn callee(x: S, ptr: *mut S) {
+
+
+
+    unsafe { ptr.write(S(0)) };
+
+
+    assert_eq!(x.0, 42);
 }

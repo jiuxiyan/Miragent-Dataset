@@ -1,56 +1,15 @@
 
 
 
-use std::ptr::null_mut;
-use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::{sleep, spawn};
-use std::time::Duration;
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+use std::fmt;
 
 fn main() {
 
-    let pointer = AtomicPtr::new(null_mut::<usize>());
-    let ptr = EvilSend(&pointer as *const AtomicPtr<usize>);
+    let ptr: &dyn fmt::Display = &0;
+    let ptr: *const (dyn fmt::Debug + Send + Sync) = unsafe { std::mem::transmute(ptr) };
 
 
-
-
-
-
-
-
-
-
-
-    unsafe {
-        let j1 = spawn(move || {
-            let ptr = ptr;
-
-
-
-            let pointer = &*ptr.0;
-
-            let mut stack_var = 0usize;
-
-            pointer.store(&mut stack_var as *mut _, Ordering::Release);
-
-            sleep(Duration::from_millis(200));
-
-            stack_var
-        });
-
-        let j2 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            *pointer.load(Ordering::Acquire) = 3;
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-    }
+    let _ptr2 = ptr as *const dyn fmt::Debug;
 }

@@ -1,38 +1,19 @@
 
 
 
-fn demo_box_advanced_unique(mut our: Box<i32>) -> i32 {
-    unknown_code_1(&*our);
+unsafe fn test(mut x: Box<i32>, y: *const i32) -> i32 {
+
+    *x = 5;
+    std::mem::forget(x);
+    *y
 
 
-
-    *our = 5;
-
-    unknown_code_2();
-
-
-    *our
-}
-
-
-use std::ptr;
-
-static mut LEAK: *mut i32 = ptr::null_mut();
-
-fn unknown_code_1(x: &i32) {
-    unsafe {
-        LEAK = x as *const _ as *mut _;
-    }
-}
-
-fn unknown_code_2() {
-    unsafe {
-        *LEAK = 7;
-
-
-    }
 }
 
 fn main() {
-    demo_box_advanced_unique(Box::new(0));
+    unsafe {
+        let mut v = 42;
+        let ptr = &mut v as *mut i32;
+        test(Box::from_raw(ptr), ptr);
+    }
 }

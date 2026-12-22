@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..5{main();}}#[test]fn independent_ordered_effect(){let mut x=0usize;x=9;assert_eq!(x,9);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn base_and_length(){let a=std::sync::atomic::AtomicU16::new(0);let r=convert(&a);assert_eq!(r.len(),2);assert_eq!(r.as_ptr()as*const u8,&a as*const _ as*const u8);}#[test]fn allocations_differ(){let a=std::sync::atomic::AtomicU16::new(0);let b=std::sync::atomic::AtomicU16::new(0);assert_ne!(convert(&a).as_ptr(),convert(&b).as_ptr());}

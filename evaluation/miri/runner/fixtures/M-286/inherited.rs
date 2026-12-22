@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_live_domain(){for _ in 0..7{main();}}#[test]fn independent_live_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn zero_length_invariant(){for _ in 0..8{main();}}#[test]fn ordinary_empty_slices(){let a=[1,2,3];assert_eq!((&a[0..0]).len(),0);}

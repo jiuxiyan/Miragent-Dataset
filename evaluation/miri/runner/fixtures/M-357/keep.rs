@@ -1,10 +1,19 @@
-// 新增独立检查（structural 范围）。原题的写入与读取都发生在 main 的局部变量 x 上，读到的值被丢弃，
-// 外部只能观察修复后的入口能否重复完成。
-// 若 main 仍在保护器释放 arg3 之后继续经带 ref6 来源、已在 [0] 上被禁用的指针读取，Miri 报告 Tree Borrows 的
-// Undefined Behavior，该次调用不会正常完成，本测试失败。
-// 该观察在 tree-permissive 与 strict-address-preserving 两个配置下运行，两者都是 Tree Borrows，预期相同。
+// Preservation tests for M-357.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+#[test]
+fn keep_byte_view_carries_payload() {
+    let mut bytes = [0u8; 8];
+    bytes[0..2].copy_from_slice(&7u16.to_ne_bytes());
+    bytes[4..8].copy_from_slice(&9u32.to_ne_bytes());
+    let u = FooBar { bar: Bar { bytes } };
+    let f: Foo = unsafe { u.foo };
+    __miragent_observe("obs1", (f.val16, f.val32), (7, 9), (9, 7));
+}
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;
@@ -12,5 +21,17 @@ fn keep_entry_completes_repeatedly() {
         let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
         completed += usize::from(ok);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs2", completed, 8, 7);
+}
+
+
+#[test]
+fn keep_type_layout() {
+    __miragent_observe(
+        "obs3",
+        (std::mem::offset_of!(Foo, val16), std::mem::offset_of!(Foo, val32)),
+        (0, 4),
+        (4, 0),
+    );
+    __miragent_observe("obs4", (std::mem::size_of::<Bar>(), std::mem::align_of::<Bar>()), (8, 1), (8, 4));
 }

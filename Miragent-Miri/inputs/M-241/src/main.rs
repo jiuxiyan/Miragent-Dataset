@@ -1,37 +1,18 @@
-
-
-
-
-#![allow(dead_code)]
-#![allow(unreachable_patterns)]
-
-#[repr(u8)]
-enum Exhaustive {
-    A(u8) = 0,
-}
-
-#[repr(u8)]
-#[non_exhaustive]
-enum NonExhaustive {
-    A(u8) = 0,
-}
-
-use std::mem::MaybeUninit;
-
 fn main() {
-    let buffer: [MaybeUninit<u8>; 2] = [MaybeUninit::uninit(), MaybeUninit::new(0u8)];
-    let exh: *const Exhaustive = (&raw const buffer).cast();
-    let nexh: *const NonExhaustive = (&raw const buffer).cast();
+    let half_ptr = std::mem::size_of::<*const ()>() / 2;
+    let mut bytes = [1u8; 16];
+    let bytes = bytes.as_mut_ptr();
+
     unsafe {
-        match *exh {
-            Exhaustive::A(ref _val) => {}
-            _ => {}
-        }
 
-        match *nexh {
+        bytes.add(half_ptr).cast::<&i32>().write_unaligned(&42);
 
-            NonExhaustive::A(ref _val) => {}
-            _ => {}
-        }
+
+        let copy = bytes.cast::<[fn(); 2]>().read_unaligned();
+        let copy_bytes = copy.as_ptr().cast::<u8>();
+
+        let ptr = copy_bytes.add(half_ptr).cast::<*const i32>().read_unaligned();
+
+        let _val = *ptr;
     }
 }

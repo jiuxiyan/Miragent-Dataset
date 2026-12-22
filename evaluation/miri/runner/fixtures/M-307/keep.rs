@@ -1,10 +1,11 @@
-// 新增独立检查（structural 范围）。核心操作（经裸指针读取静态数组的第二个字节）在 main 的函数体内完成，
-// 读到的值被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若 main 仍用从只覆盖第一个字节的引用派生的指针读取第二个字节，Miri 报告 Stacked Borrows 的
-// Undefined Behavior，该次调用不会正常完成，本测试失败。
-// 该观察不依赖配置：default-strict 与官方目标是同一解释器配置，预期相同。
+// Preservation tests for M-307.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;

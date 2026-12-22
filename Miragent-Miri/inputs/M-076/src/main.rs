@@ -1,14 +1,31 @@
 
 
 
-unsafe fn make_ref<'a>(x: *mut i32) -> &'a mut i32 {
-    &mut *x
-}
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::spawn;
+
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
+
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
 
 fn main() {
+    let mut a = AtomicUsize::new(0);
+    let b = &mut a as *mut AtomicUsize;
+    let c = EvilSend(b);
     unsafe {
-        let x = make_ref(&mut 0);
-        let val = *x;
-        println!("{}", val);
+        let j1 = spawn(move || {
+            let c = c;
+            *(c.0 as *mut usize) = 32;
+        });
+
+        let j2 = spawn(move || {
+            let c = c;
+            (&*c.0).store(64, Ordering::SeqCst);
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
     }
 }

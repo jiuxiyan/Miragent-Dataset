@@ -1,49 +1,32 @@
 
 
 
-
-pub fn main() {
-    let mut x: u32 = 42;
-
-    let ref_base = &mut x;
-
-    let int = ref_base as *mut u32 as usize;
-    let wild = int as *mut u32;
-
-    let reb = unsafe { &mut *wild };
-    let ptr_reb = reb as *mut u32;
-    let ref1 = unsafe { &mut *ptr_reb };
-    let _int1 = ref1 as *mut u32 as usize;
-    let ref2 = unsafe { &mut *ptr_reb };
+#![allow(dropping_copy_types)]
 
 
 
+use std::alloc::{Layout, alloc, dealloc};
+use std::mem::{self, MaybeUninit};
+use std::slice::from_raw_parts;
 
+fn byte_with_provenance<T>(val: u8, prov: *const T, frag_idx: usize) -> MaybeUninit<u8> {
+    let ptr = prov.with_addr(usize::from_ne_bytes([val; _]));
+    let bytes: [MaybeUninit<u8>; mem::size_of::<*const ()>()] = unsafe { mem::transmute(ptr) };
+    bytes[frag_idx]
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    unsafe { *wild = 13 };
-
-
-    let _succ = *ref1;
-
-    let _fail = *ref2;
+fn main() {
+    let layout = Layout::from_size_align(16, 8).unwrap();
+    unsafe {
+        let ptr = alloc(layout);
+        let ptr_raw = ptr.cast::<MaybeUninit<u8>>();
+        *ptr_raw.add(0) = byte_with_provenance(0x42, &42u8, 0);
+        *ptr.add(1) = 0x12;
+        *ptr.add(2) = 0x13;
+        *ptr_raw.add(3) = byte_with_provenance(0x43, &0u8, 1);
+        let slice1 = from_raw_parts(ptr, 8);
+        let slice2 = from_raw_parts(ptr.add(8), 8);
+        drop(slice1.cmp(slice2));
+        dealloc(ptr, layout);
+    }
 }

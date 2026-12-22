@@ -1,16 +1,16 @@
 
 
-
-
-
+use std::ptr::NonNull;
 
 fn main() {
-    let x = &mut 42;
-    let xraw = x as *mut _;
-    let xref = unsafe { &*xraw };
-    let xref_in_mem = Box::new(xref);
-    unsafe { *xraw = 42 };
-    let _val = *xref_in_mem;
-
-
+    unsafe {
+        let x = &mut 0;
+        let mut ptr1 = NonNull::from(x);
+        let mut ptr2 = ptr1.clone();
+        let raw1 = ptr1.as_mut();
+        let raw2 = ptr2.as_mut();
+        let _val = *raw1;
+        *raw2 = 2;
+        *raw1 = 3;
+    }
 }

@@ -2,13 +2,27 @@
 
 
 
+use std::mem;
+
+union HiddenRef {
+
+    r: &'static i32,
+}
 
 fn main() {
-    let mut p = &42;
-    unsafe {
-        let ptr: *mut _ = &mut p;
-        *(ptr as *mut u8) = 123;
-    }
-    let x = *p;
-    panic!("this should never print: {}", x);
+    let mut x: i32 = 15;
+    let xref1 = &mut x;
+    let xref1_sneaky: HiddenRef = unsafe { mem::transmute_copy(&xref1) };
+
+    let xref2 = &mut *xref1;
+    callee(xref1_sneaky);
+
+    let _val = *xref2;
+
+}
+
+fn callee(xref1: HiddenRef) {
+
+
+    let _val = unsafe { *xref1.r };
 }

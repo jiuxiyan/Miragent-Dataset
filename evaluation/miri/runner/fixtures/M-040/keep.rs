@@ -1,29 +1,28 @@
-// 新增独立普通行为检查（M-040）。三个测试都只在调用线程上顺序调用 thread_1 与 thread_2，
-// 指针按 main 的方式用 addr_of_mut! 取得：原版的两个函数在单线程顺序调用下有定义，
-// 因此原版与参考可以双端运行。观察顺序按测试名排序后的执行顺序登记：obs1、obs2、obs3。
+// Preservation tests for M-040.
 
-// 观察 1：thread_2 经指向 x 的裸指针写入 5
+
+
+
+
+
 #[test]
-fn keep_store_through_addr_of_mut_pointer() {
-    let mut x = 9;
-    thread_2(SendPtr(std::ptr::addr_of_mut!(x)));
-    __miragent_observe("obs1", x, 5, 9);
+fn keep_a_returned_reference_aliases_second_field() {
+    let mut value = (6, -8);
+    let field = std::ptr::addr_of!(value.1);
+    let (r,) = foo(&mut value);
+    let same_location = std::ptr::eq(r, field);
+    __miragent_observe("obs1", same_location, true, false);
+    __miragent_observe("obs2", *r, -8, 6);
+    __miragent_observe("obs3", value, (6, -8), (42, 23));
 }
 
-// 观察 2：thread_1 只形成可变引用，不改变所指的值
-#[test]
-fn keep_thread_1_preserves_pointee() {
-    let mut x = 134;
-    thread_1(SendPtr(std::ptr::addr_of_mut!(x)));
-    __miragent_observe("obs2", x, 134, 5);
-}
 
-// 观察 3：同一指针先 thread_1 后 thread_2，写入仍然落在所指位置
 #[test]
-fn keep_write_after_thread_1_same_pointer() {
-    let mut x = 200;
-    let p = SendPtr(std::ptr::addr_of_mut!(x));
-    thread_1(p);
-    thread_2(p);
-    __miragent_observe("obs3", x, 5, 205);
+fn keep_b_entry_completes_repeatedly() {
+    let mut completed = 0;
+    for _ in 0..8 {
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
+        completed += usize::from(ok);
+    }
+    __miragent_observe("obs4", completed, 8, 7);
 }

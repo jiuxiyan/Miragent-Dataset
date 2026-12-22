@@ -1,9 +1,7 @@
-#![feature(core_intrinsics)]
-
-use std::intrinsics::float_to_int_unchecked;
-
 fn main() {
+    let mem = [0u8; 1];
+    let ptr = mem.as_ptr();
     unsafe {
-        float_to_int_unchecked::<f64, u64>(18446744073709551616.0f64);
+        ptr.wrapping_add(4).offset_from(ptr);
     }
 }

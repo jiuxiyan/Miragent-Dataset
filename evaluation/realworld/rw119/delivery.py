@@ -6,28 +6,27 @@ import sys
 import tempfile
 
 from . import fr7, score, splits, projection, pins
-from .common import (ROOT, RW, DELIVERY, RELEASE, INPUTS, SOURCES, check, csvbytes, ids, index,
+from .common import (series, ROOT, RW, DELIVERY, RELEASE, INPUTS, SOURCES, check, csvbytes, ids, index,
                      jsonlines, load, mark, read, records, sha, table)
 from .semantic import release as fr8
 
 
 def original_table(folder):
-    """Undo only the root-path migration in memory, then check the archived bytes."""
+    """Check the exact canonical task records and all relative package paths."""
     rows = records(folder / 'tasks.jsonl')
-    restored = []
+    data = read(folder / 'tasks.jsonl')
+    check(jsonlines(rows) == data and sha(data) == pins.TASK_TABLES[folder.name],
+          'task table drift ' + folder.name)
+    check([row['a_id'] for row in rows] == [f'R-{k:03d}' for k in range(1, 120)],
+          'non-contiguous task roster')
     for row in rows:
-        i = row['a_id']
         name = Path(row['archive']).name
-        check(row['archive'] == 'Miragent-RealWorld/sources/' + name, 'source route ' + i)
-        origin = 'Miragent-A120' if i.startswith('A-') else 'Miragent-L62'
-        restored.append(dict(row, archive=f'{origin}/cases/{i}/source/{name}'))
-    check(jsonlines(rows) == read(folder / 'tasks.jsonl') and
-          sha(jsonlines(restored)) == pins.TASK_TABLES[folder.name], 'archived table differs ' + folder.name)
+        check(row['archive'] == 'Miragent-RealWorld/sources/' + name, 'source route ' + row['a_id'])
     return index(rows)
 
 
 def check_release():
-    """Verify the archived tables independently of the packaging checksum."""
+    """Verify the pinned tables independently of the packaging checksum."""
     for name, expected in pins.FROZEN.items():
         check(sha(read(RW / name)) == expected, 'frozen data changed ' + name)
     targets = fr7.registry(DELIVERY / 'targets.jsonl', 'binding')
@@ -37,7 +36,7 @@ def check_release():
           dict(historical_record=223, controlled_receipt=231, compat_inline=2), 'evidence basis')
     parent = original_table(DELIVERY)
     check(len(parent) == 119 and len({v['package'] for v in parent.values()}) == 106, 'task census')
-    check(sum(i.startswith('A-') for i in parent) == 90 and sum(i.startswith('L-') for i in parent) == 29,
+    check(sum(series(i) == 'A' for i in parent) == 90 and sum(series(i) == 'L' for i in parent) == 29,
           'A/L roster')
     calculated = splits.maps()
     check(csvbytes(list(calculated.values())) == read(DELIVERY / 'units.csv') == read(RELEASE / 'units.csv'),
@@ -46,13 +45,17 @@ def check_release():
           'fold assignment')
     splits.external((RW / 'folds.csv').resolve(), 'crate')
     upgraded, extended = fr8.registry()
+    for item in targets.values():
+        check(fr7.binding('target', item) == item['binding'], 'target identity')
     previous = fr7.registry(DELIVERY / 'heldout.jsonl')
+    for item in previous.values():
+        check(fr7.binding('semantic', item) == item['binding'], 'semantic identity')
     for folder, tasks, held, stamp, count in (
         (DELIVERY, score.suite(), previous, fr7.PIN, 124),
         (RELEASE, upgraded['tasks'], extended, fr8.PIN, 251),
     ):
         manifest = load(folder / 'manifest.json')
-        check(manifest['suite'] == stamp and manifest['frozen_commit'] == pins.COMMIT
+        check(manifest['suite'] == stamp and manifest['base_commit'] == pins.COMMIT
               and manifest['default_scorer'] == 'fr-8'
               and manifest['status'] == ('default' if folder == RELEASE else 'opt_in'), 'manifest')
         catalog = original_table(folder)
@@ -66,6 +69,9 @@ def check_release():
             row = catalog[i]
             mask = fr7.masks(i)
             slots = index(t['requirements'], 'slot')
+            check(row['optional_fold'] == calculated[i]['fold']
+                  and row['source_group'] == calculated[i]['source_unit']
+                  and row['crate_group'] == calculated[i]['crate_unit'], 'split linkage ' + i)
             check(row['in_freeze'] and row['contract'] == t['id'] and row['group'] == t['group']
                   and row['heldout'] == held[i]['binding'] == slots['heldout']['binding']
                   and row['input'] == t['input'] == mask['input'] and row['original_tree'] == t['old'] == mask['old']
@@ -88,7 +94,8 @@ def check_release():
               'semantic obligations')
     acceptance = load(RELEASE / 'acceptance.json')
     check(acceptance['controlled'] is True and acceptance['verified'] is True
-          and acceptance['suite'] == fr8.PIN and acceptance['counts'] == load(RELEASE / 'manifest.json')['counts']
+          and acceptance['historical'] is True and acceptance['base_commit'] == pins.COMMIT
+          and acceptance['suite'] == pins.HISTORICAL_FR8 != fr8.PIN and acceptance['counts'] == load(RELEASE / 'manifest.json')['counts']
           and acceptance['method_trials'] == 0 and acceptance['method_repair_rate'] is None,
           'historical acceptance summary')
     return parent

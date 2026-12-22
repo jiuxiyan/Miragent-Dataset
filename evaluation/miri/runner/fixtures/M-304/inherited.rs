@@ -1,3 +1,3 @@
 #[test]fn repaired_entry_completes(){main();}
-#[test]fn preserves_valid_pointers(){for initial in [-1,0,42]{let mut x=initial;callee(&mut x);assert_eq!(x,initial);}}
-#[test]fn repeated_reads_are_noops(){let mut x=7;for _ in 0..8{callee(&mut x);assert_eq!(x,7);}}
+#[test]fn writes_previous_byte_on_distinct_orig(){for initial in [0u8,7,255]{let mut data=[initial,9];let mut orig=3u8;unsafe{access_after_sub_1(&mut data[1],&mut orig)};assert_eq!(data,[42,9]);assert_eq!(orig,3);}}
+#[test]fn repeated_calls_are_stable(){let mut data=[0u8,1];let mut orig=2;for _ in 0..6{unsafe{access_after_sub_1(&mut data[1],&mut orig)};assert_eq!(data,[42,1]);}}

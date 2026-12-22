@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){assert_eq!([12/3,-21/7],[4,-3]);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let mut b=[0;4];b.copy_from_slice(&[1,2,3,4]);assert_eq!(b,[1,2,3,4]);}

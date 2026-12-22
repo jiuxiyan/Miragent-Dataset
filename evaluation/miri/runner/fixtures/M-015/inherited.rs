@@ -1,4 +1,29 @@
-fn run(x:i32,y:i32)->(i32,i32){let x=x;let mut y=std::cell::Cell::new(y);safe(&x,&mut y);(x,y.get())}
-#[test] fn repaired_entry_completes(){main();}
-#[test] fn sets_cell_and_preserves_x(){for pair in [(0,0),(-7,9),(i32::MIN,i32::MAX)]{assert_eq!(run(pair.0,pair.1),(pair.0,1));}}
-#[test] fn repeated_calls_are_independent(){for n in -4..5{assert_eq!(run(n,n*10),(n,1));}}
+    fn invoke(initial: i32) -> i32 {
+        demo_box_advanced_unique(Box::new(initial))
+    }
+
+    #[test]
+    fn repaired_entry_completes_under_current_borrow_model() {
+        main();
+    }
+
+    #[test]
+    fn returns_the_explicitly_documented_value() {
+        for initial in [0, 1, -1, 7, 42, -500] {
+            assert_eq!(invoke(initial), 5, "initial={initial}");
+        }
+    }
+
+    #[test]
+    fn integer_boundaries_do_not_change_the_result() {
+        assert_eq!(invoke(i32::MIN), 5);
+        assert_eq!(invoke(i32::MAX), 5);
+    }
+
+    #[test]
+    fn repeated_calls_do_not_observe_a_stale_leak() {
+        for initial in 0..7 {
+            assert_eq!(invoke(initial * 101), 5);
+        }
+    }
+

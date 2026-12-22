@@ -1,16 +1,53 @@
-// 新增独立检查（structural 范围）。核心操作全部在 main 内部的两个线程闭包里完成，
-// 线程 1 读到的值被丢弃，a 是 main 的局部变量，外部只能观察修复后的入口能否重复完成。
-// 若读取与存储没有经 happens-before 定序，Miri 报告数据竞争；
-// 若入口泄漏内存，Miri 在进程结束时报告 memory leaked。这些都会使该测试失败。
-// 该观察不依赖调度：official-deterministic 与 default-strict 两个配置下预期相同。
+// Preservation tests for M-084.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+use std::ptr::null_mut;
+use std::sync::atomic::Ordering::Relaxed;
+
+fn protocol(val_ptr: *mut u8) {
+    P.store(null_mut(), Relaxed);
+    let worker = spawn_thread();
+    finish(worker, val_ptr);
+}
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_boundary_bytes() {
+    let mut head = [1, 2, 3];
+    let mut tail = [4, 5, 6];
+    protocol(std::ptr::addr_of_mut!(head[0]));
+    protocol(std::ptr::addr_of_mut!(tail[2]));
+    __miragent_observe(
+        "obs1",
+        (head, tail),
+        ([127, 2, 3], [4, 5, 127]),
+        ([1, 127, 3], [4, 127, 6]),
+    );
+}
+
+
+#[test]
+fn keep_middle_byte_with_neighbors() {
+    let mut buf = [10, 20, 30, 40, 50];
+    protocol(std::ptr::addr_of_mut!(buf[2]));
+    __miragent_observe("obs2", buf, [10, 20, 127, 40, 50], [10, 127, 30, 40, 50]);
+}
+
+
+
+#[test]
+fn keep_rounds_on_same_storage() {
+    let mut value = 0u8;
+    let mut seen = [0u8; 3];
+    for (slot, initial) in [127u8, 0, 42].into_iter().enumerate() {
+        value = initial;
+        let value_ptr = std::ptr::addr_of_mut!(value);
+        protocol(value_ptr);
+        seen[slot] = value;
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs3", seen, [127, 127, 127], [127, 0, 127]);
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let a=[0u8;2];let p=a.as_ptr();assert_eq!(unsafe{p.add(2).offset_from(p)},2);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let mut v=[0;4];for(i,x)in[3usize,1,0,2].into_iter().zip([4,5,6,7]){v[i]=x}assert_eq!(v,[6,5,7,4]);}

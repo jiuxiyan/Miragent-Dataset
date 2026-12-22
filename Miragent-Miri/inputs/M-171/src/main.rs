@@ -1,9 +1,28 @@
-#![feature(core_intrinsics)]
 
-use std::intrinsics::float_to_int_unchecked;
+
+
+
+#![feature(core_intrinsics, custom_mir)]
+use std::intrinsics::mir::*;
+
+
+
+
+#[custom_mir(dialect = "runtime")]
+pub unsafe fn deref_meta(p: *const *const i32) -> () {
+    mir! {
+        {
+            RET = PtrMetadata(*p);
+            Return()
+        }
+    }
+}
 
 fn main() {
+
+
+    let p = std::mem::MaybeUninit::<*const i32>::uninit();
     unsafe {
-        float_to_int_unchecked::<f64, u128>(-1.0000000000001f64);
+        let _meta = deref_meta(p.as_ptr());
     }
 }

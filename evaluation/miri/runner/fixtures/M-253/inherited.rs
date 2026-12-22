@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7i32;let a=[&x as*const i32];let b=a;assert_eq!(unsafe{*b[0]},7);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn preserves_values(){for initial in [-1,0,42]{let mut x=initial;x.do_bad();assert_eq!(x,initial);}}#[test]fn repeated_calls_are_noops(){let mut x=7;for _ in 0..8{x.do_bad();assert_eq!(x,7);}}

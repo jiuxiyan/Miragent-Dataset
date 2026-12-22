@@ -1,28 +1,28 @@
 
 
-mod safe {
-    use std::slice::from_raw_parts_mut;
 
-    pub fn split_at_mut<T>(self_: &mut [T], mid: usize) -> (&mut [T], &mut [T]) {
-        let len = self_.len();
-        let ptr = self_.as_mut_ptr();
-
-        unsafe {
-            assert!(mid <= len);
-
-            (
-                from_raw_parts_mut(ptr, len - mid),
-                from_raw_parts_mut(ptr.offset(mid as isize), len - mid),
-            )
-
-        }
-    }
-}
 
 fn main() {
-    let mut array = [1, 2, 3, 4];
-    let (a, b) = safe::split_at_mut(&mut array, 0);
-    a[1] = 5;
-    b[1] = 6;
+    unsafe {
+        let root = &mut 42;
+        let addr = root as *mut i32 as usize;
+        let exposed_ptr = addr as *mut i32;
 
+        let root2 = &mut *exposed_ptr;
+
+        *root2 = 42;
+
+
+
+
+        let _val = *exposed_ptr;
+
+
+
+
+
+        *root2 = 3;
+
+
+    }
 }

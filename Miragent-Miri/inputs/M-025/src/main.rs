@@ -1,22 +1,20 @@
 
 
 
+use std::alloc::{Layout, alloc};
+
+fn inner(x: *mut i32, _y: &i32) {
+
+
+
+    unsafe { *x = 0 };
+
+
+}
 
 fn main() {
     unsafe {
-        let root = &mut 42;
-        let addr = root as *mut i32 as usize;
-        let exposed_ptr = addr as *mut i32;
-
-        let root2 = &*exposed_ptr;
-
-
-
-        *exposed_ptr = 0;
-
-
-        let _val = *root2;
-
-
-    }
+        let ptr = alloc(Layout::for_value(&0i32)) as *mut i32;
+        inner(ptr, &*ptr);
+    };
 }

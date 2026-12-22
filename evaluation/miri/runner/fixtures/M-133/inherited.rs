@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn declared_return_is_used(){for _ in 0..8{main();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::cttz_nonzero(0x10u8)},4);}

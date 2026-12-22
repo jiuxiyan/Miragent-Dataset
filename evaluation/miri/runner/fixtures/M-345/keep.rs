@@ -1,14 +1,51 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，x 与读到的值都是 main 的局部变量，
-// 写入和读取的结果在 main 返回后不可观察，只能观察修复后的入口能否重复完成；
-// 若入口仍经已被那次写入禁用的引用读取，Miri 会报告 Undefined Behavior，该测试失败。
+// Preservation tests for M-345.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
+fn keep_boundary_bytes_with_extreme_neighbor() {
+    let low = S { x: 0, y: u32::MAX };
+    let high = S { x: u8::MAX, y: 0 };
+    __miragent_observe(
+        "obs1",
+        (unsafe { foo(&low) }, unsafe { foo(&high) }),
+        (0, 255),
+        (255, 0),
+    );
+}
+
+
+
+#[test]
+fn keep_reads_the_addressed_element() {
+    #[repr(C)]
+    struct Outer {
+        lead: u32,
+        inner: S,
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    let pair = [
+        Outer { lead: 0xAABBCCDD, inner: S { x: 3, y: 5 } },
+        Outer { lead: 0x11223344, inner: S { x: 200, y: 7 } },
+    ];
+    __miragent_observe(
+        "obs2",
+        (unsafe { foo(&pair[0].inner) }, unsafe { foo(&pair[1].inner) }),
+        (3, 200),
+        (221, 68),
+    );
+}
+
+
+#[test]
+fn keep_value_is_untouched_by_the_read() {
+    let value = S { x: 7, y: 0x11223344 };
+    let got = unsafe { foo(&value) };
+    __miragent_observe(
+        "obs3",
+        (got, value.x, value.y),
+        (7, 7, 287454020),
+        (7, 8, 287454020),
+    );
 }

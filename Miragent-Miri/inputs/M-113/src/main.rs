@@ -1,27 +1,54 @@
 
 
-use std::mem;
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
+
+use std::intrinsics::mir::*;
+use std::panic;
+
+#[repr(C)]
+struct S(i32, [u8; 128]);
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn docall(out: &mut S) {
+    mir! {
+        {
+            Call(*out = callee(), ReturnTo(after_call), UnwindContinue())
+        }
+
+        after_call = {
+            Return()
+        }
+    }
+}
+
+fn startpanic() -> () {
+    panic!()
+}
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn callee() -> S {
+    mir! {
+        type RET = S;
+        let _unit: ();
+        {
 
 
 
+            RET.0 = 42;
+            Call(_unit = startpanic(), ReturnTo(after_call), UnwindContinue())
+        }
 
-
-#[derive(Copy, Clone, PartialEq)]
-enum Foo {
-    Var1,
-    Var2(bool),
-    Var3,
+        after_call = {
+            Return()
+        }
+    }
 }
 
 fn main() {
-    unsafe {
-        assert!(Foo::Var2(false) == mem::transmute(0u8));
-        assert!(Foo::Var2(true) == mem::transmute(1u8));
-        assert!(Foo::Var1 == mem::transmute(2u8));
-        assert!(Foo::Var3 == mem::transmute(4u8));
+    let mut x = S(0, [0; 128]);
+    panic::catch_unwind(panic::AssertUnwindSafe(|| docall(&mut x))).unwrap_err();
 
-        let invalid: Foo = mem::transmute(3u8);
-        assert!(matches!(invalid, Foo::Var2(_)));
 
-    }
+    dbg!(x.0);
 }

@@ -2,15 +2,17 @@
 
 
 
-fn foo(x: &mut (i32, i32)) -> (&i32,) {
-    let xraw = x as *mut (i32, i32);
-    let ret = (unsafe { &(*xraw).1 },);
-    unsafe { *xraw = (42, 23) };
-    ret
+use std::cell::Cell;
 
-
+fn helper(val: Box<Cell<u8>>, ptr: *const Cell<u8>) -> u8 {
+    val.set(10);
+    unsafe { (*ptr).set(20) };
+    val.get()
 }
 
 fn main() {
-    foo(&mut (1, 2)).0;
+    let val: Box<Cell<u8>> = Box::new(Cell::new(25));
+    let ptr: *const Cell<u8> = &*val;
+    let res = helper(val, ptr);
+    assert_eq!(res, 20);
 }

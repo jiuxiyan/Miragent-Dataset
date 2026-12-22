@@ -1,19 +1,15 @@
 
 
-
-
-fn foo(x: &mut (i32, i32)) -> Option<&i32> {
-    let xraw = x as *mut (i32, i32);
-    let ret = Some(unsafe { &(*xraw).1 });
-    unsafe { *xraw = (42, 23) };
-    ret
-
-
-}
-
 fn main() {
-    match foo(&mut (1, 2)) {
-        Some(_x) => {}
-        None => {}
+    unsafe {
+        let mut x = 0;
+        let ptr = std::ptr::addr_of_mut!(x);
+        let frozen = &*ptr;
+        let _val = *frozen;
+        x = 1;
+        let _val = *frozen;
+
+
+        let _val = x;
     }
 }

@@ -1,22 +1,24 @@
+#![allow(integer_to_ptr_transmutes)]
 
+use std::mem::transmute;
 
-
-#![allow(invalid_reference_casting)]
-
-fn foo(x: &mut i32) -> i32 {
-    *x = 5;
-    unknown_code(&*x);
-    *x
-}
+#[cfg(target_pointer_width = "32")]
+type TwoPtrs = i64;
+#[cfg(target_pointer_width = "64")]
+type TwoPtrs = i128;
 
 fn main() {
-    println!("{}", foo(&mut 0));
-}
-
-fn unknown_code(x: &i32) {
-    unsafe {
-        *(x as *const i32 as *mut i32) = 7;
+    for &my_bool in &[true, false] {
+        let mask = -(my_bool as TwoPtrs);
 
 
+        let val = unsafe {
+            transmute::<_, &str>(
+
+                !mask & transmute::<_, TwoPtrs>("false !")
+                    | mask & transmute::<_, TwoPtrs>("true !"),
+            )
+        };
+        println!("{}", val);
     }
 }

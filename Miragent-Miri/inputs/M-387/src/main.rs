@@ -1,24 +1,10 @@
+#![allow(invalid_value)]
 
-
-
-use std::mem;
-
-
-type T = Option<&'static str>;
+union MyUninit {
+    init: (),
+    uninit: [fn(); 1],
+}
 
 fn main() {
-    unsafe {
-        let mut p: mem::MaybeUninit<T> = mem::MaybeUninit::zeroed();
-
-
-        p.as_mut_ptr().write_unaligned(mem::transmute((0usize, 0usize)));
-
-        assert!(matches!(*p.as_ptr(), None));
-
-
-        let c = &p as *const _ as *const u8;
-
-        let _val = *c.add(mem::size_of::<*const u8>());
-
-    }
+    let _b = unsafe { MyUninit { init: () }.uninit };
 }

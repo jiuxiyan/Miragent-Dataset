@@ -1,29 +1,4 @@
-    fn invoke(initial: i32) -> i32 {
-        demo_box_advanced_unique(Box::new(initial))
-    }
-
-    #[test]
-    fn repaired_entry_completes_under_current_borrow_model() {
-        main();
-    }
-
-    #[test]
-    fn returns_the_explicitly_documented_value() {
-        for initial in [0, 1, -1, 7, 42, -500] {
-            assert_eq!(invoke(initial), 5, "initial={initial}");
-        }
-    }
-
-    #[test]
-    fn integer_boundaries_do_not_change_the_result() {
-        assert_eq!(invoke(i32::MIN), 5);
-        assert_eq!(invoke(i32::MAX), 5);
-    }
-
-    #[test]
-    fn repeated_calls_do_not_observe_a_stale_leak() {
-        for initial in 0..7 {
-            assert_eq!(invoke(initial * 101), 5);
-        }
-    }
-
+unsafe fn run(initial:i32,y:i32)->i32{let raw=Box::into_raw(Box::new(initial));let boxed=Box::from_raw(raw);let got=test(boxed,&y);assert_eq!(*raw,5);drop(Box::from_raw(raw));got}
+#[test] fn repaired_entry_completes(){main();}
+#[test] fn writes_box_and_returns_distinct_y(){for pair in [(-1,0),(0,42),(99,i32::MIN)]{assert_eq!(unsafe{run(pair.0,pair.1)},pair.1);}}
+#[test] fn calls_use_independent_allocations(){assert_eq!(unsafe{(run(1,7),run(2,9))},(7,9));}

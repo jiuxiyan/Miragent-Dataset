@@ -1,7 +1,11 @@
+#![feature(core_intrinsics)]
+
 fn main() {
-    fn f(_: *const [i32]) {}
+    let mut data = [0u16; 8];
+    let ptr = (&mut data[0] as *mut u16 as *mut u8).wrapping_add(1) as *mut u16;
 
-    let g = unsafe { std::mem::transmute::<fn(*const [i32]), fn(*const i32)>(f) };
+    unsafe {
 
-    g(&42 as *const i32)
+        std::intrinsics::copy_nonoverlapping(&data[5], ptr, 0);
+    }
 }

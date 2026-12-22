@@ -1,8 +1,7 @@
-fn f() {}
+#![feature(core_intrinsics)]
 
 fn main() {
-    let x: u8 = unsafe {
-        *std::mem::transmute::<fn(), *const u8>(f)
-    };
-    panic!("this should never print: {}", x);
+    unsafe {
+        let _x: f32 = core::intrinsics::fsub_fast(f32::NAN, f32::NAN);
+    }
 }

@@ -1,26 +1,43 @@
-// 新增独立检查（direct 范围）。只经保留接口 LEAK 与 unknown_code_2 观察核心操作：经泄露的原始指针写入 7。
-// 测试自己把 LEAK 指向一个存活的局部 i32（由 &mut 派生，带写权限），再调用 unknown_code_2。该输入在核心操作的
-// 有定义范围内，原版与参考的 unknown_code_2 逐字相同，所以同一份检查在两端都有定义；不调用 main。
-// 观察按测试名排序后的执行顺序登记：obs1，然后 obs2。
+// Preservation tests for M-016.
 
-// 观察 1：LEAK 所指的 i32 被写成 7
+
+
+
+
+
 #[test]
-fn keep_leaked_pointer_is_written() {
-    let mut probe = 1;
-    unsafe {
-        LEAK = &mut probe as *mut i32;
-        unknown_code_2();
-    }
-    __miragent_observe("obs1", probe, 7, 1);
+fn keep_box_reused_for_second_call() {
+    let (first_y, second_y) = (17, 23);
+    let raw = Box::into_raw(Box::new(0));
+    let first = unsafe { test(Box::from_raw(raw), &first_y) };
+    let second = unsafe { test(Box::from_raw(raw), &second_y) };
+    drop(unsafe { Box::from_raw(raw) });
+    __miragent_observe("obs1", (first, second), (17, 23), (17, 5));
 }
 
-// 观察 2：只写 LEAK 所指的那一个元素，相邻元素不受影响
+
 #[test]
-fn keep_write_stays_inside_the_pointed_slot() {
-    let mut cells = [1, 2, 3];
-    unsafe {
-        LEAK = &mut cells[1] as *mut i32;
-        unknown_code_2();
-    }
-    __miragent_observe("obs2", cells, [1, 7, 3], [1, 7, 7]);
+fn keep_distinct_box_and_y() {
+    let mut y = 17;
+    let ptr = &mut y as *const i32;
+    let raw = Box::into_raw(Box::new(0));
+    let got = unsafe { test(Box::from_raw(raw), ptr) };
+    let stored = unsafe { *raw };
+    drop(unsafe { Box::from_raw(raw) });
+    __miragent_observe("obs2", got, 17, 5);
+    __miragent_observe("obs3", stored, 5, 0);
+    __miragent_observe("obs4", y, 17, 5);
+}
+
+
+#[test]
+fn keep_extreme_y_values() {
+    let (max, minus_one) = (i32::MAX, -1);
+    let first_raw = Box::into_raw(Box::new(-7));
+    let got_max = unsafe { test(Box::from_raw(first_raw), &max) };
+    let second_raw = Box::into_raw(Box::new(3));
+    let got_minus_one = unsafe { test(Box::from_raw(second_raw), &minus_one) };
+    drop(unsafe { Box::from_raw(first_raw) });
+    drop(unsafe { Box::from_raw(second_raw) });
+    __miragent_observe("obs5", (got_max, got_minus_one), (2147483647, -1), (2147483647, 0));
 }

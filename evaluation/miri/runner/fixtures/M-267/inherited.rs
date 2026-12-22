@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn live_weak_protocol(){for _ in 0..6{main();}}#[test]fn independent_allocations(){main();main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_live_domain(){for _ in 0..7{main();}}#[test]fn independent_live_domain(){main();}

@@ -1,27 +1,13 @@
 
 
-#[repr(transparent)]
-struct HasDrop(u8);
-
-impl Drop for HasDrop {
-    fn drop(&mut self) {}
-}
-
-#[repr(C, align(2))]
-struct PartialDrop {
-    a: HasDrop,
-    b: u8,
-}
-
-
 fn main() {
-    unsafe {
 
-        let mut x = [0_u16; 2];
-        let p = core::ptr::addr_of_mut!(x).cast::<u8>();
-        let p = p.add(1);
-        let p = p.cast::<PartialDrop>();
 
-        core::ptr::drop_in_place(p);
-    }
+
+    fn f(_x: &i32) {}
+
+    let g: fn(*const i32) = unsafe { std::mem::transmute(f as fn(&i32)) };
+
+    g(0usize as *const i32)
+
 }

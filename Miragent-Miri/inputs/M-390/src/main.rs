@@ -1,23 +1,14 @@
-
-
-
-#![allow(dropping_copy_types)]
-
-use std::alloc::{Layout, alloc, dealloc};
-use std::slice::from_raw_parts;
-
 fn main() {
-    let layout = Layout::from_size_align(32, 8).unwrap();
+    #[derive(Copy, Clone)]
+    union Uninit<T: Copy> {
+        value: T,
+        uninit: u8,
+    }
     unsafe {
-        let ptr = alloc(layout);
-        *ptr = 0x41;
-        *ptr.add(1) = 0x42;
-        *ptr.add(2) = 0x43;
-        *ptr.add(3) = 0x44;
-        *ptr.add(16) = 0x00;
-        let slice1 = from_raw_parts(ptr, 16);
-        let slice2 = from_raw_parts(ptr.add(16), 16);
-        drop(slice1.cmp(slice2));
-        dealloc(ptr, layout);
+        let x: Uninit<bool> = Uninit { uninit: 3 };
+        match x.value {
+            #[allow(unreachable_patterns)]
+            _x => println!("hi from the void!"),
+        }
     }
 }

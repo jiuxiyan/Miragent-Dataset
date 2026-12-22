@@ -1,4 +1,5 @@
 {
+  "base_commit": "7263f400b5c5fc0feeae75f309666c53f2055cdd",
   "counts": {
     "crate_units": 104,
     "crates": 106,
@@ -18,8 +19,8 @@
     "folds": "../folds.csv",
     "input_recipe": "../P5.139/masks.jsonl",
     "inputs": "../../../Miragent-RealWorld/inputs",
-    "protocol": "PROTOCOL.zh.md",
-    "review": "index.zh.csv",
+    "protocol": "PROTOCOL.md",
+    "review": "index.csv",
     "semantic": "heldout.jsonl",
     "sources": "../../../Miragent-RealWorld/sources",
     "suite": "suite.json",
@@ -27,7 +28,6 @@
     "tasks": "tasks.jsonl",
     "units": "units.csv"
   },
-  "frozen_commit": "58efa1aafea21570a6847677a7b57bb3607e54f1",
   "method_repair_rate": null,
   "method_trials": 0,
   "receipt_basis": {
@@ -39,5 +39,6 @@
   "schema": "miragent-fr-v1",
   "scorer": "fr-7",
   "status": "opt_in",
-  "suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0"
+  "suite": "e2e97c06ce6dc4fc2eb9c05b4d2660513955cb171779ed813bc8376f59e8edb3",
+  "upstream_commit": "58efa1aafea21570a6847677a7b57bb3607e54f1"
 }

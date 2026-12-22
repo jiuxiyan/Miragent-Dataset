@@ -1,16 +1,32 @@
-// 新增独立检查（structural 范围）。核心操作全部写在 main 里：由引用派生裸指针、
-// 经裸指针写入、经引用读回，读回的值 _x 被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若候选仍经只继承共享引用只读权限的指针写入，Miri 报告 Undefined Behavior 并中止进程，
-// 该测试失败；若入口 panic，该次调用不计入。
-// 该观察不依赖借用模型：stacked-borrows 与 tree-borrows 两个配置下预期相同。
+// Preservation tests for M-022.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_pair_of_locals() {
+    let mut a = 5u32;
+    let mut b = 40u32;
+    let p: *mut u32 = &mut b;
+    let r = foo(&mut a, p);
+    __miragent_observe("obs1", (r, a, b), (1u32, 1u32, 2u32), (2u32, 2u32, 1u32));
+}
+
+
+#[test]
+fn keep_b_slot_inside_an_array() {
+    let mut a = 0u32;
+    let mut data = [7u32, 8, 9];
+    let r = foo(&mut a, &mut data[1] as *mut u32);
+    __miragent_observe("obs2", (r, data), (1u32, [7u32, 2, 9]), (1u32, [2u32, 8, 9]));
+}
+
+
+#[test]
+fn keep_c_heap_target() {
+    let mut a = u32::MAX;
+    let mut b = Box::new(u32::MAX);
+    let r = foo(&mut a, &mut *b as *mut u32);
+    __miragent_observe("obs3", (r, a, *b), (1u32, 1u32, 2u32), (1u32, 1u32, u32::MAX));
 }

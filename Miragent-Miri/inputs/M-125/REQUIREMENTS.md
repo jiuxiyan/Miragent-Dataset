@@ -1,16 +1,25 @@
-# M-125 · 任务约束
+# M-125 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `S`：#[repr(C)] struct S(i32, [u8; 128]);（crate 根）
-  - `docall`：fn docall(out: &mut S)（crate 根）
-  - `startpanic`：fn startpanic() -> ()（crate 根）
-  - `callee`：fn callee() -> S（crate 根）
-- 修复后的 `main` 仍须完成核心操作：
-  - 必须：调用 `docall`（`docall(..)`、`.docall(..)`，带尖括号的限定写法亦可）
-  - 必须：调用 `callee`（`callee(..)`、`.callee(..)`，带尖括号的限定写法亦可）
-  - 可以经由 `docall` 间接完成
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `f` — `fn f()`
+  Crate root, before `main`, with an empty body
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `p(..)` or `.p(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

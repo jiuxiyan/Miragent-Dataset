@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn layout_is_four(){assert_eq!(std::mem::size_of::<E>(),4);}#[test]fn valid_closure_matches(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let(a,b)=(7i32,8i32);let mut p=&a as*const i32;p=&b;assert_eq!(unsafe{*p},8);}

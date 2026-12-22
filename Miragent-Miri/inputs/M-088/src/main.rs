@@ -1,39 +1,37 @@
 
 
 
-use std::mem;
-use std::thread::{sleep, spawn};
-use std::time::Duration;
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
+use std::sync::atomic::{AtomicU8, AtomicU16, Ordering};
+use std::thread;
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+fn convert(a: &AtomicU16) -> &[AtomicU8; 2] {
+    unsafe { std::mem::transmute(a) }
+}
+
+
 
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
+    let a = AtomicU16::new(0);
+    let a16 = &a;
+    let a8 = convert(a16);
 
-    let join = unsafe {
-        spawn(move || {
-            let c = c;
-            *c.0 = 32;
-        })
-    };
+    thread::scope(|s| {
+        s.spawn(|| {
+            if cfg!(read_write) {
 
+                thread::yield_now();
+            }
+            a16.store(1, Ordering::SeqCst);
 
-    mem::drop(join);
-    sleep(Duration::from_millis(200));
+        });
+        s.spawn(|| {
+            if cfg!(write_read) {
 
+                thread::yield_now();
+            }
+            a8[0].load(Ordering::SeqCst);
 
-
-
-
-    spawn(|| ()).join().unwrap();
-
-    unsafe {
-        *c.0 = 64;
-    }
+        });
+    });
 }

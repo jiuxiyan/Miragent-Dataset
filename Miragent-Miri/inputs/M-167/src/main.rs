@@ -1,9 +1,7 @@
-#![feature(core_intrinsics)]
-
-use std::intrinsics::float_to_int_unchecked;
+#![feature(core_intrinsics, funnel_shifts)]
 
 fn main() {
     unsafe {
-        float_to_int_unchecked::<f64, u128>(f64::INFINITY);
+        std::intrinsics::unchecked_funnel_shl(1_u32, 2, 32);
     }
 }

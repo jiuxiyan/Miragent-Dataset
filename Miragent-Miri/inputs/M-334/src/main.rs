@@ -2,38 +2,15 @@
 
 
 
+pub fn main() {
+    let mut x: u32 = 42;
 
+    let ptr_base = &mut x as *mut u32;
+    let ref1 = unsafe { &mut *ptr_base };
+    let ref2 = unsafe { &mut *ptr_base };
 
-
-use std::sync::{Arc, Barrier};
-use std::thread;
-
-
-
-
-
-#[derive(Copy, Clone)]
-struct SendPtr(*mut u8);
-unsafe impl Send for SendPtr {}
-
-fn main() {
-    retagx_retagy_retx_writey_rety();
-}
-
-
-
-
-
-
-
-
-macro_rules! synchronized {
-    ($thread:expr, $msg:expr) => {{
-        let (thread_id, barrier) = &$thread;
-        eprintln!("Thread {} executing: {}", thread_id, $msg);
-        barrier.wait();
-    }};
-}
+    let int1 = ref1 as *mut u32 as usize;
+    let wild = int1 as *mut u32;
 
 
 
@@ -51,67 +28,7 @@ macro_rules! synchronized {
 
 
 
+    unsafe { wild.write(13) };
 
-
-fn retagx_retagy_retx_writey_rety() {
-    let mut data = 0u8;
-    let ptr = SendPtr(std::ptr::addr_of_mut!(data));
-    let barrier = Arc::new(Barrier::new(2));
-    let bx = Arc::clone(&barrier);
-    let by = Arc::clone(&barrier);
-
-
-
-
-
-
-    let thread_x = thread::spawn(move || {
-        let b = (1, bx);
-        synchronized!(b, "start");
-        let ptr = ptr;
-        synchronized!(b, "retag x (&mut, protect)");
-        fn as_mut(x: &mut u8, b: (usize, Arc<Barrier>)) -> *mut u8 {
-            synchronized!(b, "retag y (&mut, protect)");
-            synchronized!(b, "location where spurious read of x would happen in the target");
-
-
-            synchronized!(b, "ret x");
-            synchronized!(b, "write y");
-            let x = x as *mut u8;
-            x
-        }
-        let _x = as_mut(unsafe { &mut *ptr.0 }, b.clone());
-        synchronized!(b, "ret y");
-        synchronized!(b, "end");
-    });
-
-
-
-
-
-
-
-    let thread_y = thread::spawn(move || {
-        let b = (2, by);
-        synchronized!(b, "start");
-        let ptr = ptr;
-        synchronized!(b, "retag x (&mut, protect)");
-        synchronized!(b, "retag y (&mut, protect)");
-        fn as_mut(y: &mut u8, b: (usize, Arc<Barrier>)) -> *mut u8 {
-            synchronized!(b, "location where spurious read of x would happen in the target");
-            synchronized!(b, "ret x");
-            let y = y as *mut u8;
-            synchronized!(b, "write y");
-            unsafe {
-                *y = 2;
-            }
-            synchronized!(b, "ret y");
-            y
-        }
-        let _y = as_mut(unsafe { &mut *ptr.0 }, b.clone());
-        synchronized!(b, "end");
-    });
-
-    thread_x.join().unwrap();
-    thread_y.join().unwrap();
+    let _fail = *ref2;
 }

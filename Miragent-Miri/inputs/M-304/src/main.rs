@@ -1,17 +1,23 @@
 
 
+use std::ptr::addr_of_mut;
 
-#[rustfmt::skip]
-fn main() {
-    let mut x = 15;
-    let xraw = &mut x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    callee(xraw);
-    let _val = *xref;
+fn do_something(_: u8) {}
 
+unsafe fn access_after_sub_1(x: &mut u8, orig_ptr: *mut u8) {
+
+    do_something(*orig_ptr);
+
+    *(x as *mut u8).byte_sub(1) = 42;
 }
 
-#[track_caller]
-fn callee(xraw: *mut i32) {
-    let _val = unsafe { *xraw };
+fn main() {
+    unsafe {
+        let mut alloc = [0u8, 0u8];
+        let orig_ptr = addr_of_mut!(alloc) as *mut u8;
+        let foo = &mut *orig_ptr;
+
+        do_something(alloc[0]);
+        access_after_sub_1(&mut *(foo as *mut u8).byte_add(1), orig_ptr);
+    }
 }

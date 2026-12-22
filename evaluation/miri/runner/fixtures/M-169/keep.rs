@@ -1,15 +1,30 @@
-// 新增独立检查（structural 范围）。核心操作与结果都在 main 内部完成，转换结果被丢弃，
-// 外部只能观察修复后的入口能否重复完成。
-// 若入口仍以 -Inf（或其他不可表示的值）为操作数调用 float_to_int_unchecked 或 to_int_unchecked，
-// Miri 报告 Undefined Behavior 并中止；若入口 panic，该次调用不计入。两种情况该测试都会失败。
+// Preservation tests for M-169.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_whole_array_length() {
+    let data = [7i32, 11, 13, 17, 19];
+    let whole: *const [i32] = &data;
+    __miragent_observe("obs1", unsafe { deref_meta(&whole) }, 5, 4);
+}
+
+
+#[test]
+fn keep_b_subslice_and_empty_tail() {
+    let data = [1i32, 2, 3, 4, 5, 6];
+    let middle: *const [i32] = &data[2..5];
+    let tail: *const [i32] = &data[6..];
+    __miragent_observe("obs2", unsafe { deref_meta(&middle) }, 3, 6);
+    __miragent_observe("obs3", unsafe { deref_meta(&tail) }, 0, 1);
+}
+
+
+#[test]
+fn keep_c_long_raw_slice_length() {
+    let data = [0i32; 300];
+    let long: *const [i32] = std::ptr::slice_from_raw_parts(data.as_ptr(), 300);
+    __miragent_observe("obs4", unsafe { deref_meta(&long) }, 300, 44);
 }

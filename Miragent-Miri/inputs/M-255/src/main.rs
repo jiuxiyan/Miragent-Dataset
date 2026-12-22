@@ -1,28 +1,14 @@
-use std::mem;
-
-#[repr(C, usize)]
-#[allow(unused)]
-enum E {
-    Var1(usize),
-    Var2(usize),
-}
-
-
+use std::alloc::{Layout, alloc, dealloc};
 
 fn main() {
-    assert_eq!(mem::size_of::<E>(), 2 * mem::size_of::<usize>());
+    unsafe {
+        let x = alloc(Layout::from_size_align_unchecked(1, 1));
+        let ptr1 = (&mut *x) as *mut u8;
+        let ptr2 = (&mut *ptr1) as *mut u8;
 
+        ptr1.write(0);
 
+        dealloc(ptr2, Layout::from_size_align_unchecked(1, 1));
 
-    let ptr = &42;
-    let ptr = ptr as *const i32;
-    let ptrs = [(ptr.with_addr(0), ptr)];
-
-    let ints: [E; 1] = unsafe { mem::transmute(ptrs) };
-
-    let discr = unsafe { (&raw const ints[0]).cast::<*const i32>().read() };
-
-    let ptr = discr.with_addr(ptr.addr());
-
-    let _val = unsafe { *ptr };
+    }
 }

@@ -1,14 +1,16 @@
 
 
 
+
+fn foo(_: (&i32, &i32)) {}
+
 fn main() {
-    let mut x = 0;
-    let y: *const i32 = &x;
-    x = 1;
+    let x = &mut (42i32, 31i32);
+    let xraw0 = &mut x.0 as *mut _;
+    let xraw1 = &mut x.1 as *mut _;
+    let pair_xref = unsafe { (&*xraw0, &*xraw1) };
+    unsafe { *xraw0 = 42 };
+    foo(pair_xref);
 
-    assert_eq!(unsafe { *y }, 1);
 
-
-
-    assert_eq!(x, 1);
 }

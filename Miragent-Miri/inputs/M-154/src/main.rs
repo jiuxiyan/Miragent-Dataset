@@ -1,5 +1,9 @@
 #![feature(core_intrinsics)]
-fn main() {
 
-    unsafe { std::intrinsics::exact_div(i64::MIN, -1) };
+use std::intrinsics::float_to_int_unchecked;
+
+fn main() {
+    unsafe {
+        float_to_int_unchecked::<f64, i128>(f64::NEG_INFINITY);
+    }
 }

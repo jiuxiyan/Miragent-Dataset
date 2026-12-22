@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn wrapper_layouts(){assert_eq!(std::mem::size_of::<S1>(),4);assert_eq!(std::mem::size_of::<S2>(),4);}#[test]fn valid_callee_calls(){for x in [-1,0,1]{callee(S2(x));}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{std::intrinsics::ctlz_nonzero(0x10u8)},3);}

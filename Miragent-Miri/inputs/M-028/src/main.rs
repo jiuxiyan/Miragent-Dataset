@@ -5,8 +5,12 @@
 
 
 fn main() {
-    unsafe {
-        let ptr = Box::into_raw(Box::new(0u16));
-        drop(Box::from_raw(ptr as *mut u32));
-    }
+    let x = &mut 42;
+    let xraw = x as *mut _;
+    let xref = unsafe { &*xraw };
+    let xref_in_mem = Box::new(xref);
+    unsafe { *xraw = 42 };
+    let _val = *xref_in_mem;
+
+
 }

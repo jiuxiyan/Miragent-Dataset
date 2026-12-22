@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn boxed_bools_roundtrip(){for x in [false,true]{let b=Box::new(x);assert_eq!(*b,x);}}#[test]fn independent_boxes(){let a=Box::new(false);let b=Box::new(true);assert_ne!(*a,*b);}

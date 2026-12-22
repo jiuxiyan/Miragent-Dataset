@@ -1,1 +1,3 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7i32;let p=&x as*const i32;assert_eq!(unsafe{*p.with_addr(p.addr())},7);}
+#[test] fn repaired_entry_completes(){main();}
+#[test] fn preserves_valid_pointees(){for initial in [i32::MIN,-1,0,42,i32::MAX]{let mut x=initial;callee(&mut x);assert_eq!(x,initial);}}
+#[test] fn repeated_reads_are_side_effect_free(){let mut x=77;for _ in 0..8{callee(&mut x);assert_eq!(x,77);}}

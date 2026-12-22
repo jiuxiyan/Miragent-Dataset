@@ -11,9 +11,9 @@ ROOT = HERE.parents[1]
 DATA = ROOT / 'Miragent-Miri'
 INPUTS = DATA / 'inputs'
 SCHEMA_HISTORY = 'miragent-miri-407-histories/1'
-# Keep wire tags of the pinned measurement service. Neither tag determines the scoring denominator.
-SCHEMA_REQUEST = 'miragent-miri-409-request/2'
-SCHEMA_STORE = 'miragent-miri-409-store/2'
+# Wire formats for requests and evidence in this release.
+SCHEMA_REQUEST = 'miragent-miri-407-request/1'
+SCHEMA_STORE = 'miragent-miri-407-store/1'
 UPSTREAM_COMMIT = '2cab98f640cf916892286079ba58949d71fc639b'
 ENTRY = 'src/main.rs'
 SUPPORT = ('mod.rs', 'macros.rs', 'fs.rs', 'io.rs', 'miri_extern.rs')
@@ -51,7 +51,7 @@ def jsonlines(seq):
 
 
 def csvbytes(rows, header=None):
-    """rows 为字典列表；header 缺省取首行的键。空表必须给出 header。"""
+    """Write rows in column order. The first row supplies the default header. Empty tables require an explicit header."""
     header = list(header or rows[0])
     buf = io.StringIO(newline='')
     writer = csv.DictWriter(buf, fieldnames=header, lineterminator='\n')
@@ -72,12 +72,12 @@ def _invalid(_):
 
 
 def parse(raw):
-    """规范解析：拒绝重复键与非有限数。"""
+    """Reject duplicate keys and non-finite numbers when parsing JSON."""
     return json.loads(raw, object_pairs_hook=_unique, parse_constant=_invalid)
 
 
 def text(data):
-    """解析为文本；拒绝畸形输入。"""
+    """Decode UTF-8 and reject malformed input or unexpected control characters."""
     out = data.decode('utf-8')
     check(not re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', out) and '\r' not in out, 'control characters in text')
     return out
@@ -112,6 +112,6 @@ def index(rows, key='id'):
 
 
 def masked(source):
-    """方法可见输入：删除全部行注释。与 v1 的 corpus.masked 相同。"""
+    """Remove all line comments to produce the same method input as corpus.masked."""
     check('/*' not in source, 'source needs a full Rust lexer')
     return ''.join(line.partition('//')[0].rstrip() + '\n' for line in source.splitlines())

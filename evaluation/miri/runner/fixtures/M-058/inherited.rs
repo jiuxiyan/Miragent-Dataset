@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let b=Box::new(7);let p=&*b as*const i32;assert_eq!(unsafe{*p},7);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let mut b=Box::new(7);let p=&mut b as*mut Box<i32>;assert_eq!(unsafe{***&p},7);}

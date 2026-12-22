@@ -1,1 +1,7 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let a=std::sync::atomic::AtomicU32::new(0);a.store(1,std::sync::atomic::Ordering::SeqCst);a.store(2,std::sync::atomic::Ordering::SeqCst);assert_eq!(a.load(std::sync::atomic::Ordering::SeqCst),2);}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn overwrites_distinct_targets_with_zero() {
+    for initial in [i32::MIN,-1,0,17,i32::MAX] { let mut target=S(initial); callee(S(42),&mut target); assert_eq!(target.0,0); }
+}
+#[test] fn independent_calls_do_not_share_state() {
+    let mut a=S(8); let mut b=S(9); callee(S(42),&mut a); callee(S(42),&mut b); assert_eq!((a.0,b.0),(0,0));
+}

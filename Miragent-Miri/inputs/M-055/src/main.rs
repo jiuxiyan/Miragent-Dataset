@@ -1,19 +1,18 @@
+use std::ptr;
+
+fn direct_raw(x: *const (i32, i32)) -> *const i32 {
+    unsafe { &raw const (*x).0 }
+}
 
 
 
 
-
-
-use std::sync::atomic::{AtomicI64, Ordering};
-
-#[repr(align(8))]
-struct AlignedI64(#[allow(dead_code)] i64);
+fn via_ref(x: *const (i32, i32)) -> *const i32 {
+    unsafe { &(*x).0 as *const i32 }
+}
 
 fn main() {
-    static X: AlignedI64 = AlignedI64(0);
-    let x = &X as *const AlignedI64 as *const AtomicI64;
-    let x = unsafe { &*x };
-
-
-    x.load(Ordering::Relaxed);
+    let ptr = ptr::without_provenance(0x10);
+    direct_raw(ptr);
+    via_ref(ptr);
 }

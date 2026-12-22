@@ -1,21 +1,30 @@
 
 
 
+#[repr(C, align(16))]
+#[derive(Default, Copy, Clone)]
+pub struct Aligned {
+    _pad: [u8; 11],
+    packed: Packed,
+}
+#[repr(C, packed)]
+#[derive(Default, Copy, Clone)]
+pub struct Packed {
+    _pad: [u8; 5],
+    x: u8,
+}
 
-pub fn main() {
-    use std::alloc::Layout;
-    let x = unsafe { std::alloc::alloc_zeroed(Layout::new::<u32>()) as *mut u32 };
+unsafe fn foo(x: *const Aligned) -> u8 {
+    unsafe { (*x).packed.x }
+}
 
-    let ref1 = unsafe { &mut *x };
-    let ref2 = unsafe { &mut *x };
-
-    let int = ref1 as *mut u32 as usize;
-    let wild = int as *mut u32;
-
-    *ref2 = 14;
+fn main() {
+    unsafe {
+        let mem = [Aligned::default(); 16];
+        let odd_ptr = std::ptr::addr_of!(mem).cast::<u8>().add(1);
 
 
 
-
-    unsafe { std::alloc::dealloc(wild as *mut u8, Layout::new::<u32>()) };
+        foo(odd_ptr.cast());
+    }
 }

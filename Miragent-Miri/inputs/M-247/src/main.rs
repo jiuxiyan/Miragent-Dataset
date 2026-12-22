@@ -1,15 +1,30 @@
+#![allow(dead_code)]
 
 
-
-#![feature(never_type)]
-#![allow(unreachable_code)]
-
-fn main() {
-    let y = &5;
-    let x: ! = unsafe { *(y as *const _ as *const !) };
-    f(x)
+#[repr(C, packed)]
+struct Data {
+    pad: u8,
+    ptr: &'static i32,
 }
 
-fn f(x: !) -> ! {
-    x
+
+struct Wrapper {
+    align: u64,
+    data: Data,
+}
+
+static G: i32 = 0;
+
+fn main() {
+    let mut w = Wrapper { align: 0, data: Data { pad: 0, ptr: &G } };
+
+
+
+
+
+    let d_alias = &mut w.data as *mut _ as *mut *const u8;
+    unsafe {
+        let x = *d_alias;
+        let _val = *x;
+    }
 }

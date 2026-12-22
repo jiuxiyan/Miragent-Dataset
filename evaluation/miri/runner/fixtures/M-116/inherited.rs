@@ -1,3 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}
-#[test]fn accepts_witness_42_and_any_distinct_y(){for y in [i32::MIN,-1,0,42,i32::MAX]{callee(S(42),S(y));}}
-#[test]fn repeated_calls_complete(){for _ in 0..8{callee(S(42),S(7));}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_slice_metadata(){for n in [0usize,1,4]{let a=[0i32;4];let p=std::ptr::slice_from_raw_parts(a.as_ptr(),n);assert_eq!(unsafe{(&*p).len()},n);}}

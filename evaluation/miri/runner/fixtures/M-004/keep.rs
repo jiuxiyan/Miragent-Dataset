@@ -1,8 +1,8 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，分配的块在释放后不可访问，
-// 只能观察修复后的入口能否重复完成；若入口重复释放（对已释放的块再次调用 dealloc），
-// Miri 会立即报告，若入口泄漏内存（块没有被释放），Miri 会在进程结束时报告。
+// Preservation tests for M-004.
 
-// 观察 1：入口连续调用 8 次都正常返回
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;

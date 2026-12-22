@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn zero_rep_is_none(){main();}#[test]fn none_constructs(){let x=E::None;assert!(matches!(x,E::None));}
+#[test]fn repaired_entry_completes(){main();}#[test]fn scalar_boundaries(){for c in ['\0','A',char::MAX]{let u=MyUninit{uninit:[c]};assert_eq!(unsafe{u.uninit},[c]);}}#[test]fn layout(){assert_eq!(std::mem::size_of::<MyUninit>(),4);}

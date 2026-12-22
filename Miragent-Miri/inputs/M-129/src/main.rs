@@ -1,21 +1,10 @@
-#![feature(portable_simd)]
-
-
-
-
-struct S(
-    #[allow(dead_code)] i32,
-    #[allow(dead_code)] i32,
-    #[allow(dead_code)] i32,
-    #[allow(dead_code)] i32,
-);
-type A = [i32; 4];
+use std::mem;
 
 fn main() {
-    fn f(_: S) {}
+    let x = 0;
+    let mut y = 0;
+    unsafe {
+        (&mut y as *mut i32).copy_from(&x, 1usize << (mem::size_of::<usize>() * 8 - 1));
 
-
-    let g = unsafe { std::mem::transmute::<fn(S), fn(A)>(f) };
-
-    g(Default::default())
+    }
 }

@@ -1,27 +1,20 @@
+static mut PTR: *mut u8 = 0 as *mut _;
 
-
-
-
-
-
-#[repr(transparent)]
-struct HasDrop;
-impl Drop for HasDrop {
-    fn drop(&mut self) {
-        unsafe {
-            let _val = *P;
-
-        }
+fn fun1(x: &mut u8) {
+    unsafe {
+        PTR = x;
     }
 }
 
-static mut P: *mut u8 = core::ptr::null_mut();
+fn fun2() {
+
+    let _x = unsafe { *PTR };
+}
 
 fn main() {
-    unsafe {
-        let mut x = (HasDrop, 0u8);
-        let x = core::ptr::addr_of_mut!(x);
-        P = x.cast();
-        core::ptr::drop_in_place(x);
-    }
+    let mut val = 0;
+    let val = &mut val;
+    fun1(val);
+    *val = 2;
+    fun2();
 }

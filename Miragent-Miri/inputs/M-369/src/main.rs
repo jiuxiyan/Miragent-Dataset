@@ -1,25 +1,28 @@
+#![allow(internal_features)]
+#![feature(core_intrinsics, custom_mir)]
+
+use std::intrinsics::mir::*;
+use std::num::NonZero;
+use std::ptr;
 
 
 
 
-#[repr(align(256))]
-#[derive(Debug)]
-struct MuchAlign;
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn f() -> NonZero<u32> {
+    mir! {
+        {
+            let tmp = ptr::addr_of_mut!(RET);
+            let ptr = tmp as *mut u32;
+            *ptr = 0;
+            Return()
+        }
+    }
+}
 
 fn main() {
+    let f: fn() -> u32 = unsafe { std::mem::transmute(f as fn() -> NonZero<u32>) };
 
-    for _ in 0..20 {
-        let buf = [0u32; 256];
-
-
-
-
-        let mut ptr = &MuchAlign as &dyn std::fmt::Debug;
-
-        unsafe {
-            (&mut ptr as *mut _ as *mut *const u8).write(&buf as *const _ as *const u8);
-        }
-
-        let _ptr = &*ptr;
-    }
+    f();
 }

@@ -1,12 +1,11 @@
 
 
-
-
-
 fn main() {
-    unsafe {
-        let x = 0u8;
-        let x = core::ptr::addr_of!(x);
-        core::ptr::drop_in_place(x.cast_mut());
-    }
+    let mut l = 13;
+    let raw1 = &mut l as *mut _;
+    let raw2 = &mut l as *mut _;
+
+
+    unsafe { *raw1 = 13 };
+    unsafe { *raw2 = 13 };
 }

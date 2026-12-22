@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn valid_arguments(){for x in [0u32,1,42,i32::MAX as u32]{f(x);}}#[test]fn signatures(){let _f:fn(u32)=f;let _g:fn(i32)=g;}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_live_allocation(){main();}

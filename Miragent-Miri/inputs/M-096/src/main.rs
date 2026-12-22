@@ -1,37 +1,54 @@
 
 
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::spawn;
 
-use std::sync::atomic::{AtomicU8, AtomicU16, Ordering};
-use std::thread;
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
 
-fn convert(a: &AtomicU16) -> &[AtomicU8; 2] {
-    unsafe { std::mem::transmute(a) }
-}
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
 
-
+static SYNC: AtomicUsize = AtomicUsize::new(0);
 
 fn main() {
-    let a = AtomicU16::new(0);
-    let a16 = &a;
-    let a8 = convert(a16);
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
+    let c = EvilSend(b);
 
-    thread::scope(|s| {
-        s.spawn(|| {
-            a16.load(Ordering::SeqCst);
+
+
+
+
+
+
+
+    unsafe {
+        let j1 = spawn(move || {
+            let c = c;
+            *c.0 = 1;
+            SYNC.store(1, Ordering::Release);
         });
-        s.spawn(|| {
-            a8[0].load(Ordering::SeqCst);
-        });
-        s.spawn(|| {
-            thread::yield_now();
-            if cfg!(match_first_load) {
-                a16.store(0, Ordering::SeqCst);
 
-            } else {
-                a8[0].store(0, Ordering::SeqCst);
+        let j2 = spawn(move || {
+            if SYNC.swap(2, Ordering::Relaxed) == 1 {
 
+                SYNC.store(3, Ordering::Relaxed);
             }
         });
-    });
+
+        let j3 = spawn(move || {
+            let c = c;
+            if SYNC.load(Ordering::Acquire) == 3 {
+                *c.0
+            } else {
+                0
+            }
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
+        j3.join().unwrap();
+    }
 }

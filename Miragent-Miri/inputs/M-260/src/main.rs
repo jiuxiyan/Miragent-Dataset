@@ -1,18 +1,18 @@
+
+
+
+
+use std::cell::RefCell;
+use std::{mem, ptr};
+
+#[rustfmt::skip]
 fn main() {
-    let half_ptr = std::mem::size_of::<*const ()>() / 2;
-    let mut bytes = [1u8; 16];
-    let bytes = bytes.as_mut_ptr();
+    let rc = RefCell::new(0);
+    let mut refmut = rc.borrow_mut();
+    let xref: &mut i32 = &mut *refmut;
+    let xshr = &rc;
+    let _val = *xref;
+    mem::forget(unsafe { ptr::read(xshr) });
+    let _val = *xref;
 
-    unsafe {
-
-        bytes.add(half_ptr).cast::<&i32>().write_unaligned(&42);
-
-
-        let copy = bytes.cast::<[*const (); 2]>().read_unaligned();
-        let copy_bytes = copy.as_ptr().cast::<u8>();
-
-        let ptr = copy_bytes.add(half_ptr).cast::<*const i32>().read_unaligned();
-
-        let _val = *ptr;
-    }
 }

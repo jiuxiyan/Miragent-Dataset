@@ -1,3 +1,10 @@
-#[test]fn repaired_entry_completes(){main();}
-#[test]fn preserves_slices(){for mut data in [[0,1,2],[-1,7,9]]{let before=data;let mut t=Thing{sli:&mut data};inner(&mut t);assert_eq!(t.sli,&before);}}
-#[test]fn repeated_calls_are_noops(){let mut data=[4,5,6];let mut t=Thing{sli:&mut data};for _ in 0..6{inner(&mut t);assert_eq!(t.sli,&[4,5,6]);}}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn selects_only_the_second_field() {
+    for pair in [(0,0),(-7,9),(i32::MIN,i32::MAX)] {
+        let mut value=pair; assert_eq!(*foo(&mut value), pair.1);
+        *foo(&mut value)=17; assert_eq!(value,(pair.0,17));
+    }
+}
+#[test] fn repeated_borrows_remain_local() {
+    let mut value=(4,5); for n in 0..8 { *foo(&mut value)=n; assert_eq!(value,(4,n)); }
+}

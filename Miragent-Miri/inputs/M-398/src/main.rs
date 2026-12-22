@@ -1,28 +1,19 @@
-#![allow(internal_features)]
-#![feature(core_intrinsics, custom_mir)]
-
-use std::intrinsics::mir::*;
-use std::num::NonZero;
-use std::ptr;
-
-
-
-
-
-#[custom_mir(dialect = "runtime", phase = "optimized")]
-fn f() -> NonZero<u32> {
-    mir! {
-        {
-            let tmp = ptr::addr_of_mut!(RET);
-            let ptr = tmp as *mut u32;
-            *ptr = 0;
-            Return()
-        }
-    }
+#[repr(u32)]
+#[derive(Debug)]
+enum Bool {
+    True,
 }
 
-fn main() {
-    let f: fn() -> u32 = unsafe { std::mem::transmute(f as fn() -> NonZero<u32>) };
+fn evil(x: &mut Bool) {
+    let x = x as *mut _ as *mut u32;
+    unsafe { *x = 44 };
+}
 
-    f();
+#[rustfmt::skip]
+fn main() {
+    let mut x = Bool::True;
+    evil(&mut x);
+    let y = x;
+
+    println!("{:?}", y);
 }

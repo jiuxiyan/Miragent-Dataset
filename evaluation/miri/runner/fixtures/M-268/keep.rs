@@ -1,15 +1,55 @@
-// 新增独立检查（structural 范围）。核心操作（经共享引用对 i32 做平凡或模式读取）全部在 main 里完成，
-// 读出的值被丢弃，外部只能观察修复后的入口能否重复完成。
-// 入口若仍在存储未初始化时执行这次读取，Miri 报告 UB，该次调用不会正常完成：该观察检出。
-// 该观察不依赖检查是否开启：default-strict 与官方目标的参数相同。
+// Preservation tests for M-268.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_aliases_cell_and_reads_value() {
+    let cell = std::cell::UnsafeCell::new(5i32);
+    let raw = cell.get();
+    let r = unsafe { unsafe_cell_get(&cell) };
+    __miragent_observe("obs1", r as *mut i32 == raw, true, false);
+    __miragent_observe("obs2", *r, 5, 0);
+}
+
+
+#[test]
+fn keep_b_write_through_reference_reaches_cell() {
+    let cell = std::cell::UnsafeCell::new(5i32);
+    let r = unsafe { unsafe_cell_get(&cell) };
+    *r = 9;
+    __miragent_observe("obs3", *r, 9, 5);
+    __miragent_observe("obs4", unsafe { *cell.get() }, 9, 5);
+}
+
+
+#[test]
+fn keep_c_nested_cell_shares_inner_storage() {
+    let outer = std::cell::UnsafeCell::new(std::cell::UnsafeCell::new(3i32));
+    let inner = unsafe { unsafe_cell_get(&outer) };
+    __miragent_observe("obs5", inner as *mut std::cell::UnsafeCell<i32> == outer.get(), true, false);
+    __miragent_observe("obs6", unsafe { *inner.get() }, 3, 0);
+    unsafe { *inner.get() = 4; }
+    __miragent_observe("obs7", unsafe { *(*outer.get()).get() }, 4, 3);
+}
+
+
+#[test]
+fn keep_d_later_call_sees_earlier_write() {
+    let cell = std::cell::UnsafeCell::new(u64::MAX);
+    let r = unsafe { unsafe_cell_get(&cell) };
+    __miragent_observe("obs8", *r, u64::MAX, 0);
+    *r = 1 << 40;
+    __miragent_observe("obs9", *unsafe { unsafe_cell_get(&cell) }, 1 << 40, u64::MAX);
+}
+
+
+#[test]
+fn keep_e_tuple_elements_alias() {
+    let cell = std::cell::UnsafeCell::new((1u8, 2u16));
+    let r = unsafe { unsafe_cell_get(&cell) };
+    __miragent_observe("obs10", (r.0, r.1), (1, 2), (0, 0));
+    r.0 = 7;
+    __miragent_observe("obs11", unsafe { *cell.get() }, (7, 2), (1, 2));
 }

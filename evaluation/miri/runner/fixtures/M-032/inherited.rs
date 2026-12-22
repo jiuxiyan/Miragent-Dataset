@@ -1,12 +1,3 @@
-#[test] fn repaired_entry_completes() { main(); }
-#[test] fn stores_and_returns_five() {
-    for initial in [i32::MIN, -10, 0, 42, i32::MAX] {
-        let mut value = initial;
-        assert_eq!(demo_mut_advanced_unique(&mut value), 5);
-        assert_eq!(value, 5);
-    }
-}
-#[test] fn repeated_calls_do_not_use_a_stale_leak() {
-    let mut value = 1;
-    for _ in 0..6 { assert_eq!(demo_mut_advanced_unique(&mut value), 5); assert_eq!(value, 5); }
-}
+#[test] fn repaired_entry_completes(){main();}
+#[test] fn invokes_callback_once_and_preserves_referent(){for initial in [-1,0,42]{let mut value=initial;let count=std::cell::Cell::new(0);dealloc_while_running(Newtype(&mut value),||count.set(count.get()+1));assert_eq!(count.get(),1);assert_eq!(value,initial);}}
+#[test] fn independent_callbacks_each_run(){let(mut a,mut b)=(1,2);let count=std::cell::Cell::new(0);dealloc_while_running(Newtype(&mut a),||count.set(count.get()+1));dealloc_while_running(Newtype(&mut b),||count.set(count.get()+1));assert_eq!(count.get(),2);}

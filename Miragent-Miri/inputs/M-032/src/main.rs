@@ -1,38 +1,23 @@
 
 
 
-fn demo_mut_advanced_unique(our: &mut i32) -> i32 {
-    unknown_code_1(&*our);
 
 
 
-    *our = 5;
+struct Newtype<'a>(#[allow(dead_code)] &'a mut i32);
 
-    unknown_code_2();
-
-
-    *our
+fn dealloc_while_running(_n: Newtype<'_>, dealloc: impl FnOnce()) {
+    dealloc();
 }
 
-
-use std::ptr;
-
-static mut LEAK: *mut i32 = ptr::null_mut();
-
-fn unknown_code_1(x: &i32) {
-    unsafe {
-        LEAK = x as *const _ as *mut _;
-    }
-}
-
-fn unknown_code_2() {
-    unsafe {
-        *LEAK = 7;
-
-
-    }
-}
 
 fn main() {
-    demo_mut_advanced_unique(&mut 0);
+    let ptr = Box::into_raw(Box::new(0i32));
+    #[rustfmt::skip]
+    unsafe {
+        dealloc_while_running(
+            Newtype(&mut *ptr),
+            || drop(Box::from_raw(ptr)),
+        )
+    };
 }

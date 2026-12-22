@@ -1,19 +1,16 @@
 
 
 
-#[rustfmt::skip]
+
+use std::cell::Cell;
+use std::mem;
+
 fn main() {
-    let mut x = 15;
-    let xraw = &mut x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    callee(xraw);
-    let _val = *xref;
-
-}
-
-fn callee(xraw: *mut i32) {
-
-
-    let shr = unsafe { &*xraw };
-    let _val = *shr;
+    unsafe {
+        let x = &mut Cell::new(0);
+        let y: &mut Cell<i32> = mem::transmute(&mut *x);
+        let shr_rw = &*x;
+        shr_rw.set(1);
+        y.get_mut();
+    }
 }

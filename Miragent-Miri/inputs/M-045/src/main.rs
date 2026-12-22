@@ -1,15 +1,11 @@
 
 
+
+use std::sync::atomic::{AtomicI32, Ordering};
+
 fn main() {
-    unsafe {
-        let mut x = 0;
-        let ptr = std::ptr::addr_of_mut!(x);
-        let frozen = &*ptr;
-        let _val = *frozen;
-        x = 1;
-        let _val = *frozen;
-
-
-        let _val = x;
-    }
+    static X: i32 = 0;
+    let x = &X as *const i32 as *const AtomicI32;
+    let x = unsafe { &*x };
+    x.compare_exchange(1, 2, Ordering::Relaxed, Ordering::Relaxed).unwrap_err();
 }

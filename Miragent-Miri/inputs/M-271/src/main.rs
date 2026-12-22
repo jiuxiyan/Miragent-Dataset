@@ -1,22 +1,10 @@
 
-
+fn foo(_: &mut i32) {}
 
 fn main() {
-    unsafe {
-        let mut mem = 0;
-        let base = &mut mem as *mut i32;
-        let raw = {
-            let mutref = &mut *base;
-            mutref as *mut i32
-        };
-
-
-
-
-        let _val = *base;
-
-        *base = 1;
-
-        let _val = *raw;
-    }
+    let x = &mut 42;
+    let xraw = x as *mut _;
+    let xref = unsafe { &mut *xraw };
+    let _val = unsafe { *xraw };
+    foo(xref);
 }

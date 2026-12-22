@@ -1,1 +1,7 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7i32;let p:&(dyn std::fmt::Debug+Send+Sync)=&x;let q:&dyn std::fmt::Debug=p;assert_eq!(format!("{:?}",q),"7");}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn returns_thirteen_without_writing() {
+    for initial in [i32::MIN,-1,0,42,i32::MAX] { let mut value=initial; assert_eq!(myfun(&mut value),13); assert_eq!(value,initial); }
+}
+#[test] fn repeated_reads_are_stable() {
+    let mut value=77; for _ in 0..8 { assert_eq!(myfun(&mut value),13); assert_eq!(value,77); }
+}

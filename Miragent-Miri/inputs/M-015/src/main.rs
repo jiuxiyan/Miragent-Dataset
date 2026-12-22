@@ -1,23 +1,38 @@
 
 
 
-use std::cell::Cell;
-use std::mem;
+fn demo_box_advanced_unique(mut our: Box<i32>) -> i32 {
+    unknown_code_1(&*our);
 
 
-fn safe(x: &i32, y: &mut Cell<i32>) {
 
-    y.set(1);
-    let _load = *x;
+    *our = 5;
+
+    unknown_code_2();
+
+
+    *our
+}
+
+
+use std::ptr;
+
+static mut LEAK: *mut i32 = ptr::null_mut();
+
+fn unknown_code_1(x: &i32) {
+    unsafe {
+        LEAK = x as *const _ as *mut _;
+    }
+}
+
+fn unknown_code_2() {
+    unsafe {
+        *LEAK = 7;
+
+
+    }
 }
 
 fn main() {
-    let mut x = 0;
-    let xref = &mut x;
-    let xraw: *mut i32 = unsafe { mem::transmute_copy(&xref) };
-    let xshr = &*xref;
-
-    let safe_raw: fn(x: *const i32, y: *mut Cell<i32>) =
-        unsafe { mem::transmute::<fn(&i32, &mut Cell<i32>), _>(safe) };
-    safe_raw(xshr, xraw as *mut _);
+    demo_box_advanced_unique(Box::new(0));
 }

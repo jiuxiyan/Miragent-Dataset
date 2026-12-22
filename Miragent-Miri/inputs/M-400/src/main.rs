@@ -1,15 +1,9 @@
+#![allow(deprecated, invalid_value)]
 
 
 fn main() {
 
 
-
-    fn f() -> *const i32 {
-        0usize as *const i32
-    }
-
-    let g: fn() -> &'static i32 = unsafe { std::mem::transmute(f as fn() -> *const i32) };
-
-    let _x = g();
+    let _val: [f32; 1] = unsafe { std::mem::uninitialized() };
 
 }

@@ -1,9 +1,20 @@
-#![feature(core_intrinsics)]
-
-use std::intrinsics::float_to_int_unchecked;
+use core::ptr;
 
 fn main() {
     unsafe {
-        float_to_int_unchecked::<f64, i64>(9223372036854775808.0f64);
+        let base = ptr::without_provenance::<()>(10);
+        let unit = &*base;
+        let p1 = unit as *const ();
+
+        let base = ptr::without_provenance::<()>(11);
+        let unit = &*base;
+        let p2 = unit as *const ();
+
+
+
+        let _ = p1.byte_offset_from(p1);
+
+
+        let _ = p1.byte_offset_from(p2);
     }
 }

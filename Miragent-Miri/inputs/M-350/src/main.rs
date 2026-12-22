@@ -1,38 +1,12 @@
 
 
 
-
-pub fn main() {
-    let mut x: u32 = 42;
-
-    let ptr_base = &mut x as *mut u32;
-    let ref1 = unsafe { &mut *ptr_base };
-    let ref2 = unsafe { &mut *ptr_base };
-    let ref3 = unsafe { &mut *ptr_base };
+fn main() {
 
 
-    let int1 = ref1 as *mut u32 as usize;
-    let _int2 = ref2 as *mut u32 as usize;
-
-    let wild = int1 as *mut u32;
+    let x = [2u32, 3];
+    let x = (x.as_ptr() as *const u8).wrapping_offset(3) as *const u32;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    *ref3 = 13;
-
-
-    let _fail = unsafe { *wild };
+    let _x = unsafe { *x };
 }

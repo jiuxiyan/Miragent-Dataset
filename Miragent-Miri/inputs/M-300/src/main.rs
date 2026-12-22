@@ -1,11 +1,22 @@
 
-fn foo(x: &mut (i32, i32)) -> (&mut i32,) {
-    let xraw = x as *mut (i32, i32);
-    let ret = (unsafe { &mut (*xraw).1 },);
-    let _val = unsafe { *xraw };
-    ret
-}
+
+
 
 fn main() {
-    foo(&mut (1, 2)).0;
+    unsafe {
+        let data = &mut [0u8, 1, 2, 3];
+        let raw = data.as_mut_ptr();
+        stuff(&mut *raw, raw);
+    }
+}
+
+unsafe fn stuff(x: &mut u8, y: *mut u8) {
+    let xraw = x as *mut u8;
+
+    *y.add(1) = 42;
+
+    let _val = *xraw.add(2);
+
+    let _val = *xraw.add(3);
+    *y.add(3) = 42;
 }

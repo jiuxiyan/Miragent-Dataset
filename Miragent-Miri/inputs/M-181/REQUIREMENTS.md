@@ -1,11 +1,44 @@
-# M-181 · 任务约束
+# M-181 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：调用 `float_to_int_unchecked`（`float_to_int_unchecked(..)`、`.float_to_int_unchecked(..)`，带尖括号的限定写法亦可）、调用 `f64::to_int_unchecked`（写 `f64::to_int_unchecked(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `to_int_unchecked(..)`）、方法调用 `.to_int_unchecked(..)`、类型转换 `x as T`（如 `f as u32`、`p as *const u8`；`use a::b as c` 的改名不算）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call the method `.offset(..)`.
+  - Call `offset(..)` or `.offset(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.wrapping_offset(..)`.
+  - Call `wrapping_offset(..)` or `.wrapping_offset(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.add(..)`.
+  - Call `add(..)` or `.add(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.wrapping_add(..)`.
+  - Call `wrapping_add(..)` or `.wrapping_add(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.byte_add(..)`.
+  - Call `byte_add(..)` or `.byte_add(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.wrapping_byte_add(..)`.
+  - Call `wrapping_byte_add(..)` or `.wrapping_byte_add(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.byte_sub(..)`.
+  - Call `byte_sub(..)` or `.byte_sub(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.wrapping_byte_sub(..)`.
+  - Call `wrapping_byte_sub(..)` or `.wrapping_byte_sub(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.sub(..)`.
+  - Call `sub(..)` or `.sub(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.wrapping_sub(..)`.
+  - Call `wrapping_sub(..)` or `.wrapping_sub(..)`. Angle-bracket qualification is allowed.
+  - Use the infix operator `+`. Compound assignment also counts.
+  - Use the infix operator `-`. Compound assignment also counts.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

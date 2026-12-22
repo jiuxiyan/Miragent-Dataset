@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn ordinary_representable_casts(){assert_eq!(0.0f64 as i32,0i32);assert_eq!(1.99f64 as i32,1i32);assert_eq!(42.75f64 as i32,42i32);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let a=[0u8;4];let p=a.as_ptr();assert_eq!(unsafe{p.add(3).offset_from(p)},3);}

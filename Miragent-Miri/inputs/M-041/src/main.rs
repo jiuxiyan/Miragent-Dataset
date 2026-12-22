@@ -1,16 +1,22 @@
 
 
 
+#![allow(invalid_reference_casting)]
 
-fn foo(x: &mut (i32, i32)) -> &i32 {
-    let xraw = x as *mut (i32, i32);
-    let ret = unsafe { &(*xraw).1 };
-    unsafe { *xraw = (42, 23) };
-    ret
-
-
+fn foo(x: &mut i32) -> i32 {
+    *x = 5;
+    unknown_code(&*x);
+    *x
 }
 
 fn main() {
-    foo(&mut (1, 2));
+    println!("{}", foo(&mut 0));
+}
+
+fn unknown_code(x: &i32) {
+    unsafe {
+        *(x as *const i32 as *mut i32) = 7;
+
+
+    }
 }

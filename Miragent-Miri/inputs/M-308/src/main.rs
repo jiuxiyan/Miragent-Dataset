@@ -1,10 +1,22 @@
 
 
+
+
+
+
+
+
+
+fn foo(x: &mut (i32, i32)) -> &mut i32 {
+    let xraw = x as *mut (i32, i32);
+    let ret = unsafe { &mut (*xraw).1 };
+    *ret = *ret;
+    let _val = unsafe { *xraw };
+    ret
+}
+
 fn main() {
-    unsafe {
-        let a = [1, 2, 3];
-        let s = &a[0..0];
-        assert_eq!(s.len(), 0);
-        assert_eq!(*s.as_ptr().add(1), 2);
-    }
+    let arg = &mut (1, 2);
+    let ret = foo(arg);
+    *ret = 3;
 }

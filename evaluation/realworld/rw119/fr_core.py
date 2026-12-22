@@ -2,6 +2,7 @@
 
 import hashlib, json, re
 from collections import Counter
+from .common import series
 
 SCHEMA = "miragent-fr-v1"
 BAD_TARGET = {"miri_error", "build_rejected", "wrong_result", "program_abort"}
@@ -44,13 +45,11 @@ def sealed(x):
 def validate(t):
     fields(t, "schema id a_id group old reference input requirements")
     sealed(t)
-    legacy = isinstance(t["a_id"], str) and t["a_id"].startswith("L-")
-    if legacy:
-        from . import fr7
-        check(fr7.known(t), "unregistered legacy task")
+    legacy = series(t["a_id"]) == "L"
+    from . import fr7
+    check(fr7.known(t), "unregistered task")
     check(
         t["schema"] == SCHEMA
-        and (legacy or re.fullmatch(r"A-(?:00[1-9]|0[1-9]\d|1[01]\d|120)", t["a_id"]))
         and t["group"]
         and all(valid(t[k]) for k in ("old", "reference", "input"))
         and t["old"] != t["reference"],

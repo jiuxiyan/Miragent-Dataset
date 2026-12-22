@@ -1,37 +1,25 @@
 
 
 
-
-use std::sync::atomic::{AtomicU8, AtomicU16, Ordering};
 use std::thread;
 
-fn convert(a: &AtomicU16) -> &[AtomicU8; 2] {
-    unsafe { std::mem::transmute(a) }
+#[derive(Copy, Clone)]
+struct MakeSend(*const i32);
+unsafe impl Send for MakeSend {}
+
+fn main() {
+    race(0);
 }
 
 
-
-fn main() {
-    let a = AtomicU16::new(0);
-    let a16 = &a;
-    let a8 = convert(a16);
-
-    thread::scope(|s| {
-        s.spawn(|| {
-            if cfg!(read_write) {
-
-                thread::yield_now();
-            }
-            a16.store(1, Ordering::SeqCst);
-
-        });
-        s.spawn(|| {
-            if cfg!(write_read) {
-
-                thread::yield_now();
-            }
-            a8[0].load(Ordering::SeqCst);
-
-        });
+fn race(local: i32) {
+    let ptr = MakeSend(&local as *const i32);
+    thread::spawn(move || {
+        let ptr = ptr;
+        let _val = unsafe { *ptr.0 };
     });
+
+    thread::yield_now();
+
+
 }

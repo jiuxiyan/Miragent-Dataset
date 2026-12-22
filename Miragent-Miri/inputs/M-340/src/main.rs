@@ -1,5 +1,4 @@
 
-use std::cell::Cell;
 
 
 
@@ -7,42 +6,25 @@ use std::cell::Cell;
 
 
 
+struct Foo(u64);
+impl Foo {
+    fn add(&mut self, n: u64) -> u64 {
 
-pub fn main() {
-    let mut x: u32 = 42;
+        self.0 + n
+    }
+}
 
-    let ptr_base = &mut x as *mut u32;
-    let ref1 = unsafe { &mut *ptr_base };
-    let int1 = ref1 as *mut u32 as usize;
-    let wild = int1 as *mut u32;
-
-
-    *ref1 = 4;
-
-    let ref2 = unsafe { &mut *wild };
+fn main() {
+    let mut f = Foo(0);
+    let alias = &mut f.0 as *mut u64;
+    let res = f.add(unsafe {
 
 
-    let ref3 = unsafe { &mut *(ptr_base as *mut Cell<u32>) };
-    let _int3 = ref3 as *mut Cell<u32> as usize;
-    let ref4 = unsafe { &mut *(ptr_base as *mut Cell<u32>) };
-    let _int4 = ref4 as *mut Cell<u32> as usize;
+        *alias = 42;
+        0
+    });
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    *ref2 = 13;
+    assert_eq!(res, 42);
 }

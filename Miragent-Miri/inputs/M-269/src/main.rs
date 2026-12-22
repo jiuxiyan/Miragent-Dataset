@@ -1,30 +1,13 @@
-#![allow(dead_code)]
+fn inner(x: *mut i32, _y: &mut i32) {
 
 
-#[repr(C, packed)]
-struct Data {
-    pad: u8,
-    ptr: &'static i32,
+
+    let _val = unsafe { *x };
 }
-
-
-struct Wrapper {
-    align: u64,
-    data: Data,
-}
-
-static G: i32 = 0;
 
 fn main() {
-    let mut w = Wrapper { align: 0, data: Data { pad: 0, ptr: &G } };
-
-
-
-
-
-    let d_alias = &mut w.data as *mut _ as *mut *const u8;
-    unsafe {
-        let x = *d_alias;
-        let _val = *x;
-    }
+    let mut x = 0;
+    let xraw = &mut x as *mut _;
+    let xref = unsafe { &mut *xraw };
+    inner(xraw, xref);
 }

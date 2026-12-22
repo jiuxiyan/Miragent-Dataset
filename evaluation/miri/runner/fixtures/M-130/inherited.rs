@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_valid_calls(){for x in [-1.0f32,0.0,42.0]{assert_eq!(({fn f(x:f32)->f32{x}f})(x),x);}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let mut d=[1u8,2,0,0];unsafe{let p=d.as_mut_ptr();std::ptr::copy_nonoverlapping(p,p.add(2),2)}assert_eq!(d,[1,2,1,2]);}

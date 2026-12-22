@@ -1,19 +1,28 @@
 
 
+mod safe {
+    use std::slice::from_raw_parts_mut;
 
-unsafe fn test(mut x: Box<i32>, y: *const i32) -> i32 {
+    pub fn split_at_mut<T>(self_: &mut [T], mid: usize) -> (&mut [T], &mut [T]) {
+        let len = self_.len();
+        let ptr = self_.as_mut_ptr();
 
-    *x = 5;
-    std::mem::forget(x);
-    *y
+        unsafe {
+            assert!(mid <= len);
 
+            (
+                from_raw_parts_mut(ptr, len - mid),
+                from_raw_parts_mut(ptr.offset(mid as isize), len - mid),
+            )
 
+        }
+    }
 }
 
 fn main() {
-    unsafe {
-        let mut v = 42;
-        let ptr = &mut v as *mut i32;
-        test(Box::from_raw(ptr), ptr);
-    }
+    let mut array = [1, 2, 3, 4];
+    let (a, b) = safe::split_at_mut(&mut array, 0);
+    a[1] = 5;
+    b[1] = 6;
+
 }

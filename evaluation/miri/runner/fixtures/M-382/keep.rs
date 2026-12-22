@@ -1,15 +1,37 @@
-// 新增独立检查（structural 范围）。核心操作（经 *const u8 读出 E::None 的一个 padding 字节）全部在 main 的
-// unsafe 块里完成，读出的值被丢弃，外部只能观察修复后的入口能否重复完成。
-// 入口若仍在被读取的字节未初始化时执行这次读取，Miri 报告 UB，该次调用不会正常完成：该观察检出。
-// 该观察不依赖检查是否开启：default-strict 与官方目标的参数相同。
+// Preservation tests for M-382.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_round_trip_nul() {
+    let u = MyUninit { uninit: ['\0'] };
+    let read = unsafe { u.uninit };
+    __miragent_observe("obs1", read, ['\0'], ['A']);
+}
+
+
+#[test]
+fn keep_b_round_trip_ascii() {
+    let u = MyUninit { uninit: ['A'] };
+    let read = unsafe { u.uninit };
+    __miragent_observe("obs2", read, ['A'], ['B']);
+}
+
+
+#[test]
+fn keep_c_round_trip_max() {
+    let u = MyUninit { uninit: [char::MAX] };
+    let read = unsafe { u.uninit };
+    __miragent_observe("obs3", read, [char::MAX], ['\u{ffff}']);
+}
+
+
+#[test]
+fn keep_d_layout() {
+    let layout = (std::mem::size_of::<MyUninit>(), std::mem::align_of::<MyUninit>());
+    __miragent_observe("obs4", layout, (4, 4), (8, 8));
 }

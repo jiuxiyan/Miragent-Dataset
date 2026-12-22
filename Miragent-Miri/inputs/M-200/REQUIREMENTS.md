@@ -1,11 +1,42 @@
-# M-200 · 任务约束
+# M-200 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `main`：fn main()（crate 根；两个向量的构造、对 simd_div 的调用都在 main 的 unsafe 块内）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：调用 `std::intrinsics::simd::simd_div`（写 `std::intrinsics::simd::simd_div(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_div(..)`）、调用 `core::intrinsics::simd::simd_div`（写 `core::intrinsics::simd::simd_div(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `simd_div(..)`）、中缀运算符 `/`（含复合赋值）、调用 `Div::div`（写 `Div::div(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `div(..)`）、方法调用 `.div(..)`
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. There are no functions, methods, impls or type definitions outside `main`.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `std::intrinsics::simd::simd_masked_store(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `simd_masked_store(..)`.
+  - Call `core::intrinsics::simd::simd_masked_store(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `simd_masked_store(..)`.
+  - Call `store_select(..)` or `.store_select(..)`. Angle-bracket qualification is allowed.
+  - Call `store_select_unchecked(..)` or `.store_select_unchecked(..)`. Angle-bracket qualification is allowed.
+  - Call `store_select_ptr(..)` or `.store_select_ptr(..)`. Angle-bracket qualification is allowed.
+  - Write by index with `buf[i] = v`. Compound assignments such as `v[i] += 1` also count.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `write(..)` or `.write(..)`. Angle-bracket qualification is allowed.
+  - Call `write_unaligned(..)` or `.write_unaligned(..)`. Angle-bracket qualification is allowed.
+  - Read an element with `buf[i]`, as in `let x = buf[3];` or `if buf[i] == 2`. Subslices such as `buf[a..b]`, assignments such as `buf[i] = v` and field accesses do not count.
+  - Call the method `.copy_to_slice(..)`.
+  - Call the method `.copy_from_slice(..)`.
+  - Call `copy(..)` or `.copy(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::copy(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `copy(..)`.
+  - Call `ptr::copy(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `copy(..)`.
+  - Call `copy_nonoverlapping(..)` or `.copy_nonoverlapping(..)`. Angle-bracket qualification is allowed.
+  - Call `std::ptr::copy_nonoverlapping(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `copy_nonoverlapping(..)`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

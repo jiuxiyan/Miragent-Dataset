@@ -1,3 +1,12 @@
-#[test] fn repaired_entry_completes(){main();}
-#[test] fn selects_second_and_preserves_tuple(){for pair in [(0,1),(-7,9),(i32::MIN,i32::MAX)]{let mut value=pair;assert_eq!(*foo(&mut value),pair.1);assert_eq!(value,pair);}}
-#[test] fn repeated_borrows_are_stable(){let mut value=(4,5);for _ in 0..8{assert_eq!(*foo(&mut value),5);assert_eq!(value,(4,5));}}
+#[test] fn repaired_entry_completes() { main(); }
+#[test] fn writes_and_returns_five() {
+    for initial in [i32::MIN, -1, 0, 9, i32::MAX] {
+        let mut value = initial;
+        assert_eq!(foo(&mut value), 5);
+        assert_eq!(value, 5);
+    }
+}
+#[test] fn repeated_calls_are_stable() {
+    let mut value = 99;
+    for _ in 0..6 { assert_eq!(foo(&mut value), 5); assert_eq!(value, 5); }
+}

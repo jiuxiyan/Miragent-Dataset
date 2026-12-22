@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let x=std::sync::atomic::AtomicI32::new(0);assert_eq!(x.compare_exchange(1,2,std::sync::atomic::Ordering::Relaxed,std::sync::atomic::Ordering::Relaxed),Err(0));}

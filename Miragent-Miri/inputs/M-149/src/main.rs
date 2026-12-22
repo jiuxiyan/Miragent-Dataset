@@ -1,5 +1,9 @@
 #![feature(core_intrinsics)]
-fn main() {
 
-    unsafe { std::intrinsics::disjoint_bitor(0b01101001_u8, 0b10001110) };
+use std::intrinsics::float_to_int_unchecked;
+
+fn main() {
+    unsafe {
+        float_to_int_unchecked::<f32, i32>(2147483648.0f32);
+    }
 }

@@ -1,1 +1,1 @@
-fn main(){let mut x=crate::Option::Some(std::num::NonZero::new(-17).unwrap());set_discriminant(&mut x);println!("{}",match x{crate::Option::Some(n)=>n.get(),crate::Option::None=>0});}
+fn main(){let mut a=-17i32;let mut b=27i32;let x=myfun(&mut a);let y=myfun2(&mut b);println!("{} {} {} {}",x,y,a,b);}

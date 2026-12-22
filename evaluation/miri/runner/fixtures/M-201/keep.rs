@@ -1,10 +1,9 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，取出的通道值被丢弃，
-// 只能观察修复后的入口能否重复完成。若通道下标仍越界，Miri 报告 Undefined Behavior
-// （`simd_extract` index 4 is out-of-bounds of vector with length 4），该测试都会失败；
-// 入口 panic 同样计为未完成。
-// 该观察不依赖任何 Miri 选项。
+// Preservation tests for M-201.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;

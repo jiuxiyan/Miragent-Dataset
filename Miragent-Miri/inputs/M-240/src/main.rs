@@ -1,32 +1,18 @@
-
-
-
-
-#![allow(dead_code)]
-
-#[repr(u8)]
-enum Exhaustive {
-    A(u8) = 42,
-}
-
-#[repr(u8)]
-#[non_exhaustive]
-enum NonExhaustive {
-    A(u8) = 42,
-}
-
 fn main() {
+    let half_ptr = std::mem::size_of::<*const ()>() / 2;
+    let mut bytes = [1u8; 16];
+    let bytes = bytes.as_mut_ptr();
+
     unsafe {
-        let x: &[u8; 2] = &[21, 37];
-        let y: &Exhaustive = std::mem::transmute(x);
-        match y {
-            Exhaustive::A(_) => {}
-        }
 
-        let y: &NonExhaustive = std::mem::transmute(x);
-        match y {
+        bytes.add(half_ptr).cast::<&i32>().write_unaligned(&42);
 
-            NonExhaustive::A(_) => {}
-        }
+
+        let copy = bytes.cast::<[*const (); 2]>().read_unaligned();
+        let copy_bytes = copy.as_ptr().cast::<u8>();
+
+        let ptr = copy_bytes.add(half_ptr).cast::<*const i32>().read_unaligned();
+
+        let _val = *ptr;
     }
 }

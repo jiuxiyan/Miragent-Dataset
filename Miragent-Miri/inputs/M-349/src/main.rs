@@ -1,47 +1,12 @@
 
 
 
+fn main() {
 
+    for _ in 0..20 {
+        let x = [2u16, 3, 4];
+        let x = &x[0] as *const _ as *const u32;
 
-pub fn main() {
-    let mut x: u32 = 42;
-
-    let ref1 = &mut x;
-    let int1 = ref1 as *mut u32 as usize;
-
-    let ref2 = &mut *ref1;
-
-    let ref3 = &*ref2;
-    let _int3 = ref3 as *const u32 as usize;
-
-    let wild = int1 as *mut u32;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    unsafe { wild.write(42) };
-
-
-    let _fail = *ref2;
+        let _x = unsafe { *x };
+    }
 }

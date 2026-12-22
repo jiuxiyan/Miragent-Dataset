@@ -1,20 +1,12 @@
-use core::ptr;
+#![feature(core_intrinsics, portable_simd)]
+
+use std::intrinsics::simd::simd_funnel_shl;
+use std::simd::*;
 
 fn main() {
     unsafe {
-        let base = ptr::without_provenance::<()>(10);
-        let unit = &*base;
-        let p1 = unit as *const ();
-
-        let base = ptr::without_provenance::<()>(11);
-        let unit = &*base;
-        let p2 = unit as *const ();
-
-
-
-        let _ = p1.byte_offset_from(p1);
-
-
-        let _ = p1.byte_offset_from(p2);
+        let x = i32x2::from_array([1, 1]);
+        let y = i32x2::from_array([100, 0]);
+        simd_funnel_shl(x, x, y);
     }
 }

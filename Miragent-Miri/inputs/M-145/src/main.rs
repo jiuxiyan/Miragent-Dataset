@@ -1,11 +1,9 @@
 #![feature(core_intrinsics)]
 
-fn main() {
-    let mut data = [0u8; 16];
-    unsafe {
-        let a = data.as_mut_ptr();
-        let b = a.wrapping_offset(1) as *mut _;
+use std::intrinsics::float_to_int_unchecked;
 
-        std::intrinsics::copy_nonoverlapping(a, b, 2);
+fn main() {
+    unsafe {
+        float_to_int_unchecked::<f32, i32>(f32::NEG_INFINITY);
     }
 }

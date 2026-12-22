@@ -1,14 +1,25 @@
-# M-132 · 任务约束
+# M-132 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `S1`：#[repr(C)] struct S1(NonZero<i32>);（crate 根，位于 main 之前；字段不带 pub，按位置 0 访问）
-  - `S2`：#[repr(C)] struct S2(i32);（crate 根，紧接 struct S1 之后；字段不带 pub，按位置 0 访问）
-  - `callee`：fn callee(_s: S2)（crate 根，位于 main 之前，函数体为空）
-  - `main`：fn main()（crate 根）
-- 修复后的 `main` 仍须完成核心操作：
-  - 必须：调用 `fnptr`（`fnptr(..)`、`.fnptr(..)`，带尖括号的限定写法亦可）
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root. The program has no other functions, types or impls.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `ctlz_nonzero(..)` or `.ctlz_nonzero(..)`. Angle-bracket qualification is allowed.
+  - Call `leading_zeros(..)` or `.leading_zeros(..)`. Angle-bracket qualification is allowed.
+  - Call `ctlz(..)` or `.ctlz(..)`. Angle-bracket qualification is allowed.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn invariant_repeats(){for _ in 0..8{main();}}#[test]fn no_hidden_state(){main();main();}

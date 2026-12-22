@@ -1,22 +1,24 @@
 
 
 
-
-pub fn main() {
-    let mut x: u32 = 0;
-
-    let ref1 = &mut x;
-
-    let int = ref1 as *mut u32 as usize;
-    let wild = int as *mut u32;
+use std::mem;
 
 
-    unsafe { wild.write(41) };
+type T = Option<&'static str>;
+
+fn main() {
+    unsafe {
+        let mut p: mem::MaybeUninit<T> = mem::MaybeUninit::zeroed();
 
 
+        p.as_mut_ptr().write_unaligned(mem::transmute((0usize, 0usize)));
 
-    let _y = x;
+        assert!(matches!(*p.as_ptr(), None));
 
 
-    unsafe { wild.write(0) };
+        let c = &p as *const _ as *const u8;
+
+        let _val = *c.add(mem::size_of::<*const u8>());
+
+    }
 }

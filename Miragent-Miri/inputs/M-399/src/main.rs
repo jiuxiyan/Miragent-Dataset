@@ -1,34 +1,17 @@
-#![allow(internal_features)]
-#![feature(core_intrinsics, custom_mir)]
-
-use std::intrinsics::mir::*;
-use std::num::NonZero;
-use std::ptr;
-
-fn f(c: u32) {
-    println!("{c}");
-}
 
 
+#![feature(never_type)]
 
-#[custom_mir(dialect = "runtime", phase = "optimized")]
-fn call(f: fn(NonZero<u32>)) {
-    mir! {
-        let _res: ();
-        {
-            let c = 0;
-            let tmp = ptr::addr_of!(c);
-            let ptr = tmp as *const NonZero<u32>;
-
-            Call(_res = f(*ptr), ReturnTo(retblock), UnwindContinue())
-        }
-        retblock = {
-            Return()
-        }
-    }
+#[repr(C)]
+#[allow(dead_code)]
+enum E {
+    V1,
+    V2(!),
 }
 
 fn main() {
-    let f: fn(NonZero<u32>) = unsafe { std::mem::transmute(f as fn(u32)) };
-    call(f);
+    unsafe {
+        std::mem::transmute::<u32, E>(1);
+
+    }
 }

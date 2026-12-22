@@ -7,7 +7,7 @@ import tarfile
 import tempfile
 
 from rw119 import fr7, fr_core as fr, projection, score
-from rw119.common import ROOT, SOURCES, check, load, mark, packed, read, sha
+from rw119.common import series, ROOT, SOURCES, check, load, mark, packed, read, sha
 from rw119.semantic import scoring
 from rw119.semantic.release import PIN
 from . import semantic, targets
@@ -130,7 +130,7 @@ def components(trial, i, row, store):
     parts = held['inherited']['parts']
     old = dict(row, binding=held['inherited']['binding'])
     results = []
-    if i.startswith('L-'):
+    if series(i) == 'L':
         if prev['state'] == 'all_of':
             for part, record in zip(parts, prev['parts']):
                 verdict = score.evidence_status(parent, dict(old, measurement=record), store, True, part)

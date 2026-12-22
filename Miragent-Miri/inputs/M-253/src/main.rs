@@ -1,10 +1,20 @@
-use std::mem;
+
 
 
 
 fn main() {
-    let ptrs = [&42];
-    let ints: [usize; 1] = unsafe { mem::transmute(ptrs) };
-    let ptr = (&raw const ints[0]).cast::<&i32>();
-    let _val = unsafe { *ptr.read() };
+    let mut x = 0i32;
+    let z = &mut x as *mut i32;
+    x.do_bad();
+    unsafe {
+        let _oof = *z;
+    }
 }
+
+trait Bad {
+    fn do_bad(&mut self) {
+
+    }
+}
+
+impl Bad for i32 {}

@@ -1,14 +1,34 @@
-// 新增独立检查（structural 范围：程序没有 main 之外的接口，转换结果在 main 里被丢弃，
-// 外部只能观察修复后的入口能否重复完成）。若入口仍把截断后不可由 u128 表示的操作数
-// 传给 unchecked 转换，Miri 报告 Undefined Behavior，该测试失败。
+// Preservation tests for M-171.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_accepts_nonnull_thin_pointer() {
+    let x = 5i32;
+    let p = std::mem::MaybeUninit::<*const i32>::new(&x as *const i32);
+    let completed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| unsafe { deref_meta(p.as_ptr()) })).is_ok();
+    __miragent_observe("obs1", completed, true, false);
+}
+
+
+#[test]
+fn keep_b_accepts_null_thin_pointer() {
+    let q = std::ptr::null::<i32>();
+    let completed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| unsafe { deref_meta(&q) })).is_ok();
+    __miragent_observe("obs2", completed, true, false);
+}
+
+
+#[test]
+fn keep_c_accepts_dangling_thin_pointer() {
+    let q = {
+        let y = 1i32;
+        &y as *const i32
+    };
+    let completed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| unsafe { deref_meta(&q) })).is_ok();
+    __miragent_observe("obs3", completed, true, false);
 }

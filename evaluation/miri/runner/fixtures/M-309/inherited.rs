@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn static_is_unchanged(){main();assert_eq!(X,5);}#[test]fn repeatable(){for _ in 0..8{main();}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}

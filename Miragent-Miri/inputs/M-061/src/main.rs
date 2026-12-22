@@ -1,12 +1,5 @@
-
-
-
+#[allow(deref_nullptr)]
 fn main() {
-    let p = {
-        let b = Box::new(42);
-        &*b as *const i32 as *const (u8, u8, u8, u8)
-    };
-    unsafe {
-        let _ = (*p).1;
-    }
+    let x: i32 = unsafe { *std::ptr::null() };
+    panic!("this should never print: {}", x);
 }

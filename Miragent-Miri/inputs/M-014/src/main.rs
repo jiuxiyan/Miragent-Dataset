@@ -1,11 +1,14 @@
 
 
+
+use std::cell::Cell;
 use std::mem;
 
-fn safe(x: &mut i32, y: &i32) {
 
-    *x = 1;
-    let _v = *y;
+fn safe(x: &i32, y: &mut Cell<i32>) {
+
+    y.set(1);
+    let _load = *x;
 }
 
 fn main() {
@@ -14,7 +17,7 @@ fn main() {
     let xraw: *mut i32 = unsafe { mem::transmute_copy(&xref) };
     let xshr = &*xref;
 
-    let safe_raw: fn(x: *mut i32, y: *const i32) =
-        unsafe { mem::transmute::<fn(&mut i32, &i32), _>(safe) };
-    safe_raw(xraw, xshr);
+    let safe_raw: fn(x: *const i32, y: *mut Cell<i32>) =
+        unsafe { mem::transmute::<fn(&i32, &mut Cell<i32>), _>(safe) };
+    safe_raw(xshr, xraw as *mut _);
 }

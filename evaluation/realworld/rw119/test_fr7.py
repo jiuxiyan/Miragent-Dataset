@@ -21,7 +21,7 @@ def fixture(t):
     j = boundary['files'][name]['editable'][0][0] - 1
     source = visible[name].decode()
     lines = source.split('\n')
-    lines[j] += ' '
+    lines[j] = lines[j][:-1] + ' \r' if lines[j].endswith('\r') else lines[j] + ' '
     h = dict(source_file=name, original_code=source, original_report=dict(passed=False),
              attempts=[dict(status='miri_passed', fixed_code='\n'.join(lines), miri_report=dict(passed=True))])
     return dict(a_id=t['a_id'], histories=[h])
@@ -52,8 +52,8 @@ class Release(unittest.TestCase):
         self.assertEqual(len({t['id'] for t in self.tasks}), 119)
 
     def test_legacy_identity_rejects_unlisted_or_changed_tasks(self):
-        for key, value in [('a_id', 'L-002'), ('reference', None), ('input', mark('altered'))]:
-            t = deepcopy(self.by['L-030'])
+        for key, value in [('a_id', 'R-000'), ('reference', None), ('input', mark('altered'))]:
+            t = deepcopy(self.by['R-103'])
             t[key] = value
             t.pop('id')
             with self.assertRaises(ValueError):
@@ -86,38 +86,38 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(x['required'] for x in audit['bindings']), 575)
         result = score.score(self.tasks, env)
         self.assertEqual(len(result['unresolved']), 119)
-        # Byte-level baselines from the 58efa1a public CLI on these synthetic histories.
+        # Pinned CLI digests for the English release and synthetic histories.
         self.assertEqual(sha(packed(request)),
-                         '06d43df7cb573410e1795ad09c7e36785a9f708135fa6c22c60eff1468551cdf')
+                         'f6fc0844faff9d66390421107d385fd7095953cd8b6a03624dd68f17648f0494')
         self.assertEqual(sha(packed(audit)),
-                         '2e1e4608571628bd0b6df5425c7b4253e0a0fcb99fc728c915b131d3cf739d8b')
+                         '969a195c778d9cea1558f79ee25819b78b7557c45dbac8ba27dcacb903cdc5da')
         self.assertEqual(sha(packed(result)),
-                         '88ebccd0db9bdd4158a4eaf140371899cd8c79c3027685dfd31df20cba220365')
+                         'b2b92f13945bea77fe406a5b8fb7ec59cf9433c3463f3e1eb5719482c296e6c8')
         self.assertEqual(request['method_failures'], [])
 
     def test_mixed_request_and_protected_edit(self):
         env = envelope()
-        t = self.by['L-038']
+        t = self.by['R-105']
         env['submissions'] = [fixture(t)]
         request, _, _ = handoff.prepare_envelope(env, 'fr-7')
         request['requests'][0]['requirements'].pop()
         with self.assertRaises(ValueError):
             handoff.audit(env, request, 'fr-7')
         n = 'src/compact1/number.rs'
-        _, visible, _, original = fr7.project(fr7.masks('L-038'))
+        _, visible, _, original = fr7.project(fr7.masks('R-105'))
         lines = visible[n].decode().split('\n')
         j = original[n][:original[n].rfind(b'#[cfg(test)]')].count(b'\n')
         lines[j] = 'changed locked line'
         h = env['submissions'][0]['histories'][0]
         h.update(source_file=n, original_code=visible[n].decode())
         h['attempts'][0]['fixed_code'] = '\n'.join(lines)
-        self.assertEqual(score.submit(self.tasks, env)[1]['L-038']['state'], 'invalid_edit')
+        self.assertEqual(score.submit(self.tasks, env)[1]['R-105']['state'], 'invalid_edit')
         h['original_code'] += ' '
         with self.assertRaises(ValueError):
             score.submit(self.tasks, env)
 
     def test_missing_heldout_and_reused_evidence(self):
-        t = self.by['L-007']
+        t = self.by['R-093']
         v = fr.trial(t, 'method', mark('unit test'), mark('test tree'), mark('selection'))
         obs = [fr.observation(t, v, q, 'pass', mark(['unit test', q])) for q in t['requirements']]
         self.assertTrue(fr.decide(t, v, obs)['credit'])
@@ -133,7 +133,7 @@ class Release(unittest.TestCase):
     def test_all_components_must_match(self):
         h = ids(BEHAVIOR/'heldout.jsonl')
         self.assertEqual(sum(len(e['parts']) for e in h.values()), 124)
-        for i in ('L-007','L-014','L-015','L-026','L-038'):
+        for i in ('R-093','R-096','R-097','R-102','R-105'):
             row = h[i]
             self.assertTrue(any(p['rule'] == 'preserve' for p in row['parts']))
             test = dict(binding=row['binding'], measurement=dict(state='all_of', parts=row['parts']))
@@ -141,12 +141,12 @@ class Release(unittest.TestCase):
                 def measure(t, doc, part):
                     return result if part == row['parts'][-1] else 'pass'
                 self.assertEqual(fr7.semantic_result(self.by[i], test, measure), result)
-        self.assertEqual(h['L-038']['parts'][0]['count'], 4)
-        self.assertNotEqual(h['L-030']['parts'][0]['registered_lock'], h['L-030']['parts'][0]['lock'])
+        self.assertEqual(h['R-105']['parts'][0]['count'], 4)
+        self.assertNotEqual(h['R-103']['parts'][0]['registered_lock'], h['R-103']['parts'][0]['lock'])
 
     def test_external_pin_and_unresolved_batch(self):
         env = envelope()
-        env['submissions'] = [fixture(self.by['L-030'])]
+        env['submissions'] = [fixture(self.by['R-103'])]
         request, _, _ = handoff.prepare_envelope(env, 'fr-7')
         item, = request['requests']
         with tempfile.TemporaryDirectory() as d:
@@ -177,9 +177,9 @@ class Release(unittest.TestCase):
                 submit()
 
     def test_mismatched_environment_and_empty_output(self):
-        t = self.by['L-023']
+        t = self.by['R-100']
         q = t['requirements'][0]
-        meta = dict(fr7.target('L-023', q), code=0)
+        meta = dict(fr7.target('R-100', q), code=0)
         row = dict(slot=q['slot'], binding=q['binding'])
         for stdout in (b'', b'test result: ok. 0 passed; 0 failed;'):
             self.assertFalse(fr7.observed(t, row, meta, stdout, None))

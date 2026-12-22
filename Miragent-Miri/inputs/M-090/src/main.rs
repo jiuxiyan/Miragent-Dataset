@@ -1,52 +1,28 @@
 
 
 
-use std::ptr::null_mut;
-use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::{sleep, spawn};
-use std::time::Duration;
+use std::sync::atomic::{AtomicU8, AtomicU16, Ordering};
+use std::thread;
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
+fn convert(a: &AtomicU16) -> &[AtomicU8; 2] {
+    unsafe { std::mem::transmute(a) }
+}
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+
 
 fn main() {
+    let a = AtomicU16::new(0);
+    let a16 = &a;
+    let a8 = convert(a16);
 
-    let pointer = AtomicPtr::new(null_mut::<usize>());
-    let ptr = EvilSend(&pointer as *const AtomicPtr<usize>);
-
-
-
-
-
-
-
-
-
-    unsafe {
-        let j1 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            {
-                let mut stack_var = 0usize;
-
-                pointer.store(&mut stack_var as *mut _, Ordering::Release);
-
-                sleep(Duration::from_millis(200));
-
-
-            }
+    thread::scope(|s| {
+        s.spawn(|| {
+            a16.store(1, Ordering::SeqCst);
         });
+        s.spawn(|| {
+            let idx = if cfg!(fst) { 0 } else { 1 };
+            a8[idx].store(1, Ordering::SeqCst);
 
-        let j2 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            *pointer.load(Ordering::Acquire) = 3;
         });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-    }
+    });
 }

@@ -1,13 +1,12 @@
-use std::mem;
 
+
+
+use std::mem::transmute;
+
+#[allow(mutable_transmutes)]
 fn main() {
-    let mut target = 42;
-
-
-    let raw = &mut target as *mut _;
-    let reference = unsafe { &*raw };
-    let _ptr = reference as *const _ as *mut i32;
-    let _mut_ref: &mut i32 = unsafe { mem::transmute(raw) };
-
-    let _val = *reference;
+    unsafe {
+        let s = "this is a test";
+        transmute::<&[u8], &mut [u8]>(s.as_bytes())[4] = 42;
+    }
 }

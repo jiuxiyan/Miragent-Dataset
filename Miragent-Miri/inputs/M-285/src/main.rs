@@ -1,15 +1,7 @@
-
-
+static ARRAY: [u8; 2] = [0, 1];
 
 fn main() {
-    unsafe {
-        use std::mem;
-        let x = &mut 0;
-        let y1: &i32 = mem::transmute(&*x);
-        let y2 = x as *mut _;
-        let _val = *y2;
-        let _val = *y1;
-        *y2 += 1;
-        let _fail = *y1;
-    }
+    let ptr_to_first = &ARRAY[0] as *const u8;
+
+    let _val = unsafe { *ptr_to_first.add(1) };
 }

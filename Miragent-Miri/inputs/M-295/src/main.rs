@@ -1,11 +1,20 @@
 
 
+
+
 fn main() {
-    let mut l = 13;
-    let raw1 = &mut l as *mut _;
-    let raw2 = &mut l as *mut _;
+    let x = &mut 0u8;
+    let y = unsafe { &mut *(x as *mut u8) };
+
+    let _val = *x;
 
 
-    unsafe { *raw1 = 13 };
-    unsafe { *raw2 = 13 };
+    *y += 1;
+
+    let _val = *x;
+
+
+    *y += 1;
+    let _val = *x;
+    *y += 1;
 }

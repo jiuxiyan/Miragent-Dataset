@@ -1,27 +1,15 @@
+#![feature(core_intrinsics, repr_simd)]
 
+use std::intrinsics::simd::simd_div;
 
-
-
-#![feature(core_intrinsics, custom_mir)]
-use std::intrinsics::mir::*;
-
-
-
-
-#[custom_mir(dialect = "runtime")]
-pub unsafe fn deref_meta(p: *const *const [i32]) -> usize {
-    mir! {
-        {
-            RET = PtrMetadata(*p);
-            Return()
-        }
-    }
-}
+#[repr(simd)]
+#[allow(non_camel_case_types)]
+struct i32x2([i32; 2]);
 
 fn main() {
-    let mut p = std::mem::MaybeUninit::<*const [i32]>::uninit();
     unsafe {
-        (*p.as_mut_ptr().cast::<[*const i32; 2]>())[0] = 4 as *const i32;
-        let _meta = deref_meta(p.as_ptr().cast());
+        let x = i32x2([1, i32::MIN]);
+        let y = i32x2([1, -1]);
+        simd_div(x, y);
     }
 }

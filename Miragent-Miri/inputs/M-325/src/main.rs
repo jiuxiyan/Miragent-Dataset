@@ -2,21 +2,37 @@
 
 
 
-fn main() {
-    unsafe {
-        let data = &mut [0u8, 1, 2, 3];
-        let raw = data.as_mut_ptr();
-        stuff(&mut *raw, raw);
-    }
-}
+pub fn main() {
+    let mut x: u32 = 42;
 
-unsafe fn stuff(x: &mut u8, y: *mut u8) {
-    let xraw = x as *mut u8;
+    let ptr_base = &mut x as *mut u32;
+    let ref1 = unsafe { &mut *ptr_base };
+    let ref2 = unsafe { &mut *ptr_base };
+    let ref3 = unsafe { &mut *ptr_base };
 
-    *y.add(1) = 42;
 
-    let _val = *xraw.add(2);
+    let int1 = ref1 as *mut u32 as usize;
+    let _int2 = ref2 as *mut u32 as usize;
 
-    let _val = *xraw.add(3);
-    *y.add(3) = 42;
+    let wild = int1 as *mut u32;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    *ref3 = 13;
+
+
+    let _fail = unsafe { *wild };
 }

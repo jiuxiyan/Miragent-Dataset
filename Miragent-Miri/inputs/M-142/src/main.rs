@@ -1,14 +1,7 @@
-
-
-
-use std::mem;
-
-fn f() {}
+#![feature(core_intrinsics)]
 
 fn main() {
-    let x: fn() = f;
-    let y: *mut u8 = unsafe { mem::transmute(x) };
-    let y = y.wrapping_offset(1);
-    let x: fn() = unsafe { mem::transmute(y) };
-    x();
+    unsafe {
+        let _x: f32 = core::intrinsics::fdiv_fast(1.0, 0.0);
+    }
 }

@@ -3,15 +3,18 @@
 
 
 
-use std::cell::RefCell;
-use std::mem;
+
+
+
+fn foo(nope: &mut i32) {
+    *nope = 31;
+}
 
 fn main() {
-    unsafe {
-        let x = &mut RefCell::new(0);
-        let y: &i32 = mem::transmute(&*x.borrow());
-        let shr_rw = &*x;
-        shr_rw.replace(1);
-        let _val = *y;
-    }
+    let x = &mut 42;
+    let xraw = x as *mut _;
+    let xref = unsafe { &mut *xraw };
+    *xref = 18;
+    let _val = unsafe { *xraw };
+    foo(xref);
 }

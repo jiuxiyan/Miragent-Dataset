@@ -1,21 +1,42 @@
+trait Empty {}
 
-#![feature(core_intrinsics)]
-#![feature(rustc_attrs)]
+#[repr(transparent)]
+pub struct FunnyPointer(dyn Empty);
 
-use std::intrinsics::typed_swap_nonoverlapping;
-use std::ptr::addr_of_mut;
+#[repr(C)]
+pub struct Meta {
+    drop_fn: fn(&mut ()),
+    size: usize,
+    align: usize,
+}
 
-fn invalid_scalar() {
+impl Meta {
+    fn new() -> Self {
+        Meta { drop_fn: |_| {}, size: 0, align: 1 }
+    }
+}
 
-    let mut a = if cfg!(left) { 2_u8 } else { 1_u8 };
-    let mut b = if cfg!(right) { 3_u8 } else { 1_u8 };
-    unsafe {
-        let a = addr_of_mut!(a).cast::<bool>();
-        let b = addr_of_mut!(b).cast::<bool>();
-        typed_swap_nonoverlapping(a, b);
+#[repr(C)]
+pub struct FatPointer {
+    pub data: *const (),
+    pub vtable: *const (),
+}
+
+impl FunnyPointer {
+    pub unsafe fn from_data_ptr(data: &String, ptr: *const Meta) -> &Self {
+        let obj = FatPointer {
+            data: data as *const _ as *const (),
+            vtable: ptr as *const _ as *const (),
+        };
+        let obj = std::mem::transmute::<FatPointer, *mut FunnyPointer>(obj);
+        &*obj
     }
 }
 
 fn main() {
-    invalid_scalar();
+    unsafe {
+        let meta = Meta::new();
+        let hello = "hello".to_string();
+        let _raw: &FunnyPointer = FunnyPointer::from_data_ptr(&hello, &meta as *const _);
+    }
 }

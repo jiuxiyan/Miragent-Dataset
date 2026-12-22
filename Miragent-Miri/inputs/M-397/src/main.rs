@@ -1,13 +1,15 @@
+use std::mem;
 
+#[allow(unused)]
+struct MySlice {
+    prefix: u64,
+    tail: [u8],
+}
 
 fn main() {
+    unsafe {
+        let ptr = Box::into_raw(Box::new(0u8));
 
-
-
-    fn f(_x: &i32) {}
-
-    let g: fn(*const i32) = unsafe { std::mem::transmute(f as fn(&i32)) };
-
-    g(0usize as *const i32)
-
+        let _x: &MySlice = mem::transmute((ptr, isize::MAX as usize));
+    }
 }

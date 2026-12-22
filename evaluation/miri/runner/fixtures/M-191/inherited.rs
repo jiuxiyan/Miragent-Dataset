@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let a=[1u8,2,3];let p=a.as_ptr();assert_eq!(unsafe{*p.offset(2)},3);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){assert!([false,true].into_iter().any(|x|x));assert!(![false,false].into_iter().any(|x|x));}

@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn valid_union_bools(){#[derive(Copy,Clone)]union U{value:bool,uninit:u8}unsafe{assert!(!U{uninit:0}.value);assert!(U{uninit:1}.value);}}#[test]fn bool_bytes_are_exact(){assert_eq!(false as u8,0);assert_eq!(true as u8,1);}

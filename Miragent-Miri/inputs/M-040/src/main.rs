@@ -2,32 +2,15 @@
 
 
 
-#[derive(Copy, Clone)]
-struct SendPtr(*mut u8);
+fn foo(x: &mut (i32, i32)) -> (&i32,) {
+    let xraw = x as *mut (i32, i32);
+    let ret = (unsafe { &(*xraw).1 },);
+    unsafe { *xraw = (42, 23) };
+    ret
 
-unsafe impl Send for SendPtr {}
 
-fn thread_1(p: SendPtr) {
-    let p = p.0;
-    unsafe {
-        let _r = &mut *p;
-    }
-}
-
-fn thread_2(p: SendPtr) {
-    let p = p.0;
-    unsafe {
-        *p = 5;
-    }
 }
 
 fn main() {
-    let mut x = 0;
-    let p = std::ptr::addr_of_mut!(x);
-    let p = SendPtr(p);
-
-    let t1 = std::thread::spawn(move || thread_1(p));
-    let t2 = std::thread::spawn(move || thread_2(p));
-    let _ = t1.join();
-    let _ = t2.join();
+    foo(&mut (1, 2)).0;
 }

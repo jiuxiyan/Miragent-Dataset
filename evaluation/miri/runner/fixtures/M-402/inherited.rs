@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=[7i32,8,9];for i in 0..x.len(){let r=unsafe{&*x.as_ptr().add(i)};assert_eq!(*r,x[i]);}}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7u8;let a=std::mem::MaybeUninit::new([&x as*const u8]);let p=unsafe{a.assume_init()}[0];assert_eq!(unsafe{*p},7);}

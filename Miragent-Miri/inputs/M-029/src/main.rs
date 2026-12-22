@@ -1,13 +1,38 @@
 
 
 
+fn demo_mut_advanced_unique(our: &mut i32) -> i32 {
+    unknown_code_1(&*our);
 
 
-use std::ptr::NonNull;
+
+    *our = 5;
+
+    unknown_code_2();
+
+
+    *our
+}
+
+
+use std::ptr;
+
+static mut LEAK: *mut i32 = ptr::null_mut();
+
+fn unknown_code_1(x: &i32) {
+    unsafe {
+        LEAK = x as *const _ as *mut _;
+    }
+}
+
+fn unknown_code_2() {
+    unsafe {
+        *LEAK = 7;
+
+
+    }
+}
 
 fn main() {
-    unsafe {
-        let ptr = NonNull::<i32>::dangling();
-        drop(Box::from_raw(ptr.as_ptr()));
-    }
+    demo_mut_advanced_unique(&mut 0);
 }

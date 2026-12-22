@@ -1,7 +1,11 @@
+#![feature(portable_simd)]
+use std::simd::*;
 
 fn main() {
-    let arr = [0u8; 8];
-    let ptr1 = arr.as_ptr();
-    let ptr2 = ptr1.wrapping_add(4);
-    let _val = unsafe { ptr1.offset_from_unsigned(ptr2) };
+    unsafe {
+        let vec: &[i8] = &[10, 11, 12, 13, 14, 15, 16, 17, 18];
+        let idxs = Simd::from_array([9, 3, 0, 17]);
+        let _result = Simd::gather_select_unchecked(&vec, Mask::splat(true), idxs, Simd::splat(0));
+
+    }
 }

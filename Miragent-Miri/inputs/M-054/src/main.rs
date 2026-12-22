@@ -1,13 +1,15 @@
 
 
 
-use std::sync::atomic::{AtomicI32, Ordering};
-
 fn main() {
-    static X: i32 = 0;
-    let x = &X as *const i32 as *const AtomicI32;
-    let x = unsafe { &*x };
+    let p = {
+        let b = Box::new(42);
+        &*b as *const i32 as *const (u8, u8, u8, u8)
+    };
+    unsafe {
+        match (*p).1 {
 
-
-    x.load(Ordering::Acquire);
+            _ => {}
+        }
+    }
 }

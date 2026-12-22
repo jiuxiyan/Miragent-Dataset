@@ -2,28 +2,10 @@
 
 
 
-
-
-
-
-
-
-fn write_to_mut(m: &mut u8, other_ptr: *const u8) {
-    unsafe {
-        std::hint::black_box(*other_ptr);
-    }
-
-
-
-
-    *m = 42;
-}
-
 fn main() {
-    let root = 42u8;
-    unsafe {
-        let intermediary = &root;
-        let data = &mut *(core::ptr::addr_of!(*intermediary) as *mut u8);
-        write_to_mut(data, core::ptr::addr_of!(root));
-    }
+    let mut x = 0;
+    let _fool = &mut x as *mut i32;
+    let addr = (&x as *const i32).expose_provenance();
+    let ptr = std::ptr::with_exposed_provenance_mut::<i32>(addr);
+    unsafe { *ptr = 0 };
 }

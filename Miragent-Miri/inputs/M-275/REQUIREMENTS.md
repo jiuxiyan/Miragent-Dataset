@@ -1,13 +1,48 @@
-# M-275 · 任务约束
+# M-275 · Task requirements
 
-- 只允许修改 `src/main.rs`。
-- 必须保留以下接口（签名取自题面）：
-  - `Bad`：trait Bad { fn do_bad(&mut self) {} }（crate 根）
-  - `Bad::do_bad`：fn do_bad(&mut self)（trait Bad 内的默认方法（crate 根）；紧随其后的 impl Bad for i32（crate 根）为空实现，沿用该默认方法）
-- 修复后的 `main` 仍须完成核心操作：
-  - 至少其一：方法调用 `.do_bad(..)`、调用 `Bad::do_bad`（写 `Bad::do_bad(..)`，带尖括号的限定写法亦可；已 `use` 引入该路径时也可只写 `do_bad(..)`）、调用 `do_bad`（`do_bad(..)`、`.do_bad(..)`，带尖括号的限定写法亦可）
-  - 至少其一：经指针读取值 `*p`（如 `let v = *p;`；不含写入 `*p = v` 与取位置 `&*p`）、调用 `read`（`read(..)`、`.read(..)`，带尖括号的限定写法亦可）、方法调用 `.as_ref(..)`
+Edit only `src/main.rs`.
 
-评测使用固定的 Miri 工具链在全部官方配置下运行修复后的程序，并执行隐藏的语义一致性检查。
-修复后的 `main` 必须正常返回（不 panic、不中止）：只消除未定义行为报告、却让 `main` 以 panic 结束的修复不算通过。
-仅消除未定义行为报告不构成修复：程序必须保留原有功能，`main` 不得被清空或绕过核心操作。
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `SendPtr` — `#[derive(Copy, Clone)] struct SendPtr(*mut u8); unsafe impl Send for SendPtr {}`
+  Crate root
+
+- `thread_1` — `fn thread_1(p: SendPtr)`
+  Crate root
+
+- `thread_2` — `fn thread_2(p: SendPtr)`
+  Crate root
+
+- `main` — `fn main()`
+  Crate root. The thread body is a closure inside `main`.
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Call `thread_1(..)` or `.thread_1(..)`. Angle-bracket qualification is allowed.
+- Call `thread_2(..)` or `.thread_2(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Call `spawn(..)` or `.spawn(..)`. Angle-bracket qualification is allowed.
+  - Call `spawn_scoped(..)` or `.spawn_scoped(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Write through a pointer with `*p = v`. Compound assignments such as `*p += v` also count.
+  - Call the method `.write(..)`.
+  - Call `std::ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `ptr::write(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `write(..)`.
+  - Call `write(..)` or `.write(..)`. Angle-bracket qualification is allowed.
+- Perform at least one of the following operations.
+  - Create a shared reference with `&*p` by dereferencing a raw pointer or reference and borrowing the resulting place, as in `let r = &*p;`.
+  - Read a value through a pointer with `*p`, as in `let v = *p;`. A write such as `*p = v` or a borrow such as `&*p` does not count.
+  - Call `read(..)` or `.read(..)`. Angle-bracket qualification is allowed.
+  - Call the method `.as_ref(..)`.
+
+You may perform these operations indirectly through `thread_1`, `thread_2`.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

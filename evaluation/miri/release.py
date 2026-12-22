@@ -8,9 +8,9 @@ from common import (DATA, HERE, INPUTS, LICENSES, ROOT, SUPPORT, UPSTREAM_COMMIT
                     csvbytes, digest, index, jsonlines, load, mark, masked, packed, read, records, sha, table)
 
 CODE = ['common.py', 'dataset.py', 'release.py', 'scoring.py']
-INPUT_PIN = '14ae215a5554e467c3fe7d6315de587e0adcccd09110c04f245b8697b87faed1'
-SERVICE = '59465fd9492f82f08880ddd09a20c7c6a288de391e960e30638580d1b29c6693'
-TOOLS = 'c18b3687d1162d2a6b8ff963e538852bff2f0c7cd7a4d956f1df7021a73157f2'
+INPUT_PIN = '8114239132a2bf0b3d0f24d43af4a5a9a198664b65fb005c70727f6987fa35e7'
+SERVICE = '0bb3b8f019c97382e588319b16d2c58e1c0045600d74a70d625f96cc092419c9'
+TOOLS = '3538b8fce409d905ee380b5ebd9f8665ce80e0185dd796319364f3da753bfcd8'
 
 
 def tree(root):
@@ -114,17 +114,21 @@ def derive():
     check(service['suite'] == SERVICE and service['tools'] == mark(versions) == TOOLS, 'measurement version')
     check(versions['environment'] == sha(read(HERE / 'environment.json')) and
           load(HERE / 'environment.json')['upstream'] == UPSTREAM_COMMIT, 'environment')
+    check(versions['scoring'] == sha(read(HERE / 'scoring.py')) and digest(versions['runner'])
+          and service['suite'] == mark(['miragent-miri-407-measurement/1', TOOLS, INPUT_PIN,
+                                        sha(read(HERE / 'heldout.jsonl'))]), 'measurement binding')
     tasks = index(records(HERE / 'tasks.jsonl'))
     admissions = load(HERE / 'admission.json')
     held = index(records(HERE / 'heldout.jsonl'))
     cov = index(table(HERE / 'coverage.csv'))
-    check(len(tasks) == 407 and list(tasks) == sorted(tasks) == list(held) == list(cov) == sorted(admissions),
+    check(len(tasks) == 407 and list(tasks) == [f'M-{n:03d}' for n in range(1, 408)] == list(held) == list(cov) == sorted(admissions),
           'admitted roster')
     reqs, groups, kinds = [], collections.defaultdict(list), collections.Counter()
     for i, t in tasks.items():
         h, a, c = held[i], admissions[i], cov[i]
         scoring.validate_plan(t, h)
         check(t['admission'] == mark(a) and a['contract'] == t['contract'] and digest(a['evidence'])
+              and c['evidence_scope'] == a['evidence_scope'] == 'historical' and digest(a['prior_admission'])
               and a['version'] == mark([versions, dict(t, admission=None), h['binding']]), 'admission ' + i)
         plans = h['plans']
         ui = [p for p in plans if p['kind'] == 'target']
@@ -145,7 +149,7 @@ def derive():
         for r in t['requirements']:
             reqs.append(dict(id=i, group=t['group'], editable=t['editable'][0],
                              target=ui[0]['target'], contract=t['contract'], **r))
-    check(len(groups) == 406 and [g for g in groups.values() if len(g) > 1] == [['M-274', 'M-361']]
+    check(len(groups) == 406 and [g for g in groups.values() if len(g) > 1] == [['M-252', 'M-336']]
           and len({t['selection_group'] for t in tasks.values()}) == 406, 'shared input group')
     check(kinds == {'dual': 82, 'specified': 325} and len(reqs) == 862
           and csvbytes(reqs, 'id group editable target contract kind slot binding'.split())

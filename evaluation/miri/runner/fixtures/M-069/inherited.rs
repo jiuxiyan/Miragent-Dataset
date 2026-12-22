@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn live_dst(){let bytes=[1u8,2,3];let p:*const SliceWithHead=unsafe{std::mem::transmute((bytes.as_ptr(),2usize))};let r=unsafe{&*p};assert_eq!(std::mem::size_of_val(r),3);assert_eq!(r.0,1);}#[test]fn repeat(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let x=7;let p=&x as*const i32;assert_eq!(unsafe{*p},7);}

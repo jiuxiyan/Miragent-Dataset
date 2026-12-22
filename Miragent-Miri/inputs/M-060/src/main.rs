@@ -1,11 +1,13 @@
 
 
 
+struct SliceWithHead(#[allow(dead_code)] u8, #[allow(dead_code)] [u8]);
+
 fn main() {
-    let p = {
-        let b = Box::new(42);
-        &*b as *const i32
-    };
-    let x = unsafe { p.offset(42) };
-    panic!("this should never print: {:?}", x);
+    let buf = [0u32; 1];
+
+
+    let ptr: *const SliceWithHead = unsafe { std::mem::transmute((&buf, 4usize)) };
+
+    let _ptr = unsafe { &*ptr };
 }

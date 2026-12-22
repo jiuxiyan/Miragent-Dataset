@@ -1,9 +1,18 @@
-// 新增独立检查（structural 范围）。核心操作（一次 i8 左移）内联在 main 的 unsafe 块里，
-// 结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若仍以不小于 8 的移位量调用 unchecked_shl，Miri 报告 overflowing shift；
-// 若改用 << 运算符而移位量越界，溢出检查使 main panic。这两种情况该测试都会失败。
+// Preservation tests for M-224.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
+#[test]
+fn keep_both_enums_are_repr_u8_sized() {
+    __miragent_observe("obs1", (std::mem::size_of::<Exhaustive>(), std::mem::size_of::<NonExhaustive>()), (2, 2), (4, 4));
+    __miragent_observe("obs2", (std::mem::align_of::<Exhaustive>(), std::mem::align_of::<NonExhaustive>()), (1, 1), (2, 2));
+}
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;
@@ -11,5 +20,5 @@ fn keep_entry_completes_repeatedly() {
         let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
         completed += usize::from(ok);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs3", completed, 8, 7);
 }

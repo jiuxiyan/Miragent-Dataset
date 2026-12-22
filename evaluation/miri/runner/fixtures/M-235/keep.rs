@@ -1,9 +1,10 @@
-// 新增独立检查（structural 范围）。核心操作（闭包对嵌套引用 x 的匹配 `match x { &&_y => {} }`）
-// 与它的捕获都写在 main 里，结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若闭包创建时仍把悬垂的内层引用复制进捕获量，或匹配时经悬垂引用读取，Miri 报告 UB 并中止，
-// 该测试无法完成。
+// Preservation tests for M-235.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;
@@ -12,4 +13,16 @@ fn keep_entry_completes_repeatedly() {
         completed += usize::from(ok);
     }
     __miragent_observe("obs1", completed, 8, 7);
+}
+
+
+#[test]
+fn keep_variants_preserve_payloads() {
+    let a = E::Var1(usize::MAX - 1);
+    let b = E::Var2(7);
+    let (x, y) = match (a, b) {
+        (E::Var1(x), E::Var2(y)) => (x, y),
+        _ => (0, 0),
+    };
+    __miragent_observe("obs2", (x, y), (usize::MAX - 1, 7), (7, usize::MAX - 1));
 }

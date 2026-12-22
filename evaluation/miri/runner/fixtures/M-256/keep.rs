@@ -1,15 +1,37 @@
-// 新增独立检查（structural 范围）。核心操作全部在 main 内部完成，读到的值只在 main 里
-// 与 0 比较，外部只能观察修复后的入口能否重复完成。
-// 若恢复出来的指针仍没有来源（指针字节被错位拼接），Miri 在解引用处报告 no provenance
-// 并中止；若读到的值不是 0，断言 panic。这两种情况都会让该测试失败。
+// Preservation tests for M-256.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
+fn keep_a_pointee_and_neighbours_unchanged() {
+    let mut data = [3i32, -4, 5];
+    callee(&mut data[1]);
+    __miragent_observe("obs1", data, [3, -4, 5], [3, 0, 5]);
+}
+
+
+#[test]
+fn keep_b_each_read_completes() {
     let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
+    for initial in [i32::MIN, -7, 0, 1, 16, i32::MAX] {
+        let mut x = initial;
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| callee(&mut x))).is_ok();
         completed += usize::from(ok);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs2", completed, 6, 5);
+}
+
+
+#[test]
+fn keep_c_repeated_reads_across_elements() {
+    let mut data = [11i32, -22, 33];
+    for round in 0..24 {
+        let slot = &mut data[round % 3];
+        callee(slot);
+    }
+    __miragent_observe("obs3", data, [11, -22, 33], [11, 0, 33]);
 }

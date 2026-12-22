@@ -1,8 +1,1 @@
-#[test] fn repaired_entry_completes() { main(); }
-#[test] fn one_item_sequence_is_exact() {
-    let mut it=Box::new(CoroutineIteratorAdapter(firstn()));
-    assert_eq!(it.next(),Some(0)); assert_eq!(it.next(),None);
-}
-#[test] fn independent_adapters_start_at_zero() {
-    for _ in 0..4 { let mut it=Box::new(CoroutineIteratorAdapter(firstn())); assert_eq!(it.next(),Some(0)); assert_eq!(it.next(),None); }
-}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let x=7u32;let p=&x as*const u32;assert_eq!(unsafe{*p},7u32);}

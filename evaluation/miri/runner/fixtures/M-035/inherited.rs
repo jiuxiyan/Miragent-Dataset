@@ -1,3 +1,3 @@
 #[test] fn repaired_entry_completes(){main();}
-#[test] fn invokes_callback_once_and_preserves_referent(){for initial in [-1,0,42]{let mut value=initial;let count=std::cell::Cell::new(0);dealloc_while_running(Newtype(&mut value),||count.set(count.get()+1));assert_eq!(count.get(),1);assert_eq!(value,initial);}}
-#[test] fn independent_callbacks_each_run(){let(mut a,mut b)=(1,2);let count=std::cell::Cell::new(0);dealloc_while_running(Newtype(&mut a),||count.set(count.get()+1));dealloc_while_running(Newtype(&mut b),||count.set(count.get()+1));assert_eq!(count.get(),2);}
+#[test] fn accepts_none_and_preserves_some(){foo(None);for value in [i32::MIN,-1,0,42,i32::MAX]{let x=value;foo(Some(&x));assert_eq!(x,value);}}
+#[test] fn repeated_calls_are_noops(){let x=7;for _ in 0..8{foo(Some(&x));foo(None);assert_eq!(x,7);}}

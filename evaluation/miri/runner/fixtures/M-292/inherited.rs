@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_live_domain(){for _ in 0..7{main();}}#[test]fn independent_live_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn declared_abi_callable(){let g:extern "C" fn()=f;g();}#[test]fn repeats(){for _ in 0..6{f();}}

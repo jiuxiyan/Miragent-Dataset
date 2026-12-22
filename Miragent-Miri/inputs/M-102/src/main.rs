@@ -1,53 +1,65 @@
 
 
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread::spawn;
+trait Foo: PartialEq<i32> + std::fmt::Debug + Send + Sync {
+    #[allow(dead_code)]
+    fn a(&self) -> i32 {
+        10
+    }
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
+    #[allow(dead_code)]
+    fn z(&self) -> i32 {
+        11
+    }
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+    #[allow(dead_code)]
+    fn y(&self) -> i32 {
+        12
+    }
+}
 
-static SYNC: AtomicUsize = AtomicUsize::new(0);
+trait Bar: Foo {
+    #[allow(dead_code)]
+    fn b(&self) -> i32 {
+        20
+    }
+
+    #[allow(dead_code)]
+    fn w(&self) -> i32 {
+        21
+    }
+}
+
+trait Baz: Bar {
+    #[allow(dead_code)]
+    fn c(&self) -> i32 {
+        30
+    }
+}
+
+impl Foo for i32 {
+    fn a(&self) -> i32 {
+        100
+    }
+}
+
+impl Bar for i32 {
+    fn b(&self) -> i32 {
+        200
+    }
+}
+
+impl Baz for i32 {
+    fn c(&self) -> i32 {
+        300
+    }
+}
 
 fn main() {
-    let mut a = 0u32;
-    let b = &mut a as *mut u32;
-    let c = EvilSend(b);
-
-
-
-
-
-
-
-
     unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            *c.0 = 1;
-            SYNC.store(1, Ordering::Release);
-        });
+        let baz: &dyn Baz = &1;
+        let baz_fake: *const dyn Bar = std::mem::transmute(baz);
+        let _err = baz_fake as *const dyn Foo;
 
-        let j2 = spawn(move || {
-            if SYNC.load(Ordering::Acquire) == 1 {
-                SYNC.store(2, Ordering::Relaxed);
-            }
-        });
-
-        let j3 = spawn(move || {
-            let c = c;
-            if SYNC.load(Ordering::Acquire) == 2 {
-                *c.0
-            } else {
-                0
-            }
-        });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-        j3.join().unwrap();
     }
 }

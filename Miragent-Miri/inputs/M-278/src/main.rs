@@ -1,16 +1,11 @@
 
-
-
-#[rustfmt::skip]
-fn main() {
-    let mut x = 15;
-    let xraw = &mut x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    callee(xraw);
-    let _val = *xref;
-
+fn foo(x: &mut (i32, i32)) -> (&mut i32,) {
+    let xraw = x as *mut (i32, i32);
+    let ret = (unsafe { &mut (*xraw).1 },);
+    let _val = unsafe { *xraw };
+    ret
 }
 
-fn callee(xraw: *mut i32) {
-    let _val = unsafe { *xraw };
+fn main() {
+    foo(&mut (1, 2)).0;
 }

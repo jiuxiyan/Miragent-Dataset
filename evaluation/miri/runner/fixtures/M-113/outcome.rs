@@ -1,1 +1,1 @@
-fn main(){let a=[Foo::Var2(false),Foo::Var2(true),Foo::Var1,Foo::Var3];let b=a.map(|x|unsafe{std::mem::transmute::<Foo,u8>(x)});println!("{} {}",u32::from_le_bytes(b),a[2]==a[3]);}
+fn main(){let mut payload=[0u8;128];for j in 0..128{payload[j]=(j as u8).wrapping_add(43);}let mut out=S(-8,payload);let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||docall(&mut out)));println!("{}",result.is_err());}

@@ -1,8 +1,10 @@
-// 新增独立检查（structural 范围）。程序没有 main 之外的接口，漏斗移位的结果被丢弃，
-// 只能观察修复后的入口能否重复完成；若移位计数仍不小于位宽，Miri 会报告 UB
-// （intrinsic）或入口 panic（安全方法 funnel_shr），该测试都会失败。
+// Preservation tests for M-183.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
 fn keep_entry_completes_repeatedly() {
     let mut completed = 0;

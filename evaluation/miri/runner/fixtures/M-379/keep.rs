@@ -1,16 +1,44 @@
-// 新增独立检查（structural 范围）。核心操作（经 *const u16 读取一个 u16）全部在 main 的循环体里完成，
-// 读取结果被丢弃，外部只能观察修复后的入口能否重复完成。
-// 若入口仍经对齐 1 的指针读取 u16，Miri 报告 accessing memory based on pointer with alignment 1,
-// but alignment 2 is required，该测试失败。这条检查属于访问时的对齐检查，与有效性验证、Stacked Borrows 无关，
-// official-no-validation-no-stacked 与 default-strict 两个配置下预期相同。
+// Preservation tests for M-379.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_ascii_control_and_replacement() {
+    let replacement = char::from_u32(u32::MAX).unwrap_or(char::REPLACEMENT_CHARACTER);
+    __miragent_observe(
+        "obs1",
+        (cast(&'\t'), cast(&'0'), cast(&'~'), cast(&replacement)),
+        (9, 48, 126, 65533),
+        (9, 48, 126, 253),
+    );
+}
+
+
+#[test]
+fn keep_scalar_boundaries() {
+    __miragent_observe(
+        "obs2",
+        (cast(&'\u{d7ff}'), cast(&'\u{e000}'), cast(&'\u{10000}'), cast(&char::MAX)),
+        (55295, 57344, 65536, 1114111),
+        (55295, 57344, 0, 65535),
+    );
+}
+
+
+#[test]
+fn keep_values_inside_array() {
+    let values = ['R', '\u{7f}', '\u{4e2d}', '🦀', '\0'];
+    __miragent_observe(
+        "obs3",
+        [
+            cast(values.as_ptr()),
+            cast(values[1..].as_ptr()),
+            cast(values[2..].as_ptr()),
+            cast(values[3..].as_ptr()),
+            cast(values[4..].as_ptr()),
+        ],
+        [82, 127, 20013, 129408, 0],
+        [82, 127, 20013, 129408, 129408],
+    );
 }

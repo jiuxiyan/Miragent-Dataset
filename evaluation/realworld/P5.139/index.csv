@@ -1,0 +1,120 @@
+a_id,package,version,admitted_at,group,source_unit,crate_unit,optional_fold,goals,configurations,evidence,reference_type,measured_reference,ordinary_check,heldout_components,heldout_review,historical_flags
+R-001,array-queue,0.3.3,P5.109,R-001,R-001,R-001,4,2,2,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,prior_variance
+R-002,ash,0.33.0+1.2.186,P5.95,R-002,R-002,R-002,1,1,1,Historical record,Published release,0.33.1+1.2.186,Independent output comparison,1,confirmed,
+R-003,bra,0.1.0,P5.95,R-003,R-003,R-003,3,1,2,Historical record,Published release,0.1.1,Independent output comparison,1,confirmed,
+R-004,cdr,0.2.3,P5.95,R-004,R-004,R-004,3,1,4,Historical record,Published release,0.2.4,Independent output comparison,1,confirmed,
+R-005,claxon,0.3.1,P5.95,R-005,R-005,R-005,3,1,2,Historical record,Published release,0.3.2,Independent output comparison,1,confirmed,
+R-006,compact_arena,0.3.2,P5.109,R-006,R-006,R-006,2,1,2,Compatibility pair,Maintainer revision,r0,Independent output comparison,1,confirmed,
+R-007,compact_str,0.9.0,P5.95,R-007,R-007,R-007,1,1,1,Historical record,Published release,0.10.0,Independent output comparison,1,confirmed,shared_group
+R-008,crossbeam-queue,0.2.1,P5.95,R-008,R-008,R-008,3,2,4,Historical record,Published release,0.2.3,Independent output comparison,1,confirmed,shared_group
+R-009,csv-sniffer,0.1.1,P5.95,R-009,R-009,R-009,1,1,1,Historical record,Published release,0.2.0,Independent output comparison,1,confirmed,
+R-010,direct_ring_buffer,0.2.1,P5.95,R-010,R-010,R-010,2,1,2,Historical record,Published release,0.2.2,Independent output comparison,1,confirmed,
+R-011,flatbuffers,0.8.4,P5.109,R-011,R-011,R-011,3,2,2,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,
+R-012,generic-array,0.14.4,P5.95,R-012,R-012,R-012,1,1,1,Historical record,Published release,0.14.5,Independent output comparison,1,confirmed,
+R-013,hashbrown,0.16.1,P5.95,R-013,R-013,R-013,5,1,1,Historical record,Published release,0.17.0,Independent output comparison,1,confirmed,shared_group
+R-014,lzf,0.3.1,P5.109,R-014,R-014,R-014,4,2,4,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,limited_coverage prior_variance
+R-015,marc,1.5.0,P5.95,R-015,R-015,R-015,3,1,1,Historical record,Published release,2.0.0,Independent output comparison,1,confirmed,
+R-016,memoffset,0.4.0,P5.95,R-016,R-016,R-016,3,1,2,Historical record,Published release,0.5.0,Independent output comparison,1,confirmed,
+R-017,reorder,1.0.3,P5.110,R-017,R-017,R-017,1,1,2,Controlled receipt,Maintainer revision,r2,Independent output comparison,1,confirmed,
+R-018,safe-transmute,0.10.0,P5.95,R-018,R-018,R-018,5,2,4,Historical record,Published release,0.10.1,Independent output comparison,1,confirmed,
+R-019,stackvector,1.2.0,P5.95,R-019,R-019,R-019,5,1,6,Historical record,Published release,2.0.0,Independent output comparison,1,confirmed,prior_variance
+R-020,static-alloc,0.2.5,P5.95,R-020,R-020,R-020,4,1,2,Historical record,Published release,0.2.6,Independent output comparison,1,confirmed,
+R-021,tokio,1.15.0,P5.109,R-021,R-021,R-021,4,1,1,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,shared_group
+R-022,bumpalo,3.2.0,P5.95,R-022,R-022,R-022,1,1,1,Historical record,Published release,3.2.1,Independent output comparison,1,confirmed,
+R-023,bytes,1.11.0,P5.95,R-023,R-023,R-023,4,1,1,Historical record,Published release,1.11.1,Independent output comparison,1,confirmed,
+R-024,capnp,0.23.1,P5.110,R-024,R-024,R-024,3,1,2,Controlled receipt,Maintainer revision,r2,Independent output comparison,1,confirmed,restored reverified
+R-025,crossbeam-epoch,0.9.4,P5.95,R-008,R-008,R-008,3,1,1,Historical record,Published release,0.9.5,Independent output comparison,1,confirmed,shared_group
+R-026,cryptoki,0.12.0,P5.95,R-026,R-026,R-026,5,1,4,Historical record,Published release,0.12.1,Independent output comparison,1,confirmed,
+R-027,dahl-salso,0.6.6,P5.95,R-027,R-027,R-027,1,1,6,Historical record,Published release,0.6.9,Independent output comparison,1,confirmed,
+R-028,fast-able,1.13.6,P5.110,R-028,R-028,R-028,2,1,1,Controlled receipt,Maintainer revision,r3,Independent output comparison,1,confirmed,restored reverified
+R-029,fast-float2,0.2.1,P5.95,R-029,R-029,R-029,1,1,1,Historical record,Published release,0.2.2,Independent output comparison,1,confirmed,
+R-030,grid,1.0.0,P5.95,R-030,R-030,R-030,2,1,2,Historical record,Published release,1.0.1,Independent output comparison,1,confirmed,separate_maintenance
+R-031,i_tree,0.9.0,P5.110,R-031,R-031,R-031,1,2,4,Controlled receipt,Maintainer revision,r2,Independent output comparison,1,confirmed,restored reverified limited_coverage prior_variance
+R-032,iced-x86,1.10.3,P5.95,R-032,R-032,R-032,2,1,1,Historical record,Published release,1.11.0,Independent output comparison,1,confirmed,prior_variance
+R-033,imageproc,0.26.1,P5.95,R-033,R-033,R-033,1,1,1,Historical record,Published release,0.26.2,Independent output comparison,1,confirmed,
+R-034,lz4_flex,0.12.0,P5.95,R-034,R-034,R-034,3,2,2,Historical record,Published release,0.12.1,Independent output comparison,1,confirmed,
+R-035,ms3d,0.1.2,P5.95,R-035,R-035,R-035,3,1,1,Historical record,Published release,0.1.3,Independent output comparison,1,confirmed,prior_variance
+R-036,partial_sort,0.1.2,P5.95,R-036,R-036,R-036,5,1,2,Historical record,Published release,0.2.0,Independent output comparison,1,confirmed,
+R-037,rustdx,0.4.3,P5.95,R-037,R-037,R-037,4,1,2,Historical record,Published release,0.4.4,Independent output comparison,1,confirmed,separate_maintenance
+R-038,slab,0.4.10,P5.95,R-038,R-038,R-038,4,1,2,Historical record,Published release,0.4.11,Independent output comparison,1,confirmed,
+R-039,smallbitvec,2.6.0,P5.95,R-039,R-039,R-039,2,1,6,Historical record,Published release,2.6.1,Independent output comparison,1,confirmed,
+R-040,smallvec,1.6.0,P5.95,R-040,R-040,R-040,1,1,2,Historical record,Published release,1.6.1,Independent output comparison,1,confirmed,
+R-041,stack,0.3.0,P5.95,R-041,R-041,R-041,2,1,2,Historical record,Published release,0.3.1,Independent output comparison,1,confirmed,ordinary_attributed prior_variance
+R-042,surrealkv,1.0.0,P5.95,R-042,R-042,R-042,5,1,1,Historical record,Published release,1.1.0,Independent output comparison,1,confirmed,
+R-043,transpose,0.2.2,P5.110,R-043,R-043,R-043,5,1,1,Controlled receipt,Maintainer revision,r1,Independent output comparison,1,confirmed,
+R-044,xmas-elf,0.9.1,P5.95,R-044,R-044,R-044,4,2,2,Historical record,Published release,0.10.0,Independent output comparison,1,confirmed,
+R-045,xxhash-rust,0.8.15,P5.95,R-045,R-045,R-045,5,2,12,Historical record,Published release,0.8.16,Independent output comparison,1,confirmed,
+R-046,anyhow,1.0.102,P5.95,R-046,R-046,R-046,1,1,2,Historical record,Published release,1.0.103,Independent output comparison,1,confirmed,
+R-047,arc-swap,1.0.0,P5.95,R-047,R-047,R-047,4,1,1,Historical record,Published release,1.1.0,Independent output comparison,1,confirmed,
+R-048,crossbeam-epoch,0.9.19,P5.95,R-008,R-008,R-008,3,2,12,Historical record,Published release,0.9.20,Independent output comparison,1,confirmed,prior_variance shared_group
+R-049,intaglio,1.8.0,P5.95,R-049,R-049,R-049,2,2,4,Historical record,Published release,1.9.1,Independent output comparison,1,confirmed,
+R-050,nano_arena,0.5.1,P5.95,R-050,R-050,R-050,4,1,1,Historical record,Published release,0.5.2,Independent output comparison,1,confirmed,
+R-051,nanorand,0.6.0,P5.109,R-051,R-051,R-051,5,3,6,Controlled receipt,Maintainer revision,r1,Independent output comparison,1,confirmed,
+R-052,ouroboros,0.15.0,P5.95,R-052,R-052,R-052,3,1,1,Historical record,Published release,0.16.0,Independent output comparison,1,confirmed,
+R-053,rand,0.9.2,P5.95,R-053,R-053,R-053,2,3,6,Historical record,Published release,0.9.3,Independent output comparison,1,confirmed,shared_group
+R-054,salsa,0.28.4,P5.95,R-054,R-054,R-054,3,1,1,Historical record,Published release,0.28.5,Independent output comparison,1,confirmed,
+R-055,smallbox,0.8.4,P5.95,R-055,R-055,R-055,4,1,6,Historical record,Published release,0.8.5,Independent output comparison,1,confirmed,prior_variance
+R-056,fragile,2.0.0,P5.95,R-056,R-056,R-056,2,1,1,Historical record,Published release,2.0.1,Independent output comparison,1,confirmed,
+R-057,spin,0.5.1,P5.95,R-057,R-057,R-057,4,1,1,Historical record,Published release,0.5.2,Independent output comparison,1,confirmed,
+R-058,thread_local,1.1.3,P5.95,R-058,R-058,R-058,5,1,4,Historical record,Published release,1.1.4,Independent output comparison,1,confirmed,
+R-059,tokio,1.44.1,P5.95,R-021,R-021,R-021,4,1,1,Historical record,Published release,1.44.2,Independent output comparison,1,confirmed,shared_group
+R-060,aligned_box,0.3.0,P5.95,R-060,R-060,R-060,1,1,6,Historical record,Published release,0.3.1,Independent output comparison,1,confirmed,
+R-061,array-init-cursor,0.2.0,P5.95,R-061,R-061,R-061,2,1,2,Historical record,Published release,0.2.1,Independent output comparison,1,confirmed,prior_variance
+R-062,arrow2,0.9.1,P5.109,R-062,R-062,R-062,1,1,1,Controlled receipt,Maintainer revision,r1,Independent output comparison,1,confirmed,
+R-063,byte_struct,0.6.0,P5.95,R-063,R-063,R-063,2,2,2,Historical record,Published release,0.6.1,Independent output comparison,1,confirmed,
+R-064,circular-buffer,2.0.0,P5.95,R-064,R-064,R-064,1,8,8,Historical record,Published release,2.0.1,Independent output comparison,1,confirmed,
+R-065,futures-util,0.3.30,P5.109,R-065,R-065,R-065,4,1,1,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,shared_group
+R-066,hashbrown,0.16.1,P5.95,R-013,R-013,R-013,5,1,1,Historical record,Published release,0.17.0,Independent output comparison,1,confirmed,shared_group
+R-067,heapless,0.9.2,P5.95,R-067,R-067,R-067,5,5,5,Historical record,Published release,0.9.3,Independent output comparison,1,confirmed,
+R-068,http,0.1.19,P5.95,R-068,R-068,R-068,1,1,4,Historical record,Published release,0.1.20,Independent output comparison,1,confirmed,limited_coverage prior_variance
+R-069,imbl-sized-chunks,0.1.3,P5.95,R-069,R-069,R-069,4,1,1,Historical record,Published release,0.2.0,Independent output comparison,1,confirmed,
+R-070,lru,0.18.1,P5.95,R-070,R-070,R-070,5,1,1,Historical record,Published release,0.18.2,Independent output comparison,1,confirmed,shared_group
+R-071,once_cell,1.0.0,P5.95,R-071,R-071,R-071,5,1,2,Historical record,Published release,1.0.1,Independent output comparison,1,confirmed,separate_maintenance
+R-072,ordered-float,1.1.0,P5.95,R-072,R-072,R-072,3,3,6,Historical record,Published release,1.1.1,Independent output comparison,1,confirmed,
+R-073,qwutils,0.3.0,P5.109,R-073,R-073,R-073,4,1,4,Controlled receipt,Maintainer revision,r0,Independent output comparison,1,confirmed,
+R-074,ringbuf,0.5.1,P5.95,R-074,R-074,R-074,3,2,2,Historical record,Published release,0.5.2,Independent output comparison,1,confirmed,
+R-075,rkyv,0.8.15,P5.95,R-075,R-075,R-075,5,1,1,Historical record,Published release,0.8.16,Independent output comparison,1,confirmed,ordinary_attributed_inherent
+R-076,rocket_http,0.4.6,P5.95,R-076,R-076,R-076,2,1,1,Historical record,Published release,0.4.7,Independent output comparison,1,confirmed,limited_coverage
+R-077,rtrb,0.3.4,P5.95,R-077,R-077,R-077,5,1,2,Historical record,Published release,0.3.5,Independent output comparison,1,confirmed,
+R-078,scratchpad,1.3.0,P5.95,R-078,R-078,R-078,5,3,6,Historical record,Published release,1.3.1,Independent output comparison,1,confirmed,limited_coverage
+R-079,sized-chunks,0.6.2,P5.95,R-079,R-079,R-079,2,1,4,Historical record,Published release,0.6.3,Independent output comparison,1,confirmed,ordinary_attributed prior_variance
+R-080,skiplist,1.1.0,P5.95,R-080,R-080,R-080,3,1,2,Historical record,Published release,1.1.1,Independent output comparison,1,confirmed,
+R-081,stable-vec,0.4.2,P5.95,R-081,R-081,R-081,4,3,8,Historical record,Published release,0.4.3,Independent output comparison,1,confirmed,
+R-082,stack_collections,0.3.2,P5.95,R-082,R-082,R-082,4,1,2,Historical record,Published release,0.3.3,Independent output comparison,1,confirmed,
+R-083,thin-vec,0.2.15,P5.95,R-083,R-083,R-083,3,2,4,Historical record,Published release,0.2.16,Independent output comparison,1,confirmed,
+R-084,unicycle,0.10.2,P5.95,R-084,R-084,R-084,3,1,1,Historical record,Published release,0.10.3,Independent output comparison,1,confirmed,
+R-085,compact_str,0.9.0,P5.95,R-007,R-007,R-007,1,1,2,Historical record,Published release,0.10.0,Independent output comparison,1,confirmed,shared_group
+R-086,dync,0.4.0,P5.95,R-086,R-086,R-086,5,1,2,Historical record,Published release,0.5.0,Independent output comparison,1,confirmed,prior_variance
+R-087,linked_list_allocator,0.10.1,P5.95,R-087,R-087,R-087,2,3,6,Historical record,Published release,0.10.2,Independent output comparison,1,confirmed,prior_variance
+R-088,obstack,0.1.3,P5.95,R-088,R-088,R-088,1,1,2,Historical record,Published release,0.1.4,Independent output comparison,1,confirmed,profile_flag
+R-089,rand_core,0.4.0,P5.95,R-053,R-053,R-053,2,6,12,Historical record,Published release,0.4.2,Independent output comparison,1,confirmed,shared_group
+R-090,eyre,0.6.11,P5.95,R-090,R-090,R-090,2,1,1,Historical record,Published release,0.6.12,Independent output comparison,1,confirmed,
+R-091,simd-json,0.1.14,P5.134,R-091,R-091,R-091,3,1,6,Controlled receipt,Published release,0.1.15,Unregistered suite with a separate client,1,confirmed,
+R-092,smallvec,0.6.9,P5.133,R-092,R-092,R-040,1,1,6,Controlled receipt,Published release,0.6.10,Retained and extended,1,confirmed,
+R-093,libflate,0.1.24,P5.133,R-093,R-093,R-093,5,2,12,Controlled receipt,Maintainer revision,r1,Same passing tests,2,separate_native_and_interpreter,panic_must_propagate
+R-094,smallvec,0.6.9,P5.133,R-094,R-092,R-040,1,1,6,Controlled receipt,Published release,0.6.10,Retained and extended,1,confirmed,
+R-095,string-interner,0.7.0,P5.129,R-095,R-095,R-095,5,1,3,Controlled receipt,Published release,0.7.1,Retained and extended,1,confirmed,
+R-096,linked-hash-map,0.5.2,P5.128,R-096,R-096,R-096,4,3,8,Controlled receipt,Maintainer revision,r1,Same passing tests,3,retain_and_correct,
+R-097,sized-chunks,0.6.2,P5.129,R-079,R-079,R-079,2,1,6,Controlled receipt,Published release,0.6.3,Retained and extended,2,retain_and_correct,shared_group
+R-098,sized-chunks,0.6.2,P5.129,R-079,R-079,R-079,2,1,3,Controlled receipt,Published release,0.6.3,Retained and extended,1,confirmed,shared_group
+R-099,bitvec,0.17.3,P5.134,R-099,R-099,R-099,1,1,3,Controlled receipt,Published release,0.17.4,Same passing tests,1,confirmed,
+R-100,arr,0.6.0,P5.134,R-100,R-100,R-100,5,1,3,Controlled receipt,Maintainer revision,r1,Retained and extended,1,confirmed,
+R-101,arr,0.6.0,P5.134,R-101,R-100,R-100,5,1,3,Controlled receipt,Maintainer revision,r1,Retained and extended,1,confirmed,
+R-102,ordnung,0.0.1,P5.131,R-102,R-102,R-102,3,1,6,Controlled receipt,Maintainer revision,r1,Same passing tests,2,confirmed,
+R-103,array-queue,0.3.3,P5.134,R-103,R-001,R-001,4,1,3,Controlled receipt,Maintainer revision,r2,Retained and extended,1,lock_as_written,
+R-104,autorand,0.2.2,P5.133,R-104,R-104,R-104,3,1,6,Controlled receipt,Published release,0.2.3,Empty suite with a separate client,1,confirmed,panic_must_propagate
+R-105,postscript,0.13.2,P5.132,R-105,R-105,R-105,5,1,6,Controlled receipt,Published release,0.14.0,Same passing tests,1,non_target_suite_members,
+R-106,arenavec,0.1.1,P5.133,R-106,R-106,R-106,4,1,6,Controlled receipt,Maintainer revision,r1,Same passing tests,1,confirmed,
+R-107,arenavec,0.1.1,P5.133,R-107,R-106,R-106,4,3,18,Controlled receipt,Maintainer revision,r2,Same passing tests,1,confirmed,
+R-108,insert_many,0.1.1,P5.133,R-108,R-108,R-108,2,1,6,Controlled receipt,Maintainer revision,r1,Same passing tests,1,confirmed,
+R-109,stackvector,1.0.8,P5.133,R-109,R-109,R-019,5,1,3,Controlled receipt,Published release,1.0.9,Same passing tests,1,confirmed,
+R-110,through,0.1.0,P5.133,R-110,R-110,R-110,2,2,12,Controlled receipt,Maintainer revision,r2,Empty suite with a separate client,1,confirmed,interface_narrowed panic_must_propagate
+R-111,nalgebra,0.25.0,P5.133,R-111,R-111,R-111,1,1,6,Controlled receipt,Maintainer revision,r2,Same passing tests,1,confirmed,
+R-112,flumedb,0.1.5,P5.133,R-112,R-112,R-112,3,3,18,Controlled receipt,Published release,0.1.6,Same passing tests,1,confirmed,
+R-113,gfx-auxil,0.7.0,P5.133,R-113,R-113,R-113,4,2,12,Controlled receipt,Maintainer revision,r1,Empty suite with a separate client,1,confirmed,
+R-114,rdiff,0.1.2,P5.134,R-114,R-114,R-114,4,1,3,Controlled receipt,Maintainer revision,r1,Same passing tests,1,confirmed,
+R-115,tectonic_xdv,0.1.11,P5.133,R-115,R-115,R-115,1,2,12,Controlled receipt,Published release,0.1.12,Empty suite with a separate client,1,confirmed,
+R-116,crypto2,0.1.2,P5.134,R-116,R-116,R-116,2,1,3,Controlled receipt,Maintainer revision,r2,Same passing tests,1,confirmed,
+R-117,capnp,0.15.1,P5.133,R-117,R-117,R-024,3,1,3,Controlled receipt,Published release,0.15.2,Same passing tests,1,confirmed,
+R-118,versionize,0.1.9,P5.133,R-118,R-118,R-118,2,1,6,Controlled receipt,Published release,0.1.10,Retained and extended,1,confirmed,
+R-119,vm-memory,0.12.1,P5.133,R-119,R-119,R-119,1,2,12,Controlled receipt,Published release,0.12.2,Same passing tests,1,confirmed,

@@ -1,15 +1,33 @@
 
 
 
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
 
+use std::intrinsics::mir::*;
 
-use std::fmt;
-
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
+    mir! {
+        {
+            let _x = 0;
+            let ptr = &raw mut _x;
 
-    let ptr: &dyn fmt::Display = &0;
-    let ptr: *const (dyn fmt::Debug + Send + Sync) = unsafe { std::mem::transmute(ptr) };
+
+            Call(_x = myfun(ptr), ReturnTo(after_call), UnwindContinue())
+        }
+
+        after_call = {
+            Return()
+        }
+    }
+}
+
+fn myfun(ptr: *mut i32) -> i32 {
+    unsafe { ptr.read() };
 
 
-    let _ptr2 = ptr as *const dyn fmt::Debug;
+
+
+    13
 }

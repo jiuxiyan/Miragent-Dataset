@@ -1,39 +1,14 @@
 
 
 
+#![allow(invalid_reference_casting)]
 
-pub fn main() {
-    let mut x: u32 = 32;
-    let ref1 = &mut x;
+fn main() {
 
-    let ref2 = &mut *ref1;
-    let int2 = ref2 as *mut u32 as usize;
+    for _ in 0..20 {
+        let x = [2u16, 3, 4];
+        let x = &x[0] as *const _ as *const u32;
 
-    let wild = int2 as *mut u32;
-    let wild_ref = unsafe { &mut *wild };
-
-    let mut protect = |_arg: &mut u32| {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        *ref1 = 13;
-    };
-
-
-    protect(wild_ref);
+        let _x = unsafe { &*x };
+    }
 }

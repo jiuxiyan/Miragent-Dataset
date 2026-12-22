@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_entries(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let l=std::alloc::Layout::from_size_align(1,1).unwrap();assert_eq!(l.size(),1);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_entries(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let l=std::alloc::Layout::from_size_align(1,1).unwrap();assert_eq!((l.size(),l.align()),(1,1));}

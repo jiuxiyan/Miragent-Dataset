@@ -28,13 +28,13 @@ INHERITED_WRAP = '\n#[cfg(test)]\nmod __miragent_heldout_semantics {{\n    use s
 KEEP_WRAP = '\n#[cfg(test)]\nmod __miragent_heldout_keep {{\n    use super::*;\n{}\n{}}}\n'
 HARNESSES = ('libtest', 'in-crate')
 
-# 进程内测试运行器：契约 `semantic_harness` 为 "in-crate" 的题用它代替 libtest 运行继承检查与保持项。
-# libtest 在个别 Miri 参数下自身会被报告 UB（nightly-2026-03-02 上带 -Zmiri-recursive-validation 时：输出捕获用的
-# 互斥量在析构时、测试线程的启动钩子里有未初始化内存），与候选代码无关，这些题的语义检查无法经 libtest 运行。
-# 运行器经 -Zcrate-attr=feature(custom_test_frameworks,test) 与 -Zcrate-attr=test_runner(__miragent_harness::run) 启用，
-# 行为与 libtest 的 --test-threads=1 --nocapture 一致：按测试名排序逐个运行，每个测试在 catch_unwind 里执行，
-# 输出格式相同（"test <名字> ... " 换行 ok / FAILED，末尾一行汇总），有失败时退出码 101。不启动线程、不捕获输出。
-# 只在契约选用时拼进源码；其余题的组装与参数不变。
+# Use the in-crate harness only where selected for inherited and preservation tests.
+# With recursive validation on nightly-2026-03-02, Miri can diagnose libtest itself
+# during output-capture mutex destruction and thread startup, independently of the candidate.
+# The custom_test_frameworks and test features select __miragent_harness::run.
+# As with --test-threads=1 --nocapture, run tests in name order inside catch_unwind.
+# Emit matching status and summary lines and exit with code 101 on failure.
+# Avoid threads and output capture. Other cases retain their usual harness.
 INCRATE_RUNNER = '''
 #[cfg(test)]
 mod __miragent_harness {
@@ -78,7 +78,7 @@ MIRI_KINDS = [('Undefined Behavior', 'ub'), ('unsupported operation', 'unsupport
 
 
 def is_miri(message):
-    """Miri 解释器报告的诊断（UB、不支持的操作、泄漏、异常终止、死锁）。消息不含 `error: ` 前缀。"""
+    """Identify Miri diagnostics for undefined behavior, unsupported operations, leaks, abnormal termination and deadlocks. The caller strips the error prefix."""
     return message.startswith(tuple(k for k, _ in MIRI_KINDS) + (
         'Interpretation was interrupted', 'Error: the evaluated program'))
 
@@ -91,7 +91,7 @@ def memory_available():
 
 
 def guard(limit=300):
-    """启动前确认可用内存；持续过低超过时限则返回 False，由调用方记为环境未决。"""
+    """Wait for available memory before starting. A timeout leaves the environment unresolved."""
     start = time.monotonic()
     while memory_available() < 0.10:
         if time.monotonic() - start > limit:
@@ -101,7 +101,7 @@ def guard(limit=300):
     return True
 
 def parse_output(out, err):
-    """解析 Miri 输出：JSON 诊断（编译错误与解释器报告都是 JSON）、文本诊断、libtest 结果与观察日志。"""
+    """Parse Miri diagnostics in JSON and text, libtest results and observation logs."""
     text_out, text_err = out.decode('utf-8', 'replace'), err.decode('utf-8', 'replace')
     diagnostics, miri = [], []
     for line in text_err.splitlines():
@@ -130,8 +130,8 @@ def parse_output(out, err):
             first_span = [int(span.group(2)), int(span.group(3))] if span else None
     tests, order, current = {}, [], None
     observations, rejects, stopped = [], [], False
-    # 汇总行位于 failures 段之后，始终读取；观察与测试状态在 failures 段开始后不再采集，
-    # 因为那一段是失败测试输出的重放。
+    # Always read the summary after the failures section. Ignore observations and
+    # test status in that section because libtest repeats the output of failed tests.
     summary = None
     for line in text_out.splitlines():
         m = TEST_SUMMARY.match(line)
@@ -147,7 +147,7 @@ def parse_output(out, err):
         if m:
             current = m.group(1)
             order.append(current)
-            line = m.group(2)       # --nocapture 下测试输出可以紧跟在状态位置
+            line = m.group(2)       # With --nocapture output can follow the status immediately.
             if line.strip() in ('ok', 'FAILED', 'ignored'):
                 tests[current], current = line.strip(), None
                 continue
@@ -162,7 +162,7 @@ def parse_output(out, err):
         if current is not None and line.strip() in ('ok', 'FAILED', 'ignored'):
             tests[current], current = line.strip(), None
     if not rejects:
-        rejects = REJECT_LINE.findall(text_err)     # 断言的 panic 信息默认写到 stderr
+        rejects = REJECT_LINE.findall(text_err)     # Assertion panic messages normally go to stderr.
     panics = [[m.group(1), int(m.group(2)), int(m.group(3))] for m in PANIC_AT.finditer(text_err)]
     if not panics:
         panics = [[m.group(1), int(m.group(2)), int(m.group(3))] for m in PANIC_AT.finditer(text_out)]
@@ -171,7 +171,7 @@ def parse_output(out, err):
 
 
 def classify(parsed, code, timed_out):
-    """单次运行的终止类别。Miri 诊断优先于编译错误，两者都不等于测试失败；超时单列。"""
+    """Classify a single execution. Interpreter diagnostics take precedence over compiler errors. Test failures and timeouts have separate outcomes."""
     if timed_out:
         return 'timeout'
     if parsed['miri']:
@@ -218,15 +218,13 @@ FEATURE = re.compile(r'#!\[feature\(([^)]*)\)\]')
 
 
 def crate_features(text):
-    """crate 根上声明的 unstable 特性。只看代码，不看注释与字符串。"""
+    """Read unstable crate features from code, excluding comments and strings."""
     _, code, _ = code_index(text)
     return sorted({name.strip() for group in FEATURE.findall(code) for name in group.split(',') if name.strip()})
 
 
 def semantic_args(task, flags, rel, *, test_mode, crate_attrs=(), harness='libtest'):
-    """语义运行的编译参数。crate_attrs 是为隐藏测试补上的特性声明：原件声明过而候选没有声明的
-    unstable 特性。它只影响测试能否编译，不改变任何判据；目标运行使用官方参数，不做补充。
-    harness 为 "in-crate" 时启用进程内测试运行器代替 libtest（见 INCRATE_RUNNER），没有传给 libtest 的运行参数。"""
+    """Build arguments for semantic checks. The harness may need crate features present only in the original source."""
     args = ['--sysroot=' + str(SYSROOT), '--edition', '2021', '--error-format=json', '-A', 'warnings']
     args += ['-Zcrate-attr=feature(%s)' % name for name in crate_attrs]
     args += task.semantic_target() + list(flags)
@@ -243,15 +241,14 @@ def semantic_args(task, flags, rel, *, test_mode, crate_attrs=(), harness='libte
 
 
 
-# ---------------------------------------------------------------- Rust 源码扫描（括号、字符串、注释）
+# Rust source scanner for delimiters, strings and comments
 
 _CHAR = re.compile(r"'(?:[^'\\]|\\.|\\u\{[0-9a-fA-F]+\}|\\x[0-9a-fA-F]{2})'")
 _RAW = re.compile(r'b?r(#*)"')
 
 
 def code_index(text, literal=None):
-    """返回 (原下标表, 仅代码字符, 各字符所在括号深度)。注释与字面量内容不参与。
-    literal 给出时，每个字符串或字符字面量在结果里留一个该字符作占位符（入口守卫用它区分值与运算符）。"""
+    """Map code characters to original offsets and delimiter depths, excluding comments and literal contents."""
     idx, chars, deps = [], [], []
 
     def placeholder(at):
@@ -293,7 +290,7 @@ def code_index(text, literal=None):
             i = m.end()
             continue
         if c == "'":
-            i += 1                  # 生命周期或循环标签，不是字面量
+            i += 1                  # Lifetime or loop label
             continue
         if c == '"':
             placeholder(i)
@@ -314,14 +311,14 @@ def code_index(text, literal=None):
 
 
 def fn_bodies(text, name, top_only=True):
-    """返回名为 name 的函数体在原文中的 (名称下标, 体首下标, 体尾下标) 列表。签名里的数组类型 `[T; N]` 含分号，方括号内的分号不算声明结束。"""
+    """Return the name, body start and body end offsets of each matching function. Ignore semicolons in array types within signatures."""
     idx, code, deps = code_index(text)
     out = []
     for m in re.finditer(r'\bfn\s+' + re.escape(name) + r'\b', code):
         if top_only and deps[m.start()] != 0:
             continue
         j, depth = m.end(), 0
-        while j < len(code):            # 签名里的数组类型 `[T; N]` 含分号：方括号内的分号不是声明的结束
+        while j < len(code):            # Ignore semicolons inside array types in a signature.
             if code[j] == '[':
                 depth += 1
             elif code[j] == ']':
@@ -330,7 +327,7 @@ def fn_bodies(text, name, top_only=True):
                 break
             j += 1
         if j >= len(code) or code[j] != '{':
-            continue                    # 无函数体的声明
+            continue                    # Declaration without a body
         start, level, k = j, 0, j
         while k < len(code):
             if code[k] == '{':
@@ -345,22 +342,22 @@ def fn_bodies(text, name, top_only=True):
     return out
 
 
-# ---------------------------------------------------------------- 入口守卫
+# Entry checks
 
-# 泛型实参：不含括号，或含一层括号（`transmute::<Human, ()>`、`MaybeUninit::<(u8, u16)>`、`::<fn()>`）；更深的嵌套不认。
+# Match generic arguments with at most one nested level of parentheses.
 _GENERIC = r'[^()]*(?:\([^()]*\)[^()]*)*'
-_CALL_TAIL = r'\s*!?\s*(?:::\s*<' + _GENERIC + r'>)?\s*\('          # 函数调用 f(..) 与宏调用 f!(..) 都算
+_CALL_TAIL = r'\s*!?\s*(?:::\s*<' + _GENERIC + r'>)?\s*\('          # Match both function and macro calls.
 INFIX_OPS = ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '==', '!=', '<', '>', '<=', '>=', '&&', '||', '..', 'as')
-COMPOUND = {'+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>'}          # 有复合赋值形式的运算符
-# `as` 是类型转换：只认转换表达式，`use a::b as c;` 的导入改名与 `<S as T>::f(..)` 的限定路径不算（见 _is_cast）
+COMPOUND = {'+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>'}          # Operators with compound assignment forms
+# Exclude import aliases and qualified trait paths from casts. See _is_cast.
 _TOKENS = sorted(('<<=', '>>=', '&&=', '||=', '..=', '->', '=>', '..', '<<', '>>', '<=', '>=', '==', '!=', '&&', '||',
                   '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^='), key=len, reverse=True)
 _TOKEN = re.compile(r'\s+|[\w"]+|' + '|'.join(re.escape(t) for t in _TOKENS) + r'|.', re.S)
-# 其后出现的运算符只能是一元形式或语法符号的关键字
+# Operators after these keywords can only be unary or serve as syntax.
 _NOT_VALUE_END = frozenset('as break const continue else for if in let loop match move mut ref return unsafe while '
                            'where dyn impl fn static box become yield'.split())
-# 不能作为表达式起始的关键字
-_NOT_VALUE_START = _NOT_VALUE_END - {'unsafe', 'move', 'box', 'become', 'yield'}   # const、mut 留在集合里：`*const T` 不是解引用
+# Keywords that cannot start an expression
+_NOT_VALUE_START = _NOT_VALUE_END - {'unsafe', 'move', 'box', 'become', 'yield'}   # Keep const and mut here to exclude raw pointer types.
 _VALUE_SIGNS = ('(', '*', '&', '-', '!', '"')
 
 
@@ -372,9 +369,7 @@ _FN_HEAD = re.compile(r'\bfn\s+$')
 
 
 def _calls_only(pattern):
-    """路径写法的匹配函数：函数定义（`fn f(..)`、`const fn f(..)`、`unsafe fn f(..)`）本身不算调用。
-
-    main 或入口辅助函数体里的嵌套函数定义与登记路径同名时，原先会被当成一次调用。"""
+    """Match path calls and exclude function declarations, including const and unsafe functions."""
     def search(snippet):
         return any(_FN_HEAD.search(snippet[:m.start()]) is None for m in pattern.finditer(snippet))
 
@@ -382,8 +377,7 @@ def _calls_only(pattern):
 
 
 def _path_pattern(path):
-    """接口路径 `a::b::c` 的调用写法：完整路径（前面的段后可带泛型实参，如 `Vec::<u8>::new`、`HashMap<K, V>::get`），
-    以及限定路径 `<a::b>::c(..)`、`<S as a::b>::c(..)`、`<a::b::c>(..)`。"""
+    """Match qualified calls, including generic arguments in preceding path segments."""
     parts = path.split('::')
     lead = r'\s*::\s*'.join(re.escape(p) + r'\b(?:\s*(?:::\s*)?<' + _GENERIC + r'>)?' for p in parts[:-1])
     last = re.escape(parts[-1])
@@ -403,7 +397,7 @@ def _number(token):
 
 
 def _value_end(tokens, n):
-    """第 n 个记号是否是值的结尾：非关键字的名称、数字、`)`、`]` 或字面量。"""
+    """Check whether a token can end a value, including a name, number, closing delimiter or literal."""
     if n < 0:
         return False
     prev = tokens[n][0]
@@ -411,21 +405,14 @@ def _value_end(tokens, n):
 
 
 def infix_hits(code, op, type_token=None):
-    """仅代码片段里中缀运算符表达式的出现次数。片段须由 code_index(text, literal='"') 产生：字面量留作 `"`。
-
-    运算符的前一个记号须是值的结尾，后一个记号须是值的起始；因此一元负号、借用 `&`、解引用 `*`、
-    闭包参数的开头竖线、`->` 与 `=>` 都不算。复合赋值 `-=` 归入 `-`。闭包参数的结尾竖线
-    （如 `|x: i32| x`）由与之配对的开头竖线识别。
-    `<`、`>`、`>>` 与泛型写法只靠记号分不开，另要求两侧有空白，或前一个记号是 `)`/`]`，或后一个记号是数字。
-    `as` 可用 type_token 限定目标类型的第一个记号（如 `u128`、`*`、`dyn`、`_`）：原题的操作数表达式自带别的转换时
-    （如 `u128::MAX as f64`），只认转换到该类型的写法，删去核心转换、只保留操作数的候选就不会命中。"""
+    """Count infix operations in code from code_index with double quotes as literal placeholders."""
     need(op in INFIX_OPS, 'unknown infix operator %r' % op)
     need(type_token is None or op == 'as', 'a type token can only qualify "as"')
     tokens = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(code) if not m.group().isspace()]
     closing_bar = set()
     for n, (token, _, _) in enumerate(tokens):
         if token == '|':
-            # 开头竖线：前面不是值的结尾。它之后最近的一根竖线是结尾竖线。
+            # This bar starts a closure. The next matching bar closes the parameter list.
             if not _value_end(tokens, n - 1):
                 closing_bar.add(next((k for k in range(n + 1, len(tokens)) if tokens[k][0] == '|'), len(tokens)))
     count = 0
@@ -439,11 +426,11 @@ def infix_hits(code, op, type_token=None):
         starts = following in _VALUE_SIGNS or (_is_name(following) and following not in _NOT_VALUE_START)
         if not ((_value_end(tokens, n - 1) or (op == 'as' and prev == '}')) and starts):
             continue
-        spaced = start > prev_end and following_start > end          # 运算符两侧都有空白
+        spaced = start > prev_end and following_start > end          # The operator has whitespace on both sides.
         if op in ('<', '>', '>>') and not (spaced or prev in (')', ']') or _number(following)):
             continue
         if op == 'as' and not _is_cast(tokens, n):
-            continue                                   # 左操作数可以是块或 if-else 表达式（以 `}` 结尾）
+            continue                                   # Blocks and if expressions can be left operands.
         if type_token is not None and following != type_token:
             continue
         count += 1
@@ -451,9 +438,7 @@ def infix_hits(code, op, type_token=None):
 
 
 def _is_cast(tokens, n):
-    """`as` 记号是否是类型转换表达式。同一语句里出现过 use 或 crate 的是导入改名（`use a::b as c;`），
-    左操作数前面紧挨着 `<` 的是限定路径（`<S as T>::f(..)`），都不算转换。
-    字符字面量作左操作数的转换（`'0' as u32`）记号化后不是值的结尾，不计。"""
+    """Distinguish a cast from an import alias or a qualified trait path."""
     k = n - 1
     while k >= 0 and tokens[k][0] not in (';', '{', '}'):
         if tokens[k][0] in ('use', 'crate'):
@@ -462,8 +447,7 @@ def _is_cast(tokens, n):
     return not (n >= 2 and tokens[n - 2][0] in ('<', '<<'))
 
 def unary_hits(code, op):
-    """仅代码片段里一元运算符表达式的出现次数（目前只开放解引用 `*`）：前一个记号不是值的结尾，后一个记号是值的起始。
-    因此指针类型 `*const T`、`*mut T` 不算，乘法 `a * b` 也不算。"""
+    """Count unary expressions, currently dereferences, where a value can start after the operator."""
     need(op in ('*',), 'unary operator must be *')
     tokens = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
@@ -477,8 +461,7 @@ def unary_hits(code, op):
 
 
 def store_hits(code):
-    """仅代码片段里"经解引用写入"的表达式次数：解引用表达式之后是赋值号（含复合赋值），如 `*p = v`、`**p += 1`、
-    `*p.field = v`、`*std::ptr::addr_of_mut!(x) = v`。读取 `*p`、比较 `*p == v`、指针类型与乘法都不算。"""
+    """Count assignments through a dereference, including compound assignments."""
     tokens = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
     for n, (token, _, _) in enumerate(tokens):
@@ -494,9 +477,7 @@ _ASSIGN = {'=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>='}
 
 
 def load_hits(code):
-    """仅代码片段里"经解引用读取值"的表达式次数：解引用表达式用作值，如 `let v = *p;`、`f(*p)`、`*p == v`、`(*p) + 1`。
-    不算：经解引用写入 `*p = v`（含复合赋值，归 deref-store:）、取位置 `&*p`/`&mut *p`/`addr_of!(*p)`、
-    对解引用结果调用方法 `(*p).m(..)`、`**p` 的内层（外层才是读取），以及指针类型与乘法。"""
+    """Count dereferences used as values in expressions such as assignments, calls and comparisons."""
     tokens = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
     for n, (token, _, _) in enumerate(tokens):
@@ -507,23 +488,23 @@ def load_hits(code):
             continue
         prev = tokens[n - 1][0] if n else ''
         if prev == '*' and not _value_end(tokens, n - 2):
-            continue                                   # `**p`：外层解引用才是读取
+            continue                                   # Only the outer dereference reads the final value in **p.
         if _place_borrow(tokens, n - 1):
-            continue                                   # `&*p`、`&mut *p`：借用所指位置，不读取值
+            continue                                   # A borrow uses a place.
         end = _skip_operand(tokens, n)
         if end is None:
             continue
-        following = tokens[end][0] if end < len(tokens) else ''      # 片段末尾的尾表达式：后面没有记号，按用作值处理
+        following = tokens[end][0] if end < len(tokens) else ''      # A trailing expression at the end of the fragment supplies a value.
         if following in _ASSIGN:
-            continue                                   # 写入，归 deref-store:
+            continue                                   # Handle assignments in deref-store.
         if prev == '(' and following == ')' and _place_use(tokens, n - 2, end + 1):
-            continue                                   # 括号里只有这一个解引用表达式：按括号外的用法判断
+            continue                                   # Inspect the use of the enclosing parentheses.
         count += 1
     return count
 
 
 def _place_borrow(tokens, k):
-    """第 k 个记号是否一元借用 `&`/`&mut`。"""
+    """Check whether the token starts a shared or mutable borrow."""
     if k < 0:
         return False
     if tokens[k][0] == '&' and not _value_end(tokens, k - 1):
@@ -532,11 +513,10 @@ def _place_borrow(tokens, k):
 
 
 def _place_use(tokens, open_n, after):
-    """括号 `(..)` 里的解引用表达式是否只用来取位置：括号前是借用或宏调用（`&(*p)`、`addr_of!(*p)`），
-    或括号后是赋值号与方法调用（`(*p) = v`、`(*p).m(..)`）。open_n 是左括号的位置，after 是右括号后一个位置。"""
+    """Check whether a parenthesized dereference supplies a place to a borrow or address macro."""
     before = tokens[open_n][0] if open_n >= 0 else None
     if before == '!':
-        # 只有取地址宏按位置使用解引用；其他宏的实参都是读取值（dbg!(*p)、assert!(*p)），2026-12-21 M-065 作者报告
+        # Address macros take a place. Other macros such as dbg! and assert! read values.
         return open_n >= 1 and tokens[open_n - 1][0] in ('addr_of', 'addr_of_mut')
     if before is not None and _place_borrow(tokens, open_n):
         return True
@@ -544,7 +524,7 @@ def _place_use(tokens, open_n, after):
 
 
 def _skip_group(tokens, k):
-    """跳过从第 k 个记号开始的括号组 `(…)` 或 `[…]`，返回组后一个位置；不是括号组时返回 None。"""
+    """Return the index after a parenthesized or bracketed group, or None if no group starts here."""
     if k >= len(tokens) or tokens[k][0] not in ('(', '['):
         return None
     depth, k = 0, k
@@ -560,7 +540,7 @@ def _skip_group(tokens, k):
 
 
 def _skip_angles(tokens, k):
-    """跳过从第 k 个记号开始的泛型实参组 `<…>`（`>>` 记作两个），返回组后一个位置；不是时返回 None。"""
+    """Return the index after generic arguments, treating >> as two closers. Return None for a missing group."""
     if k >= len(tokens) or tokens[k][0] not in ('<', '<<'):
         return None
     depth = 2 if tokens[k][0] == '<<' else 1
@@ -572,7 +552,7 @@ def _skip_angles(tokens, k):
 
 
 def _skip_operand(tokens, k):
-    """跳过从第 k 个记号开始的前缀表达式（`&`、`&mut`、`*`、`-`、`!` 加一个初等项）及其后缀，返回其后一个位置。"""
+    """Skip prefix operators, a primary expression and its suffixes. Return the next token index."""
     while k < len(tokens):
         token = tokens[k][0]
         if token == '&':
@@ -595,7 +575,7 @@ def _skip_operand(tokens, k):
     while k < len(tokens):
         token = tokens[k][0]
         if token == ':' and k + 1 < len(tokens) and tokens[k + 1][0] == ':':
-            # 路径 `::名称` 或turbofish `::<T>`（记号化后 `::` 是两个冒号）
+            # A path component or turbofish starts with two colon tokens.
             if k + 2 < len(tokens) and _is_name(tokens[k + 2][0]):
                 k += 3
             elif k + 2 < len(tokens) and tokens[k + 2][0] in ('<', '<<'):
@@ -619,9 +599,7 @@ def _skip_operand(tokens, k):
 
 
 def index_store_hits(code):
-    """仅代码片段里"经下标写入"的表达式次数：下标表达式的右方括号之后是赋值号（含复合赋值），如 `buf[4] = 42`、
-    `rmut[3] += 1`、`(*p)[0] = 1`、`transmute::<..>(x)[4] = 42`。解构模式（`let [a, b] = xs;`、`for [a, b] in ..`、函数参数）
-    与数组类型的初始化（`static X: [u8; 4] = ..`）不算：同一条语句里方括号之前出现过 let / for / fn / static / const 的是模式或类型，不是位置。"""
+    """Count assignments through indexing, including compound assignments. Exclude patterns and array type declarations."""
     tokens = [(m.group(), m.start(), m.end()) for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
     for n, (token, _, _) in enumerate(tokens):
@@ -630,7 +608,7 @@ def index_store_hits(code):
         following = tokens[n + 1][0]
         if not (following == '=' or (following.endswith('=') and following[:-1] in COMPOUND)):
             continue
-        # 向前找到本语句开头；跳过方括号内部的记号（数组类型 `[u8; 4]` 里的分号不是语句结束）
+        # Skip brackets while finding the start of the statement to ignore semicolons in array types.
         k, depth, pattern_or_type = n - 1, 1, False
         while k >= 0:
             t = tokens[k][0]
@@ -651,21 +629,19 @@ def index_store_hits(code):
 _PLACE_NOT_USE = frozenset(['.', '::', "'", '!', '#', 'as', ':', '<', '->', 'let', 'static', 'const', 'fn', 'struct', 'enum',
                             'union', 'trait', 'type', 'impl', 'mod', 'extern', 'use', 'crate', 'self', 'super', 'where', 'dyn', 'ref',
                             'for'])
-_TYPE_BODY = ('struct', 'enum', 'union', 'use')          # 这几种花括号体里出现的是类型定义或导入列表
+_TYPE_BODY = ('struct', 'enum', 'union', 'use')          # These braced bodies define types or list imports.
 _BRACE_LEAD_STOP = _TYPE_BODY + ('impl', 'trait', 'mod', 'fn', 'let', 'match', 'if', 'else', 'unsafe', 'loop', 'while', '=')
 
 
 def place_hits(code, name):
-    """仅代码片段里"以名字 name 取位置"的次数：name 作为位置表达式出现——取值 `X`、取地址 `&X` / `&mut X`、
-    `addr_of!(X)`、作实参、结构体字面量的字段值等。定义处（`static X`、`let X`、`fn X`、字段与变体定义）、字段访问 `s.X`、
-    路径 `m::X`、类型位置（`x: X`、参数、`x as X`、泛型实参 `Vec<X>`、返回类型 `-> X`）与 use 引入的名称都不算。"""
+    """Count reads and borrows of a named place. Exclude qualified paths, type positions and imports."""
     tokens = [m.group() for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count, opened = 0, []
     for n, token in enumerate(tokens):
         if token in '([{':
             lead = False
             if token == '{':
-                # 向前看这段花括号体由什么领起：struct / enum / union / use 的体是类型定义或导入列表，其中的名称不是位置
+                # Exclude names in type definitions and import lists.
                 for t in reversed(tokens[max(0, n - 40):n]):
                     if t in _TYPE_BODY:
                         lead = True
@@ -683,11 +659,11 @@ def place_hits(code, name):
         prev = tokens[n - 1] if n else ''
         before = tokens[n - 2] if n > 1 else ''
         following = tokens[n + 1] if n + 1 < len(tokens) else ''
-        if following == ':':               # 字段名（`S { X: 1 }`）或类型标注
+        if following == ':':               # Field name or type annotation
             continue
         if prev == ':':
-            # `a: X`：花括号体（非类型定义）里后面是 `,` 或 `}` 的是结构体字面量 / 变体表达式的字段值，算；
-            # `let x: X`（后面是 `=`）、参数与 where 约束（括号里）是类型，不算
+            # Count field values in struct literals and variants when followed by a comma or closing brace.
+            # Exclude type annotations, parameter types and where clauses.
             if not opened or opened[-1][0] != '{' or opened[-1][1] or following not in (',', '}'):
                 continue
             count += 1
@@ -699,9 +675,7 @@ def place_hits(code, name):
 
 
 def index_hits(code, name):
-    """仅代码片段里"对 name 按下标取一个元素"的次数：`name[..]` 的方括号里不是范围、右方括号之后也不是赋值号（`v[3]`、`v[i]`、
-    `v[i] == 2`、`&v[0]` 算；`v[0..4]`、`v[..n]`、`v[0..=4]` 是取子切片，`v[0] = 1`、`v[i] += 1` 是经下标写入，都不算）。
-    字段访问 `.name[..]`、路径 `m::name[..]` 与更长的标识符不算。"""
+    """Count reads of a single indexed element. Exclude slices, assignments, fields, paths and longer identifiers."""
     tokens = [m.group() for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
     for n, token in enumerate(tokens):
@@ -720,16 +694,14 @@ def index_hits(code, name):
                 is_range = True
         if is_range:
             continue
-        # 右方括号之后是赋值号的是经下标写入（`v[i] = x`、`v[i] += 1`），由 index-store: 登记，这里不计
+        # Assignments following the bracket belong to index-store.
         following = tokens[close + 1] if close is not None and close + 1 < len(tokens) else ''
         count += not (following == '=' or (following.endswith('=') and following[:-1] in COMPOUND))
     return count
 
 
 def ref_deref_hits(code, mutable):
-    """仅代码片段里"由解引用建立引用"的次数：`&` 或 `&mut` 之后紧跟一元 `*`（`&*p`、`&mut *p`、`&**p`、`&(*p).f`），即经裸指针 /
-    引用解引用出位置再建立引用（一次重标签：共享引用按读取访问计，可变引用按写入访问计）。`addr_of!(*p)`、类型写法
-    （`&mut *mut T`、`&*const T`）与取值 `*p` 都不算；mutable 为 True 时只认 `&mut *`，否则只认 `&*`。"""
+    """Count shared or mutable borrows of a dereferenced raw pointer or reference. Exclude pointer types and value loads."""
     tokens = [m.group() for m in _TOKEN.finditer(code) if not m.group().isspace()]
     count = 0
     for n, token in enumerate(tokens):
@@ -739,7 +711,7 @@ def ref_deref_hits(code, mutable):
         is_mut = k < len(tokens) and tokens[k] == 'mut'
         if is_mut:
             k += 1
-        while k < len(tokens) and tokens[k] == '(':          # 括号起来的解引用位置：`&(*p).0`
+        while k < len(tokens) and tokens[k] == '(':          # A parenthesized dereference can supply a place, as in &(*p).0.
             k += 1
         if k + 1 < len(tokens) and tokens[k] == '*' and tokens[k + 1] not in ('mut', 'const'):
             count += is_mut == mutable
@@ -747,19 +719,7 @@ def ref_deref_hits(code, mutable):
 
 
 def entry_item(item):
-    """入口约束的一种写法，返回 (匹配函数, 是否允许经 use 引入的末段名称)。
-
-    写法：接口路径 `safe::f`（完整路径、限定路径 `<..>::f(..)`、经 use 引入的末段名称；函数调用与宏调用 `f!(..)` 都算）；
-    `infix:<运算符>`（中缀运算符表达式）；`infix:as:<类型记号>`（只认目标类型以该记号开头的转换，如 `infix:as:u128`、`infix:as:*`）；
-    `method:<名称>`（`.name(..)` 方法调用）；`index:<变量名>`（下标表达式 `name[..]` 取一个元素，范围下标与字段访问 `.name[..]` 不算）；
-    `type:<类型记号>`（以该记号开头的类型写法：记号后紧跟 `<` 或 `(`，如 `MaybeUninit<..>`、函数指针类型 `fn(..)`）；
-    `pattern:<变体路径>`（`match` / `let` 等处写出该变体的模式：路径后紧跟括号或花括号，如 `E::V1(_) => ..`、`E::V1 { .. }`）；
-    `deref:`（解引用 `*p`）；
-    `deref-store:`（经解引用写入 `*p = v`）；`deref-load:`（经解引用读取值 `*p`，不含写入与取位置）；
-    `index-store:`（经下标写入 `buf[i] = v`，含复合赋值）；`place:<名字>`（以该名字取位置：`X`、`&X`、`addr_of!(X)`）；
-    `deref-ref:`（由解引用建立共享引用 `&*p`）；`deref-ref-mut:`（由解引用建立可变引用 `&mut *p`）。
-    函数定义（`fn f(..)`）本身不算调用；`become:<函数路径>`（尾调用 `become g(..)`、`become m::g(..)`；改成普通调用不算）。
-    匹配函数接受一段"仅代码"片段。"""
+    """Return a code matcher and whether the final component of an imported path may be used alone."""
     need(isinstance(item, str) and item.strip(), 'entry item must be a non-empty string')
     if item == 'deref:':
         return lambda snippet: unary_hits(snippet, '*') > 0, False
@@ -774,7 +734,7 @@ def entry_item(item):
     if item == 'index-store:':
         return lambda snippet: index_store_hits(snippet) > 0, False
     if item.startswith('place:'):
-        # 位置表达式 `X`：以该名字取值或取地址（`X`、`&X`、`&mut X`、`addr_of!(X)`、作实参等），见 place_hits。
+        # Read or borrow a named place directly, via an address macro or as an argument.
         name = item[len('place:'):]
         need(re.fullmatch(r'\w+', name) is not None, 'name expected after "place:"')
         return lambda snippet: place_hits(snippet, name) > 0, False
@@ -785,20 +745,20 @@ def entry_item(item):
         infix_hits('', op, type_token if bar else None)
         return lambda snippet: infix_hits(snippet, op, type_token if bar else None) > 0, False
     if item.startswith('index:'):
-        # 下标表达式 `name[..]`：变量名后紧跟方括号（可带空白），方括号里不是范围（`v[0..4]`、`v[..n]` 是取子切片，不算取一个元素）。
-        # 字段访问 `.name[..]`、路径 `m::name[..]` 与更长的标识符不算。
+        # Index one element of the named variable. Ranges select subslices.
+        # Exclude fields, paths and longer identifiers.
         name = item[len('index:'):]
         need(re.fullmatch(r'\w+', name) is not None, 'variable name expected after "index:"')
         return lambda snippet: index_hits(snippet, name) > 0, False
     if item.startswith('type:'):
-        # 类型记号 `name`：记号后紧跟 `<` 或 `(`（可带空白），即以该记号开头的类型写法（`MaybeUninit<..>`、函数指针类型 `fn(..)`，
-        # 含路径限定 `m::MaybeUninit<..>`）。函数定义 `fn name(..)`、路径调用 `name::f(..)`、更长的标识符不算。
+        # Match a type name followed by a generic argument list or function parameter list.
+        # Allow qualification. Exclude function definitions, associated calls and longer names.
         name = item[len('type:'):]
         need(re.fullmatch(r'\w+', name) is not None, 'type name expected after "type:"')
         return re.compile(r'(?<![\w.])' + re.escape(name) + r'\s*[<(]').search, False
     if item.startswith('pattern:'):
-        # 模式写法 `E::V1`：变体 / 构造的路径后紧跟括号或花括号（`E::V1(_) => ..`、`E::V1 { .. } => ..`、`if let E::V1(x) = ..`），
-        # 即 match、let 等处写出该模式的文本形状。匹配范围与接口路径写法相同（函数定义不算），区别只在公开约束里说"模式"而不是"调用"。
+        # Match variant patterns with parentheses or braces in match arms and let bindings.
+        # As with path calls, exclude definitions.
         path = item[len('pattern:'):]
         need(re.fullmatch(r'\w+(?:::\w+)*', path) is not None, 'variant path expected after "pattern:"')
         call = _calls_only(_path_pattern(path))
@@ -812,7 +772,7 @@ def entry_item(item):
         name = item[len('become:'):]
         need(re.fullmatch(r'\w+(?:::\w+)*', name) is not None, 'function path expected after "become:"')
         return re.compile(r'\bbecome\s+(?:[\w:]+::\s*)?' + re.escape(name.split('::')[-1]) + r'\b' + _CALL_TAIL).search, False
-    need(re.fullmatch(r'\w+(?:::\w+)*', item) is not None,          # 接口路径：由 :: 分隔的名称
+    need(re.fullmatch(r'\w+(?:::\w+)*', item) is not None,          # Interface paths consist of names separated by double colons.
          'unknown entry item %r: use an interface path, "infix:<operator>", "method:<name>", "index:<name>", "type:<name>", '
          '"pattern:<path>", "deref:", "index-store:", "place:<name>", "deref-ref:", '
          '"deref-store:", "deref-load:" or "become:<path>"' % item)
@@ -820,8 +780,7 @@ def entry_item(item):
 
 
 def _imports_name(code, path):
-    """顶层是否存在把 path 的末段引入当前作用域的 use 项。use 的路径只需以 path 的前面各段结尾：
-    `use std::sync::atomic::AtomicI64::load;` 与 `use AtomicI64::{load, store};` 都算引入了 `AtomicI64::load`。"""
+    """Check for a top-level import of the final path component, allowing module prefixes and grouped imports."""
     parts = path.split('::')
     last = parts[-1]
     chain = '::'.join(parts[:-1]) + '::' if len(parts) > 1 else ''
@@ -841,20 +800,14 @@ def _imports_name(code, path):
 
 
 def entry_guard(text, entry_calls, entry_helpers, entry_calls_any=None):
-    """候选的顶层 main 是否仍调用登记的核心接口。
-
-    entry_calls 中每一项都必须被命中；entry_calls_any 中每组备选至少命中一项。每项的写法见 entry_item。
-    调用可以出现在 main 的函数体里，或经登记的本地函数间接完成（辅助函数名为 drop 时，main 里的 drop_in_place(..) 也算对它的调用）。
-    候选里不存在的登记本地函数（被删除或改名）不参与匹配，也不报错：该候选只能靠 main 里的直接调用命中，
-    否则按入口违例拒绝；登记的本地函数必须在参考实现里有定义，由契约核对保证。
-    匹配只看代码：注释里的同形文本不算；字符串与字符字面量留作占位符，不参与匹配。"""
+    """Check the core operations of top-level main. Exclude comments and mask string and character literals."""
     mains = fn_bodies(text, 'main', top_only=True)
     if len(mains) != 1:
         return dict(ok=False, reason='expected one top-level fn main with a body, found %d' % len(mains), checked=[])
     idx, code, _ = code_index(text, literal='"')
 
     def body_code(start, end):
-        """原文区间 [start, end) 对应的仅代码片段。"""
+        """Extract code for the half-open source interval [start, end)."""
         return code[bisect.bisect_left(idx, start):bisect.bisect_left(idx, end)]
 
     body = body_code(mains[0][1], mains[0][2])
@@ -869,11 +822,11 @@ def entry_guard(text, entry_calls, entry_helpers, entry_calls_any=None):
         match, imported = entry_item(item)
         direct = bool(match(body))
         if not direct and imported:
-            path = item[len('pattern:'):] if item.startswith('pattern:') else item     # 模式写法登记的是去掉前缀后的路径
+            path = item[len('pattern:'):] if item.startswith('pattern:') else item     # Strip the pattern prefix to obtain the registered path.
             last = path.split('::')[-1]
             direct = _calls_only(_call_pattern(last))(body) and _imports_name(code, path)
-        # 析构函数 Drop::drop 由 main 里的 drop_in_place(..)（含路径写法）触发时没有对 drop 的直接调用：登记的辅助函数名为 drop 时，
-        # main 出现 drop_in_place(..) 也算调用了它。
+        # A call to drop_in_place in main can invoke Drop::drop indirectly.
+        # Count it when drop is a registered helper.
         in_place = re.search(r'\bdrop_in_place\s*\(', body) is not None
         via = [h for h, hbody in helpers.items() if match(hbody)
                and (_calls_only(_call_pattern(h))(body) or (h == 'drop' and in_place))]

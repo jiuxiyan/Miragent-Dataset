@@ -1,57 +1,53 @@
 
-#![feature(core_intrinsics)]
-#![feature(custom_mir)]
-
-use std::intrinsics::mir::*;
-use std::sync::atomic::Ordering::*;
-use std::sync::atomic::*;
-use std::thread::JoinHandle;
-
-static P: AtomicPtr<u8> = AtomicPtr::new(core::ptr::null_mut());
-
-fn spawn_thread() -> JoinHandle<()> {
-    std::thread::spawn(|| {
-        while P.load(Relaxed).is_null() {
-            std::hint::spin_loop();
-        }
-        unsafe {
-
-            let ptr = P.load(Relaxed);
-            *ptr = 127;
-
-        }
-    })
-}
-
-fn finish(t: JoinHandle<()>, val_ptr: *mut u8) {
-    P.store(val_ptr, Relaxed);
 
 
-    t.join().unwrap();
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::spawn;
 
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
 
-    assert_eq!(unsafe { *val_ptr }, 127);
-}
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
 
-#[custom_mir(dialect = "runtime", phase = "optimized")]
+static SYNC: AtomicUsize = AtomicUsize::new(0);
+
 fn main() {
-    mir! {
-        let t;
-        let val;
-        let val_ptr;
-        let _ret;
-        {
-            Call(t = spawn_thread(), ReturnTo(after_spawn), UnwindContinue())
-        }
-        after_spawn = {
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
+    let c = EvilSend(b);
 
-            StorageLive(val);
 
-            val_ptr = &raw mut val;
-            Call(_ret = finish(t, val_ptr), ReturnTo(done), UnwindContinue())
-        }
-        done = {
-            Return()
-        }
+
+
+
+
+
+
+    unsafe {
+        let j1 = spawn(move || {
+            let c = c;
+            *c.0 = 1;
+            SYNC.store(1, Ordering::Release);
+        });
+
+        let j2 = spawn(move || {
+            if SYNC.load(Ordering::Acquire) == 1 {
+                SYNC.store(2, Ordering::Relaxed);
+            }
+        });
+
+        let j3 = spawn(move || {
+            let c = c;
+            if SYNC.load(Ordering::Acquire) == 2 {
+                *c.0
+            } else {
+                0
+            }
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
+        j3.join().unwrap();
     }
 }

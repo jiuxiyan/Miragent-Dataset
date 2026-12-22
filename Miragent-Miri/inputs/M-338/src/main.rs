@@ -5,14 +5,15 @@
 pub fn main() {
     let mut x: u32 = 42;
 
-    let ptr_base = &mut x as *mut u32;
-    let ref1 = unsafe { &mut *ptr_base };
-    let ref2 = unsafe { &mut *ptr_base };
+    let ref_base = &mut x;
 
-    let int1 = ref1 as *mut u32 as usize;
+    let int1 = ref_base as *mut u32 as usize;
     let wild = int1 as *mut u32;
 
     let reb = unsafe { &mut *wild };
+    let ptr_reb = reb as *mut u32;
+    let ref1 = unsafe { &mut *ptr_reb };
+    let ref2 = unsafe { &mut *ptr_reb };
 
 
 
@@ -31,7 +32,13 @@ pub fn main() {
 
 
 
-    *reb = 13;
+
+
+
+
+
+
+    *ref1 = 13;
 
     let _fail = *ref2;
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn layouts(){assert_eq!(std::mem::size_of::<Exhaustive>(),2);assert_eq!(std::mem::size_of::<NonExhaustive>(),2);}#[test]fn valid_payloads(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let x=7i32;let mut b=[0u8;32];unsafe{b.as_mut_ptr().add(1).cast::<*const i32>().write_unaligned(&x);let p=b.as_ptr().add(1).cast::<*const i32>().read_unaligned();assert_eq!(*p,7);}}

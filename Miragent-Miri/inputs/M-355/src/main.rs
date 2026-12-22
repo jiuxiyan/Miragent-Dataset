@@ -1,26 +1,30 @@
 
 
 
-
-pub fn main() {
-    let mut x: u32 = 42;
-
-    let ptr_base = &mut x as *mut u32;
-    let ref1 = unsafe { &mut *ptr_base };
-    let ref2 = unsafe { &mut *ptr_base };
-
-    let protect = |arg: &mut u32| {
-
-        let int = arg as *mut u32 as usize;
-        let wild = int as *mut u32;
+use std::mem;
 
 
+#[allow(unused)]
+enum E {
+    None,
+    Some(&'static (), &'static (), usize),
+}
 
-        let _x = *ref2;
+fn main() {
+    unsafe {
+        let mut p: mem::MaybeUninit<E> = mem::MaybeUninit::zeroed();
 
 
-        unsafe { *wild = 4 };
-    };
+        p.as_mut_ptr().write_unaligned(mem::transmute((0usize, 0usize, 0usize)));
 
-    protect(ref1);
+        assert!(matches!(*p.as_ptr(), E::None));
+
+
+
+        let c = &p as *const _ as *const u8;
+        let padding_offset = mem::size_of::<&'static ()>();
+
+        let _val = *c.add(padding_offset);
+
+    }
 }

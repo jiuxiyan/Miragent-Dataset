@@ -1,10 +1,17 @@
 
 
 
-#![feature(never_type)]
-#![allow(unreachable_code)]
+
+
+
+
+
+
+use std::mem::MaybeUninit;
 
 fn main() {
-    let ptr: *const (i32, !) = &0i32 as *const i32 as *const _;
-    unsafe { match (*ptr).1 {} }
+    let uninit: MaybeUninit<i32> = MaybeUninit::uninit();
+    let bad_ref: &i32 = unsafe { uninit.assume_init_ref() };
+    let &(0 | _) = bad_ref;
+
 }

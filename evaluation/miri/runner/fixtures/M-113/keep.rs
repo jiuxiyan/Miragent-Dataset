@@ -1,23 +1,44 @@
-// 新增独立检查（M-113，direct 范围）。只观察类型 Foo 的字节编码（Foo -> u8 方向），不调用 main。
-// 四个变体值本身都是有效值，读回它们的字节编码有定义，原版与修复版相同，所以同一份保持项
-// 可以在原版与参考上各运行一次做双端正对照；main 的完成性由继承测试 repaired_entry_completes
-// 只在参考端与候选端检查。编码只取决于类型声明，official-weakened 与 default-strict 下预期相同。
+// Preservation tests for M-113.
 
-// 观察 1：带负载变体的两个值的字节编码
-#[test]
-fn keep_a_payload_values_encode_as_booleans() {
-    let encode = |value: Foo| unsafe { std::mem::transmute::<Foo, u8>(value) };
-    __miragent_observe(
-        "obs1",
-        [encode(Foo::Var2(false)), encode(Foo::Var2(true))],
-        [0, 1],
-        [1, 0],
-    );
+
+
+
+
+
+fn panic_message(payload: &(dyn std::any::Any + Send)) -> Option<&str> {
+    payload
+        .downcast_ref::<&str>()
+        .copied()
+        .or_else(|| payload.downcast_ref::<String>().map(String::as_str))
 }
 
-// 观察 2：两个无负载变体的字节编码：判别值为 2 与 4，中间的 3 不是有效编码
+
 #[test]
-fn keep_b_unit_variants_encode_around_the_hole() {
-    let encode = |value: Foo| unsafe { std::mem::transmute::<Foo, u8>(value) };
-    __miragent_observe("obs2", [encode(Foo::Var1), encode(Foo::Var3)], [2, 4], [2, 3]);
+fn keep_callee_panics_without_returning() {
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(callee));
+    let message = result.as_ref().err().and_then(|p| panic_message(&**p));
+    __miragent_observe("obs1", (result.is_err(), message.is_some()), (true, true), (false, false));
+}
+
+
+#[test]
+fn keep_docall_propagates_callee_panic() {
+    let mut out = S(5, [9; 128]);
+    let direct = std::panic::catch_unwind(std::panic::AssertUnwindSafe(callee));
+    let via_docall = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| docall(&mut out)));
+    let direct_message = direct.as_ref().err().and_then(|p| panic_message(&**p));
+    let via_message = via_docall.as_ref().err().and_then(|p| panic_message(&**p));
+    let same = match (direct_message, via_message) {
+        (Some(a), Some(b)) => Some(a == b),
+        _ => None,
+    };
+
+    __miragent_observe("obs2", (via_docall.is_err(), same), (true, Some(true)), (false, None));
+}
+
+
+#[test]
+fn keep_startpanic_panics() {
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(startpanic));
+    __miragent_observe("obs3", result.is_err(), true, false);
 }

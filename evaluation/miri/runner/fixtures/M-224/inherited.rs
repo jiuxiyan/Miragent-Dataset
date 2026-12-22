@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){assert_eq!(unsafe{3i8.unchecked_shl(2)},12);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn layouts(){assert_eq!(std::mem::size_of::<Exhaustive>(),2);assert_eq!(std::mem::size_of::<NonExhaustive>(),2);}#[test]fn valid_payloads(){main();}

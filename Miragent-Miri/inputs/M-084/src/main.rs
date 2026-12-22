@@ -1,31 +1,57 @@
 
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
+
+use std::intrinsics::mir::*;
+use std::sync::atomic::Ordering::*;
+use std::sync::atomic::*;
+use std::thread::JoinHandle;
+
+static P: AtomicPtr<u8> = AtomicPtr::new(core::ptr::null_mut());
+
+fn spawn_thread() -> JoinHandle<()> {
+    std::thread::spawn(|| {
+        while P.load(Relaxed).is_null() {
+            std::hint::spin_loop();
+        }
+        unsafe {
+
+            let ptr = P.load(Relaxed);
+            *ptr = 127;
+
+        }
+    })
+}
+
+fn finish(t: JoinHandle<()>, val_ptr: *mut u8) {
+    P.store(val_ptr, Relaxed);
 
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread::spawn;
+    t.join().unwrap();
 
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
 
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+    assert_eq!(unsafe { *val_ptr }, 127);
+}
 
+#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    let mut a = AtomicUsize::new(0);
-    let b = &mut a as *mut AtomicUsize;
-    let c = EvilSend(b);
-    unsafe {
-        let j1 = spawn(move || {
-            let c = c;
-            let _val = *(c.0 as *mut usize);
-        });
+    mir! {
+        let t;
+        let val;
+        let val_ptr;
+        let _ret;
+        {
+            Call(t = spawn_thread(), ReturnTo(after_spawn), UnwindContinue())
+        }
+        after_spawn = {
 
-        let j2 = spawn(move || {
-            let c = c;
-            (&*c.0).store(32, Ordering::SeqCst);
-        });
+            StorageLive(val);
 
-        j1.join().unwrap();
-        j2.join().unwrap();
+            val_ptr = &raw mut val;
+            Call(_ret = finish(t, val_ptr), ReturnTo(done), UnwindContinue())
+        }
+        done = {
+            Return()
+        }
     }
 }

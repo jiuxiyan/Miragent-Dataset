@@ -1,20 +1,20 @@
 
 
+use std::mem;
 
+fn safe(x: &mut i32, y: &mut i32) {
 
-fn retarget(x: &mut &u32, target: &mut u32) {
-    unsafe {
-        *x = &mut *(target as *mut _);
-    }
+    *x = 1;
+    *y = 2;
 }
 
 fn main() {
-    let target = &mut 42;
-    let mut target_alias = &42;
-    retarget(&mut target_alias, target);
-
-    *target = 13;
-    let _val = *target_alias;
+    let mut x = 0;
+    let xraw: *mut i32 = unsafe { mem::transmute(&mut x) };
 
 
+
+    let safe_raw: fn(x: *mut i32, y: *mut i32) =
+        unsafe { mem::transmute::<fn(&mut i32, &mut i32), _>(safe) };
+    safe_raw(xraw, xraw);
 }

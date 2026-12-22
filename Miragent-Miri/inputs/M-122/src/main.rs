@@ -1,33 +1,11 @@
+#![feature(portable_simd)]
+use std::simd;
 
-
-
-#![feature(core_intrinsics)]
-#![feature(custom_mir)]
-
-use std::intrinsics::mir::*;
-
-#[custom_mir(dialect = "runtime", phase = "optimized")]
 fn main() {
-    mir! {
-        {
-            let _x = 0;
-            let ptr = &raw mut _x;
+    fn f(_: simd::u32x8) {}
 
 
-            Call(_x = myfun(ptr), ReturnTo(after_call), UnwindContinue())
-        }
+    let g = unsafe { std::mem::transmute::<fn(simd::u32x8), fn(simd::u64x4)>(f) };
 
-        after_call = {
-            Return()
-        }
-    }
-}
-
-fn myfun(ptr: *mut i32) -> i32 {
-    unsafe { ptr.read() };
-
-
-
-
-    13
+    g(Default::default())
 }

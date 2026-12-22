@@ -1,9 +1,10 @@
-
+#![allow(dropping_references)]
 
 fn main() {
-    let x = 22;
-    let ptr = &x as *const _ as *const u8;
-    let roundtrip = std::ptr::without_provenance::<u8>(ptr as usize);
+    let target = &mut 42;
+    let target2 = target as *mut _;
+    drop(&mut *target);
 
-    let _ = unsafe { roundtrip.offset(1) };
+    unsafe { *target2 = 13 };
+    let _val = *target;
 }

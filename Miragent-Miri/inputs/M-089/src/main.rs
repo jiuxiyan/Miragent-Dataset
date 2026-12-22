@@ -1,52 +1,26 @@
 
 
 
-use std::ptr::null_mut;
-use std::sync::atomic::{AtomicPtr, Ordering};
-use std::thread::{sleep, spawn};
-use std::time::Duration;
-
-#[derive(Copy, Clone)]
-struct EvilSend<T>(pub T);
-
-unsafe impl<T> Send for EvilSend<T> {}
-unsafe impl<T> Sync for EvilSend<T> {}
+use std::sync::atomic::*;
+use std::thread;
 
 fn main() {
+    let data = AtomicI32::new(0);
 
-    let pointer = AtomicPtr::new(null_mut::<usize>());
-    let ptr = EvilSend(&pointer as *const AtomicPtr<usize>);
-
-
-
-
-
-
-
-
-
-    unsafe {
-        let j1 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            {
-                let mut stack_var = 0usize;
-
-                pointer.store(&mut stack_var as *mut _, Ordering::Release);
-
-                sleep(Duration::from_millis(200));
-
-
-            }
+    thread::scope(|s| {
+        s.spawn(|| unsafe {
+            let _val = (&raw const data).read();
+            let _val = (&raw const data).cast::<AtomicI8>().as_ref_unchecked().compare_exchange(
+                0,
+                1,
+                Ordering::Relaxed,
+                Ordering::Relaxed,
+            );
+            thread::yield_now();
+            unreachable!();
         });
-
-        let j2 = spawn(move || {
-            let ptr = ptr;
-            let pointer = &*ptr.0;
-            *pointer.load(Ordering::Acquire)
+        s.spawn(|| {
+            let _val = data.load(Ordering::Relaxed);
         });
-
-        j1.join().unwrap();
-        j2.join().unwrap();
-    }
+    });
 }

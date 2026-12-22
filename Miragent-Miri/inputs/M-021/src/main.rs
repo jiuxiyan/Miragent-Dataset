@@ -2,27 +2,19 @@
 
 
 
+
 fn main() {
-    unsafe {
-        let root = &mut 42;
-        let addr = root as *mut i32 as usize;
-        let exposed_ptr = addr as *mut i32;
+    let mut x = 15;
+    let xraw = &mut x as *mut _;
 
-        let root2 = &mut *exposed_ptr;
+    let xref = unsafe { &mut *xraw };
+    callee(xraw);
 
-        *root2 = 42;
-
+    let _val = *xref;
 
 
+}
 
-        let _val = *exposed_ptr;
-
-
-
-
-
-        *root2 = 3;
-
-
-    }
+fn callee(xraw: *mut i32) {
+    unsafe { *xraw = 15 };
 }

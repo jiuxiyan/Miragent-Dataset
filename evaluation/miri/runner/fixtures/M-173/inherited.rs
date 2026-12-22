@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn ordinary_representable_casts(){assert_eq!(0.0f64 as i64,0i64);assert_eq!(1.99f64 as i64,1i64);assert_eq!(42.75f64 as i64,42i64);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let x=0u8;let p=&x as*const u8;assert_eq!(unsafe{p.byte_offset_from(p)},0);}

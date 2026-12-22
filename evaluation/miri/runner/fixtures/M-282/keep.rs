@@ -1,14 +1,47 @@
-// 新增独立检查（structural 范围：程序没有 main 之外的接口，只能观察入口完成性）。
-// 原版经共享引用读取之后再经可变引用读取，Miri 在该读取处报告 UB 并中止进程；
-// 修复后的入口每次调用都应正常返回。该观察不依赖调度或输入。
+// Preservation tests for M-282.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
+fn keep_a_pointee_and_neighbours_unchanged() {
+    let mut data = [3i32, -4, 5];
+    callee(&mut data[1]);
+    __miragent_observe("obs1", data, [3, -4, 5], [3, 0, 5]);
+}
+
+
+#[test]
+fn keep_b_each_read_completes() {
     let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
+    for initial in [i32::MIN, -7, 0, 1, 16, i32::MAX] {
+        let mut x = initial;
+        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| callee(&mut x))).is_ok();
         completed += usize::from(ok);
     }
-    __miragent_observe("obs1", completed, 8, 7);
+    __miragent_observe("obs2", completed, 6, 5);
+}
+
+
+#[test]
+fn keep_c_wide_values_unchanged() {
+    let mut data = [1000i32, -300, 127, 128];
+    for slot in data.iter_mut() {
+        callee(slot);
+    }
+    __miragent_observe("obs3", data, [1000, -300, 127, 128], [-24, -44, 127, -128]);
+}
+
+
+#[test]
+fn keep_d_repeated_reads_across_elements() {
+    let mut data = [11i32, -22, 33];
+    for round in 0..24 {
+        let slot = &mut data[round % 3];
+        callee(slot);
+    }
+    __miragent_observe("obs4", data, [11, -22, 33], [11, 0, 33]);
 }

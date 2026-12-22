@@ -1,11 +1,5 @@
-#![feature(portable_simd)]
-use std::simd;
-
+#![feature(core_intrinsics)]
 fn main() {
-    fn f(_: simd::u32x8) {}
 
-
-    let g = unsafe { std::mem::transmute::<fn(simd::u32x8), fn(simd::u64x4)>(f) };
-
-    g(Default::default())
+    unsafe { std::intrinsics::exact_div(2u16, 3) };
 }

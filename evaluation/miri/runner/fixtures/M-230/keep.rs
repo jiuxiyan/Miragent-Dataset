@@ -1,16 +1,43 @@
-// 新增独立检查（structural 范围：程序没有 main 之外的接口，只能观察入口完成性）。
-// 修复后的 main 经裸指针对局部变量 y 做一次写入，y 随 main 返回而销毁，
-// 写入的值无法从外部观察；外部只能观察入口能否无 UB 地重复完成。
-// 若元素个数对应的总字节数仍溢出，或写入越出 y 的存储，
-// Miri 报告 Undefined Behavior，该测试失败。
+// Preservation tests for M-230.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_adjacent_halves_of_one_array() {
+    let mut data = [1, 2, 3, 4, 5, 6, 7, 8];
+    let (left, right) = data.split_at_mut(4);
+    self_copy(left.as_mut_ptr() as *mut [i32; 4], right.as_mut_ptr() as *mut [i32; 4]);
+    __miragent_observe("obs1", data, [5, 6, 7, 8, 5, 6, 7, 8], [5, 6, 7, 8, 1, 2, 3, 4]);
+}
+
+
+#[test]
+fn keep_copy_leaves_source_untouched() {
+    let mut source = [i32::MIN, -1, 0, i32::MAX];
+    let mut dest = [9, 8, 7, 6];
+    self_copy(&mut dest, &mut source);
+    __miragent_observe(
+        "obs2",
+        (dest, source),
+        ([i32::MIN, -1, 0, i32::MAX], [i32::MIN, -1, 0, i32::MAX]),
+        ([i32::MIN, -1, 0, i32::MAX], [9, 8, 7, 6]),
+    );
+}
+
+
+#[test]
+fn keep_same_source_into_two_destinations() {
+    let mut source = [3, 1, 4, 1];
+    let mut first = [0; 4];
+    let mut second = [0; 4];
+    self_copy(&mut first, &mut source);
+    self_copy(&mut second, &mut source);
+    __miragent_observe(
+        "obs3",
+        (first, second),
+        ([3, 1, 4, 1], [3, 1, 4, 1]),
+        ([3, 1, 4, 1], [0, 0, 0, 0]),
+    );
 }

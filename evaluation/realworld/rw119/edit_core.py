@@ -65,6 +65,8 @@ def restore_edit(record, base, projected, b):
         start += 1
     if start == len(after) == len(before):
         return base
+    from .projection import edit_baseline
+    original = edit_baseline(record, base, projected).split(b"\n")
     end = 0
     while end < limit - start and before[-1 - end] == after[-1 - end]:
         end += 1

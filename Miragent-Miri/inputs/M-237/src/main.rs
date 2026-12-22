@@ -1,32 +1,37 @@
+use std::mem;
 
+const PTR_SIZE: usize = mem::size_of::<&i32>();
 
-#![feature(never_type)]
-
-#[repr(C)]
-#[allow(dead_code)]
-enum E {
-    V0,
-    V1,
-    V2(!),
-}
 
 fn main() {
-    assert_eq!(std::mem::size_of::<E>(), 4);
-
-    let val = 2u32;
-    let ptr = (&raw const val).cast::<E>();
-    let r = unsafe { &*ptr };
-    let f = || {
+    unsafe fn ptr_bytes<'x>(ptr: &'x mut *const i32) -> &'x mut [mem::MaybeUninit<u8>; PTR_SIZE] {
+        mem::transmute(ptr)
+    }
 
 
 
-        match r {
+    unsafe fn zero_with_provenance(x: mem::MaybeUninit<u8>) -> mem::MaybeUninit<u8> {
+        let ptr = [x; PTR_SIZE];
+        let ptr: *const i32 = mem::transmute(ptr);
+        let mut ptr = ptr.with_addr(0);
+        ptr_bytes(&mut ptr)[0]
+    }
 
-            E::V0 => {}
-            E::V1 => {}
-            E::V2(_) => {}
-        }
-    };
+    unsafe {
+        let ptr = &42;
+        let mut ptr = ptr as *const i32;
 
-    f();
+        let ptr_bytes = ptr_bytes(&mut ptr);
+
+
+        let hi = if cfg!(target_endian = "little") { ptr_bytes.len() - 1 } else { 0 };
+        assert_eq!(*ptr_bytes[hi].as_ptr().cast::<u8>(), 0);
+
+        ptr_bytes[hi] = mem::MaybeUninit::new(0);
+
+        ptr_bytes[hi] = zero_with_provenance(ptr_bytes[1]);
+
+
+        assert_eq!(*ptr, 42);
+    }
 }

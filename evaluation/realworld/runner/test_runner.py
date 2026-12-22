@@ -17,7 +17,7 @@ from runner import dependencies, evaluate, provision, runtime, semantic
 class Runner(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.task = next(t for t in fr7.tasks() if t['a_id'] == 'A-001')
+        cls.task = next(t for t in fr7.tasks() if t['a_id'] == 'R-001')
         cls.history = dict(schema=fr.SCHEMA, suite=PIN, run=mark('offline-test'),
                            submissions=[fixture(cls.task)])
         cls.trial = Round(cls.history)

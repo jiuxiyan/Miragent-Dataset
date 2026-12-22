@@ -1,24 +1,19 @@
-#![allow(integer_to_ptr_transmutes)]
 
-use std::mem::transmute;
 
-#[cfg(target_pointer_width = "32")]
-type TwoPtrs = i64;
-#[cfg(target_pointer_width = "64")]
-type TwoPtrs = i128;
+
+
+
+
+use std::sync::atomic::{AtomicI64, Ordering};
+
+#[repr(align(8))]
+struct AlignedI64(#[allow(dead_code)] i64);
 
 fn main() {
-    for &my_bool in &[true, false] {
-        let mask = -(my_bool as TwoPtrs);
+    static X: AlignedI64 = AlignedI64(0);
+    let x = &X as *const AlignedI64 as *const AtomicI64;
+    let x = unsafe { &*x };
 
 
-        let val = unsafe {
-            transmute::<_, &str>(
-
-                !mask & transmute::<_, TwoPtrs>("false !")
-                    | mask & transmute::<_, TwoPtrs>("true !"),
-            )
-        };
-        println!("{}", val);
-    }
+    x.load(Ordering::Relaxed);
 }

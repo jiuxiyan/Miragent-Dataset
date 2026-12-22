@@ -1,1 +1,3 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let a=std::sync::atomic::AtomicU32::new(0);a.store(1,std::sync::atomic::Ordering::Release);assert_eq!(a.load(std::sync::atomic::Ordering::Acquire),1);}
+#[test] fn repaired_entry_completes(){main();}
+#[test] fn preserves_some_payloads(){for value in [-7,-1,1,42,i32::MAX]{let nz=std::num::NonZero::new(value).unwrap();let mut item=Option::Some(nz);set_discriminant(&mut item);match item{Option::Some(got)=>assert_eq!(got.get(),value),Option::None=>panic!("lost payload")}}}
+#[test] fn repeated_calls_are_noops(){let mut item=Option::Some(std::num::NonZero::new(9).unwrap());for _ in 0..7{set_discriminant(&mut item);}match item{Option::Some(v)=>assert_eq!(v.get(),9),Option::None=>panic!("lost")}}

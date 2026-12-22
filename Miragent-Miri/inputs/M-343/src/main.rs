@@ -1,47 +1,27 @@
 
 
+#[repr(transparent)]
+struct HasDrop(u8);
+
+impl Drop for HasDrop {
+    fn drop(&mut self) {}
+}
+
+#[repr(C, align(2))]
+struct PartialDrop {
+    a: HasDrop,
+    b: u8,
+}
 
 
+fn main() {
+    unsafe {
 
-pub fn main() {
-    let mut x: u32 = 42;
+        let mut x = [0_u16; 2];
+        let p = core::ptr::addr_of_mut!(x).cast::<u8>();
+        let p = p.add(1);
+        let p = p.cast::<PartialDrop>();
 
-    let ref_base = &mut x;
-
-    let int0 = ref_base as *mut u32 as usize;
-    let wild = int0 as *mut u32;
-
-    let reb1 = unsafe { &mut *wild };
-
-    let reb2 = unsafe { &mut *wild };
-
-    let ref3 = &mut *reb2;
-    let _int3 = ref3 as *mut u32 as usize;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    *ref3 = 13;
-
-    let _fail = *reb1;
+        core::ptr::drop_in_place(p);
+    }
 }

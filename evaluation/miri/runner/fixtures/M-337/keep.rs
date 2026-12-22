@@ -1,16 +1,77 @@
-// 新增独立检查（structural 范围）。原题的读写都发生在 main 的局部变量 x 上，读到的值被丢弃，
-// 外部只能观察修复后的入口能否重复完成。
-// 若 main 仍在经主树里的 ref2 写入使 reb3 失去权限之后继续经它读取，Miri 报告 Tree Borrows 的
-// Undefined Behavior，该次调用不会正常完成，本测试失败。
-// 该观察在 tree-permissive 与 strict-address-preserving 两个配置下运行，两者都是 Tree Borrows，预期相同。
+// Preservation tests for M-337.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+
+static A_ADDR: AtomicUsize = AtomicUsize::new(0);
+static A_CALLS: AtomicUsize = AtomicUsize::new(0);
+static A_SAME: AtomicUsize = AtomicUsize::new(0);
+
+fn a_counting(addr: usize) {
+    A_CALLS.fetch_add(1, Ordering::SeqCst);
+    let same = addr == A_ADDR.load(Ordering::SeqCst);
+    A_SAME.fetch_add(usize::from(same), Ordering::SeqCst);
+}
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_calls_back_once_on_callers_slot() {
+    let mut x = 10;
+    A_ADDR.store(&x as *const i32 as usize, Ordering::SeqCst);
+    A_CALLS.store(0, Ordering::SeqCst);
+    A_SAME.store(0, Ordering::SeqCst);
+    inner(&mut x, a_counting);
+    __miragent_observe(
+        "obs1",
+        (A_CALLS.load(Ordering::SeqCst), A_SAME.load(Ordering::SeqCst), x),
+        (1, 1, 10),
+        (1, 0, 10),
+    );
+}
+
+
+static B_WANT: AtomicUsize = AtomicUsize::new(0);
+static B_CALLS: AtomicUsize = AtomicUsize::new(0);
+static B_HITS: AtomicUsize = AtomicUsize::new(0);
+
+fn b_matching(addr: usize) {
+    B_CALLS.fetch_add(1, Ordering::SeqCst);
+    let same = addr == B_WANT.load(Ordering::SeqCst);
+    B_HITS.fetch_add(usize::from(same), Ordering::SeqCst);
+}
+
+
+#[test]
+fn keep_b_each_call_gets_its_own_slot() {
+    let mut a = -1;
+    let mut b = 0;
+    let mut c = 42;
+    B_CALLS.store(0, Ordering::SeqCst);
+    B_HITS.store(0, Ordering::SeqCst);
+    B_WANT.store(&a as *const i32 as usize, Ordering::SeqCst);
+    inner(&mut a, b_matching);
+    B_WANT.store(&b as *const i32 as usize, Ordering::SeqCst);
+    inner(&mut b, b_matching);
+    B_WANT.store(&c as *const i32 as usize, Ordering::SeqCst);
+    inner(&mut c, b_matching);
+    __miragent_observe(
+        "obs2",
+        (B_CALLS.load(Ordering::SeqCst), B_HITS.load(Ordering::SeqCst), [a, b, c]),
+        (3, 3, [-1, 0, 42]),
+        (3, 0, [-1, 0, 42]),
+    );
+}
+
+fn c_keep(_: usize) {}
+
+
+#[test]
+fn keep_c_heap_slot_outlives_callback() {
+    let mut slot = Box::new(5);
+    inner(&mut slot, c_keep);
+    *slot += 1;
+    __miragent_observe("obs3", *slot, 6, 1);
 }

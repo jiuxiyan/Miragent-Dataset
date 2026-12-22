@@ -1,14 +1,21 @@
 
 
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
+
+use std::intrinsics::mir::*;
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn cast(ptr: *const char) -> u32 {
+    mir! {
+        {
+            RET = *ptr as u32;
+            Return()
+        }
+    }
+}
 
 fn main() {
-
-
-
-
-    for _ in 0..20 {
-        let x = [0u8; 4];
-        let ptr = x.as_ptr().wrapping_offset(1).cast::<u16>();
-        let _val = unsafe { *ptr };
-    }
+    let v = u32::MAX;
+    cast(&v as *const u32 as *const char);
 }

@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..7{main();}}#[test]fn independent_valid_domain(){main();}
+#[test]fn repaired_entry_completes(){main();}#[test]fn small_metadata_fits(){let storage=[9u64,0];let p:*const MySlice=unsafe{std::mem::transmute((storage.as_ptr()as*const u8,2usize))};let r=unsafe{&*p};assert_eq!(r.prefix,9);assert_eq!(r.tail.len(),2);assert!(std::mem::size_of_val(r)<=16);}#[test]fn repeats(){for _ in 0..5{main();}}

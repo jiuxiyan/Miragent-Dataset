@@ -2,19 +2,49 @@
 
 
 
+pub fn main() {
+    let mut x: u32 = 42;
+
+    let ptr_base = &mut x as *mut u32;
+    let ref1 = unsafe { &mut *ptr_base };
+    let ref2 = unsafe { &mut *ptr_base };
+
+
+    let int1 = ref1 as *mut u32 as usize;
+    let _int2 = ref2 as *mut u32 as usize;
+
+    let wild = int1 as *mut u32;
+
+
+    unsafe { wild.write(41) };
 
 
 
 
-fn foo(nope: &mut i32) {
-    *nope = 31;
-}
 
-fn main() {
-    let x = &mut 42;
-    let xraw = x as *mut _;
-    let xref = unsafe { &mut *xraw };
-    *xref = 18;
-    let _val = unsafe { *xraw };
-    foo(xref);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    let _y = x;
+
+
+
+    unsafe { wild.write(0) };
 }

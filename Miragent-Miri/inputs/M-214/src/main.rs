@@ -1,17 +1,6 @@
-#![feature(core_intrinsics, portable_simd)]
+#![feature(never_type)]
 
-use std::intrinsics::simd::*;
-use std::simd::*;
-
+#[allow(deprecated, invalid_value)]
 fn main() {
-    unsafe {
-        let mut buf = [0u32; 5];
-
-        simd_masked_store::<_, _, _, { SimdAlign::Element }>(
-            i32x4::splat(-1),
-
-            buf.as_mut_ptr().byte_offset(1),
-            i32x4::splat(0),
-        );
-    }
+    let _ = unsafe { std::mem::uninitialized::<!>() };
 }

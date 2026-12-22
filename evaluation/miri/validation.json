@@ -1,157 +1,274 @@
 {
-  "control_groups": {
-    "alternative": {
-      "checks": {
-        "behavior": 1785,
-        "entry": 455,
-        "inherited": 581,
-        "keep": 1737,
-        "target": 455
+  "current": {
+    "control_groups": {
+      "alternative": {
+        "checks": {
+          "behavior": 15,
+          "entry": 4,
+          "inherited": 5,
+          "keep": 15,
+          "target": 4
+        },
+        "coverage": 2,
+        "measurement": "f743948cc15af9d2e339c5f2dd8da4b4d2d81a02eb19f1f2a1a3669b5c075080",
+        "report": "26a55fc655b712c444d86570f2bf75d2339d9ee495b93042bd108627b3ab5f88",
+        "reporting_suite": "e5221fda81d016f103d4805c70298e61b105c5d83aafd028e3a6a6da0fe7d019",
+        "request": "413b35eefe908980ec82344cd04fdfb9fcb6484767fc2c109e6312d1b5e0fa2e",
+        "rescore_matches": true,
+        "results": {
+          "pass": 2
+        },
+        "store": "9bbc7cfdab83915362f8c785d9c4d7bd37bad579063ed529ea8038c548dd39dd",
+        "tools": "9d242c28b1bf3edc55cc54f10cc974263d6c431b170f0da4cdce8e529f0ae7f3",
+        "unresolved": 405
       },
-      "coverage": 407,
-      "report": "1af6f9a1d2b3fee2e3988b99b6cc87a3ac74a6be0c7515055f482e6586980603",
-      "request": "e0f33877504abc084be161fd9b3a51d64e8c018fd8ee61218f40d2c8c7c2f916",
-      "results": {
-        "pass": 407
+      "drift": {
+        "checks": {
+          "behavior": 15,
+          "entry": 3,
+          "inherited": 3,
+          "keep": 9,
+          "target": 3
+        },
+        "coverage": 2,
+        "measurement": "f743948cc15af9d2e339c5f2dd8da4b4d2d81a02eb19f1f2a1a3669b5c075080",
+        "report": "689ef41e1a82bab755748914e07fd19ec2c674d0d9fcbbb2c7e79751c74989c0",
+        "reporting_suite": "e5221fda81d016f103d4805c70298e61b105c5d83aafd028e3a6a6da0fe7d019",
+        "request": "ea1806c5d45bde772bf35518bcdad85e7a2df509a7f97b809a4984d8b918a29d",
+        "rescore_matches": true,
+        "results": {
+          "behavior_changed": 2
+        },
+        "store": "8818975e811cc957d6f765633b32843a371a18dec9cc0d74f005957d70243368",
+        "tools": "9d242c28b1bf3edc55cc54f10cc974263d6c431b170f0da4cdce8e529f0ae7f3",
+        "unresolved": 405
+      },
+      "omission": {
+        "checks": {
+          "behavior": 15,
+          "entry": 3,
+          "inherited": 3,
+          "keep": 9,
+          "target": 3
+        },
+        "coverage": 2,
+        "measurement": "f743948cc15af9d2e339c5f2dd8da4b4d2d81a02eb19f1f2a1a3669b5c075080",
+        "report": "a3de58e7a1d232799535a3b6ab11182e59c2239535e63dbca3434e3ac84ce988",
+        "reporting_suite": "e5221fda81d016f103d4805c70298e61b105c5d83aafd028e3a6a6da0fe7d019",
+        "request": "63d6d65e857f49243c437ff78d53b8e8d7be49939a0edb1720b9e252163ae0bb",
+        "rescore_matches": true,
+        "results": {
+          "entry_violation": 2
+        },
+        "store": "5113650898f7deae569cfc1b265d084cc70afb52cb50ceb84c8d1bc730c5cc92",
+        "tools": "9d242c28b1bf3edc55cc54f10cc974263d6c431b170f0da4cdce8e529f0ae7f3",
+        "unresolved": 405
+      },
+      "reference": {
+        "checks": {
+          "behavior": 1785,
+          "entry": 455,
+          "inherited": 581,
+          "keep": 1737,
+          "target": 455
+        },
+        "coverage": 407,
+        "measurement": "f743948cc15af9d2e339c5f2dd8da4b4d2d81a02eb19f1f2a1a3669b5c075080",
+        "report": "8b60c190422f5b082e0c1b7548e89795fd88bb5388f19fc2c37dde8d11fa5a39",
+        "reporting_suite": "e5221fda81d016f103d4805c70298e61b105c5d83aafd028e3a6a6da0fe7d019",
+        "request": "091dc3aa440857a7b379847d772881c328a8fe90b57e6c0044fbbe6936fbdfa3",
+        "rescore_matches": true,
+        "results": {
+          "pass": 407
+        },
+        "store": "ac771cd27026626d7a55241eeba754e2a35cf8aa3f9c1fc60163d30b157e9c6d",
+        "tools": "9d242c28b1bf3edc55cc54f10cc974263d6c431b170f0da4cdce8e529f0ae7f3",
+        "unresolved": 0
+      },
+      "unchanged": {
+        "checks": {
+          "behavior": 12,
+          "entry": 2,
+          "inherited": 2,
+          "keep": 6,
+          "target": 2
+        },
+        "coverage": 1,
+        "measurement": "f743948cc15af9d2e339c5f2dd8da4b4d2d81a02eb19f1f2a1a3669b5c075080",
+        "report": "a6344024a34473d534b79de8c77422af8d7fb13389a5f80482b9f928c7cc132d",
+        "reporting_suite": "e5221fda81d016f103d4805c70298e61b105c5d83aafd028e3a6a6da0fe7d019",
+        "request": "ee20aa6b8dd7775477a3478bb5a8e3b6124e96135c0e2f7af99e9ef6828e3dbe",
+        "rescore_matches": true,
+        "results": {
+          "target_rejected": 1
+        },
+        "store": "d1bba76affc1c5aa152d8316f3050aeed233dffb4ab06bbad1b2de71c889dc88",
+        "tools": "9d242c28b1bf3edc55cc54f10cc974263d6c431b170f0da4cdce8e529f0ae7f3",
+        "unresolved": 406
       }
     },
-    "alternatives": {
-      "checks": {
-        "behavior": 9,
-        "entry": 3,
-        "inherited": 3,
-        "keep": 9,
-        "target": 3
-      },
-      "coverage": 3,
-      "report": "2e1fc9838a75d876b45775e2760c2528666b6dda7a2b9819ac42bd0a16c20847",
-      "request": "94e7eb9c46a6f88755d13ec18d7ff833a39b98e514daaca54649b26aefa4232c",
-      "results": {
-        "pass": 3
-      }
-    },
-    "direct-check": {
-      "checks": {
-        "behavior": 24,
-        "entry": 4,
-        "inherited": 5,
-        "keep": 15,
-        "target": 4
-      },
-      "coverage": 3,
-      "report": "1fa0e0c9b3e3d0486dcec230cab570860bdd28e1386160d552c9291ec81c835f",
-      "request": "e0e525db352ae407da1b57c06212b58c7942c9038fdd466d860cdd1bdf3f4f62",
-      "results": {
-        "entry_violation": 3
-      }
-    },
-    "drift": {
-      "checks": {
-        "behavior": 1785,
-        "entry": 455,
-        "inherited": 581,
-        "keep": 1737,
-        "target": 455
-      },
-      "coverage": 407,
-      "report": "5228ef18a8dd48a6b122a03147cd8d9104f74c0f53494f62f58e6e382f0a1b10",
-      "request": "4dbb0a12475616dc8b218643b6b7c26e54233b17de143a050198285f4524a2cf",
-      "results": {
-        "behavior_changed": 407
-      }
-    },
-    "empty": {
-      "checks": {
-        "behavior": 9,
-        "entry": 3,
-        "inherited": 3,
-        "keep": 9,
-        "target": 3
-      },
-      "coverage": 3,
-      "report": "4d5d37fc80cc45aa39ae72a735e0b199707dc33d4f48cd2202e8629182f6fb77",
-      "request": "dc053799c27c9b6b26502c7c1f632a2a3ffed743c7beb3e9dbec59f13ae991c2",
-      "results": {
-        "entry_violation": 3
-      }
-    },
-    "incomplete": {
-      "checks": {
-        "behavior": 9,
-        "entry": 3,
-        "inherited": 3,
-        "keep": 9,
-        "target": 3
-      },
-      "coverage": 3,
-      "report": "8ef966b3fcee6ebd0bfe404a2a8d04984fdae0edee76d4e8b473f02611da7d4f",
-      "request": "960f073bb2c178070570b06c9e1800a433a7c70abea2eae1418081872d9737d1",
-      "results": {
-        "entry_violation": 3
-      }
-    },
-    "omission": {
-      "checks": {
-        "behavior": 1785,
-        "entry": 455,
-        "inherited": 581,
-        "keep": 1737,
-        "target": 455
-      },
-      "coverage": 407,
-      "report": "f15223e977285f314c7e17229c2dc8da9a8699d51b89f1ce99a246e140e64b3c",
-      "request": "174e32a4cf2abeb22b58a3cd8b84f3009c52155ed07096cc2e1d54a9cab905d1",
-      "results": {
-        "entry_violation": 407
-      }
-    },
-    "positive": {
-      "checks": {
-        "behavior": 9,
-        "entry": 3,
-        "inherited": 3,
-        "keep": 9,
-        "target": 3
-      },
-      "coverage": 3,
-      "report": "ebaf4393fb2a0f357e02039979bb2be0a03eb7df2e3d2c95d35d11ad008cba20",
-      "request": "ac474c5894828c0fd3b15339a24b1050534fd8f14fd4e2514a1a20adef10b52c",
-      "results": {
-        "entry_violation": 1,
-        "pass": 2
-      }
-    },
-    "ref24": {
-      "checks": {
-        "behavior": 123,
-        "entry": 30,
-        "inherited": 36,
-        "keep": 108,
-        "target": 30
-      },
-      "coverage": 24,
-      "report": "f00ab26b91aa01386d44c5afebdda05aa63de1e81a566c4d52b4603a2ed55a3f",
-      "request": "36f20efedeec52c677012859ac9d3e969e68791d22aca4aa951c2c5c2fdf51b0",
-      "results": {
-        "pass": 24
-      }
-    },
-    "reference": {
-      "checks": {
-        "behavior": 1785,
-        "entry": 455,
-        "inherited": 581,
-        "keep": 1737,
-        "target": 455
-      },
-      "coverage": 407,
-      "report": "0ee21e2d252ebba8c9a63a2d616c11d65f61076904e4b4f37200aff24186a792",
-      "request": "f69f801bdd3311a9da58e4e50e1256e8cdd7d71fbad27cf6314220f43753a43d",
-      "results": {
-        "pass": 407
-      }
-    }
+    "executions": 5146,
+    "release": "da87ce07300eba421d775b5da96d86d365c302fd338b83a9b400105d7c929722",
+    "runner": "aab5d3a1942e8bcc9771bf10e360d09a7eac7f78b94c1335e1396db78d5ea873"
   },
-  "executions": 20539,
-  "suite": "afa8de72ddec383593e59c5f77692ca06b0947496994c9f396aa54aeda5569ea"
+  "historical": {
+    "release": "afa8de72ddec383593e59c5f77692ca06b0947496994c9f396aa54aeda5569ea",
+    "results": {
+      "control_groups": {
+        "alternative": {
+          "checks": {
+            "behavior": 1785,
+            "entry": 455,
+            "inherited": 581,
+            "keep": 1737,
+            "target": 455
+          },
+          "coverage": 407,
+          "report": "1af6f9a1d2b3fee2e3988b99b6cc87a3ac74a6be0c7515055f482e6586980603",
+          "request": "e0f33877504abc084be161fd9b3a51d64e8c018fd8ee61218f40d2c8c7c2f916",
+          "results": {
+            "pass": 407
+          }
+        },
+        "alternatives": {
+          "checks": {
+            "behavior": 9,
+            "entry": 3,
+            "inherited": 3,
+            "keep": 9,
+            "target": 3
+          },
+          "coverage": 3,
+          "report": "2e1fc9838a75d876b45775e2760c2528666b6dda7a2b9819ac42bd0a16c20847",
+          "request": "94e7eb9c46a6f88755d13ec18d7ff833a39b98e514daaca54649b26aefa4232c",
+          "results": {
+            "pass": 3
+          }
+        },
+        "direct-check": {
+          "checks": {
+            "behavior": 24,
+            "entry": 4,
+            "inherited": 5,
+            "keep": 15,
+            "target": 4
+          },
+          "coverage": 3,
+          "report": "1fa0e0c9b3e3d0486dcec230cab570860bdd28e1386160d552c9291ec81c835f",
+          "request": "e0e525db352ae407da1b57c06212b58c7942c9038fdd466d860cdd1bdf3f4f62",
+          "results": {
+            "entry_violation": 3
+          }
+        },
+        "drift": {
+          "checks": {
+            "behavior": 1785,
+            "entry": 455,
+            "inherited": 581,
+            "keep": 1737,
+            "target": 455
+          },
+          "coverage": 407,
+          "report": "5228ef18a8dd48a6b122a03147cd8d9104f74c0f53494f62f58e6e382f0a1b10",
+          "request": "4dbb0a12475616dc8b218643b6b7c26e54233b17de143a050198285f4524a2cf",
+          "results": {
+            "behavior_changed": 407
+          }
+        },
+        "empty": {
+          "checks": {
+            "behavior": 9,
+            "entry": 3,
+            "inherited": 3,
+            "keep": 9,
+            "target": 3
+          },
+          "coverage": 3,
+          "report": "4d5d37fc80cc45aa39ae72a735e0b199707dc33d4f48cd2202e8629182f6fb77",
+          "request": "dc053799c27c9b6b26502c7c1f632a2a3ffed743c7beb3e9dbec59f13ae991c2",
+          "results": {
+            "entry_violation": 3
+          }
+        },
+        "incomplete": {
+          "checks": {
+            "behavior": 9,
+            "entry": 3,
+            "inherited": 3,
+            "keep": 9,
+            "target": 3
+          },
+          "coverage": 3,
+          "report": "8ef966b3fcee6ebd0bfe404a2a8d04984fdae0edee76d4e8b473f02611da7d4f",
+          "request": "960f073bb2c178070570b06c9e1800a433a7c70abea2eae1418081872d9737d1",
+          "results": {
+            "entry_violation": 3
+          }
+        },
+        "omission": {
+          "checks": {
+            "behavior": 1785,
+            "entry": 455,
+            "inherited": 581,
+            "keep": 1737,
+            "target": 455
+          },
+          "coverage": 407,
+          "report": "f15223e977285f314c7e17229c2dc8da9a8699d51b89f1ce99a246e140e64b3c",
+          "request": "174e32a4cf2abeb22b58a3cd8b84f3009c52155ed07096cc2e1d54a9cab905d1",
+          "results": {
+            "entry_violation": 407
+          }
+        },
+        "positive": {
+          "checks": {
+            "behavior": 9,
+            "entry": 3,
+            "inherited": 3,
+            "keep": 9,
+            "target": 3
+          },
+          "coverage": 3,
+          "report": "ebaf4393fb2a0f357e02039979bb2be0a03eb7df2e3d2c95d35d11ad008cba20",
+          "request": "ac474c5894828c0fd3b15339a24b1050534fd8f14fd4e2514a1a20adef10b52c",
+          "results": {
+            "entry_violation": 1,
+            "pass": 2
+          }
+        },
+        "ref24": {
+          "checks": {
+            "behavior": 123,
+            "entry": 30,
+            "inherited": 36,
+            "keep": 108,
+            "target": 30
+          },
+          "coverage": 24,
+          "report": "f00ab26b91aa01386d44c5afebdda05aa63de1e81a566c4d52b4603a2ed55a3f",
+          "request": "36f20efedeec52c677012859ac9d3e969e68791d22aca4aa951c2c5c2fdf51b0",
+          "results": {
+            "pass": 24
+          }
+        },
+        "reference": {
+          "checks": {
+            "behavior": 1785,
+            "entry": 455,
+            "inherited": 581,
+            "keep": 1737,
+            "target": 455
+          },
+          "coverage": 407,
+          "report": "0ee21e2d252ebba8c9a63a2d616c11d65f61076904e4b4f37200aff24186a792",
+          "request": "f69f801bdd3311a9da58e4e50e1256e8cdd7d71fbad27cf6314220f43753a43d",
+          "results": {
+            "pass": 407
+          }
+        }
+      },
+      "executions": 20539,
+      "suite": "afa8de72ddec383593e59c5f77692ca06b0947496994c9f396aa54aeda5569ea"
+    }
+  }
 }

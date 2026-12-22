@@ -1,73 +1,73 @@
-# Real-world fr-8 本地评测
+# Run the Real-world fr-8 evaluator locally
 
-本目录包含 [全部 251 项语义测试](semantic/README.md)、构建清单、运行器及[目标结果交接规则](targets/README.md)。每题先按 [fr-8 历史格式](../P5.145/PROTOCOL.zh.md) 唯一选择补丁，将可编辑区域的改动还原到原始包，然后在独立目录实测。逻辑配置 ID 沿用登记版本，实际编译器、系统、SDK、重建工具与本轮执行记录另存。
+This directory contains [all 251 semantic checks](semantic/README.md), build manifests, the runner and the [target handoff rules](targets/README.md). For each task the evaluator applies the [fr-8 selection rules](../P5.145/PROTOCOL.md), restores the selected edits to the original package and measures the candidate in a separate directory. Logical profile IDs come from the registry. The evaluator records the actual compilers, operating system, SDK, rebuilt support tools and process calls separately.
 
-**输入隔离**　这里含测试源码和断言。待测方法只接收 [export](../README.md#导出方法输入) 导出的当题文件。评测端保管仓库和运行记录。请在独立、可丢弃的环境执行经过审查的提交，不要在存放个人数据或凭据的环境中直接运行不可信代码。
+**Keep the method isolated.** This directory contains test source and assertions. Give the method only the current task’s [export](../README.md#export-method-inputs). Retain the repository and measurements on the evaluator side. Run reviewed submissions in a separate disposable environment without personal data or credentials.
 
-## 安装
+## Setup
 
-从仓库根目录运行。静态核验和离线复算使用 Python 3.9+ 标准库。实测需要 Apple Silicon macOS、Xcode 命令行工具、Rustup、Rosetta 和系统 `sandbox-exec`。没有针对 Linux 或 Windows 原生运行的验证结果。
+Run commands from the repository root. Static verification and offline rescoring use the Python 3.9+ standard library. Measurement requires Apple Silicon macOS, Xcode Command Line Tools, Rustup, Rosetta and the system `sandbox-exec`. Native Linux and Windows execution has not been validated.
 
-```sh
+~~~sh
 R=evaluation/realworld/runner
 WORK=$(mktemp -d)
 WORK=$(cd "$WORK" && pwd -P)
 python3 -IB "$R/run.py" verify
 python3 -IB "$R/setup.py" --runtime "$WORK/runtime"
 python3 -IB "$R/run.py" doctor --runtime "$WORK/runtime"
-```
+~~~
 
-`setup.py` 使用 Rustup 安装缺少的[固定工具链](compilers.json)，按锁文件获取 crates.io 归档，验证 SHA-256，并在仓库外构建 Xargo 及新旧版 Miri 系统库。`nightly` 路由固定到 `nightly-2025-12-23` 的二进制。其他版本从 2020 年至 2025 年，详见清单。运行目录可以复用。工作目录及路径以真实绝对路径为宜。
+`setup.py` installs missing [pinned toolchains](compilers.json) through Rustup, fetches crates.io archives from lockfiles, checks SHA-256 and builds Xargo and the old and current Miri sysroots outside the checkout. The `nightly` route requires binaries matching `nightly-2025-12-23`. The manifest lists the other versions from 2020 through 2025. Reuse the runtime directory across runs and use canonical absolute paths.
 
-`--offline` 仅使用已安装的工具链、Cargo 缓存和 `runtime/cache/` 中的 `<包名>-<版本>.crate`。依赖按每次构建的锁文件筛选。运行候选时进程禁网，并对已装配的客户端和候选源目录限制写入。每次测量前后核对材料摘要。使用 `--strict` 时额外核对历史宿主和支持文件，旧系统库中的构建路径也可能影响严格核对。
+Add `--offline` to setup to restrict it to installed toolchains, Cargo caches and packages in `runtime/cache/<crate>-<version>.crate`. Each build sees dependencies selected by its lockfile. Candidate processes run without network access and have restricted write access to the staged client and candidate sources. The runner checks input digests before and after measurement. The optional `--strict` mode also checks historical host and support files. Even build paths embedded in older sysroots can affect these comparisons.
 
-## 原包校准
+## Calibrate on original packages
 
-无需提交即可检查安装和全部语义用例。可重复传 `--id` 选择题目。
+Check the installation and semantic clients without submitting a patch. Repeat `--id` to select specific tasks.
 
-```sh
-python3 -IB "$R/run.py" calibrate --runtime "$WORK/runtime" --out "$WORK/smoke" --id A-001
+~~~sh
+python3 -IB "$R/run.py" calibrate --runtime "$WORK/runtime" --out "$WORK/smoke" --id R-001
 python3 -IB "$R/run.py" calibrate --runtime "$WORK/runtime" --out "$WORK/calibration" --jobs 3
-```
+~~~
 
-全量校准读取 119 份原包，在原始行为上核验全部 251 个子项。预期 248 个保持项通过，A-089 的一个纠正项识别行为差异，L-014、L-015 各有一个纠正项识别错误结果。`calibration.json` 的 `unexpected` 应为空数组。出现意外结果时命令返回失败。此步骤不使用模型、不执行外置目标、不生成正式方法分数。
+Full calibration measures all 251 checks on the original source for 119 tasks. Expect all 248 preservation checks to pass. One correction in R-061 should report a behavior change, and one each in R-096 and R-097 should report a wrong result. The `unexpected` list in `calibration.json` should be empty. Any unexpected result makes the command fail. Calibration runs no model or external targets and produces no method score.
 
-## 实测提交
+## Measure submissions
 
-将 `HISTORY` 设为评测端已封存的 fr-8 历史文件路径。`--jobs` 控制同时处理的题数，默认 1，可选 1 至 4。先核验请求，再执行测量。
+Set `HISTORY` to the sealed fr-8 history file on the evaluator. Choose `--jobs` from 1 through 4 to control the number of tasks processed concurrently. The default is 1. Check the request before measurement.
 
-```sh
+~~~sh
 python3 -IB evaluation/realworld/dataset.py prepare --histories "$HISTORY" --out "$WORK/request.json"
 python3 -IB "$R/run.py" measure --runtime "$WORK/runtime" --histories "$HISTORY" \
   --out "$WORK/run" --jobs 2 > "$WORK/receipt.json"
-```
+~~~
 
-默认运行当前提交的全部语义测试及可本地执行的原包目标。只测语义时追加 `--semantic-only`。只有 `delivered` 候选进入实际运行。后续评测使用新的输出目录。
+By default the runner executes every semantic check for each delivered candidate and any available in-package targets. Add `--semantic-only` to run just the semantic checks. Only candidates in the `delivered` state enter execution. Use a fresh output directory for each run.
 
-正式计分需要 456 项目标配置与 119 个语义槽。L-038 的 6 项可本地运行，其余 450 项使用外置测试客户端，需由独立评测端提供同一请求的目标回执。本地有语义结果时仍会保留缺测项。需要合并时，将 `TARGET_STORE` 指向[目标存储](targets/README.md#独立评测端交付)，并从独立渠道取得 `TARGET_PIN` 后执行下列命令。
+Official scoring requires 456 target configurations and 119 semantic slots. The six configurations for R-105 run locally. For the other 450, an independent evaluator must supply measurements for the same request. Local semantic results leave missing targets unresolved. Set `TARGET_STORE` to the [independent evaluator’s target store](targets/README.md#independent-evaluator-handoff), obtain `TARGET_PIN` through a separate trusted channel and run the following command.
 
-```sh
+~~~sh
 python3 -IB "$R/run.py" measure --runtime "$WORK/runtime" --histories "$HISTORY" \
   --targets "$TARGET_STORE" --targets-pin "$TARGET_PIN" --out "$WORK/with-targets" --jobs 2
-```
+~~~
 
-## 读取与复算
+## Inspect and rescore
 
-| 文件 | 内容 |
+| File | Contents |
 |---|---|
-| `request.json` | 候选、题号、任务和每个必测项的身份 |
-| `semantics.json` | 每题的语义结果、各子项判定、`semantic_rate`，独立于目标检查 |
-| `score.json` | fr-8 评分器的原始报告，含 `rate`、`group_macro_rate` 和未决清单 |
-| `store/manifest.json`、`store/objects/` | 本轮逐项观测与按摘要保存的原始字节流 |
-| `measurement.json` | 本轮运行器与环境身份、各题实际调用摘要、外部目标来源及两个结果摘要 |
+| `request.json` | Candidate, task, trial and requirement identities |
+| `semantics.json` | Per-task semantic results, component verdicts and `semantic_rate`, independent of targets |
+| `score.json` | Original fr-8 score report with `rate`, `group_macro_rate` and unresolved tasks |
+| `store/manifest.json` and `store/objects/` | Observations from this run and raw streams indexed by digest |
+| `measurement.json` | Runner and environment identities, per-task call digests, target provenance and both report digests |
 
-`semantic_rate` 按 119 题统计，每题所有语义子项均通过才计入分子。明确未提交补丁、方法超时或无效修改按原规则计失败。缺题或缺少有效语义观测使该指标保留为 `null`。正式修复率还要求每个目标通过，独立于语义指标。`component_outcomes` 只统计实际收到判定的子项。
+`semantic_rate` uses all 119 tasks. A task contributes to the numerator only if every semantic component passes. Confirmed absence of a patch, method timeout and invalid edits count as failures. A missing task or a missing valid semantic measurement leaves the rate `null`. The official repair rate also requires all targets to pass. `component_outcomes` counts only components for which the runner received verdicts.
 
-由执行者将 `receipt.json` 中的 `pin` 和 `audit_pin` 分别交给复算者，后者使用同一仓库版本和同一份历史。`pin` 核对评分存储，`audit_pin` 另外核对运行器记录和两份报告。请从可信渠道取得摘要。
+The operator supplies `pin` and `audit_pin` from `receipt.json` to the reviewer through a trusted channel. Use the same repository revision and history file. The first digest checks the score store. The second also checks the runner record and the two reports.
 
-```sh
+~~~sh
 python3 -IB "$R/run.py" score --histories "$HISTORY" --run "$WORK/run" \
   --pin "$PIN" --audit-pin "$AUDIT_PIN"
-```
+~~~
 
-若只需复算原始 fr-8 评分，也可运行 `python3 -IB evaluation/realworld/dataset.py score --histories "$HISTORY" --evaluator "$WORK/run/store" --pin "$PIN"`。两个命令都不重新运行 Rust。
+For the standalone fr-8 score, run `python3 -IB evaluation/realworld/dataset.py score --histories "$HISTORY" --evaluator "$WORK/run/store" --pin "$PIN"`. Neither rescoring command reruns Rust.

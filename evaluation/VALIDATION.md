@@ -1,10 +1,10 @@
-# 公开评测器验收
+# Release validation
 
-以下为发布前在 Apple Silicon macOS 上进行的功能核验。所有次数均为运行器测试记录。没有调用模型，也没有把参考修复、提交历史或原始日志放入仓库。
+These checks exercise the tools on Apple Silicon macOS. They do not measure a model. The repository excludes reference repairs, submitted histories and raw execution logs.
 
-## 克隆后检查
+## Verify a fresh clone
 
-在仓库根目录运行下列命令即可离线核对数据、评分规则、运行清单和输入隔离。仅需 Python 3.9+。实测前再按[安装说明](../README.md#2-准备评测环境)准备编译工具。
+Run these commands from the repository root with Python 3.9 or later. They work offline. For live measurements, first [prepare the evaluation environment](../README.md#2-prepare-the-evaluation-environment).
 
 ```sh
 python3 -IB evaluation/miri/dataset.py verify --deep
@@ -20,18 +20,35 @@ diff -qr Miragent-Miri/inputs "$W/miri"
 diff -qr Miragent-RealWorld/inputs "$W/realworld"
 ```
 
-预期两条 `diff` 均返回 0，无差异。Miri 导出 837 份文件，Real-world 导出 2,901 份文件。请只将对应题号的导出文件交给方法端。保留评测端的运行器版本、环境摘要和评分回执，以便[独立复算](realworld/runner/README.md#读取与复算)。
+Both comparisons should exit with status 0 and no differences. The Miri export contains 837 files and the Real-world export contains 2,901 files. Send only the current task's exported directory to the method. Retain the runner version, environment digest, sealed submissions and receipts for offline scoring.
+
+## Numbering and English inputs
+
+The Miri identifiers run from `M-001` to `M-407`, and Real-world identifiers run from `R-001` to `R-119`. This release preserves task membership, scoring groups, target configurations, semantic checks and Real-world fold assignments. Use the current suite IDs for new submissions.
+
+- **Miri** retains the upstream files, Rust entry points and support files byte for byte. Each task has English requirements. The public semantic tests and observation rules stay on the evaluator side.
+- **Real-world** retains the original 111 package archives as immutable inputs to reconstruction. The English model views change 25 Rust files in `R-028` and `R-037`. Source line numbers, line endings and editable ranges stay fixed. English comments explain 30 original messages and labels. Rust Unicode escapes preserve their values and the character data used by the tests. The evaluator validates the English views against the original masked files and restores unchanged upstream code when applying edits.
 
 ## Miri 407
 
-完整参考修复对照覆盖 407 题和 406 个计分组，共执行 5,013 次。455 次官方目标、581 次继承测试、1,737 次行为保持测试、455 次入口观察和 1,785 次独立行为观察全部通过，未决 0 题。
+All 407 reference repairs passed across 406 scoring groups, with no unresolved tasks. The runner checked the configuration bindings before executing the following 5,013 checks.
 
-另执行 133 次检查，覆盖 7 份对照提交。两份合法替代实现通过，两份行为改变判为 `behavior_changed`，两份遗漏入口判为 `entry_violation`。一份原始输入判为 `target_rejected`。可以直接按[单题示例](miri/runner/README.md#实测和离线复算)复现最后一项。全量参考修复对照需要评测端另行保管的参考提交，评测新方法时直接使用该方法的提交。
+| Check | Executions |
+| --- | ---: |
+| Official target configurations | 455 |
+| Inherited tests | 581 |
+| Behavior preservation tests | 1,737 |
+| Entry observations | 455 |
+| Independent behavior observations | 1,785 |
+
+Seven additional control submissions exercised 133 checks. Two alternative implementations passed. Two changes in behavior produced `behavior_changed`, two missing entry operations produced `entry_violation`, and the unchanged input produced `target_rejected`. The [single-task example](miri/runner/README.md) reproduces the last case without a reference repair.
 
 ## Real-world 119 · fr-8
 
-[原包校准](realworld/runner/README.md#原包校准)实测全部 251 个语义子项，248 项保持检查通过。A-089 的纠正项判为 `behavior_changed`，L-014、L-015 的纠正项判为 `wrong_result`，符合预期。`calibration.json` 中 `unexpected` 为空。
+[Calibration on the original packages](realworld/runner/README.md) covers 251 semantic components. Expect 248 preservation checks to pass. The correction checks should report `behavior_changed` for `R-061` and `wrong_result` for `R-096` and `R-097`. In `calibration.json`, `unexpected` should be empty.
 
-另用仅增加空格并保留原始换行格式的 119 份合成提交验证补丁还原、编译、测量及复算。251 项均得到判定，116 题语义通过，3 题未满足纠正要求，未决 0 题。该轮只测语义，正式修复率保留为 `null`。
+We also submitted one whitespace edit per task, preserving line endings. All 248 preservation checks passed and the three correction checks returned the expected failures above. This left 116 tasks with passing semantics, three with failing semantics and none unresolved.
 
-在单独的交接检查中，将 L-038 原包实测的 6 项目标回执与同一请求的新语义结果合并，核对了本地执行与导入回执的判定一致性。其余 450 项外置目标未在本次验收中执行，正式修复率的要求详见[目标测量说明](realworld/runner/targets/)。
+The same run measured all six upstream target configurations for `R-105`. The whitespace edit left the original behavior intact, so the task received `failed_target`. The [target protocol](realworld/runner/targets/) requires separate measurements for the other 450 configurations. Without those measurements, 118 tasks remain unresolved for the combined score and both aggregate repair rates are `null`.
+
+The earlier release also compared local execution and imported receipts for the six upstream target configurations of `R-105`. Receipts are bound to one suite, request and submission. Use fresh measurements when evaluating a different submission.

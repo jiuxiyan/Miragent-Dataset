@@ -4,6 +4,6 @@ use std::intrinsics::float_to_int_unchecked;
 
 fn main() {
     unsafe {
-        float_to_int_unchecked::<f32, i32>(f32::INFINITY);
+        float_to_int_unchecked::<f64, u64>(18446744073709551616.0f64);
     }
 }

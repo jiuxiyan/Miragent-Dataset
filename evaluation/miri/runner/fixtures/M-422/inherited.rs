@@ -1,1 +1,0 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn valid_values_roundtrip(){for x in [1u32,2,u32::MAX]{let n=unsafe{NonZero(x)};assert_eq!(n.0,x);}}#[test]fn transparent_layout(){assert_eq!(std::mem::size_of::<NonZero<u32>>(),std::mem::size_of::<u32>());assert_eq!(std::mem::align_of::<NonZero<u32>>(),std::mem::align_of::<u32>());}

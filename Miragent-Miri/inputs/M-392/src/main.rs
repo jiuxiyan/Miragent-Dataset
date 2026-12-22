@@ -1,7 +1,8 @@
 
+
 fn main() {
-    let v: Vec<u8> = Vec::with_capacity(10);
-    let undef = unsafe { *v.as_ptr().add(5) };
-    let x = undef + 1;
-    panic!("this should never print: {}", x);
+    let x = 3u8;
+    let xref = &x;
+    let xref_wrong_type: Box<bool> = unsafe { std::mem::transmute(xref) };
+    let _val = *xref_wrong_type;
 }

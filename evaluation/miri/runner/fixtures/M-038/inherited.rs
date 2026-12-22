@@ -1,3 +1,3 @@
 #[test] fn repaired_entry_completes(){main();}
-#[test] fn accepts_none_and_preserves_some(){foo(None);for value in [i32::MIN,-1,0,42,i32::MAX]{let x=value;foo(Some(&x));assert_eq!(x,value);}}
-#[test] fn repeated_calls_are_noops(){let x=7;for _ in 0..8{foo(Some(&x));foo(None);assert_eq!(x,7);}}
+#[test] fn selects_second_and_preserves_tuple(){for pair in [(0,1),(-7,9),(i32::MIN,i32::MAX)]{let mut value=pair;assert_eq!(*foo(&mut value),pair.1);assert_eq!(value,pair);}}
+#[test] fn repeated_borrows_are_stable(){let mut value=(4,5);for _ in 0..8{assert_eq!(*foo(&mut value),5);assert_eq!(value,(4,5));}}

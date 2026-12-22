@@ -1,24 +1,60 @@
-// 新增独立检查（structural 范围）。main 没有输出，
-// 可独立观察的效果有两项：入口能否重复完成，以及 crate 根的不可变静态变量 X 在入口
-// 调用之后是否仍是它被声明时的值。
-// 若 main 仍把指向不可变 static 的共享引用改写成可变引用，Miri 在转换处报告
-// writing to alloc1 which is read-only，该次调用不会正常完成，观察 1 失败。
-// default-strict 与官方目标是同一解释器配置，两项观察的预期相同。
+// Preservation tests for M-303.
 
-// 观察 1：入口连续调用 8 次都正常完成
+
+
+
+
+
 #[test]
-fn keep_entry_completes_repeatedly() {
-    let mut completed = 0;
-    for _ in 0..8 {
-        let ok = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| { main(); })).is_ok();
-        completed += usize::from(ok);
-    }
-    __miragent_observe("obs1", completed, 8, 7);
+fn keep_a_writes_final_value_and_keeps_array() {
+    let mut protected = -1;
+    let mut data = [10, 20];
+    let _got = the_other_function(&mut protected, data.as_mut_ptr());
+    let first = (protected, data);
+    let mut protected = 0;
+    let mut data = [30, 40];
+    let _got = the_other_function(&mut protected, data.as_mut_ptr());
+    let second = (protected, data);
+    let mut protected = 9;
+    let mut data = [50, 60];
+    let _got = the_other_function(&mut protected, data.as_mut_ptr());
+    let third = (protected, data);
+    __miragent_observe(
+        "obs1",
+        (first, second, third),
+        ((42, [10, 20]), (42, [30, 40]), (42, [50, 60])),
+        ((0, [10, 20]), (0, [30, 40]), (0, [50, 60])),
+    );
 }
 
-// 观察 2：入口完成后，不可变静态变量仍是它被声明时的值
+
 #[test]
-fn keep_static_keeps_declared_value() {
-    main();
-    __miragent_observe("obs2", X, 5, 6);
+fn keep_b_returns_input_pointer() {
+    let mut protected = 5;
+    let mut data = [7, 11];
+    let base = data.as_mut_ptr();
+    let got = the_other_function(&mut protected, base);
+    let first = got == base;
+    let mut protected = i32::MIN;
+    let mut data = [-3, -4];
+    let base = data.as_mut_ptr();
+    let got = the_other_function(&mut protected, base);
+    let second = got == base;
+    let mut protected = i32::MAX;
+    let mut data = [0, 0];
+    let base = data.as_mut_ptr();
+    let got = the_other_function(&mut protected, base);
+    let third = got == base;
+    __miragent_observe("obs2", (first, second, third), (true, true, true), (false, false, false));
+}
+
+
+#[test]
+fn keep_c_pointer_into_middle_of_array() {
+    let mut protected = 2;
+    let mut data = [10, 20, 30, 40];
+    let (_, tail) = data.split_at_mut(1);
+    let base = tail.as_mut_ptr();
+    let got = the_other_function(&mut protected, base);
+    __miragent_observe("obs3", (data, got == base), ([10, 20, 30, 40], true), ([10, 20, 0, 40], true));
 }

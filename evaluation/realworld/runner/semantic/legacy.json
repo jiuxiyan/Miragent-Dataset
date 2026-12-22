@@ -1,5 +1,5 @@
 {
-  "L-005": [
+  "R-091": [
     {
       "command": [
         "miri",
@@ -11,7 +11,7 @@
         "--locked",
         "--release",
         "--test",
-        "l005_normal",
+        "r091_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -20,7 +20,7 @@
       "rustflags": "--cap-lints=warn -C target-feature=+avx2,+ssse3,+sse4.1,+sse4.2,+pclmulqdq,+popcnt,+bmi1,+bmi2,+lzcnt"
     }
   ],
-  "L-006": [
+  "R-092": [
     {
       "command": [
         "miri",
@@ -29,7 +29,7 @@
         "--locked",
         "--release",
         "--test",
-        "l006_normal",
+        "r092_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -38,7 +38,7 @@
       "rustflags": ""
     }
   ],
-  "L-007": [
+  "R-093": [
     {
       "command": [
         "test",
@@ -46,7 +46,7 @@
         "--locked",
         "--release",
         "--test",
-        "l007_members",
+        "r093_members",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -62,7 +62,7 @@
         "--locked",
         "--release",
         "--test",
-        "l007_normal",
+        "r093_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -71,7 +71,7 @@
       "rustflags": ""
     }
   ],
-  "L-008": [
+  "R-094": [
     {
       "command": [
         "miri",
@@ -80,7 +80,7 @@
         "--locked",
         "--release",
         "--test",
-        "l008_normal",
+        "r094_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -89,7 +89,7 @@
       "rustflags": ""
     }
   ],
-  "L-012": [
+  "R-095": [
     {
       "command": [
         "miri",
@@ -98,7 +98,7 @@
         "--locked",
         "--release",
         "--test",
-        "l012_normal",
+        "r095_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -107,7 +107,7 @@
       "rustflags": ""
     }
   ],
-  "L-014": [
+  "R-096": [
     {
       "command": [
         "miri",
@@ -156,7 +156,7 @@
       "rustflags": ""
     }
   ],
-  "L-015": [
+  "R-097": [
     {
       "command": [
         "test",
@@ -164,7 +164,7 @@
         "--locked",
         "--release",
         "--test",
-        "l015_normal",
+        "r097_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -180,7 +180,7 @@
         "--locked",
         "--release",
         "--test",
-        "l015_normal",
+        "r097_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -189,7 +189,7 @@
       "rustflags": ""
     }
   ],
-  "L-016": [
+  "R-098": [
     {
       "command": [
         "miri",
@@ -198,7 +198,7 @@
         "--locked",
         "--release",
         "--test",
-        "l016_normal",
+        "r098_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -207,7 +207,7 @@
       "rustflags": ""
     }
   ],
-  "L-019": [
+  "R-099": [
     {
       "command": [
         "miri",
@@ -216,7 +216,7 @@
         "--locked",
         "--release",
         "--test",
-        "l019_normal",
+        "r099_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -225,7 +225,7 @@
       "rustflags": "--cap-lints=warn"
     }
   ],
-  "L-023": [
+  "R-100": [
     {
       "command": [
         "miri",
@@ -234,7 +234,7 @@
         "--locked",
         "--release",
         "--test",
-        "l023_normal",
+        "r100_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -243,7 +243,7 @@
       "rustflags": ""
     }
   ],
-  "L-024": [
+  "R-101": [
     {
       "command": [
         "miri",
@@ -252,7 +252,7 @@
         "--locked",
         "--release",
         "--test",
-        "l024_normal",
+        "r101_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -261,7 +261,7 @@
       "rustflags": ""
     }
   ],
-  "L-026": [
+  "R-102": [
     {
       "command": [
         "miri",
@@ -286,7 +286,7 @@
         "--locked",
         "--release",
         "--test",
-        "l026_normal",
+        "r102_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -295,7 +295,7 @@
       "rustflags": ""
     }
   ],
-  "L-030": [
+  "R-103": [
     {
       "command": [
         "miri",
@@ -304,7 +304,7 @@
         "--locked",
         "--release",
         "--test",
-        "l030_normal",
+        "r103_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -313,7 +313,7 @@
       "rustflags": ""
     }
   ],
-  "L-032": [
+  "R-104": [
     {
       "command": [
         "miri",
@@ -322,7 +322,7 @@
         "--locked",
         "--release",
         "--test",
-        "l032_normal",
+        "r104_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -331,7 +331,7 @@
       "rustflags": ""
     }
   ],
-  "L-038": [
+  "R-105": [
     {
       "command": [
         "test",
@@ -344,7 +344,7 @@
       "rustflags": ""
     }
   ],
-  "L-040": [
+  "R-106": [
     {
       "command": [
         "miri",
@@ -353,7 +353,7 @@
         "--locked",
         "--release",
         "--test",
-        "l040_normal",
+        "r106_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -362,7 +362,7 @@
       "rustflags": ""
     }
   ],
-  "L-041": [
+  "R-107": [
     {
       "command": [
         "miri",
@@ -371,7 +371,7 @@
         "--locked",
         "--release",
         "--test",
-        "l041_normal",
+        "r107_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -380,7 +380,7 @@
       "rustflags": ""
     }
   ],
-  "L-042": [
+  "R-108": [
     {
       "command": [
         "miri",
@@ -389,7 +389,7 @@
         "--locked",
         "--release",
         "--test",
-        "l042_normal",
+        "r108_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -398,7 +398,7 @@
       "rustflags": ""
     }
   ],
-  "L-046": [
+  "R-109": [
     {
       "command": [
         "miri",
@@ -407,7 +407,7 @@
         "--locked",
         "--release",
         "--test",
-        "l046_normal",
+        "r109_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -416,7 +416,7 @@
       "rustflags": ""
     }
   ],
-  "L-047": [
+  "R-110": [
     {
       "command": [
         "miri",
@@ -425,7 +425,7 @@
         "--locked",
         "--release",
         "--test",
-        "l047_normal",
+        "r110_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -434,7 +434,7 @@
       "rustflags": ""
     }
   ],
-  "L-049": [
+  "R-111": [
     {
       "command": [
         "miri",
@@ -443,7 +443,7 @@
         "--locked",
         "--release",
         "--test",
-        "l049_normal",
+        "r111_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -452,7 +452,7 @@
       "rustflags": "--cap-lints=warn"
     }
   ],
-  "L-051": [
+  "R-112": [
     {
       "command": [
         "miri",
@@ -470,7 +470,7 @@
       "rustflags": ""
     }
   ],
-  "L-053": [
+  "R-113": [
     {
       "command": [
         "miri",
@@ -488,7 +488,7 @@
       "rustflags": ""
     }
   ],
-  "L-054": [
+  "R-114": [
     {
       "command": [
         "miri",
@@ -506,7 +506,7 @@
       "rustflags": ""
     }
   ],
-  "L-057": [
+  "R-115": [
     {
       "command": [
         "miri",
@@ -524,7 +524,7 @@
       "rustflags": ""
     }
   ],
-  "L-058": [
+  "R-116": [
     {
       "command": [
         "miri",
@@ -533,7 +533,7 @@
         "--locked",
         "--release",
         "--test",
-        "l058_normal",
+        "r116_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -542,7 +542,7 @@
       "rustflags": ""
     }
   ],
-  "L-060": [
+  "R-117": [
     {
       "command": [
         "miri",
@@ -551,7 +551,7 @@
         "--locked",
         "--release",
         "--test",
-        "l060_normal",
+        "r117_normal",
         "--",
         "--test-threads=1",
         "--nocapture"
@@ -560,7 +560,7 @@
       "rustflags": ""
     }
   ],
-  "L-061": [
+  "R-118": [
     {
       "command": [
         "miri",
@@ -578,7 +578,7 @@
       "rustflags": ""
     }
   ],
-  "L-062": [
+  "R-119": [
     {
       "command": [
         "miri",
@@ -587,7 +587,7 @@
         "--locked",
         "--release",
         "--test",
-        "l062_normal",
+        "r119_normal",
         "--",
         "--test-threads=1",
         "--nocapture"

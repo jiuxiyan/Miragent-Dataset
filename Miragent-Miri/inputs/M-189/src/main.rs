@@ -1,7 +1,12 @@
+#![feature(core_intrinsics, portable_simd)]
+
+use std::intrinsics::simd::simd_funnel_shr;
+use std::simd::*;
+
 fn main() {
-    let mem = [0u8; 1];
-    let ptr = mem.as_ptr();
     unsafe {
-        ptr.wrapping_add(4).offset_from(ptr);
+        let x = i32x2::from_array([1, 1]);
+        let y = i32x2::from_array([20, 40]);
+        simd_funnel_shr(x, x, y);
     }
 }

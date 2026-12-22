@@ -1,9 +1,7 @@
-
-
-use std::mem;
+#![allow(invalid_value)]
 
 fn main() {
-    let val = 14;
-    let ptr = (&val as *const i32).wrapping_offset(1);
-    let _x: &i32 = unsafe { mem::transmute(ptr) };
+
+    let _val = unsafe { std::mem::MaybeUninit::<[*const u8; 1]>::uninit().assume_init() };
+
 }

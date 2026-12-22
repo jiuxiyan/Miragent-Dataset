@@ -1,10 +1,10 @@
-#![allow(dropping_references)]
+
 
 fn main() {
-    let target = &mut 42;
-    let target2 = target as *mut _;
-    drop(&mut *target);
-
-    unsafe { *target2 = 13 };
-    let _val = *target;
+    unsafe {
+        let a = [1, 2, 3];
+        let s = &a[0..0];
+        assert_eq!(s.len(), 0);
+        assert_eq!(*s.as_ptr().add(1), 2);
+    }
 }

@@ -1,37 +1,52 @@
 
-use std::sync::atomic::Ordering::*;
-use std::sync::atomic::*;
 
-static P: AtomicPtr<u8> = AtomicPtr::new(core::ptr::null_mut());
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::spawn;
+
+#[derive(Copy, Clone)]
+struct EvilSend<T>(pub T);
+
+unsafe impl<T> Send for EvilSend<T> {}
+unsafe impl<T> Sync for EvilSend<T> {}
+
+static SYNC: AtomicUsize = AtomicUsize::new(0);
 
 fn main() {
-    let t1 = std::thread::spawn(|| {
-        while P.load(Relaxed).is_null() {
-            std::hint::spin_loop();
-        }
-        unsafe {
-
-            let ptr = P.load(Relaxed);
-            *ptr = 127;
-
-        }
-    });
-
-
-
-
-    let mut val: u8 = 0;
+    let mut a = 0u32;
+    let b = &mut a as *mut u32;
+    let c = EvilSend(b);
 
 
 
 
 
 
-    P.store(std::ptr::addr_of_mut!(val), Relaxed);
 
 
-    t1.join().unwrap();
+    unsafe {
+        let j1 = spawn(move || {
+            let c = c;
+            *c.0 = 1;
+            SYNC.store(1, Ordering::Release);
 
 
-    assert_eq!(val, 127);
+
+
+
+            SYNC.store(2, Ordering::Relaxed);
+        });
+
+        let j2 = spawn(move || {
+            let c = c;
+            if SYNC.load(Ordering::Acquire) == 2 {
+                *c.0
+            } else {
+                0
+            }
+        });
+
+        j1.join().unwrap();
+        j2.join().unwrap();
+    }
 }

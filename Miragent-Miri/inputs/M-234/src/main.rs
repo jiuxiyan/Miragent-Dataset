@@ -1,25 +1,12 @@
-#![allow(deref_nullptr)]
+use std::mem;
 
-enum Never {}
+
 
 fn main() {
-    unsafe {
-        match *std::ptr::null::<Result<Never, Never>>() {
+    let ptrs = [(&42, &42)];
 
-            Ok(_) => {
-                lol();
-            }
-            Err(_) => {
-                wut();
-            }
-        }
-    }
-}
+    let ints: [*const [usize]; 1] = unsafe { mem::transmute(ptrs) };
 
-fn lol() {
-    println!("lol");
-}
-
-fn wut() {
-    println!("wut");
+    let ptr = (&raw const ints[0]).wrapping_byte_add(mem::size_of::<*const ()>()).cast::<&i32>();
+    let _val = unsafe { *ptr.read() };
 }

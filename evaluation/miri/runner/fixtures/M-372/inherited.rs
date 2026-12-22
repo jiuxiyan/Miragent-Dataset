@@ -1,1 +1,1 @@
-#[test]fn repaired_entry_completes(){main();}#[test]fn repeated_entries(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let mut x=7u16;let p=&mut x as*mut u16;unsafe{*p=8};assert_eq!(x,8);}
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){for x in [-1i32,0,42]{let r=&x;assert_eq!(*r,x);}}
