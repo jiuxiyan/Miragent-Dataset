@@ -4,12 +4,12 @@
   "exported": 841,
   "legacy_files": 818,
   "passed": true,
-  "private_fragments": 12260,
-  "private_rust_files": 7365,
+  "private_fragments": 12410,
+  "private_rust_files": 7410,
   "published": 47,
-  "scan_inputs": "9216861ed08d02b46604c46972b25e4f2ab695eec0253b39779e0c76a871d40f",
+  "scan_inputs": "3cbde34932c32fcfbf856f18f03468055443559c117d2b709062063037ba8127",
   "unresolved_hits": 0,
-  "upstream_only": 63,
+  "upstream_only": 64,
   "value_patterns": 609,
   "visible_requirements": 409
 }
