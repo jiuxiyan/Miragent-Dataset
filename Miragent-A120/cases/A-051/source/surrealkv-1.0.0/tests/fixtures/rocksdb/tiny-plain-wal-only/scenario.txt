@@ -1,3 +1,0 @@
-24 keys, unversioned, killed before any flush (test fixture)
-versioned=false
-keys=24

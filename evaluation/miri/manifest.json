@@ -1,0 +1,16 @@
+{
+  "admitted": 407,
+  "evidence": {
+    "dual": 82,
+    "specified": 325
+  },
+  "formal": "afa8de72ddec383593e59c5f77692ca06b0947496994c9f396aa54aeda5569ea",
+  "groups": 406,
+  "inputs": "14ae215a5554e467c3fe7d6315de587e0adcccd09110c04f245b8697b87faed1",
+  "requirements": 862,
+  "schema": "miragent-miri-407/1",
+  "tasks": 407,
+  "tools": "c18b3687d1162d2a6b8ff963e538852bff2f0c7cd7a4d956f1df7021a73157f2",
+  "ui": 455,
+  "upstream": "2cab98f640cf916892286079ba58949d71fc639b"
+}

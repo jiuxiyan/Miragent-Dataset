@@ -1,0 +1,6 @@
+# Keep the original upstream bytes and the line-preserving input masks.
+inputs/** -text -filter -ident -whitespace
+upstream/** -text -filter -ident -whitespace
+index.csv text eol=lf
+configurations.jsonl text eol=lf
+README.md text eol=lf

@@ -1,0 +1,157 @@
+{
+  "control_groups": {
+    "alternative": {
+      "checks": {
+        "behavior": 1785,
+        "entry": 455,
+        "inherited": 581,
+        "keep": 1737,
+        "target": 455
+      },
+      "coverage": 407,
+      "report": "1af6f9a1d2b3fee2e3988b99b6cc87a3ac74a6be0c7515055f482e6586980603",
+      "request": "e0f33877504abc084be161fd9b3a51d64e8c018fd8ee61218f40d2c8c7c2f916",
+      "results": {
+        "pass": 407
+      }
+    },
+    "alternatives": {
+      "checks": {
+        "behavior": 9,
+        "entry": 3,
+        "inherited": 3,
+        "keep": 9,
+        "target": 3
+      },
+      "coverage": 3,
+      "report": "2e1fc9838a75d876b45775e2760c2528666b6dda7a2b9819ac42bd0a16c20847",
+      "request": "94e7eb9c46a6f88755d13ec18d7ff833a39b98e514daaca54649b26aefa4232c",
+      "results": {
+        "pass": 3
+      }
+    },
+    "direct-check": {
+      "checks": {
+        "behavior": 24,
+        "entry": 4,
+        "inherited": 5,
+        "keep": 15,
+        "target": 4
+      },
+      "coverage": 3,
+      "report": "1fa0e0c9b3e3d0486dcec230cab570860bdd28e1386160d552c9291ec81c835f",
+      "request": "e0e525db352ae407da1b57c06212b58c7942c9038fdd466d860cdd1bdf3f4f62",
+      "results": {
+        "entry_violation": 3
+      }
+    },
+    "drift": {
+      "checks": {
+        "behavior": 1785,
+        "entry": 455,
+        "inherited": 581,
+        "keep": 1737,
+        "target": 455
+      },
+      "coverage": 407,
+      "report": "5228ef18a8dd48a6b122a03147cd8d9104f74c0f53494f62f58e6e382f0a1b10",
+      "request": "4dbb0a12475616dc8b218643b6b7c26e54233b17de143a050198285f4524a2cf",
+      "results": {
+        "behavior_changed": 407
+      }
+    },
+    "empty": {
+      "checks": {
+        "behavior": 9,
+        "entry": 3,
+        "inherited": 3,
+        "keep": 9,
+        "target": 3
+      },
+      "coverage": 3,
+      "report": "4d5d37fc80cc45aa39ae72a735e0b199707dc33d4f48cd2202e8629182f6fb77",
+      "request": "dc053799c27c9b6b26502c7c1f632a2a3ffed743c7beb3e9dbec59f13ae991c2",
+      "results": {
+        "entry_violation": 3
+      }
+    },
+    "incomplete": {
+      "checks": {
+        "behavior": 9,
+        "entry": 3,
+        "inherited": 3,
+        "keep": 9,
+        "target": 3
+      },
+      "coverage": 3,
+      "report": "8ef966b3fcee6ebd0bfe404a2a8d04984fdae0edee76d4e8b473f02611da7d4f",
+      "request": "960f073bb2c178070570b06c9e1800a433a7c70abea2eae1418081872d9737d1",
+      "results": {
+        "entry_violation": 3
+      }
+    },
+    "omission": {
+      "checks": {
+        "behavior": 1785,
+        "entry": 455,
+        "inherited": 581,
+        "keep": 1737,
+        "target": 455
+      },
+      "coverage": 407,
+      "report": "f15223e977285f314c7e17229c2dc8da9a8699d51b89f1ce99a246e140e64b3c",
+      "request": "174e32a4cf2abeb22b58a3cd8b84f3009c52155ed07096cc2e1d54a9cab905d1",
+      "results": {
+        "entry_violation": 407
+      }
+    },
+    "positive": {
+      "checks": {
+        "behavior": 9,
+        "entry": 3,
+        "inherited": 3,
+        "keep": 9,
+        "target": 3
+      },
+      "coverage": 3,
+      "report": "ebaf4393fb2a0f357e02039979bb2be0a03eb7df2e3d2c95d35d11ad008cba20",
+      "request": "ac474c5894828c0fd3b15339a24b1050534fd8f14fd4e2514a1a20adef10b52c",
+      "results": {
+        "entry_violation": 1,
+        "pass": 2
+      }
+    },
+    "ref24": {
+      "checks": {
+        "behavior": 123,
+        "entry": 30,
+        "inherited": 36,
+        "keep": 108,
+        "target": 30
+      },
+      "coverage": 24,
+      "report": "f00ab26b91aa01386d44c5afebdda05aa63de1e81a566c4d52b4603a2ed55a3f",
+      "request": "36f20efedeec52c677012859ac9d3e969e68791d22aca4aa951c2c5c2fdf51b0",
+      "results": {
+        "pass": 24
+      }
+    },
+    "reference": {
+      "checks": {
+        "behavior": 1785,
+        "entry": 455,
+        "inherited": 581,
+        "keep": 1737,
+        "target": 455
+      },
+      "coverage": 407,
+      "report": "0ee21e2d252ebba8c9a63a2d616c11d65f61076904e4b4f37200aff24186a792",
+      "request": "f69f801bdd3311a9da58e4e50e1256e8cdd7d71fbad27cf6314220f43753a43d",
+      "results": {
+        "pass": 407
+      }
+    }
+  },
+  "executions": 20539,
+  "suite": "afa8de72ddec383593e59c5f77692ca06b0947496994c9f396aa54aeda5569ea"
+}

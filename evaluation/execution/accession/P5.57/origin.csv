@@ -1,7 +1,0 @@
-﻿a_id,original_batch,metadata_pointers,manifest_links,index_links,unclassified_pointers,direct_only,nested_only,both,delivery_record,exact_csv,subset_csv,subset_json,source_confirmations,missing_index,dedup_only,indirect,variant_rows,other_matching_rows,related,other_json,nested_csv,evidence_digest
-A-002,B20261016-086,63,62,1,0,13,1,49,1,2,2,0,2,1,1,1,0,0,,3,6,9d4680faf5da861e0bd22321dc1059a82855b461a199a0ed5c1e6a5239cf722f
-A-004,B20261017-087,63,62,1,0,13,1,49,1,2,2,1,2,1,1,2,0,0,,5,6,f58f695a9785e5821ef9ad34ac961af982c7a227b33c86e802522e3a0a0241df
-A-028,B20261014-081,63,62,1,0,13,1,49,1,2,2,0,2,1,1,3,0,0,,5,6,797e24c7988e8462d56c52790cc186cb4aa81b52600e7171caa9389e9da58a06
-A-039,B20261014-082,63,62,1,0,13,1,49,1,2,2,0,2,1,1,1,0,126,A-040 A-041,3,6,d2a997f6077ebff6829f2244e7636cd7cfe00d94fcf074d4d537e4d38add2b69
-A-040,B20261015-083,63,62,1,0,13,1,49,1,2,2,1,2,1,1,1,0,126,A-039 A-041,4,6,923c6aa506d323de3d1baf40e5ee805b4202eb8cf7bd28948a2efb2a1d2af896
-A-041,B20261015-084,63,62,1,0,13,1,49,1,2,2,0,2,1,1,1,0,126,A-039 A-040,3,6,41599f85e86d12cf574540523f0c83a4e6b9408b5591a242f7adf715f3520e74

@@ -1,7 +1,0 @@
-﻿a_id,scenario_id,role,configurations,observations,evidence
-A-007,A-007-H59-01,target,debug release,archived old_runtime_flag / reference_normal,history.csv
-A-019,A-019-H59-01,target,debug release,archived old_runtime_flag / reference_compile_rejection,history.csv
-A-029,A-029-H59-01,target,SB TB,archived old_runtime_flag / reference_compile_rejection,history.csv
-A-076,A-076-H59-01,target,SB TB,archived old_runtime_flag / reference_compile_rejection; one old process record incomplete,history.csv
-A-076,A-076-H59-02,target,SB TB,archived old_runtime_flag / reference_compile_rejection,history.csv
-A-076,A-076-H59-03,target,SB TB,archived old_runtime_flag / reference_compile_rejection,history.csv

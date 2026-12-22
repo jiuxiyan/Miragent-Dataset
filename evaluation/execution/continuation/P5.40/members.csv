@@ -1,7 +1,0 @@
-﻿group,a_id,track,technical,usage,handoff,signed,state,needs,unblocks,technical_batch
-A-119,A-119,compile,True,unknown,none,False,hold,整组用途、真实交接、独立决定,A-119,40A
-A-075,A-075,compile,True,unknown,none,False,hold,整组用途、真实交接、独立决定,A-075,40A
-A-082,A-082,compile,True,unknown,none,False,hold,整组用途、真实交接、独立决定,A-082,40A
-A-061,A-061,runtime,False,unknown,none,False,hold,整组用途、本题有效处置、另补运行期技术证据,A-078,44A
-A-061,A-078,compile,True,unknown,none,False,hold,整组用途、真实交接、独立决定,A-078,40A
-A-061,A-094,runtime,False,unknown,none,False,hold,整组用途、本题有效处置、另补运行期技术证据,A-078,43A

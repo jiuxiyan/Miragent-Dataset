@@ -3,18 +3,35 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rw119 import splits, delivery
-from rw119.common import (DELIVERY, Snapshot, csvbytes, ids, index, mark, read, records, sha, table,
-                          verify_files)
+from rw119 import splits, delivery, fr7, projection
+from rw119.common import DELIVERY, csvbytes, ids, mark, read, sha
 
 
 class Delivery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.snapshot = Snapshot()
-        cls.rows = splits.maps(cls.snapshot)
+        cls.rows = splits.maps()
+
+    def test_changed_public_data(self):
+        mask = fr7.masks('A-001')
+        archive = projection.SOURCES / projection.archives()['A-001']
+        visible = projection.INPUTS / 'A-001' / next(iter(mask['masks']))
+        for selected in (archive, visible):
+            with patch.object(projection, 'read', lambda p: read(p) + (b' ' if p == selected else b'')):
+                with self.assertRaises(ValueError):
+                    projection.project(mask)
+
+    def test_only_archive_path_can_be_migrated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp).resolve() / DELIVERY.name
+            folder.mkdir()
+            changed = read(DELIVERY / 'tasks.jsonl').replace(b'"A-001"', b'"A-002"', 1)
+            (folder / 'tasks.jsonl').write_bytes(changed)
+            with self.assertRaises(ValueError):
+                delivery.original_table(folder)
 
     def test_split_transitivity_and_closure(self):
         assignment = {i: str(v['fold']) for i, v in self.rows.items()}
@@ -38,7 +55,7 @@ class Delivery(unittest.TestCase):
                             base[:-1] + [dict(a_id=base[-1]['a_id'], split='')]):
                 path.write_bytes(csvbytes(invalid))
                 with self.assertRaises(ValueError):
-                    splits.external(self.snapshot, path, 'crate')
+                    splits.external(path, 'crate')
 
     def test_export_isolated_and_no_clobber(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -60,33 +77,6 @@ class Delivery(unittest.TestCase):
                 self.assertEqual(mark(files), catalog[i]['visible_sha256'])
             with self.assertRaises(ValueError):
                 delivery.export(out, ['A-001'])
-
-    def test_delivery_changes_are_rejected(self):
-        expected = delivery.catalog(self.snapshot)
-        verify_files(DELIVERY, expected)
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp).resolve()
-            for name, data in expected.items():
-                file = root / name
-                file.write_bytes(data + b' ')
-                with self.assertRaises(ValueError):
-                    verify_files(root, {name: data})
-
-    def test_revision_lineage_and_no_ghost_receipt(self):
-        current = index(table(DELIVERY / 'requirements.csv'), 'binding')
-        before = index(self.snapshot.reqs, 'binding')
-        changed = [q for b, q in current.items() if q['candidate_evidence'] != before[b]['candidate_evidence']]
-        self.assertEqual(sorted(q['a_id'] for q in changed), ['A-029'] * 2 + ['A-033'] + ['A-036'] * 4)
-        live = index(table(delivery.EVIDENCE / 'receipts.csv'), 'digest')
-        self.assertEqual(len(live), 3063)
-        for i in self.snapshot.l:
-            for row in self.snapshot.configs[i]:
-                for k in ('old_evidence', 'candidate_evidence'):
-                    self.assertEqual(live[row[k]]['a_id'], i)
-        auxiliary = ids(delivery.EVIDENCE / 'auxiliary.jsonl')
-        changed, = records(delivery.EVIDENCE / 'supersessions.jsonl')
-        self.assertNotIn(changed['old'], live)
-        self.assertIn(changed['current'], auxiliary['L-032']['supporting'])
 
 
 if __name__ == '__main__':

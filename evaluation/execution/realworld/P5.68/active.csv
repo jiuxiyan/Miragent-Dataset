@@ -1,5 +1,0 @@
-﻿a_id,case_id,track,isolation_group,crate,old_version,reference_version,source_kind,primary,admitted,internal_technical,independent_approval,row_sha256
-A-119,MRG-CRATES-BYTEMUCK-0001,compile,A-119,bytemuck,1.6.3,1.7.0,project,check_pass,True,True,False,abf7fb07f0538643117d08377df6d9d5ba5e83714f8f4f6e0bbb29788b53efd6
-A-075,MRG-CRATES-CONQUERONCE-0001,compile,A-075,conquer-once,0.3.1,0.3.2,project,check_pass,True,True,False,acef0e296bda56af993e09b8f2bcf3b57421ac7318e150c68d0526bc0957b316
-A-082,MRG-CRATES-METRICSUTIL-0001,compile,A-082,metrics-util,0.6.2,0.7.0,project,check_pass,True,True,False,691b6ae66e27abcd5266fcb0545c97fc429ac3882133c10f29d4e7f36208d5d0
-A-078,MRG-CRATES-FUTURESUTIL-0001,compile,A-061,futures-util,0.3.6,0.3.7,project,blocked,True,True,False,ed5c95f5fa5d04777ead177e25e37d8b6ebff7b8172d122b74d9b46a1b6d2c41

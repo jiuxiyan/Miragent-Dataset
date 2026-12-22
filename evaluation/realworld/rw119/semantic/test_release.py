@@ -11,7 +11,7 @@ from rw119.common import DELIVERY, ids, index, mark, packed, read, sha, table
 from rw119.semantic import acceptance, scoring
 from rw119.semantic.release import RELEASE, FR7, PIN, fr, registry, sc
 from rw119.semantic.scoring import Round, native_route, native_status
-from test_fr7 import fixture
+from rw119.test_fr7 import fixture
 
 
 def envelope(rows):
@@ -97,14 +97,23 @@ class Release(unittest.TestCase):
 
     def test_all_routes(self):
         # The historical fixture appends one space inside an editable line. It never runs anything.
-        rnd = Round(envelope([fixture(t) for t in self.parent.values()]))
+        records = envelope([fixture(t) for t in self.parent.values()])
+        rnd = Round(dict(records, run=mark('fr-7/offline-tests')))
         report = rnd.audit(rnd.request)
         self.assertEqual((report['verified'], report['executions']), (119, 0))
         self.assertEqual(sum(v['required'] for v in report['bindings']), 575)
         self.assertEqual(sum(v['subchecks'] for v in report['bindings']), 251)
         self.assertEqual({v['trial'] for v in report['bindings']}, {v['id'] for v in rnd.bound.values()})
         self.assertTrue(all(rnd.bound[i]['id'] != rnd.states[i]['id'] for i in rnd.bound))
-        self.assertEqual(len(rnd.score()['unresolved']), 119)
+        result = rnd.score()
+        self.assertEqual(len(result['unresolved']), 119)
+        # Byte-level baselines from the 58efa1a public CLI on these synthetic histories.
+        self.assertEqual(sha(packed(rnd.request)),
+                         'dbc463718d1a6bf60791aa865120b5c0fd58c03d79427db05ce80d31aab2b633')
+        self.assertEqual(sha(packed(report)),
+                         '73c9729f9c35066847dbc0aaac4aac87976a5c69d7e7b2c47d4387d8e460b512')
+        self.assertEqual(sha(packed(result)),
+                         '289ea054f13abdc31e6fd3a5a59aaa7e7c6e951b0113f138f29aba852f1a931b')
 
     def test_suite_and_request_not_interchangeable(self):
         with self.assertRaises(ValueError):

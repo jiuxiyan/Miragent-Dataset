@@ -1,5 +1,0 @@
-[source.crates-io]
-replace-with = "vendored-sources"
-
-[source.vendored-sources]
-directory = "/home/ida/sessions/30918030/output/miragent/batch-20261119-203/acquisition/vendors/bytestruct"

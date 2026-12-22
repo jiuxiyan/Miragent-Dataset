@@ -1,9 +1,10 @@
 """Build method-only source views from pinned archives. Never extract or run a crate."""
 import io
+from functools import lru_cache
 import re
 import tarfile
 from pathlib import Path, PurePosixPath
-from .common import ROOT, SCORING, check, ids, jsonlines, load, mark, read, sha, verify_files
+from .common import DELIVERY, INPUTS, SOURCES, check, ids, mark, read, sha
 
 SCOPE = 'miragent-repair-fr-1'
 TEST_FILE = re.compile(r'(^|/)(?:tests?|benches?|examples?|fixtures?|test_data)(?:/|\.rs$|_)|_tests?\.rs$')
@@ -22,14 +23,17 @@ def library(name):
     return (name.startswith('src/') or name == 'lib.rs') and name.endswith('.rs') and safe_name(name)
 
 
+@lru_cache(maxsize=1)
+def archives():
+    return {i: Path(t['archive']).name for i, t in ids(DELIVERY / 'tasks.jsonl').items()}
+
+
 def package(i, archive_hash, tree_hash):
-    check(re.fullmatch('[AL]-[0-9]{3}', i), 'unknown ID')
-    path = ROOT / ('Miragent-A120' if i.startswith('A') else 'Miragent-L62') / 'cases' / i
-    card = load(path / 'task.json')
-    file = card['source_archive']
-    check(card['a_id'] == i and safe_name(file) and file.startswith('source/'), 'package route ' + i)
-    data = read(path / file)
-    check(sha(data) == archive_hash == card['source_sha256'], 'archive ' + i)
+    check(re.fullmatch('[AL]-[0-9]{3}', i) and i in archives(), 'unknown ID')
+    file = archives()[i]
+    check(safe_name(file) and file.endswith('.crate'), 'archive name ' + i)
+    data = read(SOURCES / file)
+    check(sha(data) == archive_hash, 'archive ' + i)
     tree, content = {}, {}
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
         for member in tar:
@@ -81,76 +85,15 @@ def hide(body, spans):
     return bytes(out)
 
 
-def legacy(body, parser):
-    """Redact comments and annotated tests. The generated mask is portable without the parser."""
-    tree = parser.parse(body)
-    spans = []
-
-    def mark_node(node):
-        spans.append((node.start_byte, node.end_byte))
-
-    todo = [tree.root_node]
-    while todo:
-        node = todo.pop()
-        if node.type in ('line_comment', 'block_comment'):
-            mark_node(node)
-            continue
-        if node.type in ('attribute_item', 'inner_attribute_item'):
-            text = re.sub(rb'\s+', b'', node.text)
-            if re.search(rb'^#!?\[(?:doc\b|cfg_attr\(docsrs)', text):
-                mark_node(node)
-            if re.search(rb'^#\[(?:(?:\w+::)*(?:test|bench)\b|cfg\((?:test\b|any\([^)]*\btest\b))', text):
-                last = node.next_named_sibling
-                while last and last.type in ('attribute_item', 'line_comment', 'block_comment'):
-                    last = last.next_named_sibling
-                check(last is not None, 'unattached test attribute')
-                spans.append((node.start_byte, last.end_byte))
-        if node.type == 'mod_item':
-            name = node.child_by_field_name('name')
-            if name and re.fullmatch(rb'(tests?|bench(es)?|test_\w+)', name.text):
-                mark_node(node)
-        todo.extend(node.named_children)
-    out = bytearray(body)
-    for a, b in spans:
-        out[a:b] = re.sub(rb'[^\r\n]', b' ', body[a:b])
-    return b'\n'.join(re.sub(rb'[^\r]', b' ', x) if FORBIDDEN.search(x) else x for x in bytes(out).split(b'\n'))
-
-
-def build_masks(s, controlled):
-    # Only maintainers rebuilding the initial mask need tree-sitter. Consumers use the checked ranges.
-    from tree_sitter import Language, Parser
-    import tree_sitter_rust
-    parser = Parser(Language(tree_sitter_rust.language()))
-    rows = []
-    for i in s.all:
-        f = s.formal[i]
-        archive, old = f['original_archive'], f['original_tree']
-        _, originals = package(i, archive, old)
-        if i in s.a:
-            location = controlled / 'repair-evaluation/inputs' / i
-            expected = load(location / 'boundary.json')
-            check(mark(expected) == s.old_suite[i]['input'], 'original projection ' + i)
-            visible = {n: read(location / n) for n in expected['files'] if library(n)}
-        else:
-            visible = {n: legacy(body, parser) for n, body in originals.items() if not TEST_FILE.search(n)}
-            visible = {n: b for n, b in visible.items() if b.strip()}
-        boundary = view(i, archive, old, originals, visible)
-        if i in s.a:
-            check(boundary == expected, 'A boundary ' + i)
-        masks = {}
-        for n, b in visible.items():
-            src = originals[n]
-            masks[n] = [list(m.span()) for m in MASK.finditer(b) if m.group() != src[m.start():m.end()]]
-            check(hide(src, masks[n]) == b, 'irreversible projection ' + i)
-        rows.append(dict(a_id=i, archive=archive, old=old, input=mark(boundary),
-                         content=boundary['content'], masks=masks))
-    return {'masks.jsonl': jsonlines(rows)}
-
-
 def project(row):
     i = row['a_id']
     tree, raw = package(i, row['archive'], row['old'])
-    visible = {n: hide(raw[n], spans) for n, spans in row['masks'].items()}
+    visible = {}
+    for n, spans in row['masks'].items():
+        check(library(n) and n in raw, 'unknown source ' + i)
+        body = read(INPUTS / i / n)
+        check(body == hide(raw[n], spans), 'input differs from frozen projection ' + i)
+        visible[n] = body
     boundary = view(i, row['archive'], row['old'], raw, visible)
     check(mark(boundary) == row['input'] and row['content'] == boundary['content'], 'edit scope ' + i)
     if i.startswith('L'):
@@ -161,20 +104,3 @@ def project(row):
         at = raw[name].rfind(b'#[cfg(test)]')
         check(at >= 0 and not visible[name][at:].strip(), 'unprotected internal checks')
     return boundary, visible, tree, raw
-
-
-def verify(s, controlled=None, create=False):
-    if controlled:
-        verify_files(SCORING, build_masks(s, controlled.resolve()), create)
-    rows = ids(SCORING / 'masks.jsonl')
-    check(sorted(rows) == s.all, 'projection scope')
-    for i, row in rows.items():
-        check(row['archive'] == s.inputs[i]['source_sha256'] and row['old'] == s.formal[i]['original_tree'],
-              'projection origin ' + i)
-        boundary = project(row)[0]
-        if i in s.a:
-            check(mark(boundary) == s.old_suite[i]['input'], 'A input ' + i)
-        else:
-            check(all(boundary['files'][p]['editable'] for p in s.admitted[i]['repair']['files']),
-                  'repair file out of scope ' + i)
-    return rows

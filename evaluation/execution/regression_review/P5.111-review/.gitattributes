@@ -1,2 +1,0 @@
-# Preserve the archived digest inputs byte for byte on all checkouts.
-evidence/** -text

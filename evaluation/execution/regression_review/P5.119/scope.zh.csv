@@ -1,3 +1,0 @@
-层,包,文件,修订依据,说明
-被评测库,simd-json-derive 0.11.0,src/impls/collections.rs,8582f698560e2ade674269d7e5cbc2f5b6e25d65538d272487b6071581f66273,维护补丁 r0（P5.105）：Vec 只在前缀全部解码后才扩展长度。
-派生依赖,simd-json-derive-int 0.11.0,src/deserialize.rs,db82f5656765293806728df1b87defe9fa16a4744545458a62d683797c1fb5ad,本阶段：命名字段结构体的生成代码改为先持有各字段的解码值、再用结构体字面量构造，不再对未初始化的整体取引用；做法取自上游 0.12.0。

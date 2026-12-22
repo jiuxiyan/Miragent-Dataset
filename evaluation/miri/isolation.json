@@ -1,0 +1,16 @@
+{
+  "exact_file_matches": 0,
+  "inputs": 837,
+  "legacy_files": 814,
+  "passed": true,
+  "private_fragments": 13527,
+  "private_rust_files": 7878,
+  "published": 1727,
+  "scan_inputs": "d19e99cddc5c5d204e9bd09eceb82f9f0297a7952a0381ac50a03784c7a30a2a",
+  "unresolved_hits": 0,
+  "upstream_files": 869,
+  "upstream_only": 68,
+  "value_patterns": 609,
+  "verified_originals": 1276,
+  "visible_tasks": 407
+}

@@ -1,9 +1,0 @@
-[package]
-name = "b175-panic-front-033"
-version = "0.1.0"
-edition = "2021"
-publish = false
-
-[dependencies.array-queue]
-package = "array-queue"
-path = "/home/ida/sessions/30918030/output/miragent/batch-20261117-175/cases/sources/array-queue-0.3.3/array-queue-0.3.3"

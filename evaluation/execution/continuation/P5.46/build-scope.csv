@@ -1,5 +1,0 @@
-﻿a_id,primary_client_checks,primary_runs,registry_normals,views,explanation,independent_disposition,formal_credit
-A-072,8,0,8,4,路径依赖的构建检查未通过，注册表依赖的正常对照另列,pending,0
-A-093,8,0,0,4,主工具链已移除旧特性。内联与直接清单的版本归属分开核定,pending,0
-A-105,8,0,0,4,历史语法不被主工具链接受。仍需能对应原工程的版本依据,pending,0
-A-107,8,0,0,4,两端库均受当前编译检查限制，保留原检查强度和独立目标范围,pending,0

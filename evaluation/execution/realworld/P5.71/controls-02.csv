@@ -1,3 +1,0 @@
-﻿a_id,purpose,coverage,profile,adapter,client,expected,round
-A-062,驻留表存入普通单词后检索,normal,main,,c7908237353c37217a91fe9894f9541b221be7bc9af3717e20aca2035bf01d45,c8b2b6ac2e8dc134a11bd1c78d8e43b4d57e6a3ff77b1346d98e5071ceeb0ecf,02
-A-093,装箱后读取一个整数,normal,historical_llvm,,96f48f8610d5d21d9f77097ddded467da571e252a94f1e273be153adaf2abdf9,7ee29791fc17e986b97128845622b077fb45e349fdb80523fac9dba879b4ad60,02

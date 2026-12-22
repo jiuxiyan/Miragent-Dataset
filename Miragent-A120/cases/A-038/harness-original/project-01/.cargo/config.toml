@@ -1,8 +1,0 @@
-[net]
-offline = true
-
-[source.crates-io]
-replace-with = "b199-vendor"
-
-[source.b199-vendor]
-directory = "/tmp/miragent-b199-vendor/vendor-imageproc-0.26.1"

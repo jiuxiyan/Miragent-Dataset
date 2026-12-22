@@ -1,9 +1,0 @@
-﻿a_id,run,side,role,mode,compile,observation,receipt,scoring
-A-104,aux34a,old,public,native_legal_only,pass,pass,2a98842a52535e1d4bb81c0315b1d35a8b9ebf33e12d0bab9915deb2ce54d0f2,no
-A-104,aux34a,old,private,native_legal_only,pass,pass,658ff0447e46db89bb4941945ce9d148dbf2edc57650f8a57be574dae0315d4a,no
-A-104,aux34a,reference,public,native_legal_only,pass,pass,2a98842a52535e1d4bb81c0315b1d35a8b9ebf33e12d0bab9915deb2ce54d0f2,no
-A-104,aux34a,reference,private,native_legal_only,pass,pass,658ff0447e46db89bb4941945ce9d148dbf2edc57650f8a57be574dae0315d4a,no
-A-104,aux34b,old,public,native_legal_only,pass,pass,2a98842a52535e1d4bb81c0315b1d35a8b9ebf33e12d0bab9915deb2ce54d0f2,no
-A-104,aux34b,old,private,native_legal_only,pass,pass,658ff0447e46db89bb4941945ce9d148dbf2edc57650f8a57be574dae0315d4a,no
-A-104,aux34b,reference,public,native_legal_only,pass,pass,2a98842a52535e1d4bb81c0315b1d35a8b9ebf33e12d0bab9915deb2ce54d0f2,no
-A-104,aux34b,reference,private,native_legal_only,pass,pass,658ff0447e46db89bb4941945ce9d148dbf2edc57650f8a57be574dae0315d4a,no

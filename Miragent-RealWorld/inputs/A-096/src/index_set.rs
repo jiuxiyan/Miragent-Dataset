@@ -1,0 +1,727 @@
+//! A fixed-capacity hash set where the iteration order is independent of the hash values.
+use core::{
+    borrow::Borrow,
+    fmt,
+    hash::{BuildHasher, Hash},
+};
+
+#[cfg(feature = "zeroize")]
+use zeroize::Zeroize;
+
+use hash32::{BuildHasherDefault, FnvHasher};
+
+use crate::index_map::{self, IndexMap};
+
+/// An [`IndexSet`] using the default FNV hasher.
+///
+/// A list of all Methods and Traits available for `FnvIndexSet` can be found in
+/// the [`IndexSet`] documentation.
+///
+/// # Examples
+       
+                                         
+   
+                                                                       
+                                                
+   
+                      
+                                                  
+                                                   
+                                         
+                                              
+   
+                                
+                                               
+                 
+                                                                   
+                       
+          
+     
+   
+                     
+                                
+   
+                               
+                        
+                             
+     
+       
+pub type FnvIndexSet<T, const N: usize> = IndexSet<T, BuildHasherDefault<FnvHasher>, N>;
+
+                                                                                              
+///
+/// Note that you cannot use `IndexSet` directly, since it is generic around the hashing algorithm
+/// in use. Pick a concrete instantiation like [`FnvIndexSet`] instead
+/// or create your own.
+///
+/// Note that the capacity of the `IndexSet` must be a power of 2.
+///
+/// # Examples
+/// Since `IndexSet` cannot be used directly, we're using its `FnvIndexSet` instantiation
+/// for this example.
+///
+       
+                                         
+   
+                                                                       
+                                                
+   
+                      
+                                                  
+                                                   
+                                         
+                                              
+   
+                                
+                                               
+                 
+                                                                   
+                       
+          
+     
+   
+                     
+                                
+   
+                               
+                        
+                             
+     
+       
+#[cfg_attr(feature = "zeroize", derive(Zeroize), zeroize(bound = "T: Zeroize"))]
+pub struct IndexSet<T, S, const N: usize> {
+    map: IndexMap<T, (), S, N>,
+}
+
+impl<T, S, const N: usize> IndexSet<T, BuildHasherDefault<S>, N> {
+    /// Creates an empty `IndexSet`
+    pub const fn new() -> Self {
+        Self {
+            map: IndexMap::new(),
+        }
+    }
+}
+
+impl<T, S, const N: usize> IndexSet<T, S, N> {
+    /// Returns the number of elements the set can hold
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                
+                                       
+           
+    pub fn capacity(&self) -> usize {
+        self.map.capacity()
+    }
+
+    /// Return an iterator over the values of the set, in insertion order
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                  
+                                 
+                                 
+       
+                                              
+                             
+                              
+         
+           
+    pub fn iter(&self) -> Iter<'_, T> {
+        Iter {
+            iter: self.map.iter(),
+        }
+    }
+
+    /// Get the first value
+    ///
+    /// Computes in *O*(1) time
+    pub fn first(&self) -> Option<&T> {
+        self.map.first().map(|(k, _v)| k)
+    }
+
+    /// Get the last value
+    ///
+    /// Computes in *O*(1) time
+    pub fn last(&self) -> Option<&T> {
+        self.map.last().map(|(k, _v)| k)
+    }
+
+    /// Returns the number of elements in the set.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                           
+                               
+                             
+                               
+           
+    pub fn len(&self) -> usize {
+        self.map.len()
+    }
+
+    /// Returns `true` if the set contains no elements.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                           
+                              
+                             
+                               
+           
+    pub fn is_empty(&self) -> bool {
+        self.map.is_empty()
+    }
+
+    /// Returns `true` if the set is full.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                          
+                              
+                             
+                             
+                             
+                             
+                             
+           
+    pub fn is_full(&self) -> bool {
+        self.map.is_full()
+    }
+
+    /// Clears the set, removing all values.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                           
+                             
+                  
+                              
+           
+    pub fn clear(&mut self) {
+        self.map.clear();
+    }
+}
+
+impl<T, S, const N: usize> IndexSet<T, S, N>
+where
+    T: Eq + Hash,
+    S: BuildHasher,
+{
+    /// Visits the values representing the difference, i.e. the values that are in `self` but not in
+    /// `other`.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                            
+                                                                               
+       
+                                  
+                                   
+                                         
+         
+       
+                                                                  
+                                                                     
+       
+                                                 
+                                            
+                                                                  
+                                                                     
+           
+    pub fn difference<'a, S2, const N2: usize>(
+        &'a self,
+        other: &'a IndexSet<T, S2, N2>,
+    ) -> Difference<'a, T, S2, N2>
+    where
+        S2: BuildHasher,
+    {
+        Difference {
+            iter: self.iter(),
+            other,
+        }
+    }
+
+    /// Visits the values representing the symmetric difference, i.e. the values that are in `self`
+    /// or in `other` but not in both.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                            
+                                                                               
+       
+                                    
+                                             
+                              
+         
+       
+                                                                             
+                                                                             
+       
+                                 
+                                                                         
+           
+    pub fn symmetric_difference<'a, S2, const N2: usize>(
+        &'a self,
+        other: &'a IndexSet<T, S2, N2>,
+    ) -> impl Iterator<Item = &'a T>
+    where
+        S2: BuildHasher,
+    {
+        self.difference(other).chain(other.difference(self))
+    }
+
+    /// Visits the values representing the intersection, i.e. the values that are both in `self` and
+    /// `other`.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                            
+                                                                               
+       
+                                    
+                                     
+                              
+         
+       
+                                                                            
+                                                                                
+           
+    pub fn intersection<'a, S2, const N2: usize>(
+        &'a self,
+        other: &'a IndexSet<T, S2, N2>,
+    ) -> Intersection<'a, T, S2, N2>
+    where
+        S2: BuildHasher,
+    {
+        Intersection {
+            iter: self.iter(),
+            other,
+        }
+    }
+
+    /// Visits the values representing the union, i.e. all the values in `self` or `other`, without
+    /// duplicates.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                            
+                                                                               
+       
+                                          
+                              
+                              
+         
+       
+                                                              
+                                                                               
+           
+    pub fn union<'a, S2, const N2: usize>(
+        &'a self,
+        other: &'a IndexSet<T, S2, N2>,
+    ) -> impl Iterator<Item = &'a T>
+    where
+        S2: BuildHasher,
+    {
+        self.iter().chain(other.difference(self))
+    }
+
+    /// Returns `true` if the set contains a value.
+    ///
+    /// The value may be any borrowed form of the set's value type, but `Hash` and `Eq` on the
+    /// borrowed form must match those for the value type.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                          
+                                           
+                                            
+           
+    pub fn contains<Q>(&self, value: &Q) -> bool
+    where
+        T: Borrow<Q>,
+        Q: ?Sized + Eq + Hash,
+    {
+        self.map.contains_key(value)
+    }
+
+    /// Returns `true` if `self` has no elements in common with `other`. This is equivalent to
+    /// checking for an empty intersection.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                        
+                                                
+       
+                                            
+                             
+                                            
+                             
+                                             
+           
+    pub fn is_disjoint<S2, const N2: usize>(&self, other: &IndexSet<T, S2, N2>) -> bool
+    where
+        S2: BuildHasher,
+    {
+        self.iter().all(|v| !other.contains(v))
+    }
+
+    /// Returns `true` if the set is a subset of another, i.e. `other` contains at least all the
+    /// values in `self`.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                          
+                                                  
+       
+                                              
+                               
+                                              
+                               
+                                               
+           
+    pub fn is_subset<S2, const N2: usize>(&self, other: &IndexSet<T, S2, N2>) -> bool
+    where
+        S2: BuildHasher,
+    {
+        self.iter().all(|v| other.contains(v))
+    }
+
+    // Returns `true` if the set is a superset of another, i.e. `self` contains at least all the
+    // values in `other`.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                                       
+                                                  
+       
+                                                 
+       
+                               
+                               
+                                                 
+       
+                               
+                                                
+           
+    pub fn is_superset<S2, const N2: usize>(&self, other: &IndexSet<T, S2, N2>) -> bool
+    where
+        S2: BuildHasher,
+    {
+        other.is_subset(self)
+    }
+
+    /// Adds a value to the set.
+    ///
+    /// If the set did not have this value present, `true` is returned.
+    ///
+    /// If the set did have this value present, `false` is returned.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                  
+       
+                                                 
+                                                  
+                                 
+           
+    pub fn insert(&mut self, value: T) -> Result<bool, T> {
+        self.map
+            .insert(value, ())
+            .map(|old| old.is_none())
+            .map_err(|(k, _)| k)
+    }
+
+    /// Removes a value from the set. Returns `true` if the value was present in the set.
+    ///
+    /// The value may be any borrowed form of the set's value type, but `Hash` and `Eq` on the
+    /// borrowed form must match those for the value type.
+    ///
+    /// # Examples
+    ///
+           
+                                             
+       
+                                                  
+       
+                               
+                                         
+                                          
+           
+    pub fn remove<Q>(&mut self, value: &Q) -> bool
+    where
+        T: Borrow<Q>,
+        Q: ?Sized + Eq + Hash,
+    {
+        self.map.remove(value).is_some()
+    }
+
+    /// Retains only the elements specified by the predicate.
+    ///
+    /// In other words, remove all elements `e` for which `f(&e)` returns `false`.
+    pub fn retain<F>(&mut self, mut f: F)
+    where
+        F: FnMut(&T) -> bool,
+    {
+        self.map.retain(move |k, _| f(k));
+    }
+}
+
+impl<T, S, const N: usize> Clone for IndexSet<T, S, N>
+where
+    T: Clone,
+    S: Clone,
+{
+    fn clone(&self) -> Self {
+        Self {
+            map: self.map.clone(),
+        }
+    }
+}
+
+impl<T, S, const N: usize> fmt::Debug for IndexSet<T, S, N>
+where
+    T: fmt::Debug,
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_set().entries(self.iter()).finish()
+    }
+}
+
+impl<T, S, const N: usize> Default for IndexSet<T, S, N>
+where
+    S: Default,
+{
+    fn default() -> Self {
+        Self {
+            map: <_>::default(),
+        }
+    }
+}
+
+impl<T, S1, S2, const N1: usize, const N2: usize> PartialEq<IndexSet<T, S2, N2>>
+    for IndexSet<T, S1, N1>
+where
+    T: Eq + Hash,
+    S1: BuildHasher,
+    S2: BuildHasher,
+{
+    fn eq(&self, other: &IndexSet<T, S2, N2>) -> bool {
+        self.len() == other.len() && self.is_subset(other)
+    }
+}
+
+impl<T, S, const N: usize> Extend<T> for IndexSet<T, S, N>
+where
+    T: Eq + Hash,
+    S: BuildHasher,
+{
+    fn extend<I>(&mut self, iterable: I)
+    where
+        I: IntoIterator<Item = T>,
+    {
+        self.map.extend(iterable.into_iter().map(|k| (k, ())));
+    }
+}
+
+impl<'a, T, S, const N: usize> Extend<&'a T> for IndexSet<T, S, N>
+where
+    T: 'a + Eq + Hash + Copy,
+    S: BuildHasher,
+{
+    fn extend<I>(&mut self, iterable: I)
+    where
+        I: IntoIterator<Item = &'a T>,
+    {
+        self.extend(iterable.into_iter().cloned());
+    }
+}
+
+impl<T, S, const N: usize> FromIterator<T> for IndexSet<T, S, N>
+where
+    T: Eq + Hash,
+    S: BuildHasher + Default,
+{
+    fn from_iter<I>(iter: I) -> Self
+    where
+        I: IntoIterator<Item = T>,
+    {
+        let mut set = Self::default();
+        set.extend(iter);
+        set
+    }
+}
+
+impl<'a, T, S, const N: usize> IntoIterator for &'a IndexSet<T, S, N>
+where
+    T: Eq + Hash,
+    S: BuildHasher,
+{
+    type Item = &'a T;
+    type IntoIter = Iter<'a, T>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.iter()
+    }
+}
+
+/// An iterator over the items of a [`IndexSet`].
+///
+/// This `struct` is created by the [`iter`](IndexSet::iter) method on [`IndexSet`]. See its
+/// documentation for more.
+pub struct Iter<'a, T> {
+    iter: index_map::Iter<'a, T, ()>,
+}
+
+impl<'a, T> Iterator for Iter<'a, T> {
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        self.iter.next().map(|(k, _)| k)
+    }
+}
+
+impl<T> Clone for Iter<'_, T> {
+    fn clone(&self) -> Self {
+        Self {
+            iter: self.iter.clone(),
+        }
+    }
+}
+
+/// An iterator over the difference of two `IndexSet`s.
+///
+/// This is created by the [`IndexSet::difference`] method.
+pub struct Difference<'a, T, S, const N: usize>
+where
+    S: BuildHasher,
+    T: Eq + Hash,
+{
+    iter: Iter<'a, T>,
+    other: &'a IndexSet<T, S, N>,
+}
+
+impl<'a, T, S, const N: usize> Iterator for Difference<'a, T, S, N>
+where
+    S: BuildHasher,
+    T: Eq + Hash,
+{
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        loop {
+            let elt = self.iter.next()?;
+            if !self.other.contains(elt) {
+                return Some(elt);
+            }
+        }
+    }
+}
+
+/// An iterator over the intersection of two `IndexSet`s.
+///
+/// This is created by the [`IndexSet::intersection`] method.
+pub struct Intersection<'a, T, S, const N: usize>
+where
+    S: BuildHasher,
+    T: Eq + Hash,
+{
+    iter: Iter<'a, T>,
+    other: &'a IndexSet<T, S, N>,
+}
+
+impl<'a, T, S, const N: usize> Iterator for Intersection<'a, T, S, N>
+where
+    S: BuildHasher,
+    T: Eq + Hash,
+{
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        loop {
+            let elt = self.iter.next()?;
+            if self.other.contains(elt) {
+                return Some(elt);
+            }
+        }
+    }
+}
+
+            
+           
+                                               
+
+                                              
+
+                                                                          
+                                                                               
+
+           
+                               
+                                 
+                             
+
+                                                                                              
+                        
+                                   
+         
+
+                                 
+                                  
+
+                                                    
+                      
+
+                                 
+                                
+
+                               
+                                 
+                                  
+     
+ 

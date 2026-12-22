@@ -9,17 +9,12 @@ from pathlib import Path
 
 RW = Path(__file__).resolve().parents[1]
 ROOT = RW.parents[1]
-EX = ROOT / 'evaluation/execution'
-REPAIR = EX / 'repair'
-RR = EX / 'regression_review/P5.123'
-BASE = RW / 'P5.134'
-EVIDENCE = RW / 'P5.135'
-BEHAVIOR = RW / 'P5.136'
-SCORING = RW / 'P5.137'
-SPLIT = RW / 'P5.138'
 DELIVERY = RW / 'P5.139'
-PARENT = '63712ae5fdf3feb6d13da6d714d44e62595ef668'
-DEFAULT_PRIVATE = ROOT.parent / 'Miragent-A120-private'
+RELEASE = RW / 'P5.145'
+SCORING = BEHAVIOR = EVIDENCE = DELIVERY
+DATA = ROOT / 'Miragent-RealWorld'
+INPUTS = DATA / 'inputs'
+SOURCES = DATA / 'sources'
 
 
 def check(ok, what):
@@ -102,46 +97,3 @@ def index(rows, key='a_id'):
 
 def ids(path, key='a_id'):
     return index(records(path), key)
-
-
-def verify_files(directory, data, create=False):
-    """Never overwrite a published file. Creation is opt-in for the initial build only."""
-    for name, raw in data.items():
-        p = directory / name
-        if create and not p.exists():
-            directory.mkdir(exist_ok=True)
-            with p.open('xb') as stream:
-                stream.write(raw)
-        check(read(p) == raw, 'rebuild mismatch ' + directory.name + '/' + name)
-
-
-class Snapshot:
-    def __init__(self):
-        self.inputs, self.admitted, self.formal, self.freeze = [
-            ids(BASE / (name + '.jsonl')) for name in ('input_manifest', 'admitted', 'formal', 'freeze')]
-        self.status = ids(BASE / 'status.jsonl', 'id')
-        self.reqs = table(BASE / 'requirements.csv')
-        self.all = sorted(self.admitted)
-        self.a = [i for i in self.all if i.startswith('A-')]
-        self.l = [i for i in self.all if i.startswith('L-')]
-        self.configs = {i: [x for x in self.reqs if x['a_id'] == i] for i in self.all}
-        self.old_suite = index(load(REPAIR / 'P5.88/suite.json')['tasks'])
-        check(len(self.all) == 119 and len(self.a) == 90 and len(self.l) == 29 and
-              all(sorted(t) == self.all for t in (self.inputs, self.formal, self.freeze)), 'frozen members')
-        check(len(index(self.reqs, 'binding')) == 456 and len(index(self.reqs, 'binding')) ==
-              sum(map(len, self.configs.values())), 'configurations')
-        check(len({x['group'] for x in self.admitted.values()}) == 111 and
-              sum(len(set(x['selector'] for x in rows)) for rows in self.configs.values()) == 172, 'scope')
-        check(Counter(x['status'] for x in self.status.values()) ==
-              dict(admitted=29, blocked=16, duplicate_legacy=1, same_formal=9, same_excluded=5, excluded_std=2)
-              and {i for i, x in self.status.items() if x['status'] == 'admitted'} == set(self.l), 'L62 census')
-        for i in self.all:
-            t, a, frozen = self.formal[i], self.admitted[i], self.freeze[i]
-            rows = self.configs[i]
-            check(frozen['in_freeze'] and a['contract'] == t['contract'] == frozen['contract']
-                  and len(rows) == a['configurations'] == a['passed'] and
-                  len({q['selector'] for q in rows}) == a['goals'] and
-                  all(q['group'] == a['group'] == t['group'] and q['contract'] == a['contract']
-                      for q in rows) and self.inputs[i]['source_sha256'] == t['original_archive'], i)
-            if i in self.a:
-                check(self.old_suite[i]['id'] == t['contract'], 'A contract ' + i)

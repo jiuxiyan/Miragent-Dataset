@@ -1,35 +1,4 @@
 {
-  "baseline_commit": "3dd392a200785c99929db9ec5feb3cee526ff349",
-  "calibration": {
-    "by_scope": {
-      "专项补充": 8,
-      "常规观察": 163,
-      "相邻行为": 1
-    },
-    "contrast_processes": 360,
-    "detected": 360,
-    "disputed": [
-      "A-005",
-      "L-054"
-    ],
-    "false_rejections": 0,
-    "fresh_builds": 252,
-    "fresh_contrasts": 360,
-    "fresh_disagreements": 0,
-    "fresh_positives": 252,
-    "independent_human_review": false,
-    "paired_assertions": 180,
-    "positive_processes": 756,
-    "reference_only": [
-      "A-001",
-      "A-037",
-      "L-005"
-    ],
-    "registered": 172,
-    "separate_corrections": [
-      "A-089"
-    ]
-  },
   "counts": {
     "additional_corrections": 1,
     "correct": 3,
@@ -53,36 +22,22 @@
   },
   "default_scorer": "fr-7",
   "files": {
-    "acceptance": "acceptance.json",
-    "changes": "../P5.135/revisions.jsonl",
-    "changes_by_task": "index.zh.csv",
-    "clean_rebuild": "reproduction.json",
+    "folds": "../folds.csv",
     "goals": "coverage.zh.csv",
-    "input_recipe": "../P5.137/masks.jsonl",
-    "input_source": "../P5.134/input_manifest.jsonl",
-    "isolation": "units.csv",
-    "isolation_audit": "isolation.json",
-    "legacy": "../P5.139/legacy62.csv",
-    "maintenance": "../P5.140/maintenance.jsonl",
-    "offline_review": "index.html",
-    "protocol": "../P5.141/goals.jsonl",
-    "receipt_index": "../P5.135/receipts.csv",
+    "input_recipe": "../P5.139/masks.jsonl",
+    "inputs": "../../../Miragent-RealWorld/inputs",
+    "protocol": "PROTOCOL.zh.md",
     "review": "index.zh.csv",
     "semantic": "heldout.jsonl",
+    "sources": "../../../Miragent-RealWorld/sources",
     "suite": "suite.json",
-    "supersessions": "../P5.135/supersessions.jsonl",
     "targets": "requirements.csv",
-    "tasks": "tasks.jsonl"
+    "tasks": "tasks.jsonl",
+    "units": "units.csv"
   },
+  "frozen_commit": "58efa1aafea21570a6847677a7b57bb3607e54f1",
   "method_repair_rate": null,
   "method_trials": 0,
-  "original_prefix_sha256": {
-    "admitted.jsonl": "e1ac3421bd0dfec51760f9364d8d953b4b517cb7d879bc2c598b8e73d0b4dd50",
-    "formal.jsonl": "2c620bf2ef8f941a7e0c7cd8e5a9a0f87a154019d88ca6058960cbe9ee2a41b3",
-    "freeze.jsonl": "84725d3cb442507900ba34e94bdf1276c5dce513abcb5bfc80c8b09f4e485ea9",
-    "input_manifest.jsonl": "80e69cd6d7a51f0ca7f228cc7310a4204c596c11afaf282db58232718a63c53d",
-    "requirements.csv": "3fcaf4cc19dd4763cbd40245db923d45c6fcb65ff0290e076760a72dc8191c89"
-  },
   "parent_suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0",
   "release": "P5.145",
   "schema": "miragent-fr-v1",

@@ -1,5 +1,0 @@
-﻿a_id,phase,records,distinct_bindings,bound_logs,distinct_bound_logs,in_other_location,empty,not_in_inventory,timeouts,bindings_cover_both_trees,bindings_with_project_pairs,min_candidate_multiplicity,accepted_primary_pairs
-A-023,P5.55,40,3,36,34,0,0,4,0,3,3,2,0
-A-032,P5.54,33,5,27,27,0,1,5,1,5,5,2,0
-A-048,P5.52,87,6,81,81,0,1,5,2,6,6,2,0
-A-054,P5.54,73,2,45,45,0,0,28,0,2,2,3,0

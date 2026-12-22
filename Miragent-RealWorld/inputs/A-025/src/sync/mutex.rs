@@ -1,0 +1,949 @@
+#![cfg_attr(not(feature = "sync"), allow(unreachable_pub, dead_code))]
+
+use crate::sync::batch_semaphore as semaphore;
+#[cfg(all(tokio_unstable, feature = "tracing"))]
+use crate::util::trace;
+
+use std::cell::UnsafeCell;
+use std::error::Error;
+use std::ops::{Deref, DerefMut};
+use std::sync::Arc;
+use std::{fmt, marker, mem};
+
+                                      
+   
+                                                                    
+                                                                            
+                                                        
+   
+                                         
+   
+                                                                                
+                                                                  
+   
+                                                                          
+                                                                            
+                                                                              
+                                                                                
+                                                                             
+                                                                         
+                                                                               
+                               
+   
+                                                                                  
+                                                                                
+                                                                             
+                                                
+   
+                                                                               
+                                                                            
+                                                                             
+                                 
+   
+                                                                           
+                                                                              
+                                          
+   
+                           
+                                                
+                                                                              
+   
+               
+   
+                  
+                           
+                       
+   
+                  
+                     
+                                            
+                                       
+   
+                                 
+                                              
+                       
+           
+   
+                                          
+                   
+     
+       
+   
+   
+                  
+                           
+                       
+   
+                  
+                     
+                                            
+   
+                       
+                                              
+                                     
+                                
+                                                         
+                               
+                                                     
+                 
+               
+         
+   
+              
+                                          
+                      
+             
+         
+                                  
+     
+       
+                                                                            
+                                                                         
+               
+                                                                           
+                                                                            
+                                                    
+   
+                                                                              
+                                                                                
+                                                                            
+                                                                                
+                                                                                
+                                                                          
+                                                                            
+                                                                                
+                                                                     
+   
+                                                                               
+                                                                               
+                                                                              
+                                                             
+   
+                           
+                                     
+                                  
+                                                 
+                                     
+                                
+pub struct Mutex<T: ?Sized> {
+    #[cfg(all(tokio_unstable, feature = "tracing"))]
+    resource_span: tracing::Span,
+    s: semaphore::Semaphore,
+    c: UnsafeCell<T>,
+}
+
+                                                                               
+                      
+   
+                                                                               
+                                                                           
+                                 
+   
+                                                                              
+                                        
+pub struct MutexGuard<'a, T: ?Sized> {
+    #[cfg(all(tokio_unstable, feature = "tracing"))]
+    resource_span: tracing::Span,
+    lock: &'a Mutex<T>,
+}
+
+                                      
+   
+                                                                                 
+                                                                                
+                                                                          
+                                                             
+   
+                                                                               
+                                                                               
+                                                                    
+   
+                                                                              
+                                        
+   
+                           
+pub struct OwnedMutexGuard<T: ?Sized> {
+    #[cfg(all(tokio_unstable, feature = "tracing"))]
+    resource_span: tracing::Span,
+    lock: Arc<Mutex<T>>,
+}
+
+                                                                                             
+   
+                                                              
+   
+                                               
+#[must_use = "if unused the Mutex will immediately unlock"]
+pub struct MappedMutexGuard<'a, T: ?Sized> {
+    s: &'a semaphore::Semaphore,
+    data: *mut T,
+                                                                       
+    marker: marker::PhantomData<&'a mut T>,
+}
+
+                                                                            
+                                                                                
+                             
+unsafe impl<T> Send for Mutex<T> where T: ?Sized + Send {}
+unsafe impl<T> Sync for Mutex<T> where T: ?Sized + Send {}
+unsafe impl<T> Sync for MutexGuard<'_, T> where T: ?Sized + Send + Sync {}
+unsafe impl<T> Sync for OwnedMutexGuard<T> where T: ?Sized + Send + Sync {}
+unsafe impl<'a, T> Sync for MappedMutexGuard<'a, T> where T: ?Sized + Sync + 'a {}
+unsafe impl<'a, T> Send for MappedMutexGuard<'a, T> where T: ?Sized + Send + 'a {}
+
+                                                                         
+                                    
+   
+                                                                              
+   
+                                                                             
+                           
+   
+                                                                             
+                     
+   
+                                        
+                                                    
+                                                      
+#[derive(Debug)]
+pub struct TryLockError(pub(super) ());
+
+impl fmt::Display for TryLockError {
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(fmt, "operation would block")
+    }
+}
+
+impl Error for TryLockError {}
+
+       
+                 
+             
+                               
+                                 
+                                                                                
+                                                    
+                                           
+                                    
+                                             
+
+                                        
+                                         
+                                
+                                    
+                                           
+
+                              
+                                      
+                                            
+                                                        
+                                             
+ 
+
+impl<T: ?Sized> Mutex<T> {
+                                                              
+       
+                  
+       
+           
+                               
+       
+                                 
+           
+    #[track_caller]
+    pub fn new(t: T) -> Self
+    where
+        T: Sized,
+    {
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        let resource_span = {
+            let location = std::panic::Location::caller();
+
+            tracing::trace_span!(
+                "runtime.resource",
+                concrete_type = "Mutex",
+                kind = "Sync",
+                loc.file = location.file(),
+                loc.line = location.line(),
+                loc.col = location.column(),
+            )
+        };
+
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        let s = resource_span.in_scope(|| {
+            tracing::trace!(
+                target: "runtime::resource::state_update",
+                locked = false,
+            );
+            semaphore::Semaphore::new(1)
+        });
+
+        #[cfg(any(not(tokio_unstable), not(feature = "tracing")))]
+        let s = semaphore::Semaphore::new(1);
+
+        Self {
+            c: UnsafeCell::new(t),
+            s,
+            #[cfg(all(tokio_unstable, feature = "tracing"))]
+            resource_span,
+        }
+    }
+
+                                                              
+       
+                  
+       
+           
+                               
+       
+                                                      
+           
+    #[cfg(all(feature = "parking_lot", not(all(loom, test)),))]
+    #[cfg_attr(docsrs, doc(cfg(feature = "parking_lot")))]
+    pub const fn const_new(t: T) -> Self
+    where
+        T: Sized,
+    {
+        Self {
+            c: UnsafeCell::new(t),
+            s: semaphore::Semaphore::const_new(1),
+            #[cfg(all(tokio_unstable, feature = "tracing"))]
+            resource_span: tracing::Span::none(),
+        }
+    }
+
+                                                                              
+                                                                           
+                       
+       
+                       
+       
+                                                                             
+                                                                                
+                  
+       
+                  
+       
+           
+                               
+       
+                      
+                         
+                                      
+       
+                                           
+                   
+         
+           
+    pub async fn lock(&self) -> MutexGuard<'_, T> {
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        trace::async_op(
+            || self.acquire(),
+            self.resource_span.clone(),
+            "Mutex::lock",
+            "poll",
+            false,
+        )
+        .await;
+
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        self.resource_span.in_scope(|| {
+            tracing::trace!(
+                target: "runtime::resource::state_update",
+                locked = true,
+            );
+        });
+
+        #[cfg(any(not(tokio_unstable), not(feature = "tracing")))]
+        self.acquire().await;
+
+        MutexGuard {
+            lock: self,
+            #[cfg(all(tokio_unstable, feature = "tracing"))]
+            resource_span: self.resource_span.clone(),
+        }
+    }
+
+                                                                                     
+                       
+       
+                                                       
+                                                                                   
+       
+                  
+       
+           
+                           
+                               
+       
+                      
+                         
+                                                 
+       
+                                            
+                                                                 
+                                                   
+                       
+               
+       
+                                     
+       
+                                       
+                              
+         
+       
+           
+    #[cfg(feature = "sync")]
+    pub fn blocking_lock(&self) -> MutexGuard<'_, T> {
+        crate::future::block_on(self.lock())
+    }
+
+                                                                              
+                                                                       
+                            
+       
+                                                                             
+                                                                             
+                                                                           
+                                                                               
+                                              
+       
+                       
+       
+                                                                             
+                                                                             
+                           
+       
+                  
+       
+           
+                               
+                           
+       
+                      
+                         
+                                                
+       
+                                                         
+                   
+         
+           
+       
+                               
+    pub async fn lock_owned(self: Arc<Self>) -> OwnedMutexGuard<T> {
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        trace::async_op(
+            || self.acquire(),
+            self.resource_span.clone(),
+            "Mutex::lock_owned",
+            "poll",
+            false,
+        )
+        .await;
+
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        self.resource_span.in_scope(|| {
+            tracing::trace!(
+                target: "runtime::resource::state_update",
+                locked = true,
+            );
+        });
+
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        let resource_span = self.resource_span.clone();
+
+        #[cfg(any(not(tokio_unstable), not(feature = "tracing")))]
+        self.acquire().await;
+
+        OwnedMutexGuard {
+            lock: self,
+            #[cfg(all(tokio_unstable, feature = "tracing"))]
+            resource_span,
+        }
+    }
+
+    async fn acquire(&self) {
+        self.s.acquire(1).await.unwrap_or_else(|_| {
+                                                                               
+                                                                             
+            unreachable!()
+        });
+    }
+
+                                                                         
+                                              
+       
+                                      
+                  
+       
+           
+                               
+                                                                   
+       
+                                  
+       
+                                  
+                          
+                
+           
+           
+    pub fn try_lock(&self) -> Result<MutexGuard<'_, T>, TryLockError> {
+        match self.s.try_acquire(1) {
+            Ok(_) => {
+                #[cfg(all(tokio_unstable, feature = "tracing"))]
+                self.resource_span.in_scope(|| {
+                    tracing::trace!(
+                        target: "runtime::resource::state_update",
+                        locked = true,
+                    );
+                });
+
+                Ok(MutexGuard {
+                    lock: self,
+                    #[cfg(all(tokio_unstable, feature = "tracing"))]
+                    resource_span: self.resource_span.clone(),
+                })
+            }
+            Err(_) => Err(TryLockError(())),
+        }
+    }
+
+                                                           
+       
+                                                                               
+                                                                              
+       
+                  
+       
+           
+                               
+       
+                   
+                                          
+       
+                                    
+                   
+         
+           
+    pub fn get_mut(&mut self) -> &mut T {
+        unsafe {
+                                                                           
+            &mut *self.c.get()
+        }
+    }
+
+                                                                              
+                                         
+       
+                                                                        
+                                                                             
+                                                                                
+                                                                              
+                                                    
+       
+                                      
+                               
+                  
+       
+           
+                               
+                           
+                                                                   
+       
+                                            
+       
+                                                
+                          
+                
+           
+    pub fn try_lock_owned(self: Arc<Self>) -> Result<OwnedMutexGuard<T>, TryLockError> {
+        match self.s.try_acquire(1) {
+            Ok(_) => {
+                #[cfg(all(tokio_unstable, feature = "tracing"))]
+                self.resource_span.in_scope(|| {
+                    tracing::trace!(
+                        target: "runtime::resource::state_update",
+                        locked = true,
+                    );
+                });
+
+                #[cfg(all(tokio_unstable, feature = "tracing"))]
+                let resource_span = self.resource_span.clone();
+
+                Ok(OwnedMutexGuard {
+                    lock: self,
+                    #[cfg(all(tokio_unstable, feature = "tracing"))]
+                    resource_span,
+                })
+            }
+            Err(_) => Err(TryLockError(())),
+        }
+    }
+
+                                                          
+                  
+       
+           
+                               
+       
+                      
+                         
+                                      
+       
+                                       
+                             
+         
+           
+    pub fn into_inner(self) -> T
+    where
+        T: Sized,
+    {
+        self.c.into_inner()
+    }
+}
+
+impl<T> From<T> for Mutex<T> {
+    fn from(s: T) -> Self {
+        Self::new(s)
+    }
+}
+
+impl<T> Default for Mutex<T>
+where
+    T: Default,
+{
+    fn default() -> Self {
+        Self::new(T::default())
+    }
+}
+
+impl<T: ?Sized> std::fmt::Debug for Mutex<T>
+where
+    T: std::fmt::Debug,
+{
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut d = f.debug_struct("Mutex");
+        match self.try_lock() {
+            Ok(inner) => d.field("data", &&*inner),
+            Err(_) => d.field("data", &format_args!("<locked>")),
+        };
+        d.finish()
+    }
+}
+
+                          
+
+impl<'a, T: ?Sized> MutexGuard<'a, T> {
+                                                                            
+       
+                                                                                            
+       
+                                                                                                
+                                                                                         
+       
+                  
+       
+           
+                                             
+       
+                                                    
+                        
+       
+                        
+                           
+                                     
+       
+         
+                                                                             
+                        
+         
+       
+                                              
+           
+           
+       
+                                         
+                                                     
+    #[inline]
+    pub fn map<U, F>(mut this: Self, f: F) -> MappedMutexGuard<'a, U>
+    where
+        F: FnOnce(&mut T) -> &mut U,
+    {
+        let data = f(&mut *this) as *mut U;
+        let s = &this.lock.s;
+        mem::forget(this);
+        MappedMutexGuard {
+            s,
+            data,
+            marker: marker::PhantomData,
+        }
+    }
+
+                                                                                           
+                                                                 
+       
+                                                                                            
+       
+                                                                                             
+                                                                                                
+       
+                  
+       
+           
+                                             
+       
+                                                    
+                        
+       
+                        
+                           
+                                     
+       
+         
+                                                                                      
+                                           
+                        
+         
+       
+                                              
+           
+           
+       
+                                         
+                                                     
+    #[inline]
+    pub fn try_map<U, F>(mut this: Self, f: F) -> Result<MappedMutexGuard<'a, U>, Self>
+    where
+        F: FnOnce(&mut T) -> Option<&mut U>,
+    {
+        let data = match f(&mut *this) {
+            Some(data) => data as *mut U,
+            None => return Err(this),
+        };
+        let s = &this.lock.s;
+        mem::forget(this);
+        Ok(MappedMutexGuard {
+            s,
+            data,
+            marker: marker::PhantomData,
+        })
+    }
+
+                                                    
+       
+           
+                                             
+       
+                                                                                           
+                                                  
+                                                  
+                        
+                                           
+                                                  
+                 
+         
+         
+                        
+                           
+                                           
+                                             
+                                             
+           
+           
+    #[inline]
+    pub fn mutex(this: &Self) -> &'a Mutex<T> {
+        this.lock
+    }
+}
+
+impl<T: ?Sized> Drop for MutexGuard<'_, T> {
+    fn drop(&mut self) {
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        self.resource_span.in_scope(|| {
+            tracing::trace!(
+                target: "runtime::resource::state_update",
+                locked = false,
+            );
+        });
+        self.lock.s.release(1);
+    }
+}
+
+impl<T: ?Sized> Deref for MutexGuard<'_, T> {
+    type Target = T;
+    fn deref(&self) -> &Self::Target {
+        unsafe { &*self.lock.c.get() }
+    }
+}
+
+impl<T: ?Sized> DerefMut for MutexGuard<'_, T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        unsafe { &mut *self.lock.c.get() }
+    }
+}
+
+impl<T: ?Sized + fmt::Debug> fmt::Debug for MutexGuard<'_, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&**self, f)
+    }
+}
+
+impl<T: ?Sized + fmt::Display> fmt::Display for MutexGuard<'_, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&**self, f)
+    }
+}
+
+                               
+
+impl<T: ?Sized> OwnedMutexGuard<T> {
+                                                         
+       
+           
+                           
+                                                  
+       
+                                                                                         
+                                                  
+                                                                                
+                        
+                                                 
+                                                  
+                 
+         
+         
+                        
+                           
+                                                     
+                                                   
+                                             
+           
+           
+    #[inline]
+    pub fn mutex(this: &Self) -> &Arc<Mutex<T>> {
+        &this.lock
+    }
+}
+
+impl<T: ?Sized> Drop for OwnedMutexGuard<T> {
+    fn drop(&mut self) {
+        #[cfg(all(tokio_unstable, feature = "tracing"))]
+        self.resource_span.in_scope(|| {
+            tracing::trace!(
+                target: "runtime::resource::state_update",
+                locked = false,
+            );
+        });
+        self.lock.s.release(1)
+    }
+}
+
+impl<T: ?Sized> Deref for OwnedMutexGuard<T> {
+    type Target = T;
+    fn deref(&self) -> &Self::Target {
+        unsafe { &*self.lock.c.get() }
+    }
+}
+
+impl<T: ?Sized> DerefMut for OwnedMutexGuard<T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        unsafe { &mut *self.lock.c.get() }
+    }
+}
+
+impl<T: ?Sized + fmt::Debug> fmt::Debug for OwnedMutexGuard<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&**self, f)
+    }
+}
+
+impl<T: ?Sized + fmt::Display> fmt::Display for OwnedMutexGuard<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&**self, f)
+    }
+}
+
+                                
+
+impl<'a, T: ?Sized> MappedMutexGuard<'a, T> {
+                                                                            
+       
+                                                                                                  
+       
+                                                                                               
+                                                                                                
+       
+                                                     
+    #[inline]
+    pub fn map<U, F>(mut this: Self, f: F) -> MappedMutexGuard<'a, U>
+    where
+        F: FnOnce(&mut T) -> &mut U,
+    {
+        let data = f(&mut *this) as *mut U;
+        let s = this.s;
+        mem::forget(this);
+        MappedMutexGuard {
+            s,
+            data,
+            marker: marker::PhantomData,
+        }
+    }
+
+                                                                                           
+                                                                 
+       
+                                                                                                  
+       
+                                                                                                   
+                                                                                                
+       
+                                                     
+    #[inline]
+    pub fn try_map<U, F>(mut this: Self, f: F) -> Result<MappedMutexGuard<'a, U>, Self>
+    where
+        F: FnOnce(&mut T) -> Option<&mut U>,
+    {
+        let data = match f(&mut *this) {
+            Some(data) => data as *mut U,
+            None => return Err(this),
+        };
+        let s = this.s;
+        mem::forget(this);
+        Ok(MappedMutexGuard {
+            s,
+            data,
+            marker: marker::PhantomData,
+        })
+    }
+}
+
+impl<'a, T: ?Sized> Drop for MappedMutexGuard<'a, T> {
+    fn drop(&mut self) {
+        self.s.release(1)
+    }
+}
+
+impl<'a, T: ?Sized> Deref for MappedMutexGuard<'a, T> {
+    type Target = T;
+    fn deref(&self) -> &Self::Target {
+        unsafe { &*self.data }
+    }
+}
+
+impl<'a, T: ?Sized> DerefMut for MappedMutexGuard<'a, T> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        unsafe { &mut *self.data }
+    }
+}
+
+impl<'a, T: ?Sized + fmt::Debug> fmt::Debug for MappedMutexGuard<'a, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&**self, f)
+    }
+}
+
+impl<'a, T: ?Sized + fmt::Display> fmt::Display for MappedMutexGuard<'a, T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&**self, f)
+    }
+}

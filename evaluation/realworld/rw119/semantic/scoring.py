@@ -6,7 +6,7 @@ import re
 from ..common import check, index, mark, sha
 from .controls import transcript
 from .release import FR7, PIN, fr, registry, sc
-import handoff as parent_handoff
+from .. import handoff as parent_handoff
 
 
 def native_route(part):

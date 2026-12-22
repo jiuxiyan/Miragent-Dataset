@@ -1,3 +1,0 @@
-# Preserve the exact distribution bytes, including CRLF patch context.
-*.patch -text -whitespace
-*.json -text

@@ -1,46 +1,70 @@
-# Miragent Real-world Dataset · P5.127 交接快照
+# Miragent Real-world 119
 
-**当前正式集 90 题。旧 62 题本次新增 0 题。** 以 P5.123 的正式清单为固定基线。历史版本中的 110、114 和 120 表示各自的筛选或评测范围。后续从 P5.128 追加独立记录。
+公开版包含 119 道正式题，覆盖 106 个 crate、111 个计分组和 172 个目标。两版共用 456 项目标配置与 119 个题级语义槽。每题所有必检项都通过才记成功。方法修复率需要真实提交及独立测量，公开验收和合成回归均不产生方法成绩。
 
-[下一位 Agent 的完整任务](P5.127/PROMPT.md) · [执行计划](P5.127/PLAN.md) · [准入要求](P5.127/REQUIREMENTS.md) · [逐题表 CSV](P5.127/worklist.zh.csv) · [机器台账](P5.127/worklist.jsonl) · [旧题输入](../../Miragent-L62/README.md)
+| 入口 | 冻结表 | 保持项 | 纠正项 | 语义子项总数 |
+|---|---|---:|---:|---:|
+| [dataset.py](dataset.py) 默认 fr-7 | [P5.139](P5.139/) | 122 | 2 | 124 |
+| [dataset_fr8.py](dataset_fr8.py) 显式 fr-8 | [P5.145](P5.145/) | 248 | 3 | 251 |
 
-## 计分和待办
+## 复核公开版
 
-| 分层 | 题量 | 解释 |
-|---|---:|---|
-| [冻结 90](frozen90/formal.jsonl) | 90 | 84 个隔离组、132 个目标、256 项配置。与 [P5.123](../execution/regression_review/P5.123/formal.jsonl) 的正式记录逐字节相同 |
-| 旧题已收录别名 | 9 | 指向 9 个既有 A 编号，不重复加分 |
-| 旧题维持排除 | 5 | 对应历史排除的 4 个 A 编号，保留追溯 |
-| 待核验，有候选发行对照 | 30 | 含 2 题标准库，优先查原始工程证据及同一修复全目标结果 |
-| 待核验，缺已锁定的发行对照 | 18 | 需要防御性参考修复与完整工程证据 |
-
-旧集确有 62 份源码输入和 62 张任务卡，60 题来自 crates.io，2 题来自 rust-src。28 题按旧审计指定的版本取回，34 题由发行范围推定。推定版本仍需查证。包名校正实例包括 [chttp](https://rustsec.org/advisories/RUSTSEC-2019-0016.html) 和 [tremor-script](https://rustsec.org/advisories/RUSTSEC-2021-0111.html)。普通包按 [Cargo 索引](https://doc.rust-lang.org/cargo/reference/registry-index.html) 的校验值验包，标准库按对应 Rust 发行清单验包。原始包和对照分别按内容复用，62 题对应 54 份独立原版，44 题对应 40 份独立对照。未把任何发行版直接当成通过的修复。
-
-V2 旧函数记录包含 68 个登记目标，其中 66 项有 UB 诊断，2 项只见前置条件中止。另有 74 项普通检查和 2 项额外检查。旧函数参考在两个验证设置下的逐项结论一致，按 144 个不同检查计，111 通过、21 其他失败、6 构建失败、3 泄漏、3 诊断。38 题全通过，24 题未全通过。48 题待办中对应 32 和 16。上述结果与完整工程正式准入分开统计。
-
-## 在全新检出中验证
-
-从仓库根目录运行。只需 Python 3.9 或更高版本和标准库。普通检查校验冻结表、成员、计数、任务卡和归档摘要。深度检查逐包核对展开后的文件、清单及树摘要。还原时目标目录必须尚不存在，父目录已存在且位于仓库外。过程离线，不调用 Cargo，不运行归档代码。
+从仓库根目录运行，使用 Python 3.9 及以上版本的标准库。下列命令无需联网，不运行模型、Rust 编译器、Miri 或候选代码。
 
 ```sh
-python3 -I -B evaluation/realworld/verify.py
-python3 -I -B evaluation/realworld/verify.py --deep
-python3 -I -B evaluation/realworld/verify.py --restore ../Miragent-L62-restored
+D=evaluation/realworld/dataset.py
+E=evaluation/realworld/dataset_fr8.py
+shasum -a 256 -c evaluation/realworld/SHA256SUMS
+python3 -I -B "$D" summary
+python3 -I -B "$D" verify --deep
+python3 -I -B "$E" verify --deep
+python3 -I -B "$D" check-split evaluation/realworld/folds.csv
 ```
 
-还原后原版位于 `Miragent-L62/cases/L-xxx/source/`，上游对照在平级 `upstream-comparisons/`。旧版本含已知缺陷，仅用于授权的受控研究。还原本身不构成原版或修复版运行证据。不要把整个仓库直接作为模型输入。
+- [SHA256SUMS](SHA256SUMS) 的路径以仓库根为基准，覆盖本目录和两个兼容脚本。请从已核实的提交获取摘要清单。
+- 两个入口的 `verify` 都检查两套冻结表、两份原表的可逆路径迁移、任务合同、目标绑定、切分和目录清单。还会核对 [111 份原始源码归档](../../Miragent-RealWorld/sources/) 的摘要与源码树，再按冻结的字节区间重新投影，与 [2,901 份方法输入](../../Miragent-RealWorld/inputs/) 逐文件比较。返回的计数按所选版本展示。
+- `--deep` 另跑四组公开离线回归，包括投影及切分反例、两版全部 119 题的合成编辑与交接、历史命令行输出摘要比对以及 952 种合成判定。测试中模拟的编辑、解析状态和缺测均不代表真实方法表现。
+- `suite` 输出本版完整合同，`summary` 输出版本与规模。两者可带 `--out` 写入新的绝对路径文件。公开摘要中的 `controlled`、`historical_verifiers` 为 false，详见下方历史核验范围。
 
-同机已有受控资料时可加做以下两项。第一项核对旧函数侧 62 组工程绑定和 288 份参考运行的输出摘要，第二项核对 P5.123 的原有证据。换机器缺少受控目录时只报告公开检查结果。
+## 导出方法输入
 
 ```sh
-python3 -I -B evaluation/realworld/verify.py --controlled ../Miragent-A120-private
-python3 -I -B evaluation/execution/regression_review/P5.123/verify.py --controlled ../Miragent-A120-private
+python3 -I -B "$D" export --out ../rw-example --id A-001
+python3 -I -B "$D" export --out ../rw-all
 ```
 
-## 从哪里接手
+输出目录必须位于仓库外，父目录已存在，目标目录尚未创建。`--id` 可重复，省略时导出全部 119 题。两版导出完全相同。每题仅含脱敏 Rust 文件，评测端保留原包及受保护字节。分发原始或投影材料前请核对[来源与许可](../../Miragent-RealWorld/NOTICES.md)。
 
-- [冻结签封](frozen90/seal.json)、[90 题的准入表](frozen90/admitted.jsonl) 和 [256 项配置](frozen90/requirements.csv) 单独维护。签封基线为提交 `6b863fc1d44872821eaf5a045d3ada76cc88101e`。不改变早期文件。
-- [去重关系](legacy62/scope.jsonl)、[包版本和公告](legacy62/sources.jsonl)、[源码树与工程绑定](legacy62/engineering.jsonl)、[94 份归档索引](legacy62/archive-index.jsonl) 和 [上游许可](../../Miragent-L62/NOTICES.md) 支持逐题追溯。索引中的文件路径相对仓库根。telemetry 原包的 Cargo.toml 存在两份相同成员，校验器在验证内容完全一致后只还原一次。
-- [旧函数证据索引](legacy62/function-records.jsonl) 只含来源哈希、选择器摘要、分类和结果。旧 V2 输入如在原工作区可用，按 `cve_safe_func_synth_without_data_race_v2/<CVE>/` 中的文件哈希核对，不要把它们自动作为真实 crate 测试。L-049 的旧元数据摘要不同，源码与测试摘要一致。
-- [历史工程线索](legacy62/history.jsonl) 记录 B103、B112、B113、B116 等来源。授权历史卷在原项目的 `Miragent-Dataset/Miragent-Recovered-All-Materials/materials/`。按压缩包成员名和单行 SHA-256 查原件。B103 的两套记录已读回并核对日志摘要，最终范围与待办目标不一致。B112、B113、B116 的包名和哈希来自历史登记，尚未在本次交接中验证原始整包。L-019 有归因问题，L-037 未运行。
-- [交接文件摘要](P5.127/SHA256SUMS) 覆盖本轮两个新增目录中的锁定文件。键为相对仓库根的路径。未来阶段写到新目录，不覆盖本次交接快照。历史原始运行日志、私有评测器及答案、未绑定的触发程序都没有随交接包公开。
+盲评时只把当前题的导出目录交给方法。隔离评测仓库、原包、其他题、检查表、检索缓存、测量环境、日志及候选反馈，记录方法和检索库版本以及可能的预先接触。公开输入可能与既有开源代码重合，切分检查无法排除预训练污染。
+
+## 题间切分
+
+[默认五折](folds.csv) 每折 23 或 24 题。全量计分固定为 119 题，A 系列 90 题、L 系列 29 题。111 个正式计分组与切分单元分别统计。
+
+- 传入含且仅含 `a_id,split` 两列的 CSV，每题一行，标签非空。默认 `--policy crate` 将同组、同原包、同原树、同投影、同结果树或同 crate 的题按传递闭包合并为 104 个单元。
+- `--policy source` 省去 crate 名合并，得到 107 个单元。同一单元跨集合会被拒绝。按题训练或调参时优先使用严格的 crate 切分，留出结果与全量回归分列。
+
+## 接收提交与独立测量
+
+[fr-7 交接协议](P5.139/PROTOCOL.zh.md) 说明输入历史、选择逻辑与评测对象格式。[fr-8 交接协议](P5.145/PROTOCOL.zh.md) 说明新增的约束、测量字段和版本隔离。每轮选定同一入口，使用对应的 suite。不同版本的请求、候选标识和测量清单不可互换。
+
+以下变量均由评测端提供。HISTORY 为已封存的历史 JSON 绝对路径，REQUEST 和 REPORT 是尚不存在的绝对路径文件。VAULT 指向独立评测目录，TRUSTED_DIGEST 为从可信渠道取得的 manifest.json 原始字节 SHA-256。
+
+```sh
+D=evaluation/realworld/dataset.py
+python3 -I -B "$D" suite
+python3 -I -B "$D" prepare --histories "$HISTORY" --out "$REQUEST"
+python3 -I -B "$D" handoff --submissions "$HISTORY" --request "$REQUEST"
+python3 -I -B "$D" score --histories "$HISTORY"
+python3 -I -B "$D" score --histories "$HISTORY" --evaluator "$VAULT" --pin "$TRUSTED_DIGEST" --out "$REPORT"
+```
+
+`prepare` 封装候选请求，`handoff` 在内存中恢复编辑并核对摘要，二者均不执行提交。独立评测端负责实际运行并保存原始测量。省略 `--evaluator` 和 `--pin` 时可查看交付与未决情况。方法明确无补丁记失败，缺题、缺测、评测设施故障保留未决。受未决影响的 `rate` 和 `group_macro_rate` 为 null。摘要只能证明所读字节与指定摘要相符，评测端身份需要独立建立信任。
+
+原 fr-7 调用仍可用 [score.py](../execution/repair/score.py) 的 `suite`、`prepare`、`score` 子命令及 [handoff.py](../execution/repair/handoff.py) 的 `--submissions`、`--request` 参数，均允许显式指定 `--release fr-7`。
+
+## 历史核验范围
+
+[冻结摘要](rw119/pins.py) 对应 [58efa1a 的原发布内容](https://github.com/jiuxiyan/Miragent-Dataset/tree/58efa1aafea21570a6847677a7b57bb3607e54f1/evaluation/realworld)。两份 tasks.jsonl 仅将 archive 路径改为统一的 Miragent-RealWorld/sources/。核验时会在内存恢复旧路径并比对完整原表摘要。两版 suite、requirements、heldout、units 和评审表保持原始字节。
+
+[fr-8 历史验收摘要](P5.145/acceptance.json) 记录原受控环境的结果。当前仓库不含私有测试原件、受控日志、参考端或完整评测环境。历史建库、旧版验证器及 `verify --deep --controlled` 需独立检出上述原提交并配备原受控材料。请勿把历史回读或当前公开验收当作新方法实测。

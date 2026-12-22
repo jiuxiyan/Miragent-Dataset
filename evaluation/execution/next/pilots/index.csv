@@ -1,5 +1,0 @@
-﻿a_id,track,proposed_targets,known_scenarios,normal_runs,projection_runs,target_runs,decision,evidence,next_step
-A-062,runtime,A-062-H-target-01 A-062-H-target-02,7,8,4,0,hold,runtime/cases.csv#A-062,确认两个主目标的预期观察与配置范围，复核屏蔽后输入、相同环境的目标记录、候选补丁绑定及人工决定。
-A-074,runtime,A-074-H-target-01 A-074-H-target-02,10,8,0,0,hold,runtime/cases.csv#A-074,核定两组拒绝的契约边界、两项争议场景及隐藏回归独立性，复核同环境目标记录与候选工作树后签认。
-A-075,compile,A-075-C01 A-075-C02,4,4,0,0,hold,compile/cases.csv#A-075,复核历史主诊断适用的约束，独立核对模型可见范围和补充回归覆盖。另核原目标环境实际加载内容、待评工作树及审批。
-A-119,compile,A-119-C01,3,4,0,0,hold,compile/cases.csv#A-119,复核场景与接口范围、文档上下文和补充观察的独立性。另核原环境目标回执、候选绑定与审批。

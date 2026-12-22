@@ -1,5 +1,0 @@
-﻿a_id,group,members,checks,raw_receipts,control_fixture_categories,actual_comparison_conditions,projection_files,maintenance_files,technically_complete,usage,handoff,signed,active,next_step
-A-119,A-119,A-119,3,27,2,2,7,1,True,unknown,none,False,False,核无额外特性基线、可选配置、维护出处及文档边界
-A-075,A-075,A-075,4,36,2,2,7,2,True,unknown,none,False,False,核两项编译场景的共同目标、维护改动与资源状态
-A-082,A-082,A-082,4,36,2,2,16,1,True,unknown,none,False,False,核两项预期诊断、维护树与后续版本的区别，分开四份旧回执
-A-078,A-061,A-061 A-078 A-094,4,36,2,2,156,1,True,unknown,none,False,False,核两项编译诊断、主配置与原锁差别、两类正常对照的覆盖价值

@@ -1,7 +1,7 @@
 """Split membership is independent of the official scoring groups and benchmark denominator."""
 from collections import Counter, defaultdict
 from itertools import combinations
-from .common import (SCORING, SPLIT, Snapshot, check, csvbytes, ids, index, mark, packed, table, verify_files)
+from .common import DELIVERY, check, ids, index, mark, table
 
 
 def components(members, columns):
@@ -18,15 +18,12 @@ def components(members, columns):
     return labels
 
 
-def members(s):
-    projections = ids(SCORING / 'masks.jsonl')
-    verified = ids(SCORING / 'contracts.jsonl')
+def members():
     rows = {}
-    for i in s.all:
-        x = s.admitted[i]
-        rows[i] = dict(a_id=i, group=x['group'], crate=x['package'], archive=s.inputs[i]['source_sha256'],
-                       tree=s.formal[i]['original_tree'], projection=projections[i]['content'],
-                       result_tree=verified[i]['verified_tree'], goals=x['goals'], configurations=x['configurations'])
+    for i, x in ids(DELIVERY / 'tasks.jsonl').items():
+        rows[i] = dict(a_id=i, group=x['group'], crate=x['package'], archive=x['archive_sha256'],
+                       tree=x['original_tree'], projection=x['visible_sha256'],
+                       result_tree=x['verified_tree'], goals=x['goals'], configurations=x['configurations'])
     return rows
 
 
@@ -76,8 +73,8 @@ def assign_folds(rows, grouping):
         result.update({i: x for i in blocks[v]})
 
 
-def maps(s):
-    data = members(s)
+def maps():
+    data = members()
     shared = ('group', 'archive', 'tree', 'projection', 'result_tree')
     source = components(data, shared)
     strict = components(data, shared + ('crate',))
@@ -98,53 +95,7 @@ def validate(rows, assigned, policy='crate'):
     return Counter(assigned.values())
 
 
-def build(s):
-    rows = maps(s)
-    edges = []
-    for left, right in combinations(rows.values(), 2):
-        fields = [k for k in ('group', 'archive', 'tree', 'projection', 'result_tree', 'crate')
-                  if left[k] == right[k]]
-        if fields:
-            edges.append(dict(left=left['a_id'], right=right['a_id'], shared='+'.join(fields),
-                              cross_group=left['group'] != right['group'],
-                              same_archive=left['archive'] == right['archive']))
-    check(sum(e['cross_group'] and e['same_archive'] for e in edges) == 4, 'cross-group archives')
-    example = {i: str(v['fold']) for i, v in rows.items()}
-    totals = validate(rows, example)
-    check(len(totals) == 5 and max(totals.values()) - min(totals.values()) <= 1, 'fold sizes')
-    summary = {}
-    for f in sorted(totals):
-        items = [r for r in rows.values() if str(r['fold']) == f]
-        summary[f] = dict(tasks=len(items), legacy=sum(r['a_id'].startswith('L') for r in items),
-                          units=len(set(r['crate_unit'] for r in items)),
-                          goals=sum(r['goals'] for r in items),
-                          configurations=sum(r['configurations'] for r in items))
-    return {'units.csv': csvbytes(list(rows.values())), 'overlap.csv': csvbytes(edges),
-            'folds.csv': csvbytes([dict(a_id=i, split=v) for i, v in example.items()]),
-            'summary.json': packed(dict(groups=111, source_units=107, crate_units=104,
-                                        official_tasks=119, optional_folds=summary))}
-
-
-def verify(s, create=False):
-    verify_files(SPLIT, build(s), create)
-
-
-def external(s, path, policy):
+def external(path, policy):
     values = index(table(path))
     check(all(set(r) == {'a_id', 'split'} for r in values.values()), 'expected a_id,split')
-    return validate(maps(s), {i: r['split'] for i, r in values.items()}, policy)
-
-
-if __name__ == '__main__':
-    from pathlib import Path
-    import argparse
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--create', action='store_true')
-    ap.add_argument('--assignment', type=Path)
-    ap.add_argument('--policy', choices=('source', 'crate'), default='crate')
-    args = ap.parse_args()
-    snapshot = Snapshot()
-    verify(snapshot, args.create)
-    if args.assignment:
-        print(external(snapshot, args.assignment.resolve(), args.policy))
-    print('119 tasks | 111 scoring groups | 107 source units | 104 crate units')
+    return validate(maps(), {i: r['split'] for i, r in values.items()}, policy)

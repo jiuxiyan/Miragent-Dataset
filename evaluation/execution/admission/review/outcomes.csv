@@ -1,5 +1,0 @@
-﻿a_id,track,scenario_sha256,proposed_scenarios,proposed_configured_pairs,ready_for_submission,signed,decision,reason
-A-119,compile,4d6ee418f278ba06f4301afc758e7ceabd605422f9bba75f389bd00e4b9434c7,3,3,no,no,hold,确认关闭默认特性的 C01 合同和文档语境，独立判断补充观察。可选配置未并入基线。
-A-062,runtime,b16af2c0fffcf6d0c849a40999e607eea809f29add5d34a735dd1f61757fba86,4,8,no,no,hold,核准两个主目标与配置探针的边界，核实屏蔽视图及检索、诊断。两种配置不能合并。
-A-075,compile,6b1188f628c593ab427a5545c5c188473968deb86cac97d38c401b4901ed82c8,4,4,no,no,hold,核实本地依赖的原进程读取证明。明确单线程合法观察的边界和两场景的一题计分单位。
-A-074,runtime,32cda89f3a79234447aa7b1b6f9dfdc59632b119a5cd463f78501949611aec4c,4,8,no,no,hold,分别裁定派生 01、03 的双端异常，核准主场景拒绝归因与合法接口，复核异常记录能否排除。

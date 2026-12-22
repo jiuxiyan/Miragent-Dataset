@@ -1,5 +1,0 @@
-﻿a_id,paired_control_endpoints,client_hashes,call_label_overlap,main_shared_16_tokens,source_shared_16_tokens,exact_private_source,semantic_independence,approval
-A-119,4,distinct,distinct,none_observed,none_observed,none_observed,needs_review,none
-A-062,8,distinct,partial,none_observed,none_observed,none_observed,needs_review,none
-A-075,4,distinct,partial,none_observed,none_observed,none_observed,needs_review,none
-A-074,8,distinct,partial,none_observed,none_observed,none_observed,needs_review,none

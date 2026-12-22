@@ -1,8 +1,0 @@
-[package]
-name = "probe-tl-ub-old"
-version = "0.0.0"
-edition = "2021"
-publish = false
-
-[dependencies]
-ticketed_lock = { path = "../../sources/ticketed_lock-0.2.0", default-features = false }

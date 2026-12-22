@@ -1,10 +1,6 @@
-"""Rebuild all six stages and exercise missing, negative and complete adjudication states offline."""
-from . import boundaries, calibration, isolation, rebuild, replay, reproduction
-from .controls import BULK
-from .release import RELEASE, VERSION, PIN, catalog, fr, registry, sc, sums
+from .release import PIN, fr, registry, sc
 from .scoring import Round
-from ..common import check, index, load, mark, verify_files
-from .. import delivery
+from ..common import check, index, mark
 
 
 def decision_matrix():
@@ -44,36 +40,3 @@ def decision_matrix():
           and all(r['rate'] is None for r in result['by_source'].values()) and count == 952,
           'empty method record')
     return count
-
-
-def verify(root=None):
-    before = delivery.verify(root)
-    check(before['scorer'] == sc.ACTIVE == 'fr-7' and before['semantic_components'] == 124,
-          'unexpected baseline')
-    # The combined scan also rechecks the pilot rows, its bodies and its assertion IDs.
-    calibration.validate(calibration.CALIBRATION)
-    measured = calibration.validate(BULK, root)
-    independent = rebuild.verify(root)
-    focus = boundaries.verify(root)
-    isolation.verify(root)
-    third = reproduction.verify(root)
-    verify_files(RELEASE, catalog())
-    summary = load(RELEASE / 'manifest.json')
-    outcomes = decision_matrix()
-    verify_files(RELEASE, {'SHA256SUMS': sums()})
-    totals = summary['calibration']
-    check(totals['positive_processes'] == measured['positive_processes'] + focus['positive_processes']
-          and totals['detected'] == measured['detected'] + focus['contrasts']
-          and totals['fresh_builds'] == independent['native_builds'] + 2*focus['paired_additions']
-          and totals['fresh_contrasts'] == independent['contrast_replays'] + focus['contrasts'],
-          'inconsistent counts')
-    result = dict(verified=True, release=RELEASE.name, scorer=VERSION, suite=PIN, default_scorer=sc.ACTIVE,
-                  controlled=bool(root), synthetic_decisions=outcomes, counts=summary['counts'],
-                  calibration=totals, final_reproduction={k: third[k] for k in ('endpoints', 'processes', 'different')},
-                  frozen_prefix_checks=before['byte_prefix_checks'],
-                  method_trials=0, method_repair_rate=None)
-    if root:
-        result['controlled_files'] = reproduction.controlled_inventory(root)
-        result['fr7_replay'] = before['replay']
-        result['fr8_replay'] = replay.verify(root)
-    return result

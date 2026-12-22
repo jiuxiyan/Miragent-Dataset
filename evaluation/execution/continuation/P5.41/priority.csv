@@ -1,9 +1,0 @@
-﻿a_id,batch,group,source_batch,prior,original_entries,shared_entries,historical_targets,historical_config_labels,pilot_target_pairs,primary_normals,supplementary_normals,same_controls_and_outputs,pilot_normals,both_read,review_status,technical,G1_G2,G3,G4,G5,G6,specific
-A-062,41A,A-062,B20261125-248,three_kinds,3,3,2,4,4,0,0,n/a,24,0,withheld,incomplete,审阅副本待核定,核 2 个主场景各自两项配置的成对回执，其他观察单列,核私有回归的独立价值和允许结果,补可归属的维护记录及单题校准,组用途与独立签认待核,两个主场景和配置探针分开审核，补当前目标证据及维护校准。
-A-042,41A,A-042,B20260923-017,three_kinds,6,1,2,2,0,8,0,n/a,0,3,withheld,incomplete,审阅副本待核定,核同配置逐项两端目标回执,核私有回归的独立价值和允许结果,按单题核实际维护工作树与校准,组用途与独立签认待核,另一特性组合仍单列，不把本次通过外推
-A-076,41A,A-076,B20261001-036,three_kinds,3,3,3,6,0,8,0,n/a,0,1,withheld,incomplete,审阅副本待核定,核同配置逐项两端目标回执,核私有回归的独立价值和允许结果,按单题核实际维护工作树与校准,组用途与独立签认待核,分别审核多场景的共同目标与并发适用范围
-A-074,41A,A-074,B20261125-248,three_kinds,6,6,2,4,4,8,0,n/a,24,0,withheld,incomplete,审阅副本待核定,核 2 个主场景各自两项配置的成对回执，其他观察单列,核私有回归的独立价值和允许结果,核发行提交与本题变更边界,组用途与独立签认待核,派生场景争议仍须独立裁定，保留配置差异
-A-065,41A,A-065,B20261125-248,three_kinds,4,4,3,6,0,8,0,n/a,0,0,withheld,incomplete,审阅副本待核定,核同配置逐项两端目标回执,核私有回归的独立价值和允许结果,补可归属的维护记录及单题校准,组用途与独立签认待核,限定当前机器字长及配置，审核不同架构是否适用
-A-013,41B,A-013,B20260922-009,unregistered,2,2,0,0,0,8,8,matched,0,2,withheld,incomplete,审阅副本待核定,原材料没有已登记目标，须先核目标归属与逐次回执,核私有回归的独立价值和允许结果,按单题核实际维护工作树与校准,组用途与独立签认待核,保留跨大版本范围，核对值来源和允许行为
-A-047,41B,A-047,B20260921-003,unregistered,3,2,0,0,0,8,8,matched,0,1,withheld,incomplete,审阅副本待核定,原材料没有已登记目标，须先核目标归属与逐次回执,核私有回归的独立价值和允许结果,按单题核实际维护工作树与校准,组用途与独立签认待核,补单题维护改动与实际读取的校准
-A-006,41B,A-006,B20260923-021,unregistered,2,1,0,0,0,8,8,matched,0,1,withheld,incomplete,审阅副本待核定,原材料没有已登记目标，须先核目标归属与逐次回执,核私有回归的独立价值和允许结果,按单题核实际维护工作树与校准,组用途与独立签认待核,核候选入口角色和历史逐轮回执，不能用新正常检查替代

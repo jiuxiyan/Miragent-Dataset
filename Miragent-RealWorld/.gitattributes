@@ -1,0 +1,7 @@
+# Masks retain spaces at the original byte offsets. Preserve package bytes and notices.
+inputs/** -text -filter -ident -whitespace
+sources/*.crate binary -filter -ident
+notices/** -text -filter -ident -whitespace
+notices.jsonl text eol=lf
+NOTICES.md text eol=lf
+README.md text eol=lf

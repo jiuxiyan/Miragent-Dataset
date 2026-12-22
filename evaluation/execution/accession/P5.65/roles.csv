@@ -1,6 +1,0 @@
-﻿a_id,group,a120_batch,old_identities,timed_historical_identities,old_run_summaries,rows,iterations,skipped,no_iteration,aligned_detail,method_field_diff,later_detail,other_diff,paired,aligned,rounded,has_judge,composite_score_rounded,structural_score_rounded,semantic_objects,usage,approved
-A-101,A-101,B20261125-248,1,1,5,5,4,1,0,0,1,0,0,18,13,5,5,5,5,7,unknown,0
-A-005,A-005,B20261125-248,1,1,4,4,3,1,0,0,0,0,0,18,0,18,18,17,18,18,unknown,0
-A-020,A-020,B20261125-248,1,1,6,6,4,1,1,1,0,1,0,18,9,9,9,9,9,11,unknown,0
-A-046,A-046,B20261125-248,2,2,5,10,8,2,0,0,2,0,0,36,29,7,7,7,7,11,unknown,0
-A-050,A-050,B20261125-248,1,1,5,5,4,1,0,0,1,0,0,18,13,5,5,5,5,7,unknown,0

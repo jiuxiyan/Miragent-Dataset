@@ -1,7 +1,0 @@
-﻿a_id,goals,same_input_build_rejections,same_input_passing,other_input_clean_rows,other_input_build_rows,other_input_diagnostic_rows,syntax_changes_compared,finding,evidence
-A-001,2,0,0,6,0,0,0,different_input,f9898e4f5501bb64f7ae37cef84a7cd570f4bc52ea1f75ce348a5443c0de6ae5
-A-022,2,0,0,6,0,0,2,different_input,a45d97f7144c37d3094301f62fe27c187b28e72f6a741f269d52a7154f9ae85f
-A-061,1,6,0,3,0,0,0,same_input_compile_rejection,ed15080cbc0e7a26aa416c32d065a9852510d13673ffb06b3cc136490816afdd
-A-063,1,0,0,3,6,1,0,different_input,7c4be65fda661852361511d5b12696defbb007f1bf24176525ed0f7b9a41a6ea
-A-070,1,3,0,6,0,0,0,same_input_compile_rejection,ed1b5a2e3ab19c05a6b84d3ed3d93d6723b7284c5182cc589f13e41274298291
-A-072,1,3,0,3,0,0,0,same_input_compile_rejection,e7401b643f6cd9cbf741ecf1cc9ac7dff5835a802f822be249a4f13cb7be7689

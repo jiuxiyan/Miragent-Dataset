@@ -1,8 +1,0 @@
-﻿target,current,to_go,min_runtime,min_original_blocked,min_without_target,min_unregistered,minimum_origin_recoveries
-1,0,1,0,0,0,0,0
-10,0,10,6,0,0,0,0
-30,0,30,26,0,0,0,0
-60,0,60,56,0,20,15,0
-90,0,90,86,20,50,45,0
-114,0,114,110,44,74,69,0
-120,0,120,116,50,80,75,6

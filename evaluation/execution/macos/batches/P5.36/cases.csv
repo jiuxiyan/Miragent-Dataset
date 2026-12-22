@@ -1,9 +1,0 @@
-﻿a_id,batch,track,isolation_group,v4_status,old_active,reference_active,public,private,adapted,compat,assessment,next_step,prior_evidence
-A-031,M13,runtime,A-031,待复核,7,7,matched,matched,False,,仅用日期类型核合法构造和显示，不涉及设备。旧、参考原锁和独立新锁均通过,功能标记与原执行用途分开复审,bulk/q5/findings.csv#A-031
-A-071,M13,runtime,A-071,待复核,0,0,separate,separate,False,,两类首轮正常检查在旧端有诊断，参考端通过,保留两端分歧，先独立核对功能材料角色和适用性,bulk/q5/findings.csv#A-071
-A-108,M13,runtime,A-108,待复核,2,2,separate,separate,False,,首轮两端一类观察均有诊断，另一类通过,仅保留首轮，需独立判断合法使用和既有功能材料的角色,bulk/q5/findings.csv#A-108
-A-060,M13,runtime,A-060,阻塞,2,2,matched,matched,False,,旧、参考新锁和原锁均通过，验证错误上下文与附加值,核原工程实际过程、允许结果和读入范围,bulk/q7/findings.csv#A-060
-A-012,M14,runtime,A-012,待复核,0,0,matched,matched,False,,按序写读和可用数量一致，旧工程与候选参考锁另测通过,仍缺历史参考进程与输入同源的直接依据,bulk/q6/findings.csv#A-012
-A-021,M14,runtime,A-021,待复核,0,0,matched,matched,False,,正常整数序列和分段字节值一致，旧端及候选参考工程另测通过,补原参考工作树实际使用证明及可见范围复核,bulk/q6/findings.csv#A-021
-A-035,M14,runtime,A-035,待复核,0,0,matched,matched,False,,两套构建中矩形索引与局部更新一致，另列添加正常入口的清单调整,历史场景、变体和原参考端仍需归属复核,bulk/q6/findings.csv#A-035
-A-085,M14,runtime,A-085,待复核,1,1,matched,matched,False,,同线程取值和清空后重建一致。两端替换包的 3 份源码均已核实,保留候选参考归属，不外推并发或重用行为，复核对照角色,bulk/q6/findings.csv#A-085

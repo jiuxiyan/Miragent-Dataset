@@ -1,9 +1,0 @@
-编号,库,原测试用法,无健全修复的原因,仍可按原运行标准解决,本阶段复核
-A-073,abox,测试把 AtomicBox<Cell<i32>> 放入 Arc 跨线程共享，要求容器对非 Sync 的 T 仍实现 Sync。,健全修复要求 T: Send/Sync（参考版 0.4.1），跨线程共享 Cell 的用法只能被静态拒绝。,否,AtomicBox<T> 跨线程共享必须 T: Send + Sync；原测试共享的是 Cell，维持原测试可编译的修复都不健全。
-A-074,atom,测试要求 Atom<Box<Rc<Cell<u32>>>> 实现 Sync 并跨线程转移。,Rc 跨线程共享本身即数据竞争，库无法在运行期保护用户持有的 Rc 克隆；健全修复要求 T: Send（参考版 0.3.6）。,否,Atom<T> 跨线程转移与共享必须 T: Send + Sync；参考版的 Sync 约束仍不完整，维护修订同时约束两者，原测试无法编译。
-A-076,conqueue,三个测试把 QueueSender/QueueReceiver<Rc<u64>> 跨线程移动或共享，并在两个线程对同一 Rc 分配并发克隆。,竞争发生在用户代码对 Rc 的访问上，库无法在运行期保护；健全修复要求 T: Send（参考版 0.4.0）。,否,发送端与接收端跨线程移动必须 T: Send，共享必须 T: Sync；原测试传入 Rc，运行期无法保护。
-A-079,hashconsing,测试要求 HConsed<Rc<u64>> 实现 Send/Sync 并跨线程共享 &HConsed<Rc<u64>>。,与 A-076 同理；健全修复要求 T: Send + Sync（参考版 1.1.0）。,否,HConsed<T> 的句柄跨线程移动与共享必须 T: Send + Sync；原测试传入 Rc，上游自己的编译失败测试也以 E0277 拒绝。
-A-080,late-static,三个测试把 Cell<u32>/Cell<Vec<u32>> 放入 static LateStatic，要求其对非 Sync 的 T 实现 Sync，并在多线程读写。,Deref 产出 &T 被多线程共享，必须 T: Sync；健全修复要求 T: Sync（参考版 0.4.0），static 声明即被拒绝。,否,放入 static 的类型必须 Sync；原测试放入 Cell，Deref 产出的引用会被多线程共享。
-A-081,lock_api,"测试用 assert_send 静态断言 MappedMutexGuard<_, Rc<Cell<usize>>> 实现 Send。",该断言本身就是在断言不健全的 Send 实现；健全修复要求 T: Send（参考版 0.4.2），断言必然编译失败。,否,MappedMutexGuard 的 Send 断言要求 T: Send；原测试的静态断言本身就在断言不健全的实现。
-A-083,reffers,三个测试把 Rc<u32>/Cell<u32> 经 reffers 的映射引用跨线程发送或共享。,与 A-076 同理；健全修复要求 T: Send + Sync（参考版 0.6.1）。,否,reffers 的引用计数引用跨线程发送与共享必须 T: Send + Sync；原测试传入 Rc 与 Cell。
-A-086,ticketed_lock,测试把 WriteTicket<T>/TicketedLock<Rc<Cell<u32>>> 移动到 spawned 线程，要求其对非 Send 的 T 实现 Send。,健全修复要求 T: Send（参考版 0.3.0）；Rc 跨线程移动只能被静态拒绝。,否,票据跨线程移动必须 T: Send；原测试移动的是含 Rc 的票据。

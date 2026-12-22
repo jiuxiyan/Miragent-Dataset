@@ -1,6 +1,0 @@
-[net]
-offline = true
-
-[build]
-# cap lints to warn for toolchain lint compatibility only; no Miri weakening.
-rustflags = ["--cap-lints=warn"]

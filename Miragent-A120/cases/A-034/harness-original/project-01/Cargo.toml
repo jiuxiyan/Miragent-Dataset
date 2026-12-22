@@ -1,7 +1,0 @@
-[package]
-name = "b221-c021"
-version = "0.1.0"
-edition = "2018"
-
-[dependencies]
-fast-float2 = { path = "../sources/fast-float2-021-work", features = ["miri_b221_probe"] }
