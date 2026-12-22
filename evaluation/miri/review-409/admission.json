@@ -54,6 +54,16 @@
     "evidence": "0eefeda4d00bafca01490afa278fe116d4d789ab650e83a1a04635c3a1bfc02f",
     "version": "124a838e3ca4380bb0c5ea1ed700170ff8ec17c3fe0afb6c8fa533fb48c78ada"
   },
+  "M-053": {
+    "contract": "5dc16bf0c3e05fa0212b28eacca9514ab96db9101d974691e32eae3ede72abe4",
+    "evidence": "5b4f132a6b4bde767aff4f248b0992250a7aa56ac7569a6d0c6b0bd0512a81cc",
+    "version": "0e8be5a7cc12bef52d5fddb0a2dae8ee85ac3add25102eb88bfac83b416a1ef1"
+  },
+  "M-054": {
+    "contract": "031cd7421714841514d42bffa2d8c8fc3ccae4211f0cb0d5363d3e9a90d64d56",
+    "evidence": "8f9ba5882a3199bf8e415dc4135c2ebde63898c289cde8a141276ab085276041",
+    "version": "58259c447a5b0f86186cc58c78deae39ca53822e7ef2409557b9807fbe3d7e1c"
+  },
   "M-058": {
     "contract": "d3b79e9dca3d61a38dc2208260dfdb50082f32b22b2c609eeee0725f30eabadb",
     "evidence": "f9dc8bca512b23e38266b95fd4a531c2852295cbccd1ea73397cb52dc9aff6fd",
@@ -143,6 +153,61 @@
     "contract": "53bfc2d439c3f26e17593cd9a8a1e77585623bf7ef9af2ad9c0a340029b747c8",
     "evidence": "72a8949eff95207f04af8c01a6bca7351fcb344b4600c67fc7093f7c95185737",
     "version": "fa017ae454de5ee07dce956bab2ae95245dc6dd4492dad116902b47eaed92e0d"
+  },
+  "M-079": {
+    "contract": "10c066fd197f256db14f00c94f12f7d5193f654c8faa0c6b22ac322934a9df83",
+    "evidence": "862e6b47764a927b4cfc4d5c4dd7f19badc5f23faed9138330442e2e2a5f09e3",
+    "version": "69340d8c7713634c2e799c0f5b6216ac3dc42e2b83fa65015c906b02735b9b2f"
+  },
+  "M-080": {
+    "contract": "c28c18be62609c01daa9cce11041aa9f0db0980961ff90a05f4d0ab02e902315",
+    "evidence": "90500ed2071e62a13ea0135448aa4778435a1be35045e527fe4a898ad811115e",
+    "version": "55566a4374384742afe72e957223654815318cfaa208812ed555e96fed152c35"
+  },
+  "M-081": {
+    "contract": "936bdb63236db57c9da973497d7494717be15c138638aae9d64df9632d9bd062",
+    "evidence": "57e8d39f30f79c8e37eba0f12723c8a1169cf49ff804000af96dedb806d3d440",
+    "version": "283541985e9abd06b0c9ca8a762ee8cb7b694686a8e1a46724cc38d98b7bdef4"
+  },
+  "M-082": {
+    "contract": "a43ac0d9706e1f7f8ddd98509c305ebef660613ceb9b53e7c775c15d115b46f4",
+    "evidence": "70037cc068f6f0bcda50944a43fc70253488dc0cf225b33be8bd0d421ea0efca",
+    "version": "60427653e55b0deccd65881118845d4e5d582e7e59e909972c5c0a8f0475789a"
+  },
+  "M-083": {
+    "contract": "889029b8c048a1679e9faafe6496f0e49f7d24c52825ea4d1566e694ef729b32",
+    "evidence": "52dbe5bae4ae63ee356f034b79a1c28de5218da1285af4058bdce3172cafe966",
+    "version": "56af0b9f4c484a7010bb24149bcdff74ed750e5689b8d24974fb53cbf8d4348a"
+  },
+  "M-084": {
+    "contract": "d097698783473e6f73d836609f81caa25d023cbe76c3758b84bd23a674992a2f",
+    "evidence": "6cb72785b273f5c1ed4c72a01a1994f944ea15b26ea4282b08b55c4085dd5c93",
+    "version": "c6fa42cc34c5227d2aac0d060a71f1377884bc3f0dfa9e9e929d711888066701"
+  },
+  "M-085": {
+    "contract": "e30a69eb33d54dc1f44d13cf2d4590b02c79069fc612c2fd121a3ec652b51bee",
+    "evidence": "a2ea9502bcd9cee6e01a0a0ba510762def6c905242b136ed6586a65f8c65e15f",
+    "version": "5c8ce327ae0f10e13645d35530342af2450c12f76887e154decde14978c432da"
+  },
+  "M-086": {
+    "contract": "9c4da5cad9a817834e68f9373db1eac6d78e87d30cda3d50b783aae7adfcfae1",
+    "evidence": "38f43fae85dd4eea809bda82150b28edb21f5607ad20bd9355d72935158ace7e",
+    "version": "753bf0f41ee2f29d0c44f7f70cffce83739c2a3ae5247b1ce8a15b5ae4456dd3"
+  },
+  "M-087": {
+    "contract": "bd4750bf85e1894df0627cee4e4d72848226635f3c00fe68c14fdf0d2a91849b",
+    "evidence": "e5b655ad82d60b3a249e189343317ac08911f639756ab18f244061d7bb479668",
+    "version": "e323be8c3ac7c9a2764572cdd8e371bac1aa480576ed3939811084cc540c79ea"
+  },
+  "M-088": {
+    "contract": "e4e4d6a6c80e78b2f3c37b47d801ad96b38ff8ae9eb58da4e3c022de9503b11e",
+    "evidence": "b9c4ab0869d4f481174bd21f04912ad8c210f2b0dec9dd885f095cde3ebb680e",
+    "version": "b777994b7b201d077031f646244e857ad67108cbdef8145843f5a46c3245758a"
+  },
+  "M-089": {
+    "contract": "7b6dc9f8c1d0a295d8e85bf78cf8ce7e6d14319c0757f607dbc242371896fa7e",
+    "evidence": "d0564955e6d237f7667d14a5b85529563608a6e9ac69cf3f289f6b808e0ebab4",
+    "version": "07a3eb1df830e8d7b66fa84a49e8dc16c293cb698b785a14e48492f02bc0878e"
   },
   "M-109": {
     "contract": "ad65e3cff481ad0593fa873f45cf64748956901a1de7d8cd1a342ed973e730a4",
