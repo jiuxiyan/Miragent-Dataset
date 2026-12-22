@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let mut a=[1u8;4];unsafe{a.as_mut_ptr().write_bytes(0,4)}assert_eq!(a,[0;4]);}

@@ -1,0 +1,10 @@
+# The semantic modules and oracle sources are bound by their exact SHA-256 hashes.
+fixtures/** -text -whitespace
+rules/** -text -whitespace
+observer/** -text
+observer/*.patch -whitespace
+spans/** -text
+probes.jsonl -text
+*.py text eol=lf
+rules/*.py -text
+README.md text eol=lf

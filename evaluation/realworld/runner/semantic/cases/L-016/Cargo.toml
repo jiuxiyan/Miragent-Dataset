@@ -1,0 +1,11 @@
+[package]
+name = "legacy-client"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sized-chunks = { path = "../subject" }
+
+[dev-dependencies]
+typenum = "=1.20.1"

@@ -1,0 +1,26 @@
+[package]
+name = "b204-byte-struct-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+byte_struct = { path = "../subject" }
+
+[[bin]]
+name = "negative_le"
+path = "src/bin/negative_le.rs"
+
+[[bin]]
+name = "legal_le"
+path = "src/bin/legal_le.rs"
+
+[[bin]]
+name = "negative_be"
+path = "src/bin/negative_be.rs"
+
+[[bin]]
+name = "legal_be"
+path = "src/bin/legal_be.rs"

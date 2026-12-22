@@ -1,0 +1,11 @@
+[package]
+name = "probe-ob15"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ouroboros = { path = "../subject" }
+
+[profile.dev]
+opt-level = 0

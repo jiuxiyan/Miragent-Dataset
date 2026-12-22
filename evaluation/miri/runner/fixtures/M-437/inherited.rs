@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn initialized_static(){static_uninit_atomic().store(0,std::sync::atomic::Ordering::Relaxed);assert_eq!(static_uninit_atomic().load(std::sync::atomic::Ordering::Relaxed),0);}#[test]fn helper_repeats(){for _ in 0..5{relaxed();}}

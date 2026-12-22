@@ -1,0 +1,599 @@
+{
+  "L-005": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "-Zbuild-std",
+        "--target",
+        "x86_64-apple-darwin",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l005_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": "--cap-lints=warn -C target-feature=+avx2,+ssse3,+sse4.1,+sse4.2,+pclmulqdq,+popcnt,+bmi1,+bmi2,+lzcnt"
+    }
+  ],
+  "L-006": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l006_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-007": [
+    {
+      "command": [
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l007_members",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "",
+      "rustflags": ""
+    },
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l007_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0 -Zmiri-disable-isolation",
+      "rustflags": ""
+    }
+  ],
+  "L-008": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l008_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-012": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l012_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-014": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "b103_empty_api",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0",
+      "rustflags": ""
+    },
+    {
+      "command": [
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "b103_owner",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "",
+      "rustflags": ""
+    },
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "b103_owner",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-015": [
+    {
+      "command": [
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l015_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "",
+      "rustflags": ""
+    },
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l015_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-016": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l016_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-019": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l019_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": "--cap-lints=warn"
+    }
+  ],
+  "L-023": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l023_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": ""
+    }
+  ],
+  "L-024": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l024_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": ""
+    }
+  ],
+  "L-026": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "halurust_miri_test",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    },
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l026_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-030": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l030_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": ""
+    }
+  ],
+  "L-032": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l032_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-038": [
+    {
+      "command": [
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--lib"
+      ],
+      "miriflags": "",
+      "rustflags": ""
+    }
+  ],
+  "L-040": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l040_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-041": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l041_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-042": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l042_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-046": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l046_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-047": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l047_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-049": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l049_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": "--cap-lints=warn"
+    }
+  ],
+  "L-051": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "flumedb_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-053": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "halurust_miri_test",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-054": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "halurust_miri_test",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": ""
+    }
+  ],
+  "L-057": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "xdv_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-058": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l058_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-seed=0000",
+      "rustflags": ""
+    }
+  ],
+  "L-060": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l060_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-061": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "halurust_miri_test",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ],
+  "L-062": [
+    {
+      "command": [
+        "miri",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--test",
+        "l062_normal",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "miriflags": "-Zmiri-tree-borrows -Zmiri-seed=0",
+      "rustflags": ""
+    }
+  ]
+}

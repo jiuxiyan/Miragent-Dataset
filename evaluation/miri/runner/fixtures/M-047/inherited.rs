@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn both_branches(){assert_eq!(if true{"true !"}else{"false !"},"true !");assert_eq!(if false{"true !"}else{"false !"},"false !");}#[test]fn carrier_matches_two_pointers(){assert_eq!(std::mem::size_of::<TwoPtrs>(),2*std::mem::size_of::<usize>());}

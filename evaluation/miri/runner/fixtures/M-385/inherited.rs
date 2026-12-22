@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn pair_layout(){assert_eq!(std::mem::size_of::<Pair>(),4);assert_eq!(std::mem::align_of::<Pair>(),2);}#[test]fn fields_roundtrip(){let p=Pair(5,700);assert_eq!((p.0,p.1),(5,700));}

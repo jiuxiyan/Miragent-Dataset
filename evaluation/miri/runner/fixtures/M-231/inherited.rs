@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){fn f(x:&mut u8){*x=7}let mut x=0;let p:fn(&mut u8)=f;p(&mut x);assert_eq!(x,7);}

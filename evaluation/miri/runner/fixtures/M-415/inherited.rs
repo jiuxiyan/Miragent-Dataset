@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_tags(){assert_eq!((Foo::A as i32,Foo::B as i32,Foo::C as i32,Foo::D as i32),(0,1,2,3));}#[test]fn c_layout(){assert_eq!(std::mem::size_of::<Foo>(),std::mem::size_of::<i32>());}

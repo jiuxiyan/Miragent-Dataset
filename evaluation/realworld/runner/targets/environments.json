@@ -1,0 +1,591 @@
+{
+  "n2020-12": {
+    "binaries": {
+      "cargo": "f00b67bb9a596a7b077d1d936991ca409b7f480f64c198b5f94f0133d6318e84",
+      "cargo-miri": "9d22ea121fb2bc168f344ecfc9e09cb618457561c2a18941f648c4ef264212ab",
+      "miri": "1fe85309b72efd16ae8548a117fb076783175e27bd756f4de251b00c9a45251d",
+      "rustc": "352b759450536d0220f8fb11edf9f4607a244dd9b0afc9589b6dd4505877b9ec"
+    },
+    "cargo": [
+      "cargo 1.50.0-nightly (bfca1cd22 2020-11-24)",
+      "release: 1.50.0",
+      "commit-hash: bfca1cd22bf514d5f2b6c1089b0ded0ba7dfaa6e",
+      "commit-date: 2020-11-24"
+    ],
+    "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "host": "aarch64-apple-darwin",
+    "linker": {
+      "driver": "tools/bin/ld-strip-cc",
+      "files": {
+        "cc": "a5431906ef744a0cd0933142176b1bf83de112c135881dae18bfbd8b2048bbf9"
+      },
+      "reason": "rustc 1.50 keeps the metadata of a crate inside its rlib as a raw archive member (lib.rmeta). The linkers of this machine (Xcode 16) refuse an archive with a member that is neither an object file nor bitcode, so nothing that links against an rlib of that toolchain can be linked, not even the build scripts of the standard library. The profile puts tools/bin/ld-strip-cc first on the PATH, whose cc copies every rlib on its command line, takes that member out of the copy and hands the copies to the system compiler driver /usr/bin/cc: the object code is byte for byte the rlib's, and the metadata is not part of any program. rustc links through the cc it finds on the PATH; cargo-miri of that time ignores RUSTC_WRAPPER and cargo applies no RUSTFLAGS to what it builds for the host when a target is given, so the PATH is the one hook every compilation of a run goes through."
+    },
+    "lockfile_format": 3,
+    "miri": "miri 0.1.0 (746ea5b1 2020-11-20)",
+    "os": "15.7.7",
+    "os_build": "24G720",
+    "profile": "n2020-12",
+    "rustc": [
+      "rustc 1.50.0-nightly (b7ebc6b0c 2020-11-30)",
+      "binary: rustc",
+      "commit-hash: b7ebc6b0c1ba3c27ebb17c0b496ece778ef11e18",
+      "commit-date: 2020-11-30",
+      "host: aarch64-apple-darwin",
+      "release: 1.50.0-nightly"
+    ],
+    "scope": "a120-macos-1",
+    "sdk": "15.5",
+    "sdk_build": "24F74",
+    "sysroot": {
+      "Cargo.lock": "014efd750a49010a3c69c28d41c0e672ec52d999d3c67e921ed45b6b1464c267",
+      "Cargo.toml": "be4dfc4b9f0ff295e4d42219c36fd780fae15e8599afa9f2f5a9e932c35b9a40",
+      "HOST/lib/rustlib/aarch64-apple-darwin/.hash": "74fd37c41af51429bc8863084940ee727842f61b9b5228f0fc0fcbf0de9cd03b",
+      "HOST/lib/rustlib/aarch64-apple-darwin/.sentinel": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/addr2line-1c9cc2619d763bd4.d": "4ee1006f702a41f7b57ff4c60ba3469b3272ba9d033467072d52ca65c4bec1c9",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/adler-2e10dcddb9cc6ca8.d": "6bc4b971ca469882a9a351618ba88e63c16a24fa708db5c7fe968e8380c078ec",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/alloc-5ec01525dfc2eff6.d": "995baab751d8391375215ffde0de568ead083264c7f5ad86f54e16a48416d966",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/cfg_if-b7402339a80b5eee.d": "8bc722251a252a60b723f5d75aff216ff46da0fe3ab123ce14ddc8732f08c5b5",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/compiler_builtins-2e8df45c08832bb7.d": "6175e247060ba369b924af4fad7de0593ee46601b365b1ff0307b175d445deaa",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/core-ceab1717cdeba3b6.d": "20bca775965eb364fd1ba37ab0342cf1492fc0edba41351b7eedf0e4367bc023",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/getopts-d72b8155b89f0e97.d": "969ce574671844f3590737d192d67e2ea743c275270d345723a49e699ec289a8",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/gimli-59dca1568b93ba52.d": "5e02f268a5a012178f66154f6671c091b6f239e3cb4c551e407fcdc73f37051c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/hashbrown-1097f21436c50ad7.d": "96fc0adaf66647e3a806d629b16268a6ce4fd7993175f85f4c4b14de3db8de2a",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libaddr2line-1c9cc2619d763bd4.rmeta": "d7a98f71c24ac7f3f8569ea2d0b5372f24c70f984f19e9910e1785220e89e129",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libadler-2e10dcddb9cc6ca8.rmeta": "39415aae20d3e6f05a5deda17b9c5066d4d08e17b824a6087b09376d00eb9947",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/liballoc-5ec01525dfc2eff6.rmeta": "0dce304d6f0a4147a4b4c3c3336b27b0397c71bf73b897e9476c1789f7f32815",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libc-ea51ed0a4125b7c2.d": "96d153cc6d05edaa0f3acd7139524d8a27607a3dc7b95b71897bede5fa3dfebf",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcfg_if-b7402339a80b5eee.rmeta": "5bc5e239819da03a9f622b3928a7dbbd5bae0477ab2c80be4e54f2647d329df2",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcompiler_builtins-2e8df45c08832bb7.rmeta": "47e9cd86b3718eaac4c534c21802d0add2f07872d3ddd73e1f7d30bffb227b40",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcore-ceab1717cdeba3b6.rmeta": "fe452ce7c59835c28a7da936dd64f97a0d2d5bbf092540b15b0ac2ae5546975c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libgetopts-d72b8155b89f0e97.rmeta": "e98a2df73745ea1b7b444f6416fe3a92b1e1c356b9d73e96d36688d282a783eb",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libgimli-59dca1568b93ba52.rmeta": "7b8c6067a94bbed27a453fbe1cd25251d13eaa4f1cd6c3db75235c5fb1e885c0",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libhashbrown-1097f21436c50ad7.rmeta": "c2762d502834cfb558c453493102c2200bb908fe2068f4521ebedd379cbe60bb",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/liblibc-ea51ed0a4125b7c2.rmeta": "ee30acadb06725461c327b8cebb30edec826d1d4c1dbfc748201c99d4b99a441",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libminiz_oxide-bc06d9445c9a1a0a.rmeta": "bc7d848c01bee369e8cb98fdf8387ca2b26132adda48c31b806c42bee794e20b",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libobject-c1abe22923fa5f8e.rmeta": "6324fa9c0bafe8012b8d5293086f9d1d1cd7d93d92b184c5a4b0dbc4c96b36ae",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libpanic_abort-e4ef4b05f16a6478.rmeta": "921f9a89f2d945e70975f1344027f065815cad53e51db9c51a5640bf2b24c0fd",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libpanic_unwind-66653deff6d539dc.rmeta": "2dd3a9593a75688da8ce14bd33f8983b38c43c3d2a7bb3a704b132415e9fa070",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libproc_macro-81ef60436d3cd5b6.rmeta": "d73cfb65f6ba28d4bfca2ac4e41fb3304902c1da0e04bbe4652d461f59329e6c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_demangle-9c82e536f826ae1f.rmeta": "724fce7a4469619a6a32c04d8dc4b577582817f5a1236a93290f0833cd2b5df5",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_alloc-29543b2d08bce72e.rmeta": "0e83f28e68e58df7fc163ebfaff1c7f185acb1439b800d0090a7ad11bcd61da6",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_core-1946402947752186.rmeta": "89e0aad9a4dd3f2c6f255bf7b83714ebec85d4d526f732ffcff7de62e0065aba",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_std-8ed6aef5ca25e5e1.rmeta": "cae4d62d754eb9ba563a31e5b030de23cea91f112b55b139b2c36bdbb437b602",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libstd-549d4a2000a7b499.rmeta": "f436f44333aa5076392d1bec8cfb7f2477629f823ba3798650df97a38b8d1b1b",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libterm-7096b5bf789cd20a.rmeta": "345ce81a859484f1f460c1dbfdad8309df6a098f28fecbc01e85fc2708e88202",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libtest-a1e4c995187be477.rmeta": "a7303c42c3b35e381fb2d9bc57d8dc19bcf35424fa9d7cec036fc187f2c9a539",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libunicode_width-7bbd0f63c85a0269.rmeta": "382e02b18f58087ca5a07393c65728bb8be8868ec50f7bbce8f9f45d40ed7daf",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libunwind-1a231d66accf97a5.rmeta": "333100db9d87d42c8247097a3f91c9487d719ede77706fe445efd17a714a541f",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/miniz_oxide-bc06d9445c9a1a0a.d": "2758424e61ff3c8c90e2cdb376061e6c089459a38558831f15e0c1164bd202d2",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/object-c1abe22923fa5f8e.d": "6aa82b7f72ba6963c7e2fff8aabc03a6c421dc80edd32d10e6b7a408ee09637a",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/panic_abort-e4ef4b05f16a6478.d": "d2e86234592e1939f8b38d6b1b265d6e8102f137c34b07acb7a843979d24d666",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/panic_unwind-66653deff6d539dc.d": "bb2cb0c63ef1a5db67de0eab31f5d25d899f2e9590b0ca32f653df2c177d05d1",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/proc_macro-81ef60436d3cd5b6.d": "c13bcca9eca330699f09900516fd54f0ccf3b814517912d9f8ad624569c71470",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_demangle-9c82e536f826ae1f.d": "c61835c1d606da8b2d28ae3016ec96cc52d7fd9e4f8654481357f2f80c1c2cb6",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_alloc-29543b2d08bce72e.d": "3375a380f98ef0a499484eeb8b54c5db3a1d51624a825014687c0f24e2f0cd24",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_core-1946402947752186.d": "f349ea51a63e78e524b07c1598fb46eddf7f49b5e3a9c17aae6c278e55143822",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_std-8ed6aef5ca25e5e1.d": "320385843094232d17b92407c8c2797ce1234c4be6712860beba775fecdbae52",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/std-549d4a2000a7b499.d": "1d643d3c5d359d7c9b7c81593e117b98c2dd381edc066b77129e4f4a9733ef6e",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/term-7096b5bf789cd20a.d": "7470bdf8535b50cc1726c70f0dc230e58e146cd80f9d592280839f37208b45f2",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/test-a1e4c995187be477.d": "5a2cf14b816b2e26d26b95d1ef70196513c3c453fca07cdaeb6bedc2adf4e3e6",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/unicode_width-7bbd0f63c85a0269.d": "7f3b929101e59e117f7c96cc1557c3306a9618ebbe6a9a745fa014c01b794e47",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/unwind-1a231d66accf97a5.d": "872fc9a53a67d04c2e2459d9b78d7c2d42e23b59b0c70abc7e56d02500f49511",
+      "Xargo.toml": "c68e6e5f70abecad8c02e6af845f1e50e137f7dd6548dfae4f70d1062d04845e",
+      "lib.rs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target": "aarch64-apple-darwin",
+    "xargo": {
+      "xargo": "562d3769dd2bea09473c7a8566fcb223273da8054758383769694466f1cd4e7b",
+      "xargo-check": "f3ee74ac58ab2a21fd902d2291e80812f26067a815808c9e736cf89a66cee62e"
+    }
+  },
+  "n2021-09": {
+    "binaries": {
+      "cargo": "5d03b333a7d3ac504eb9f06b86e142c4cdeec9afa43c58ab2bb6e998ff8e44d9",
+      "cargo-miri": "0599c492c2f793982b118cee65d34d86debbb1d2a655804559a260f0112e3261",
+      "miri": "cbffe09f0422af61d4827f9d2edb8a9cd2c87f3b81281bdb6ff63da702dc44e1",
+      "rustc": "246944826b139febc0ee56033253ec652a94b54b0a740579f5ae1f6ee20564a1"
+    },
+    "cargo": [
+      "cargo 1.56.0-nightly (f559c109c 2021-08-26)",
+      "release: 1.56.0",
+      "commit-hash: f559c109cc79fe413a8535fb620a5a58b3823d94",
+      "commit-date: 2021-08-26"
+    ],
+    "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "host": "aarch64-apple-darwin",
+    "lockfile_format": 3,
+    "miri": "miri 0.1.0 (09cadcb 2021-08-30)",
+    "os": "15.7.7",
+    "os_build": "24G720",
+    "profile": "n2021-09",
+    "rustc": [
+      "rustc 1.56.0-nightly (29ef6cf16 2021-08-31)",
+      "binary: rustc",
+      "commit-hash: 29ef6cf1637aa8317f8911f93f14e18d404c1b0e",
+      "commit-date: 2021-08-31",
+      "host: aarch64-apple-darwin",
+      "release: 1.56.0-nightly",
+      "LLVM version: 13.0.0"
+    ],
+    "scope": "a120-macos-1",
+    "sdk": "15.5",
+    "sdk_build": "24F74",
+    "sysroot": {
+      "Cargo.lock": "760111c2e99ef9f486530400bc42f76d0d62b4b148d03682c7db3751876904d1",
+      "Cargo.toml": "be4dfc4b9f0ff295e4d42219c36fd780fae15e8599afa9f2f5a9e932c35b9a40",
+      "HOST/lib/rustlib/aarch64-apple-darwin/.hash": "4e73d943837370b1db7aab379a26257814ffc6dab3ce90d03cb4e1a23c9392a1",
+      "HOST/lib/rustlib/aarch64-apple-darwin/.sentinel": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/addr2line-9583717088d1365f.d": "be2182291e82c2374814b97b76327fe48314607477c682c3403c8b029d2676fa",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/adler-126f8a9d4abeedd1.d": "596afc2aa19c97abf61450ed1581462b5952df1b44233521b4ba4dad19b793b8",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/alloc-ddc60d84df3a97e9.d": "9cddcebf4b01d02a589f658c8cfc5c929235e5ffc8f3e1edd2f434c59eb00619",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/cfg_if-c93749f39aa07d42.d": "3e35aeab1d787ab211d77edbf021c9608c0b725080ac4c53810d866d9bc52acd",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/compiler_builtins-f14c1030d7c6d959.d": "427a15942e64cf73cfa49687093899c3b7f278b8cc80d7d3cceca47166190a8c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/core-c656a245480976ea.d": "7ec6e9e08ca28f139206a2fbb5fcf8a8f99f128024eed988a185755a9de401f5",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/getopts-7d6a89da11b183d1.d": "40f4760f2e3a904f11adfec4196336d53477bc3c7af028f7c78e94b237df932d",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/gimli-6e10b3b9346a08b4.d": "a1651b4d092977dd763feed0a1a4bc50c0cad06e0380da79bb2e3bfb266d099a",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/hashbrown-f77fe07e0e226da7.d": "042702cc7ee97aebc54a21663c1316fae572c5ff8972361f165522356fa42b7e",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libaddr2line-9583717088d1365f.rmeta": "3c05e8535bcd06d29f6f89fdcfaa17a7ed77012f8266d8000a54950e02da92e6",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libadler-126f8a9d4abeedd1.rmeta": "97b7f58e44130f620c5f159cd9b395eaba794567f56106ede087e292d7c2e11a",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/liballoc-ddc60d84df3a97e9.rmeta": "9af3442ad4531464709b4c4c706322360c90b4f525dd47a3aca9433c48daa166",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libc-67594d7ded15b3d9.d": "7e80cefc3347c6c72e8b5586b037099860434cdaa498921c56cd9f208f302e3d",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcfg_if-c93749f39aa07d42.rmeta": "07ab9a48fcd6ee84b48a3352b4e8a3a9520c11fcfccb6b0699e20f04593bac84",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcompiler_builtins-f14c1030d7c6d959.rmeta": "bd83eee30a9d1d55dd0d0b50f7811484120afffdedb02d5b8b33a3683c30bed2",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libcore-c656a245480976ea.rmeta": "52e90bb720c60b3251f686ec816a4076dbc59d361e264f55d9440ec0f9c66d3f",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libgetopts-7d6a89da11b183d1.rmeta": "9195ce87a2847729fa3d1190e0c3b2080c1db27237410557a558889a3ef02aa2",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libgimli-6e10b3b9346a08b4.rmeta": "60275e1f649c7c183b6513069485f7d2a5094d12467985c370678b54c3f6ad88",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libhashbrown-f77fe07e0e226da7.rmeta": "d1e6e1b516d1d560708e7163a988a2d800a59d033a0ccf508311661bdfcdb0b1",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/liblibc-67594d7ded15b3d9.rmeta": "6bf2257f41f7e66915c51f50044a5d5e3b2bc36240c76dedf3ec83ba3e5854f1",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libmemchr-5d1a6df790167222.rmeta": "4ac47368c485bee580d188b4f9996e8cddc2affd913a8bcfa5ddea053d323c49",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libminiz_oxide-6d852e1146740bac.rmeta": "56339c7e181fbbb141cff06edca2893bfbe700c9f71a8ddb86ab8893e9c6099e",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libobject-786452d8f054d831.rmeta": "83feb911c319b8020004c9271751b501abfb6ec9b11bf73aea6c452920e432ec",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libpanic_abort-f01aa8baa0b071b0.rmeta": "65c773e7f0ecc4490200e053e8e46a2d6e62ab41a2657c7b7c8f282314bea7ee",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libpanic_unwind-1bc0c2b051a5050f.rmeta": "170cbe7768b0ebfdc6f9affd62ace3d315fdedeb1891937f9295db5371ce198c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libproc_macro-f32c5e80558d4ae2.rmeta": "bd9fe39debc47dca97f109b3fc45a0fb9b99938064e8f87fb6c11a50ad80887d",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_demangle-0120b7fc8731a081.rmeta": "2ff48e5a58cf7290c3fb9aff98b820e637aa0cbe68dc672542f848993b009c95",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_alloc-ae1f09351f9935b9.rmeta": "41b05d48aebc4dd31b710f99bac6b0559dfe93f48b2724fb144e0762702dd75e",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_core-bde372d969d07429.rmeta": "9470c37b3e34a0b74a82c93c6d734927fe134bf19f3fe1c8cc6f7067e1dbddcd",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_std-bae18cf5969a226d.rmeta": "9ef6915b498b902ba83c4b71830664ed29abe73176296161cfb58884b506ab39",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libstd-b181d340c8faf971.rmeta": "1cdfcc293930f51b3bd8fcbcaac2d7118fd230d9d02573d079300a172360b2d9",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libstd_detect-6a4121deee790b95.rmeta": "37571ce333e82fe3208392f07fb534a8d1fff0b248af835be12e1c6510bd5b79",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libtest-0b66196a5f37b702.rmeta": "3022015ee709341cd926e116713f85203374a8261008498ce3ecbe9c7a9662ce",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libunicode_width-080e3d3c525cf289.rmeta": "fb246d387ff9865134464a6f141f323a70159716473b6856f72d82131e2bb0e8",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/libunwind-6248ea04e860e725.rmeta": "59b501c068998be3dc7a8f6f0cf688f70dd41c7012eb96868a551f9b2bea6d7d",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/memchr-5d1a6df790167222.d": "dd97969d11bf8d98154e05caed5bbcafe3c560cc211fd852f7a90a3a7b0ab6e9",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/miniz_oxide-6d852e1146740bac.d": "f16cc7f6573808439ebdec568c7b1ecf58bf61d2fd4f5cca2d084a2e022503e7",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/object-786452d8f054d831.d": "daa539665ad561f05d75cf351bfccceef64f87dc69143f6e98aa01ca48f26527",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/panic_abort-f01aa8baa0b071b0.d": "40776a66406eba9742585ef211bb21379e4d329168043828b9f57081f623244b",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/panic_unwind-1bc0c2b051a5050f.d": "cefbf04c3f9c6212a74015825742db956caf0a560468e611a77713aebfa84aa1",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/proc_macro-f32c5e80558d4ae2.d": "ef740a072aee1fd3d32cc410d21733f75abe8f4f99f0eadd89e5e0d353396459",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_demangle-0120b7fc8731a081.d": "9ffad3fb08b7a0b3fc29db448c3901d2ec7cd041eab8072d07bd2e65c99c5b6c",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_alloc-ae1f09351f9935b9.d": "214dcf7eed4499861682bb25630ab79b1d54e7c065a46472e9bacfce3dc6a363",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_core-bde372d969d07429.d": "0572cbed6a2c53b8db3f421d33ce3ce86a8916e22a804fd7d44e5c5265f0bff3",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/rustc_std_workspace_std-bae18cf5969a226d.d": "aa0c4a8b482092993a1c3856628fa2565bf12e2db9b165055a39775819645921",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/std-b181d340c8faf971.d": "2776183084ef95f838c0969807b3b11992810e0d3bb0bc4024c408b075aa655f",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/std_detect-6a4121deee790b95.d": "6b0d2fd1d3635f419a156d21e80eafdad8c74baa0ec9822f53d2323440c0db09",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/test-0b66196a5f37b702.d": "1299d3d014a7dc147c973ae996fe4b1bf6e90dcc0255d306bf885c48a8a55f38",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/unicode_width-080e3d3c525cf289.d": "5dc88508f43cf6970af1ff305138b593500203be0925813bfe1e53dea0973e4b",
+      "HOST/lib/rustlib/aarch64-apple-darwin/lib/unwind-6248ea04e860e725.d": "3cc3fa526eba1eb77eb624bf6db55de3131e4b980e8667e2ded900520d75a504",
+      "Xargo.toml": "c68e6e5f70abecad8c02e6af845f1e50e137f7dd6548dfae4f70d1062d04845e",
+      "lib.rs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target": "aarch64-apple-darwin",
+    "xargo": {
+      "xargo": "562d3769dd2bea09473c7a8566fcb223273da8054758383769694466f1cd4e7b",
+      "xargo-check": "f3ee74ac58ab2a21fd902d2291e80812f26067a815808c9e736cf89a66cee62e"
+    }
+  },
+  "registered": {
+    "binaries": {
+      "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+      "cargo-miri": "eacb407fb9001a80d4b54aad42ced28bc9ccba64822b1a565867d8f8c79b1a1c",
+      "miri": "2aa7d18b71a34053d316a34c977fb288d041fa04dffc551f64ea93034a74137d",
+      "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+      "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+    },
+    "cargo": [
+      "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+      "release: 1.94.0-nightly",
+      "commit-hash: 3861f60f6b58f57524c0e7aab1f5c1ad83e35409",
+      "commit-date: 2025-12-19",
+      "host: aarch64-apple-darwin"
+    ],
+    "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "host": "aarch64-apple-darwin",
+    "miri": "miri 0.1.0 (4f14395c37 2025-12-22)",
+    "os": "15.7.7",
+    "os_build": "24G720",
+    "rustc": [
+      "rustc 1.94.0-nightly (4f14395c3 2025-12-22)",
+      "binary: rustc",
+      "commit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22",
+      "commit-date: 2025-12-22",
+      "host: aarch64-apple-darwin",
+      "release: 1.94.0-nightly",
+      "LLVM version: 21.1.8"
+    ],
+    "scope": "a120-macos-1",
+    "sdk": "15.5",
+    "sdk_build": "24F74"
+  },
+  "x86_64-apple": {
+    "binaries": {
+      "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+      "cargo-miri": "eacb407fb9001a80d4b54aad42ced28bc9ccba64822b1a565867d8f8c79b1a1c",
+      "miri": "2aa7d18b71a34053d316a34c977fb288d041fa04dffc551f64ea93034a74137d",
+      "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289"
+    },
+    "build_std": {
+      "packages": [
+        {
+          "digest": "1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b",
+          "package": [
+            "addr2line",
+            "0.25.1"
+          ]
+        },
+        {
+          "digest": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+          "package": [
+            "adler2",
+            "2.0.1"
+          ]
+        },
+        {
+          "digest": "1aeb932158bd710538c73702db6945cb68a8fb08c519e6e12706b94263b36db8",
+          "package": [
+            "cc",
+            "1.2.0"
+          ]
+        },
+        {
+          "digest": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+          "package": [
+            "cfg-if",
+            "1.0.4"
+          ]
+        },
+        {
+          "digest": "06cdfe340b16dd990c54cce79743613fa09fbb16774f33a77c9fd196f8f3fa30",
+          "package": [
+            "dlmalloc",
+            "0.2.11"
+          ]
+        },
+        {
+          "digest": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb",
+          "package": [
+            "foldhash",
+            "0.2.0"
+          ]
+        },
+        {
+          "digest": "5efc85edd5b83e8394f4371dd0da6859dff63dd387dab8568fece6af4cde6f84",
+          "package": [
+            "fortanix-sgx-abi",
+            "0.6.1"
+          ]
+        },
+        {
+          "digest": "cfe4fbac503b8d1f88e6676011885f34b7174f46e59956bba534ba83abded4df",
+          "package": [
+            "getopts",
+            "0.2.24"
+          ]
+        },
+        {
+          "digest": "e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7",
+          "package": [
+            "gimli",
+            "0.32.3"
+          ]
+        },
+        {
+          "digest": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100",
+          "package": [
+            "hashbrown",
+            "0.16.1"
+          ]
+        },
+        {
+          "digest": "fc0fef456e4baa96da950455cd02c081ca953b141298e41db3fc7e36b1da849c",
+          "package": [
+            "hermit-abi",
+            "0.5.2"
+          ]
+        },
+        {
+          "digest": "37c93d8daa9d8a012fd8ab92f088405fb202ea0b6ab73ee2482ae66af4f42091",
+          "package": [
+            "libc",
+            "0.2.178"
+          ]
+        },
+        {
+          "digest": "f52b00d39961fc5b2736ea853c9cc86238e165017a493d1d5c8eac6bdc4cc273",
+          "package": [
+            "memchr",
+            "2.7.6"
+          ]
+        },
+        {
+          "digest": "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316",
+          "package": [
+            "miniz_oxide",
+            "0.8.9"
+          ]
+        },
+        {
+          "digest": "0bf4bc387d3b3502cb92c09ec980cca909b94978e144c61da8319ecf4bc8d031",
+          "package": [
+            "moto-rt",
+            "0.15.2"
+          ]
+        },
+        {
+          "digest": "ff76201f031d8863c38aa7f905eca4f53abbfa15f609db4277d44cd8938f33fe",
+          "package": [
+            "object",
+            "0.37.3"
+          ]
+        },
+        {
+          "digest": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f",
+          "package": [
+            "r-efi",
+            "5.3.0"
+          ]
+        },
+        {
+          "digest": "dc2f58ef3ca9bb0f9c44d9aa8537601bcd3df94cc9314a40178cadf7d4466354",
+          "package": [
+            "r-efi-alloc",
+            "2.1.0"
+          ]
+        },
+        {
+          "digest": "6db2770f06117d490610c7488547d543617b21bfa07796d7a12f6f1bd53850d1",
+          "package": [
+            "rand",
+            "0.9.2"
+          ]
+        },
+        {
+          "digest": "99d9a13982dcf210057a8a78572b2217b667c3beacbf3a0d8b454f6f82837d38",
+          "package": [
+            "rand_core",
+            "0.9.3"
+          ]
+        },
+        {
+          "digest": "513962919efc330f829edb2535844d1b912b0fbe2ca165d613e4e8788bb05a5a",
+          "package": [
+            "rand_xorshift",
+            "0.4.0"
+          ]
+        },
+        {
+          "digest": "56f7d92ca342cea22a06f2121d944b4fd82af56988c270852495420f961d4ace",
+          "package": [
+            "rustc-demangle",
+            "0.1.26"
+          ]
+        },
+        {
+          "digest": "e4ee29da77c5a54f42697493cd4c9b9f31b74df666a6c04dfc4fde77abe0438b",
+          "package": [
+            "rustc-literal-escaper",
+            "0.0.5"
+          ]
+        },
+        {
+          "digest": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+          "package": [
+            "shlex",
+            "1.3.0"
+          ]
+        },
+        {
+          "digest": "60612c845ef41699f39dc8c5391f252942c0a88b7d15da672eff0d14101bbd6d",
+          "package": [
+            "unwinding",
+            "0.2.8"
+          ]
+        },
+        {
+          "digest": "79e5fe15afde1305478b35e2cb717fff59f485428534cf49cfdbfa4723379bf6",
+          "package": [
+            "vex-sdk",
+            "0.27.1"
+          ]
+        },
+        {
+          "digest": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+          "package": [
+            "wasi",
+            "0.11.1+wasi-snapshot-preview1"
+          ]
+        },
+        {
+          "digest": "88a5f4a424faf49c3c2c344f166f0662341d470ea185e939657aaff130f0ec4a",
+          "package": [
+            "wasi",
+            "0.14.4+wasi-0.2.4"
+          ]
+        },
+        {
+          "digest": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+          "package": [
+            "windows-link",
+            "0.2.1"
+          ]
+        },
+        {
+          "digest": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb",
+          "package": [
+            "windows-sys",
+            "0.60.2"
+          ]
+        },
+        {
+          "digest": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3",
+          "package": [
+            "windows-targets",
+            "0.53.5"
+          ]
+        },
+        {
+          "digest": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53",
+          "package": [
+            "windows_aarch64_gnullvm",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006",
+          "package": [
+            "windows_aarch64_msvc",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3",
+          "package": [
+            "windows_i686_gnu",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c",
+          "package": [
+            "windows_i686_gnullvm",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2",
+          "package": [
+            "windows_i686_msvc",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499",
+          "package": [
+            "windows_x86_64_gnu",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1",
+          "package": [
+            "windows_x86_64_gnullvm",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650",
+          "package": [
+            "windows_x86_64_msvc",
+            "0.53.1"
+          ]
+        },
+        {
+          "digest": "5c573471f125075647d03df72e026074b7203790d41351cd6edc96f46bcccd36",
+          "package": [
+            "wit-bindgen",
+            "0.45.1"
+          ]
+        }
+      ],
+      "sysroot_lock": "96de0d012091048122a831aabf368c0002e8463cbc79515e7f0a7c52743e7aad"
+    },
+    "cargo": [
+      "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+      "release: 1.94.0-nightly",
+      "commit-hash: 3861f60f6b58f57524c0e7aab1f5c1ad83e35409",
+      "commit-date: 2025-12-19",
+      "host: aarch64-apple-darwin"
+    ],
+    "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+    "host": "aarch64-apple-darwin",
+    "miri": "miri 0.1.0 (4f14395c37 2025-12-22)",
+    "native_target": {
+      "machine": "x86_64",
+      "rosetta": {
+        "/Library/Apple/usr/libexec/oah/libRosettaRuntime": "365aa20e63b8cc09f348272e4a9e0e6d7fd35931ddd3929207cb6ff7bd81fe4d",
+        "/usr/libexec/rosetta/runtime": "bae794661882e0be73936f7268f73f772b654807b01dafaecaf58d3fd27783e4"
+      },
+      "target_std": {
+        "libaddr2line-d87d039b9698ad2c.rlib": "5a7a5c59ee84860525fa1ff4178c78f69868c6f70973a8e66bfe3219c8c2f45d",
+        "libadler2-36c2834faf1209ea.rlib": "463601ccdc4e0dfcfb4da4cd3164811160b385ae80047b05142116763b47c334",
+        "liballoc-d52fc05c51d76e6c.rlib": "7b708c2f34763d572b44bb40c3c22f68093154bc4369ce5697b6174fca1ef4f3",
+        "libcfg_if-d5d67ccb8b5dadce.rlib": "4c01dcc88c2213fc0d3283ba91693a02854a513a0b4f275108621767b0a2d041",
+        "libcompiler_builtins-8bd63122c383da8f.rlib": "c8c367442fbbbf8c9e5c7ad418adef3474133bafc795ee24ec2e3ae5be723d85",
+        "libcore-18360df3bae4ecc2.rlib": "13e93dc705bff9fc29f90418ca05291fad3916a6e7749ddb9202e6526c5a9926",
+        "libgetopts-0d951de06b93765a.rlib": "55f8a8b340b13b5bebf2c13fab8539adf380009f66ef79fe3879d1aef842a1c1",
+        "libgimli-c91dfbe9c54927d4.rlib": "42f02a980c2622cea4e595d870436730510ad7fe5618082105c86a73668fd778",
+        "libhashbrown-74526e053425cc7e.rlib": "8da41e58f4c817b864694f75601e75b45171e3d3fc98f2811df023402f17bfc8",
+        "liblibc-053eb367465eec1d.rlib": "5043580d230301c33b4c2b4c9120918d526119f0a5fb33edce0300f013c1c3d8",
+        "libmemchr-e8c5047c61c724f0.rlib": "ac3c92312713338c53c3952cc22720ea6c9d0a0f017bb734ec88c8f558dff8dd",
+        "libminiz_oxide-e87649f2c21b9be0.rlib": "b6f617012d4cfc01ccd2c83efc5ea8bf7d59f875b7a4f6c49118c2a88264c6da",
+        "libobject-d072f9e1938c475f.rlib": "d897cf09bba56716e34bd073ed3011c592f490e0c8248749ed218d5d0601acc8",
+        "libpanic_abort-115b2771d2f055c1.rlib": "a17f1bb797c125ad244cd75ebebbf98a3fe37ee41a24a5f8c2fe6c3b3b66b1bb",
+        "libpanic_unwind-e590cd9bf58996eb.rlib": "1e7cdc53297c44bb922a5313ec53e11cee9cfe4317178e44fdb94f9bf909b11c",
+        "libproc_macro-50f9fe7e7516166d.rlib": "65fb19e72aa2276e9b3ede73a59cec246e11d45a35f3343c3cd5742155d9abe3",
+        "libprofiler_builtins-bce4dbe1f78c8c9c.rlib": "2239f89432a41a7cb960595a032efa38b7da8fbd719d5f5c48b377293bb46637",
+        "librustc-nightly_rt.asan.dylib": "c3a049e1891c7eb1276f60ad2782e5dda26766376537004a4ab9c8e5e2708498",
+        "librustc-nightly_rt.lsan.dylib": "4a6aadabe180c73a58fe363e5af212b591852d5a3e8cf00ccf1982eee4dd3240",
+        "librustc-nightly_rt.rtsan.dylib": "c0cf11e2c5176728b351654480439ee58782cbcc8e4608ec635554512136a543",
+        "librustc-nightly_rt.tsan.dylib": "64517ad24b4bd6aa8277169cb04bb54625a305bccace24206c1ed210d3b7c857",
+        "librustc_demangle-c1fcb2c784b92efe.rlib": "eb9d3f9001b923da23ebead61848ac8144d95ab5df0eea767698d67cec96fd3d",
+        "librustc_literal_escaper-9c233eaa90c1f81d.rlib": "ba6a760de1a0c2b959e3b348a9aedef2427b064dc815a3736060c312022a31ab",
+        "librustc_std_workspace_alloc-6354ed7cb14f6e2c.rlib": "bc37804265e0c69e6e2ed52a706eeac8bbfb3e5626e0944eea1cf1be1804f31d",
+        "librustc_std_workspace_core-fffbb5a1d261aa4e.rlib": "d3371af974edfae3e48f1113850f64a3151cea57979657a4309a83458a1b2bfe",
+        "librustc_std_workspace_std-e1ab9e98902a7f8e.rlib": "8254ac1b2ea30c1c1baca2e990eecbed0f93fc1abb85d8cddba063578fdac5f2",
+        "libstd-be58df3f743359d8.dylib": "ef026b00588ca40956605ca637cc61f440f85247dc07ba2e33bb7c20ee067802",
+        "libstd-be58df3f743359d8.rlib": "505d78f4191b8d35db00dbfe873c3fa105925e1fc0c03b00a32f13245d369a40",
+        "libstd_detect-b9632d5a0494f652.rlib": "6d209a2945a0a9559e4d8e970c891341981b1672f92a464c20068e737cfbed9c",
+        "libsysroot-2073d2dfb63ca911.rlib": "36ee97f80591f7ffda691e336f745e0bb1d422a501e1c8ffb3aaee9dd35f8248",
+        "libtest-f780c4189495dc0a.rlib": "052418e56cbc63eb41ee587344671a83b7fdf4dfb960f5fe10728903c4272c62",
+        "libunwind-1b163ed06dd76c88.rlib": "69a6ede258ccb74a9010e9fed69e1490bfd14cf60e2ace429ab92c638b3a244c"
+      }
+    },
+    "os": "15.7.7",
+    "os_build": "24G720",
+    "profile": "x86_64-apple",
+    "rustc": [
+      "rustc 1.94.0-nightly (4f14395c3 2025-12-22)",
+      "binary: rustc",
+      "commit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22",
+      "commit-date: 2025-12-22",
+      "host: aarch64-apple-darwin",
+      "release: 1.94.0-nightly",
+      "LLVM version: 21.1.8"
+    ],
+    "scope": "a120-macos-1",
+    "sdk": "15.5",
+    "sdk_build": "24F74",
+    "target": "x86_64-apple-darwin"
+  }
+}

@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..5{main();}}#[test]fn independent_ordered_effect(){let a=std::sync::atomic::AtomicUsize::new(1);assert_eq!(a.load(std::sync::atomic::Ordering::SeqCst),1);}

@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn live_dst(){let bytes=[1u8,2,3];let p:*const SliceWithHead=unsafe{std::mem::transmute((bytes.as_ptr(),2usize))};let r=unsafe{&*p};assert_eq!(std::mem::size_of_val(r),3);assert_eq!(r.0,1);}#[test]fn repeat(){main();}

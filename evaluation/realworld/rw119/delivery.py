@@ -52,7 +52,9 @@ def check_release():
         (RELEASE, upgraded['tasks'], extended, fr8.PIN, 251),
     ):
         manifest = load(folder / 'manifest.json')
-        check(manifest['suite'] == stamp and manifest['frozen_commit'] == pins.COMMIT, 'manifest')
+        check(manifest['suite'] == stamp and manifest['frozen_commit'] == pins.COMMIT
+              and manifest['default_scorer'] == 'fr-8'
+              and manifest['status'] == ('default' if folder == RELEASE else 'opt_in'), 'manifest')
         catalog = original_table(folder)
         config = index(table(folder / 'requirements.csv'), 'binding')
         check(set(config) == set(targets) and set(catalog) == set(held) == set(parent), 'release membership')
@@ -137,7 +139,8 @@ def verify(folder, deep=False):
                   public_files=files, archives=111, input_files=2901, **summary['counts'],
                   controlled=False, model_runs=0, historical_verifiers=False)
     if deep:
-        scripts = ['test_delivery.py', 'test_fr7.py', 'semantic/test_controls.py', 'semantic/test_release.py']
+        scripts = ['test_delivery.py', 'test_fr7.py', 'semantic/test_controls.py', 'semantic/test_release.py',
+                   '../runner/test_runner.py', '../runner/targets/test_targets.py']
         for name in scripts:
             test = subprocess.run([sys.executable, '-I', '-B', str(RW / 'rw119' / name)],
                                   cwd=ROOT, capture_output=True, text=True)

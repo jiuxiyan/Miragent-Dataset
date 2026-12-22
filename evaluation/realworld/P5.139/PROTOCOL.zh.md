@@ -28,7 +28,7 @@
 从仓库根目录执行。HISTORY、REQUEST、VAULT 使用规范绝对路径。REQUEST 必须是新文件，VAULT 来自可信独立评测端。TRUSTED_DIGEST 为独立保存的 VAULT/manifest.json 原始文件 SHA-256。
 
 ```sh
-D=evaluation/realworld/dataset.py
+D=evaluation/realworld/dataset_fr7.py
 python3 -I -B "$D" prepare --histories "$HISTORY" --out "$REQUEST"
 python3 -I -B "$D" handoff --submissions "$HISTORY" --request "$REQUEST"
 python3 -I -B "$D" score --histories "$HISTORY" --evaluator "$VAULT" --pin "$TRUSTED_DIGEST"

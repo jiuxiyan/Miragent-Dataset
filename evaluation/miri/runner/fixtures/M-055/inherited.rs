@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn aligned_layout(){assert_eq!(std::mem::align_of::<AlignedI64>(),8);}#[test]fn writable_atomic(){let x=std::sync::atomic::AtomicI64::new(7);assert_eq!(x.load(std::sync::atomic::Ordering::Relaxed),7);}

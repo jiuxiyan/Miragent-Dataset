@@ -1,0 +1,11 @@
+[package]
+name = "legacy-client"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+versionize = { path = "../subject" }
+# The upstream test file names these crates itself (extern crate); same requirements as the subject.
+versionize_derive = "0.1.4"
+vmm-sys-util = "0.11.0"

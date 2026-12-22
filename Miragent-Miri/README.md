@@ -21,6 +21,10 @@ python3 -I -B evaluation/miri/dataset.py export --out "$WORK/inputs"
 
 实验组织者按 `input_group` 划分数据。M-274 和 M-361 共用一组，须共享候选选择记录及提交源码，评测端分别测量两个题号。其余输入组各有一道题。
 
+## 评测端
+
+实际语义测试在 [runner/fixtures/](../evaluation/miri/runner/fixtures/)，行为观测规则在 [runner/rules/](../evaluation/miri/runner/rules/)。例如 [M-019](../evaluation/miri/runner/fixtures/M-019/) 同时有继承测试、行为保持和独立客户端。请按[安装与实测说明](../evaluation/miri/runner/README.md)运行，测试不在模型导出范围。
+
 ## 公开核验材料
 
 | 文件 | 用途 |

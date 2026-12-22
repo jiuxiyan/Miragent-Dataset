@@ -1,0 +1,260 @@
+{
+  "inherited": {
+    "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda": {
+      "binaries": {
+        "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+        "cargo-miri": "eacb407fb9001a80d4b54aad42ced28bc9ccba64822b1a565867d8f8c79b1a1c",
+        "miri": "2aa7d18b71a34053d316a34c977fb288d041fa04dffc551f64ea93034a74137d",
+        "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+        "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+      },
+      "cargo": [
+        "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+        "release: 1.94.0-nightly",
+        "commit-hash: 3861f60f6b58f57524c0e7aab1f5c1ad83e35409",
+        "commit-date: 2025-12-19",
+        "host: aarch64-apple-darwin"
+      ],
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "host": "aarch64-apple-darwin",
+      "miri": "miri 0.1.0 (4f14395c37 2025-12-22)",
+      "os": "15.7.7",
+      "os_build": "24G720",
+      "rustc": [
+        "rustc 1.94.0-nightly (4f14395c3 2025-12-22)",
+        "binary: rustc",
+        "commit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22",
+        "commit-date: 2025-12-22",
+        "host: aarch64-apple-darwin",
+        "release: 1.94.0-nightly",
+        "LLVM version: 21.1.8"
+      ],
+      "scope": "a120-macos-1",
+      "sdk": "15.5",
+      "sdk_build": "24F74"
+    },
+    "43dd792bb793e2fbe4bb819f0de5e038afa76cdab0cb941dec7791249f999356": [
+      "8257f25160ff4d36c724e6d72d72b96ae26b189d8aacf30934fcc57fb0be8606",
+      "11df0b3cf59f49c7fca20ab136bbd760a4e5ce257a9ec3d823bd7ec0cfa5edda",
+      {
+        "gcc-ld/ld64.lld": "be5deded8cb8319aec83b635a71c7b28f1bc3696a2bcad7101007948fcfe7d3f",
+        "rust-lld": "fd6959f2a3149d7aafea19014e4164a03429a9c4e0593e8b1a38f1efa0e73a1f"
+      }
+    ],
+    "c69788b6e859ba34b32f337c60ddd9bebcf1e11eebca8d2aa9bdcf8b99f933b3": {
+      "binaries": {
+        "cargo": "80509bd6323f9c2610e1dfda110f57c057904df2c0d4426bd43fe3e47c34caa3",
+        "cargo-miri": "e0f401db4bbb530f55d65f9d7c1c160f09d050c45f5b87791cd58e874f4bd48e",
+        "miri": "ee140b1a7ebbd3627b00fb48694ff024358b555e6802f7da9b8f97942612886c",
+        "rustc": "539809a261655a530d2f971e843a8ce518808101264f3df2e0e700d6e4e73892",
+        "rustdoc": "6809bbc3f444e5ab7ebc1c85e18b625ecd2fe029dcf5add16f3c937fdfd7ea01"
+      },
+      "cargo": [
+        "cargo 1.86.0-nightly (2928e3273 2025-02-07)",
+        "release: 1.86.0-nightly",
+        "commit-hash: 2928e32734b04925ee51e1ae88bea9a83d2fd451",
+        "commit-date: 2025-02-07",
+        "host: aarch64-apple-darwin"
+      ],
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "host": "aarch64-apple-darwin",
+      "miri": "rustc 1.86.0-nightly (a567209da 2025-02-13)",
+      "os": "15.7.7",
+      "os_build": "24G720",
+      "rustc": [
+        "rustc 1.86.0-nightly (a567209da 2025-02-13)",
+        "binary: rustc",
+        "commit-hash: a567209daab72b7ea59eac533278064396bb0534",
+        "commit-date: 2025-02-13",
+        "host: aarch64-apple-darwin",
+        "release: 1.86.0-nightly",
+        "LLVM version: 19.1.7"
+      ],
+      "scope": "compatibility-only-20250214",
+      "sdk": "15.5",
+      "sdk_build": "24F74"
+    }
+  },
+  "native": {
+    "48fd28856de299a5f517256f2563d0e0ec07b73e1b0a23c3cb97b7d853c10125": {
+      "cargo": "cargo 1.52.0-nightly (572e20153 2021-02-24)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.52.0-nightly (e37a13cc3 2021-02-28)\nbinary: rustc\ncommit-hash: e37a13cc3594004663738bd18d8100e6db9666cf\ncommit-date: 2021-02-28\nhost: aarch64-apple-darwin\nrelease: 1.52.0-nightly\nLLVM version: 11.0.1",
+      "debug": 0,
+      "flags": "-C link-arg=-fuse-ld=$NIGHTLY/lib/rustlib/aarch64-apple-darwin/bin/gcc-ld/ld64.lld",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-2021-03-01-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "5bbfd87966cbdbeccd164acbc1954ff1aae5276ae64308b444b116d8a71e9af6",
+        "lld": "be5deded8cb8319aec83b635a71c7b28f1bc3696a2bcad7101007948fcfe7d3f",
+        "rustc": "77ba0cd62a9beea5af5b3f95b90d8dc4d3e519bdf880a821c5bddf9c2aea5da3",
+        "rustdoc": "417a05a4abb28b85204a061325f08103715170f243f0a38fdb11890ab8c01e12"
+      }
+    },
+    "5dcda0ee1d78250c117029859e259bedbc529d969ff364023283c433c70bb8c8": {
+      "cargo": "cargo 1.86.0-nightly (2928e3273 2025-02-07)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.86.0-nightly (a567209da 2025-02-13)\nbinary: rustc\ncommit-hash: a567209daab72b7ea59eac533278064396bb0534\ncommit-date: 2025-02-13\nhost: aarch64-apple-darwin\nrelease: 1.86.0-nightly\nLLVM version: 19.1.7",
+      "debug": 0,
+      "flags": "",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-2025-02-14-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "80509bd6323f9c2610e1dfda110f57c057904df2c0d4426bd43fe3e47c34caa3",
+        "rustc": "539809a261655a530d2f971e843a8ce518808101264f3df2e0e700d6e4e73892",
+        "rustdoc": "6809bbc3f444e5ab7ebc1c85e18b625ecd2fe029dcf5add16f3c937fdfd7ea01"
+      }
+    },
+    "67229bed5430e53cc360b899549a6e69b247319b11059f09e0a3d5a3ff464976": {
+      "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)\nbinary: rustc\ncommit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22\ncommit-date: 2025-12-22\nhost: aarch64-apple-darwin\nrelease: 1.94.0-nightly\nLLVM version: 21.1.8",
+      "debug": 0,
+      "flags": "",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+        "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+        "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+      }
+    },
+    "7b29273b5ee88fd4d60b68d2adddf902beeebffb50205ba91f7ad313cc04c08d": {
+      "cargo": "cargo 1.56.0-nightly (f559c109c 2021-08-26)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.56.0-nightly (29ef6cf16 2021-08-31)\nbinary: rustc\ncommit-hash: 29ef6cf1637aa8317f8911f93f14e18d404c1b0e\ncommit-date: 2021-08-31\nhost: aarch64-apple-darwin\nrelease: 1.56.0-nightly\nLLVM version: 13.0.0",
+      "debug": 0,
+      "flags": "",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-2021-09-01-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "5d03b333a7d3ac504eb9f06b86e142c4cdeec9afa43c58ab2bb6e998ff8e44d9",
+        "rustc": "246944826b139febc0ee56033253ec652a94b54b0a740579f5ae1f6ee20564a1",
+        "rustdoc": "8bc0e893cbe205768d5d08b4b6a30e9021a6281a52415d044e7cba02a94abc75"
+      }
+    },
+    "a7fe152799f6c4d5136f0fb892dc2e1c39cb6ee9531510c4b85f7b15635d6698": {
+      "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)\nbinary: rustc\ncommit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22\ncommit-date: 2025-12-22\nhost: aarch64-apple-darwin\nrelease: 1.94.0-nightly\nLLVM version: 21.1.8",
+      "debug": 0,
+      "flags": "--cap-lints=warn",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+        "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+        "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+      }
+    },
+    "b5aefa60cdfb6deea3ed30a9833a80e1fe314ac503e12d6f422b890f448dc23a": {
+      "cargo": "cargo 1.56.0-nightly (f559c109c 2021-08-26)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.56.0-nightly (29ef6cf16 2021-08-31)\nbinary: rustc\ncommit-hash: 29ef6cf1637aa8317f8911f93f14e18d404c1b0e\ncommit-date: 2021-08-31\nhost: aarch64-apple-darwin\nrelease: 1.56.0-nightly\nLLVM version: 13.0.0",
+      "debug": 0,
+      "flags": "--cap-lints=warn",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-2021-09-01-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "5d03b333a7d3ac504eb9f06b86e142c4cdeec9afa43c58ab2bb6e998ff8e44d9",
+        "rustc": "246944826b139febc0ee56033253ec652a94b54b0a740579f5ae1f6ee20564a1",
+        "rustdoc": "8bc0e893cbe205768d5d08b4b6a30e9021a6281a52415d044e7cba02a94abc75"
+      }
+    },
+    "b8bb082fca9f5d603a28f94d9f108814dd29fee7a9c56c16bd7bfbaa97175138": {
+      "cargo": "cargo 1.50.0-nightly (bfca1cd22 2020-11-24)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.50.0-nightly (b7ebc6b0c 2020-11-30)\nbinary: rustc\ncommit-hash: b7ebc6b0c1ba3c27ebb17c0b496ece778ef11e18\ncommit-date: 2020-11-30\nhost: aarch64-apple-darwin\nrelease: 1.50.0-nightly",
+      "debug": 0,
+      "flags": "-C linker=$L/tools/bin/ld-strip-cc/cc",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-2020-12-01-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "f00b67bb9a596a7b077d1d936991ca409b7f480f64c198b5f94f0133d6318e84",
+        "legacy_cc": "a5431906ef744a0cd0933142176b1bf83de112c135881dae18bfbd8b2048bbf9",
+        "rustc": "352b759450536d0220f8fb11edf9f4607a244dd9b0afc9589b6dd4505877b9ec",
+        "rustdoc": "a69eb41b3b8e4caa351fdde0d0f347a86e70ca5b5f86e23044e96fea2fd9c02f"
+      }
+    },
+    "f36a79ed4e2edab86474519d437150c482ad7701076ffa9a18a1d353763bca40": {
+      "cargo": "cargo 1.94.0-nightly (3861f60f6 2025-12-19)",
+      "clang": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "compiler": "rustc 1.94.0-nightly (4f14395c3 2025-12-22)\nbinary: rustc\ncommit-hash: 4f14395c37db4c1be874e6b0ace6721674223c22\ncommit-date: 2025-12-22\nhost: aarch64-apple-darwin\nrelease: 1.94.0-nightly\nLLVM version: 21.1.8",
+      "debug": 0,
+      "execution": "x86_64-apple-darwin",
+      "flags": "--cap-lints=warn -C target-feature=+avx2,+ssse3,+sse4.1,+sse4.2,+pclmulqdq,+popcnt,+bmi1,+bmi2,+lzcnt",
+      "input_mode": "local-locked",
+      "jobs": 2,
+      "network": "denied",
+      "os": "15.7.7",
+      "platform": "aarch64-apple-darwin",
+      "profile": "native-dev",
+      "runtime": "empty-scratch",
+      "sandbox": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+      "sdk": "15.5",
+      "toolchain": "nightly-aarch64-apple-darwin",
+      "tools": {
+        "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+        "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+        "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+      },
+      "translation": "rosetta"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+fn main(){for mut pair in [(0,0),(i32::MIN,i32::MAX)]{let y=foo(&mut pair);let _=std::hint::black_box(y);}}

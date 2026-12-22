@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_encodings(){unsafe{assert!(std::mem::transmute::<u8,Foo>(0)==Foo::Var2(false));assert!(std::mem::transmute::<u8,Foo>(1)==Foo::Var2(true));assert!(std::mem::transmute::<u8,Foo>(2)==Foo::Var1);assert!(std::mem::transmute::<u8,Foo>(4)==Foo::Var3);}}#[test]fn variants_differ(){assert!(Foo::Var1!=Foo::Var3);}

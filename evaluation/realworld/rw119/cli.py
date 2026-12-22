@@ -78,3 +78,15 @@ def main(version, argv=None):
         score.save(result, None if args.command == 'export' else getattr(args, 'out', None))
     except (ValueError, TypeError, KeyError, OSError, AttributeError) as exc:
         raise SystemExit(f'{version} validation failed: {exc}') from None
+
+
+def default_main(argv=None):
+    """Both command shapes support explicit legacy selection. Reject ambiguous flags."""
+    import sys
+    args = list(sys.argv[1:] if argv is None else argv)
+    selector = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    selector.add_argument('--release', choices=['fr-7', 'fr-8'], action='append')
+    selected, other = selector.parse_known_args(args)
+    if selected.release and len(selected.release) != 1:
+        selector.error('choose one scoring release')
+    main((selected.release or ['fr-8'])[0], other)

@@ -1,0 +1,1 @@
+fn main(){for mut x in [(7i32,7i32),(i32::MIN,i32::MAX)]{let y=foo(&mut x);std::hint::black_box(y);}}

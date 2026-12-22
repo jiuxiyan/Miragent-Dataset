@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_slice_metadata(){for n in [0usize,1,4]{let a=[0i32;4];let p=std::ptr::slice_from_raw_parts(a.as_ptr(),n);assert_eq!(unsafe{(&*p).len()},n);}}

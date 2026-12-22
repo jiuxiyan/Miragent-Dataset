@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let src=9u16;let mut dst=0;unsafe{std::ptr::copy_nonoverlapping(&src,&mut dst,1)}assert_eq!(dst,9);}

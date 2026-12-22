@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn matching_generic_object(){let x=9u32;let y:&dyn Trait<u32>=&x;assert_eq!(std::mem::size_of_val(y),4);assert_eq!(y as*const _ as*const u8,&x as*const _ as*const u8);}#[test]fn repeats(){for _ in 0..5{main();}}

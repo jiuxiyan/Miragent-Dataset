@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn dynamic_alignment(){assert_eq!(std::mem::align_of::<MuchAlign>(),256);let x=MuchAlign;let p=&x as&dyn std::fmt::Debug;assert_eq!((p as*const _ as*const u8).align_offset(256),0);}#[test]fn repeated_trait_objects(){for _ in 0..5{main();}}

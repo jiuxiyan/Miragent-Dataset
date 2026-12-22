@@ -1,0 +1,2 @@
+#[inline(never)]fn __capture_client_words(a0:i64,a1:i64,a2:i64,a3:i64,a4:i64,a5:i64){std::hint::black_box((a0,a1,a2,a3,a4,a5));}
+fn main(){let a=193u8;let x:&dyn Trait<Assoc=u8>=&a;let b= (-15i16,71u8);let t:&dyn Trait<Assoc=(i16,u8)>=&b;let f:&dyn Trait<Assoc=bool>=&true;let a1=x.foo();let b1=t.foo();let f1=f.foo();let b2=Trait::foo(&b);__capture_client_words((a1)as i64,(b1.0)as i64,(b1.1)as i64,(f1)as i64,(b2.0)as i64,(b2.1)as i64);}

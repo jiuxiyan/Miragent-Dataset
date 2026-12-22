@@ -1,0 +1,2 @@
+#[inline(never)]fn __capture_client_words(a0:i64,a1:i64,a2:i64,a3:i64,a4:i64,a5:i64,a6:i64,a7:i64,a8:i64,a9:i64){std::hint::black_box((a0,a1,a2,a3,a4,a5,a6,a7,a8,a9));}
+fn main(){let mut x=[9u8,7,5,3,1];let mut y=[11u8,13,15,17,19];unsafe{stuff(&mut x[0],y.as_mut_ptr())};__capture_client_words((x[0])as i64,(x[1])as i64,(x[2])as i64,(x[3])as i64,(x[4])as i64,(y[0])as i64,(y[1])as i64,(y[2])as i64,(y[3])as i64,(y[4])as i64);}

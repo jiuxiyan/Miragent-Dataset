@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let a=[0u8,1,2,3];for n in 0..=a.len(){let s=&a[..n];assert_eq!(s.len(),n);}}

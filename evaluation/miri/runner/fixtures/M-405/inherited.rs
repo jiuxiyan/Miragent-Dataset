@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn valid_bool_encodings(){unsafe{assert!(!std::mem::transmute::<u8,bool>(0));assert!(std::mem::transmute::<u8,bool>(1));}}#[test]fn bool_layout(){assert_eq!(std::mem::size_of::<bool>(),1);}

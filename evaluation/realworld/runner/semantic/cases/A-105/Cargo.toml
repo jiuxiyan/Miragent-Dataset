@@ -1,0 +1,8 @@
+[package]
+name="legal-pair"
+version="0.0.0"
+edition="2018"
+publish=false
+[workspace]
+[dependencies]
+rocket_http={path="../subject",default-features=true,features=[]}

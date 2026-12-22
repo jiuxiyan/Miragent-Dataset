@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..5{main();}}#[test]fn independent_valid_domain(){let x=std::sync::atomic::AtomicI32::new(7);assert_eq!(x.load(std::sync::atomic::Ordering::Acquire),7);}

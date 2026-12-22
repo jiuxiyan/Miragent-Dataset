@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let a=[0u8;3];let p=a.as_ptr();assert_eq!(unsafe{p.add(2).offset_from_unsigned(p)},2);}

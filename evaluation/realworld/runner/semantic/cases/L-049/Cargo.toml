@@ -1,0 +1,9 @@
+[package]
+name = "legacy-client"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nalgebra = { path = "../subject", features = ["serde-serialize"] }
+serde_json = "1"

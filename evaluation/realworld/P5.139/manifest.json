@@ -13,6 +13,7 @@
     "target_bindings": 456,
     "tasks": 119
   },
+  "default_scorer": "fr-8",
   "files": {
     "folds": "../folds.csv",
     "input_recipe": "../P5.139/masks.jsonl",
@@ -37,5 +38,6 @@
   "release": "P5.139",
   "schema": "miragent-fr-v1",
   "scorer": "fr-7",
+  "status": "opt_in",
   "suite": "c65411c18cc1244f0e1f1579956f54ea934a421b0d13b116e96801d185624ff0"
 }

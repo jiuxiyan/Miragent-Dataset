@@ -1,0 +1,10 @@
+[package]
+name = "legacy-client"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+flumedb = { path = "../subject" }
+# the tests implement OffsetRead, the trait of the crate's own dependency that read_entry calls
+buffered_offset_reader = "0.6.0"

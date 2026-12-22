@@ -1,0 +1,2 @@
+#[inline(never)]fn __capture_client_words(a0:i64,a1:i64,a2:i64,a3:i64,a4:i64,a5:i64){std::hint::black_box((a0,a1,a2,a3,a4,a5));}
+fn main(){let mut a=Box::new(CoroutineIteratorAdapter(firstn()));let mut b=Box::new(CoroutineIteratorAdapter(firstn()));let a1=a.next();let b1=b.next();let b2=b.next();let a2=a.next();__capture_client_words((a1.is_some())as i64,(a1.unwrap_or(0))as i64,(b1.is_some())as i64,(b1.unwrap_or(0))as i64,(b2.is_none())as i64,(a2.is_none())as i64);}

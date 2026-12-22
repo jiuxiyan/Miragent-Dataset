@@ -1,4 +1,4 @@
-"""Immutable public source tables from the pre-migration commit."""
+"""Frozen public tables. P5.145/index.html updates the default-version caption."""
 
 COMMIT = '58efa1aafea21570a6847677a7b57bb3607e54f1'
 TASK_TABLES = {
@@ -18,7 +18,7 @@ FROZEN = {
     "P5.145/acceptance.json": "66bbf5c18993529e983a9a869ac9a63978820de27b9f7dd0b1751279649c78fa",
     "P5.145/coverage.zh.csv": "c9c18903eb803e64b9165f5fb0203017c997b8493c0ec478a2d625d8d3829419",
     "P5.145/heldout.jsonl": "e9532d10ddbaf3d63e1a3aabd1e5e60c4927b229a01db1a87fc068544c31122a",
-    "P5.145/index.html": "3256ad55740bb398db1bee89ad3b0f97adcb4d44d143687c7f44385c836425ff",
+    "P5.145/index.html": "3b91c5e338ba933c13ffc6b79a118c7eb741aff661b0f26df6a6f978222b46b8",
     "P5.145/index.zh.csv": "bd4abfa8e722e4b413dd065cd949f8952df380f49077ccf5dd221b7b0039cc77",
     "P5.145/requirements.csv": "816cc4b370e6e9ac9c25b1cfdf3582277f9f5ea151404fc5a3a25112e21974d9",
     "P5.145/suite.json": "ad285ba5945caa851b346acbaf0d9cfcf4b475410ac9ca9062d9c807fe310856",

@@ -1,0 +1,11 @@
+[package]
+name="legal-pair"
+version="0.0.0"
+edition="2021"
+publish=false
+[workspace]
+[dependencies]
+i_tree={path="../subject",default-features=false,features=[]}
+
+[features]
+keyed=[]

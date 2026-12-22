@@ -1,0 +1,15 @@
+[package]
+name="b228-fu330"
+version="0.1.0"
+edition="2018"
+
+[dependencies]
+futures-util={ path="../subject", default-features=false, features=["std"] }
+
+[[bin]]
+name="negative"
+path="src/negative.rs"
+
+[[bin]]
+name="legal"
+path="src/legal.rs"

@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn scalar_boundaries(){for c in ['\0','A',char::MAX]{let u=MyUninit{uninit:[c]};assert_eq!(unsafe{u.uninit},[c]);}}#[test]fn layout(){assert_eq!(std::mem::size_of::<MyUninit>(),4);}

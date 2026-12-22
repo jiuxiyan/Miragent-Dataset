@@ -1,0 +1,11 @@
+[package]
+name = "b204-byte-struct-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+byte_struct = { path = "../subject" }
+

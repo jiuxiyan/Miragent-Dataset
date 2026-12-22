@@ -2,7 +2,7 @@
 
 **119 题，111 个计分组，106 个 crate，172 个评测目标，456 项目标配置。** 其中 A 系列 90 题，L 系列 29 题。两套评分协议共用同一份可见输入。
 
-[按题号浏览](inputs/) · [正式清单](../evaluation/realworld/P5.139/tasks.jsonl) · [评测说明](../evaluation/realworld/README.md) · [按包名查题和许可](NOTICES.md) · [来源与摘要](notices.jsonl)
+[按题号浏览](inputs/) · [正式清单](../evaluation/realworld/P5.145/tasks.jsonl) · [评测说明](../evaluation/realworld/README.md) · [按包名查题和许可](NOTICES.md) · [来源与摘要](notices.jsonl)
 
 ## 取用输入
 
@@ -20,10 +20,10 @@ python3 -I -B evaluation/realworld/dataset.py export --out ../rw-example --id A-
 
 | 入口 | 用途 | 题级语义检查合计 |
 |---|---|---:|
-| [dataset.py](../evaluation/realworld/dataset.py) | fr-7 默认基线 | 124 项 |
-| [dataset_fr8.py](../evaluation/realworld/dataset_fr8.py) | fr-8 在基线上新增 126 个保持项和 1 个纠正项 | 251 项 |
+| [dataset.py](../evaluation/realworld/dataset.py) | **fr-8 默认**，含 248 个保持项和 3 个纠正项 | 251 项 |
+| [dataset_fr7.py](../evaluation/realworld/dataset_fr7.py) | fr-7 兼容基线 | 124 项 |
 
-两个版本的目标及输入一致，评分合同分开管理。记录实验时请注明评分版本。交付检查仅核对数据与评分材料，本次未运行修复模型。
+两个版本的目标及输入一致，评分合同分开管理。记录实验时请注明评分版本。[语义测试](../evaluation/realworld/runner/semantic/)和[运行器](../evaluation/realworld/runner/)仅供评测端使用。可在本地运行全部语义检查。完整修复率还需同一份提交对应的[外置目标回执](../evaluation/realworld/runner/targets/)。
 
 ## 来源与完整性
 

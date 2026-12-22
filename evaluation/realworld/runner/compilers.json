@@ -1,0 +1,33 @@
+{
+  "nightly-2020-12-01": {
+    "cargo": "f00b67bb9a596a7b077d1d936991ca409b7f480f64c198b5f94f0133d6318e84",
+    "cargo-miri": "9d22ea121fb2bc168f344ecfc9e09cb618457561c2a18941f648c4ef264212ab",
+    "miri": "1fe85309b72efd16ae8548a117fb076783175e27bd756f4de251b00c9a45251d",
+    "rustc": "352b759450536d0220f8fb11edf9f4607a244dd9b0afc9589b6dd4505877b9ec",
+    "rustdoc": "a69eb41b3b8e4caa351fdde0d0f347a86e70ca5b5f86e23044e96fea2fd9c02f"
+  },
+  "nightly-2021-03-01": {
+    "cargo": "5bbfd87966cbdbeccd164acbc1954ff1aae5276ae64308b444b116d8a71e9af6",
+    "rustc": "77ba0cd62a9beea5af5b3f95b90d8dc4d3e519bdf880a821c5bddf9c2aea5da3",
+    "rustdoc": "417a05a4abb28b85204a061325f08103715170f243f0a38fdb11890ab8c01e12"
+  },
+  "nightly-2021-09-01": {
+    "cargo": "5d03b333a7d3ac504eb9f06b86e142c4cdeec9afa43c58ab2bb6e998ff8e44d9",
+    "cargo-miri": "0599c492c2f793982b118cee65d34d86debbb1d2a655804559a260f0112e3261",
+    "miri": "cbffe09f0422af61d4827f9d2edb8a9cd2c87f3b81281bdb6ff63da702dc44e1",
+    "rustc": "246944826b139febc0ee56033253ec652a94b54b0a740579f5ae1f6ee20564a1",
+    "rustdoc": "8bc0e893cbe205768d5d08b4b6a30e9021a6281a52415d044e7cba02a94abc75"
+  },
+  "nightly-2025-02-14": {
+    "cargo": "80509bd6323f9c2610e1dfda110f57c057904df2c0d4426bd43fe3e47c34caa3",
+    "rustc": "539809a261655a530d2f971e843a8ce518808101264f3df2e0e700d6e4e73892",
+    "rustdoc": "6809bbc3f444e5ab7ebc1c85e18b625ecd2fe029dcf5add16f3c937fdfd7ea01"
+  },
+  "nightly-2025-12-23": {
+    "cargo": "d83dfb1eadef2c7b452e02f8e649ae1c9a250e57d76ffe30b0ad89d309c4c9f6",
+    "cargo-miri": "eacb407fb9001a80d4b54aad42ced28bc9ccba64822b1a565867d8f8c79b1a1c",
+    "miri": "2aa7d18b71a34053d316a34c977fb288d041fa04dffc551f64ea93034a74137d",
+    "rustc": "79372ab01bee9c7cf29d2ae93d3e9eced66817dc78376f375b8706bc5a685289",
+    "rustdoc": "7bf99e935db48ac691f26c45c23adcc0f4d0e4e31c9a11589b4da60e1fa1051d"
+  }
+}

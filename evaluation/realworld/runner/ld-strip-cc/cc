@@ -1,0 +1,27 @@
+#!/bin/zsh
+# The linker driver of the environment profile n2020-12 (tools/profiles.py).
+#
+# rustc 1.50 keeps the metadata of a crate inside its rlib as a raw archive member (lib.rmeta). The
+# linkers of this machine (Xcode 16) refuse an archive with a member that is neither an object file
+# nor bitcode ("archive member 'lib.rmeta' not a mach-o file"), so nothing that links against an rlib
+# of that toolchain can be linked, not even the build scripts of the standard library. This driver
+# copies every rlib on its command line, takes that member out of the copy and hands the copies to the
+# system compiler driver: the object code the linker sees is byte for byte the rlib's; the metadata is
+# not part of any program. Nothing else on the command line is changed.
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/rlibs.XXXXXX") || exit 1
+args=()
+for a in "$@"; do
+  if [[ "$a" == *.rlib ]] && /usr/bin/ar t "$a" 2>/dev/null | /usr/bin/grep -qx 'lib.rmeta'; then
+    b="$tmp/${a:t}"
+    if /bin/cp "$a" "$b" && /usr/bin/ar d "$b" lib.rmeta; then
+      a="$b"
+    else
+      exit 1
+    fi
+  fi
+  args+=("$a")
+done
+/usr/bin/cc "${args[@]}"
+rc=$?
+/bin/rm -rf "$tmp"
+exit $rc

@@ -1,0 +1,186 @@
+--- a/src/alloc_addresses/mod.rs
++++ b/src/alloc_addresses/mod.rs
+@@ -43,7 +43,7 @@
+     /// `AllocExtra` because function pointers also have a base address, and
+     /// they do not have an `AllocExtra`.
+     /// This is the inverse of `int_to_ptr_map`.
+-    base_addr: FxHashMap<AllocId, u64>,
++    pub(crate) base_addr: FxHashMap<AllocId, u64>,
+     /// The set of exposed allocations. This cannot be put
+     /// into `AllocExtra` for the same reason as `base_addr`.
+     exposed: FxHashSet<AllocId>,
+--- a/src/concurrency/thread.rs
++++ b/src/concurrency/thread.rs
+@@ -1284,6 +1284,7 @@
+     /// termination).
+     fn run_threads(&mut self) -> InterpResult<'tcx, !> {
+         let this = self.eval_context_mut();
++        let mut evidence = crate::observation::Observer::open();
+         loop {
+             if CTRL_C_RECEIVED.load(Relaxed) {
+                 this.machine.handle_abnormal_termination();
+@@ -1291,6 +1292,7 @@
+             }
+             match this.schedule()? {
+                 SchedulingAction::ExecuteStep => {
++                    if let Some(obs) = &mut evidence { obs.start(this); }
+                     if !this.step()? {
+                         // See if this thread can do something else.
+                         match this.run_on_stack_empty()? {
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -73,6 +73,7 @@
+ extern crate rustc_driver;
+ 
+ mod alloc;
++mod observation;
+ mod alloc_addresses;
+ mod borrow_tracker;
+ mod clock;
+--- a/src/machine.rs
++++ b/src/machine.rs
+@@ -1513,6 +1513,7 @@
+         (alloc_id, prov_extra): (AllocId, Self::ProvenanceExtra),
+         range: AllocRange,
+     ) -> InterpResult<'tcx> {
++        crate::observation::access(machine,"read",ptr,alloc_id,range);
+         if machine.track_alloc_accesses && machine.tracked_alloc_ids.contains(&alloc_id) {
+             machine.emit_diagnostic(NonHaltingDiagnostic::AccessedAlloc(
+                 alloc_id,
+@@ -1554,6 +1555,7 @@
+         (alloc_id, prov_extra): (AllocId, Self::ProvenanceExtra),
+         range: AllocRange,
+     ) -> InterpResult<'tcx> {
++        crate::observation::access(machine,"write",ptr,alloc_id,range);
+         if machine.track_alloc_accesses && machine.tracked_alloc_ids.contains(&alloc_id) {
+             machine.emit_diagnostic(NonHaltingDiagnostic::AccessedAlloc(
+                 alloc_id,
+@@ -1610,6 +1612,7 @@
+         align: Align,
+         kind: MemoryKind,
+     ) -> InterpResult<'tcx> {
++        crate::observation::access(machine,"deallocation",ptr,alloc_id,alloc_range(Size::ZERO, size));
+         if machine.tracked_alloc_ids.contains(&alloc_id) {
+             machine.emit_diagnostic(NonHaltingDiagnostic::FreedAlloc(alloc_id));
+         }
+--- /dev/null
++++ b/src/observation.rs
+@@ -0,0 +1,118 @@
++// A separate, observational driver. No interpreted memory accesses or evaluation of extra operands.
++// Only pre-step state on local MIR and collect actual memory hook ranges while a local frame is active.
++use crate::*;
++use rustc_abi::Size;
++use rustc_data_structures::either::Either;
++use serde_json::{Value,json};
++use std::collections::{BTreeMap,HashSet};
++use std::io::{Write,BufWriter};
++use std::fs::File;
++use std::cell::{RefCell,Cell};
++
++thread_local! {
++    static ACC:RefCell<Vec<Value>>=const{RefCell::new(Vec::new())};
++    static ACTIVE:Cell<bool>=const{Cell::new(false)};
++}
++pub fn access(m:&MiriMachine<'_>,how:&str,p:Pointer,id:AllocId,r:AllocRange) {
++    if !ACTIVE.get() {return;}
++    let st=m.threads.active_thread_stack();
++    let Some(f)=st.iter().rev().find(|f| f.instance().def_id().is_local()) else{return};
++    ACC.with_borrow_mut(|a| {
++        if a.len() < 8192 {
++            a.push(json!([m.threads.active_thread().to_u32(),how,format!("{id:?}"),r.start.bytes(),r.size.bytes(),p.addr().bytes(),format!("{}",f.instance()),format!("{:?}",f.current_loc())]));
++        } else if a.len()==8192 { a.push(json!(null)); }
++    });
++}
++pub struct Observer{
++    out:BufWriter<File>,
++    index:usize,
++    total:usize,
++    truncated:bool,
++}
++impl Observer{
++    pub fn open()->Option<Self>{
++        let file=std::env::var_os("MIRAGENT_OBSERVER_FILE")?;
++        let out=BufWriter::new(File::create_new(file).expect("new observation file"));
++        ACTIVE.set(true);
++        Some(Self{out,index:0,total:0,truncated:false})
++    }
++    fn emit(&mut self,v:Value){
++        let row=serde_json::to_vec(&v).unwrap();
++        self.total+=row.len()+1;
++        self.out.write_all(&row).unwrap();
++        self.out.write_all(b"\n").unwrap();
++    }
++    pub fn start(&mut self,ecx:&MiriInterpCx<'_>){
++        if self.truncated{return;}
++        if self.total>96*1024*1024 {
++            self.emit(json!({"truncated":true}));self.truncated=true; ACTIVE.set(false);return;
++        }
++        let stack=ecx.active_thread_stack();
++        let Some(f)=stack.last() else{return};
++        if !f.instance().def_id().is_local(){return;}
++        let Either::Left(loc)=f.current_loc() else{return};
++        let body=f.body();
++        let bb=&body.basic_blocks[loc.block];
++        let step=if let Some(stmt)=bb.statements.get(loc.statement_index){
++            format!("{:?}",stmt.kind)
++        } else {format!("{:?}",bb.terminator().kind)};
++        let mut ids=HashSet::new();
++        let mut root=|id:Option<AllocId>,_:Option<BorTag>| {if let Some(id)=id{ids.insert(id);}};
++        let mut values=BTreeMap::new();
++        for (i,local) in f.locals.iter_enumerated(){
++            let Some(value)=local.as_mplace_or_imm() else{continue};
++            match value {
++                Either::Left((ptr,meta))=>{ptr.visit_provenance(&mut root);meta.visit_provenance(&mut root);}
++                Either::Right(v)=>v.visit_provenance(&mut root),
++            }
++            values.insert(format!("{i:?}"),(format!("{}",body.local_decls[i].ty),format!("{value:?}")));
++        }
++        let mut memory=BTreeMap::new();
++        let bases=ecx.machine.alloc_addresses.borrow();
++        for _ in 0..2 {
++            let mut more=HashSet::new();
++            ecx.memory.alloc_map().iter(|it| {
++                for (id,(_,alloc)) in it {
++                    if ids.contains(id) && alloc.len()<=1024 {
++                        for prov in alloc.provenance().provenances().take(64) {
++                            prov.visit_provenance(&mut |p,_|{if let Some(k)=p{more.insert(k);}});
++                        }
++                    }
++                }
++            });
++            let before=ids.len();
++            ids.extend(more);
++            if ids.len()==before{break;}
++        }
++        ecx.memory.alloc_map().iter(|it| {
++            for (id,(kind,alloc)) in it {
++                if !ids.contains(id){continue;}
++                let len=alloc.len();
++                let mut hex=String::new();
++                for j in 0..len.min(512){
++                    if alloc.init_mask().get(Size::from_bytes(j)){
++                        let b=alloc.inspect_with_uninit_and_ptr_outside_interpreter(j..j+1)[0];
++                        hex.push_str(&format!("{b:02x}"));
++                    }else{hex.push_str("??");}
++                }
++                memory.insert(format!("{id:?}"),(format!("{kind:?}"),len,bases.base_addr.get(id).copied(),hex));
++            }
++        });
++        let accesses=ACC.take();
++        let context=if loc.block.index()==0 && loc.statement_index==0 {
++            Some(body.var_debug_info.iter().map(|v|format!("{v:?}")).collect::<Vec<_>>())
++        } else {None};
++        self.emit(json!({"n":self.index,"thread":ecx.active_thread().to_u32(),"depth":stack.len(),
++                     "fn":f.instance().to_string(),"args":body.arg_count,
++                     "debug":context,"pc":format!("{loc:?}"),"span":format!("{:?}",f.current_span()),
++                     "step":step,"values":values,"memory":memory,"access":accesses}));
++        self.index+=1;
++    }
++}
++impl Drop for Observer{
++    fn drop(&mut self){
++        ACTIVE.set(false);
++        self.emit(json!({"end":self.index,"access":ACC.take(),"truncated":self.truncated}));
++        self.out.flush().unwrap();
++    }
++}

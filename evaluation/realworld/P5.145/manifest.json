@@ -20,7 +20,7 @@
     "target_bindings": 456,
     "tasks": 119
   },
-  "default_scorer": "fr-7",
+  "default_scorer": "fr-8",
   "files": {
     "folds": "../folds.csv",
     "goals": "coverage.zh.csv",
@@ -42,6 +42,6 @@
   "release": "P5.145",
   "schema": "miragent-fr-v1",
   "scorer": "fr-8",
-  "status": "opt_in",
+  "status": "default",
   "suite": "81de5994e9e586550a89778d883847ce0d7978a3497901782c8006d9052313d3"
 }

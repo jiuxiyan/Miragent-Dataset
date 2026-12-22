@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn independent_valid_domain(){let x=7i32;let mut y=0;unsafe{std::ptr::copy(&x,&mut y,1)}assert_eq!(y,7);}

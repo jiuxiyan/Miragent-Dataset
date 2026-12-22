@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn zst_layout(){assert_eq!(std::mem::size_of::<[u32;0]>(),0);assert_eq!(std::mem::align_of::<[u32;0]>(),4);}#[test]fn repeated_aligned_loads(){for _ in 0..8{main();}}

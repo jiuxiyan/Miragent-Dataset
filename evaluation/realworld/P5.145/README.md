@@ -1,4 +1,4 @@
-# 可选 fr-8
+# 默认 fr-8
 
 [运行说明](../README.md) · [交接协议](PROTOCOL.zh.md) · [离线浏览](index.html) · [逐题表](index.zh.csv) · [覆盖表](coverage.zh.csv) · [机器清单](tasks.jsonl) · [逐配置表](requirements.csv) · [语义规则](heldout.jsonl) · [合同](suite.json) · [切分](units.csv) · [版本](manifest.json)
 

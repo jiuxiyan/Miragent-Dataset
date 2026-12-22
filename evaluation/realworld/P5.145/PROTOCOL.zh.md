@@ -4,7 +4,7 @@
 
 ## 版本与隔离
 
-本版本供维护端显式选择。命令不运行模型、编译器、解释器或提交的代码。始终从仓库根调用。检查原协议用 [fr-7](../P5.139/PROTOCOL.zh.md) 和 [P5.139](../P5.139/README.md) 的命令。默认入口始终为 fr-7。
+本版本为默认评分协议。下列离线命令不运行模型、编译器、解释器或提交的代码。实测见[公开运行器](../runner/README.md)。始终从仓库根调用。检查原协议用 [fr-7](../P5.139/PROTOCOL.zh.md) 和 [P5.139](../P5.139/README.md) 的命令。默认入口为 fr-8。
 
 1. 锁定方法版本、参数、随机种子、可读材料、检索库、反馈渠道、缓存和候选选择规则。方法只接收按题导出的源码。不得共享仓库、客户端、参考答案、日志、控制记录或下面的请求及结果。选定候选并封存其历史后才开启终评。
 2. [输入投影](../P5.139/masks.jsonl)、允许编辑的位置、原树和目标配置保持不变。119 题全部登记，不支持私自删题再计算分数。按题间切分训练或调参时用 [严格单元](units.csv)，同一单元的题不得跨集合。全量回归结果与未参与调优的留出结果分别报告。
@@ -15,7 +15,7 @@
 下面的路径变量均在评测端设为绝对路径。out 文件必须尚不存在。prepare 和 score 共用同一份已锁定的历史文件。handoff 校验实际变更可复原且与请求相同，终端只会收到数量、标识和摘要。
 
 ~~~sh
-D=evaluation/realworld/dataset_fr8.py
+D=evaluation/realworld/dataset.py
 python3 -I -B "$D" suite
 python3 -I -B "$D" prepare --histories "$HISTORY" --out "$REQUEST"
 python3 -I -B "$D" handoff --submissions "$HISTORY" --request "$REQUEST"

@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repaired_entry_repeats(){for _ in 0..8{main();}}#[test]fn ordinary_representable_casts(){assert_eq!(0.0f64 as i128,0i128);assert_eq!(1.99f64 as i128,1i128);assert_eq!(42.75f64 as i128,42i128);}

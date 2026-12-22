@@ -1,0 +1,1 @@
+#[test]fn repaired_entry_completes(){main();}#[test]fn repeats(){for _ in 0..6{main();}}#[test]fn independent_valid_domain(){let(a,b)=(7i32,8i32);let x=[(&a,&b)];let y=x;assert_eq!((*y[0].0,*y[0].1),(7,8));}

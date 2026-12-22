@@ -2,9 +2,13 @@
 
 本版固定为 **407 题、406 个输入组**。评分时每题都须通过它的全部官方配置和语义检查。合计 455 项官方配置和 407 项语义要求，可在 [requirements.csv](requirements.csv) 中逐项核对。题目结构、输入许可与平台见 [Miri Dataset](../../Miragent-Miri/)。
 
+## 运行评测
+
+使用 [runner/](runner/) 本地构建并实测候选。公开内容包括 [逐题测试](runner/fixtures/)、[观测规则](runner/rules/)、[执行计划](runner/probes.jsonl)和[观测器构建材料](runner/observer/)。[运行说明](runner/README.md)给出了从新克隆开始的完整步骤。公开运行器使用独立的运行环境和报告标识，保留题集、评分规则以及分母。
+
 ## 获取输入
 
-从仓库根目录运行。公开工具只需 Python 3.9 或更新版本的标准库。使用仓库外的新目录，文件路径请避开符号链接。
+从仓库根目录运行。离线核验和导出只需 Python 3.9 或更新版本的标准库。使用仓库外的新目录，文件路径请避开符号链接。
 
 ```sh
 WORK=$(mktemp -d)
@@ -49,9 +53,9 @@ python3 -I -B "$CLI" score --histories "$WORK/history.json" --out "$WORK/preview
 
 每题最多一条提交。`selection` 是非空 JSON 对象，记录候选选择依据。对于 `delivered`，`source` 放入完整入口源码，换行使用 LF。对于 `no_patch` 或 `method_timeout`，`source` 必须为 `null`。M-274 和 M-361 共用输入，两题须提交相同的选择记录、状态与源码，测量时保留两个题号。
 
-## 测量和计分
+## 历史测量接口与计分
 
-由组织者保管原始导出和历史。`handoff` 核验输入后写出 `request.json`、`audit.json` 和 `candidates/`。受控评测端按 [measurement.json](measurement.json) 固定的版本加载已签收环境，使用请求和候选目录执行测量。版本清单中的历史文件名和传输标识用于校验回执，正式题目和计分分母由本版 [suite.json](suite.json) 决定。评测端保持其独立工作树。
+新测量请使用 [runner/run.py](runner/run.py) 的 measure 和 score。以下旧接口用于已签收的历史环境。由组织者保管原始导出和历史。`handoff` 核验输入后写出 `request.json`、`audit.json` 和 `candidates/`。受控评测端按 [measurement.json](measurement.json) 固定的版本加载已签收环境，使用请求和候选目录执行测量。版本清单中的历史文件名和传输标识用于校验回执，正式题目和计分分母由本版 [suite.json](suite.json) 决定。评测端保持其独立工作树。
 
 拿到评测端的结果目录 `STORE` 与经独立渠道提供的清单摘要 `PIN` 后运行以下命令。
 
@@ -71,6 +75,6 @@ python3 -I -B "$CLI" score --histories "$WORK/history.json" \
 | [manifest.json](manifest.json) · [tasks.jsonl](tasks.jsonl) · [environment.json](environment.json) | 发布版本、逐题入口及运行环境 |
 | [admission.json](admission.json) · [coverage.csv](coverage.csv) · [heldout.jsonl](heldout.jsonl) | 验收记录、覆盖统计、测试调度与摘要 |
 | [validation.json](validation.json) | 用现版计分器复算 10 组受控对照，共 20,539 份执行记录。两组全量正对照各通过 407 题，两组全量负对照各拒绝 407 题。数据用于核验计分器，不代表模型表现。 |
-| [isolation.json](isolation.json) | 发布前的材料隔离检查摘要 |
+| [isolation.json](isolation.json) | 首次发布输入时的隔离检查历史摘要。此后评测端测试已公开 |
 
-公开工具不会执行候选 Rust 代码。隐藏用例、参考实现、逐次观测和评测端凭据不随题集分发。完整复测需要受控评测端。
+离线入口只读测量记录。实测由独立运行器执行。参考修复、历史答卷、原始受控观测和凭据不随题集分发。

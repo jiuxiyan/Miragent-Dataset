@@ -1,0 +1,3 @@
+# Digest-bound files preserve the exact whitespace of the tested clients and manifests.
+semantic/cases/** -text -whitespace
+ld-strip-cc/cc -text

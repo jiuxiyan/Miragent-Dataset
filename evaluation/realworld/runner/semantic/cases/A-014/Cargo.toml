@@ -1,0 +1,8 @@
+[package]
+name="legal-pair"
+version="0.0.0"
+edition="2021"
+publish=false
+[workspace]
+[dependencies]
+generic-array={path="../subject",default-features=true,features=[]}

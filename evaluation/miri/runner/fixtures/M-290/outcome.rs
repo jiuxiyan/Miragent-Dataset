@@ -1,0 +1,1 @@
+fn main(){let x=std::cell::UnsafeCell::new(37i32);let p=x.get();let (same,before)={let v=unsafe{unsafe_cell_get(&x)};let old=*v;let b=std::ptr::eq(v,p);*v=-9;(b,old)};println!("{} {} {}",same,before,x.into_inner());}
