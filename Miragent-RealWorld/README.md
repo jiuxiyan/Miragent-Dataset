@@ -23,7 +23,9 @@ python3 -I -B evaluation/realworld/dataset.py export --out ../rw-example --id A-
 | [dataset.py](../evaluation/realworld/dataset.py) | **fr-8 默认**，含 248 个保持项和 3 个纠正项 | 251 项 |
 | [dataset_fr7.py](../evaluation/realworld/dataset_fr7.py) | fr-7 兼容基线 | 124 项 |
 
-两个版本的目标及输入一致，评分合同分开管理。记录实验时请注明评分版本。[语义测试](../evaluation/realworld/runner/semantic/)和[运行器](../evaluation/realworld/runner/)仅供评测端使用。可在本地运行全部语义检查。完整修复率还需同一份提交对应的[外置目标回执](../evaluation/realworld/runner/targets/)。
+两个版本的目标及输入一致，评分合同分开管理。记录实验时请注明评分版本。[语义测试](../evaluation/realworld/runner/semantic/)和[运行器](../evaluation/realworld/runner/)仅供评测端使用。
+
+**Miri 目标检查与语义检查分别计入每题判定。** 前者检查指定执行路径上的未定义行为（UB）和运行结果，后者核对功能行为。克隆后可运行 fr-8 的全部 251 个语义子项和 L-038 随原包提供的 6 项目标配置。另有 450 项配置依赖评测端单独保管的测试程序，原因见[测试公开范围](../README.md#测试公开范围)。计算正式修复率还需取得同一提交的[目标测量回执](../evaluation/realworld/runner/targets/)。
 
 ## 来源与完整性
 

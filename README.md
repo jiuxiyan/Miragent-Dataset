@@ -9,6 +9,17 @@
 
 [发布验收与复现步骤](evaluation/VALIDATION.md)列出两套测试的覆盖范围、预期结果和输入隔离检查。
 
+## 测试公开范围
+
+**目标检查**用 Miri 运行修复后的代码，检查指定用例和配置下是否报告未定义行为（UB）、程序是否正常结束，以及结果是否满足规定的条件。通过只说明这些执行路径符合要求。**语义一致性检查**验证修复后应保留的功能和应纠正的行为。每题须通过两类检查的全部必测项才计为修复成功。
+
+| 评测集 | 克隆后可运行的 Miri 目标检查 | 克隆后可运行的语义检查 |
+| --- | --- | --- |
+| Miri 407 | 全部 455 项官方配置 | 全部 407 题 |
+| Real-world 119（fr-8） | 456 项配置中的 6 项，均来自 L-038 的原包测试 | 全部 119 题，共 251 个子项 |
+
+**为什么 Real-world 的部分目标检查单独保管？** 其余 118 题的 450 项配置依赖外置测试程序，其中部分用例可直接触发真实软件中的已知缺陷。为降低这些用例被滥用的风险，评测端单独保管这批程序。仓库公开[配置清单](evaluation/realworld/P5.145/requirements.csv)、[测量要求和回执校验规则](evaluation/realworld/runner/targets/)。每份新提交都要单独测量。已有的回执可用于离线复算同一提交的结果。
+
 ## 从克隆到评测
 
 在仓库根目录运行。核验、导出和离线计分使用 Python 3.9+ 标准库。编译和实测环境为 Apple Silicon macOS，另需 Rustup 和 Xcode 命令行工具。Real-world 的跨架构用例需要 Rosetta。
@@ -51,8 +62,8 @@ python3 -IB "$R/run.py" measure --runtime "$WORK/realworld-runtime" \
   --histories "$R_HISTORY" --out "$WORK/realworld-result" --jobs 2
 ```
 
-- **Miri** 可本地运行 [407 题](Miragent-Miri/index.csv) 的 455 项官方配置和全部语义检查。全量交付时共执行 5,013 次。`score.json` 报告逐题判定、407 题通过率与 406 组宏平均。
-- **Real-world** 可本地运行 [119 题全部 251 项语义检查](evaluation/realworld/runner/semantic/) 和 L-038 自带的 6 项目标配置。`semantics.json` 单独给出语义结果。正式修复率还需要其余 450 项[独立目标测量](evaluation/realworld/runner/targets/)，由同一请求对应的评测端提供。只评语义时可在命令后追加 `--semantic-only`。合并独立测量时可在上述命令追加 `--targets "$STORE" --targets-pin "$PIN"`。有未决题时，`score.json` 中的整体修复率和组宏平均保留为 `null`。
+- **Miri** [407 题](Miragent-Miri/index.csv) 全量交付时共执行 5,013 次。`score.json` 报告逐题判定、407 题通过率与 406 组宏平均。
+- **Real-world** `semantics.json` 单独报告[语义检查](evaluation/realworld/runner/semantic/)结果。只评语义时追加 `--semantic-only`。计算正式修复率时，追加 `--targets "$STORE" --targets-pin "$PIN"` 导入同一请求的[目标测量回执](evaluation/realworld/runner/targets/)。有未决题时，`score.json` 中的整体修复率和组宏平均保留为 `null`。
 
 ## 版本与归档
 
