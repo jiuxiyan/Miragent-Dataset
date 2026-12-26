@@ -1,0 +1,24 @@
+# M-101 · Task requirements
+
+Edit only `src/main.rs`.
+
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Cast to a raw pointer with `x as *const T` or `x as *mut T`. An alias such as `use a::b as c` does not count.
+  - Use a cast `x as T` where the type starts with `_`, as in `f as _`. An alias such as `use a::b as c` does not count.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

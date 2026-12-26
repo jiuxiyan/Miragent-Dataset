@@ -1,0 +1,6 @@
+# Preserve input projections byte-for-byte, including masked whitespace.
+**/inputs/** -text -filter -ident -whitespace
+*.csv -text -filter -ident
+*.json -text -filter -ident
+*.jsonl -text -filter -ident
+README.md text eol=lf

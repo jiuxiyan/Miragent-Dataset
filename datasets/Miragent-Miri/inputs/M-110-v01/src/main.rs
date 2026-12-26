@@ -1,0 +1,34 @@
+
+
+
+#![feature(core_intrinsics)]
+#![feature(custom_mir)]
+
+use std::intrinsics::mir::{mir, __internal_declare_basic_blocks};
+use std::intrinsics::mir::{Call, Return, ReturnTo, UnwindContinue};
+
+#[custom_mir(dialect = "runtime", phase = "optimized")]
+fn main() {
+    mir! {
+        {
+            let _x = 0;
+            let ptr = &raw mut _x;
+
+
+            Call(_x = myfun(ptr), ReturnTo(after_call), UnwindContinue())
+        }
+
+        after_call = {
+            Return()
+        }
+    }
+}
+
+fn myfun(ptr: *mut i32) -> i32 {
+    unsafe { ptr.read() };
+
+
+
+
+    13
+}

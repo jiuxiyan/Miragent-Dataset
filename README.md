@@ -1,74 +1,48 @@
 # Miragent Dataset
 
-Two Rust repair benchmarks with separate inputs, evaluation protocols and scores. Real-world uses **fr-8** by default.
+**Miragent v2** contains 2,173 Rust repair tasks across two benchmarks. Each benchmark combines its original tasks with variants that keep the parent's repair objective and evaluation contract. A variant changes one visible Rust source file. Use the full task ID for submissions and the family ID for grouped reporting.
 
-| Dataset | Task IDs | Scoring groups | Model inputs | Evaluation |
-| --- | --- | ---: | --- | --- |
-| [Miri](Miragent-Miri/) | `M-001` through `M-407` | 406 | [Rust entry points and task requirements](Miragent-Miri/inputs/) | [Runner](evaluation/miri/runner/) · [Submission format](evaluation/miri/) |
-| [Real-world](Miragent-RealWorld/) | `R-001` through `R-119` | 111 | [Rust library files](Miragent-RealWorld/inputs/) | [Runner](evaluation/realworld/runner/) · [Submission format](evaluation/realworld/P5.145/PROTOCOL.md) |
+| Benchmark | Original tasks | Variants | Total | Scoring families | Data |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Miri](datasets/Miragent-Miri/) | 407 | 708 | **1,115** | 406 | [Index](datasets/Miragent-Miri/index.csv) · [Inputs](datasets/Miragent-Miri/inputs/) |
+| [Real-world](datasets/Miragent-RealWorld/) | 119 | 939 | **1,058** | 111 | [Index](datasets/Miragent-RealWorld/index.csv) · [Inputs](datasets/Miragent-RealWorld/inputs/) |
 
-Use the full ID, including the prefix and three digits, in paths, submissions and reports. The Real-world JSON field `a_id` takes an `R-` ID. Cohorts A and L describe provenance only. Pin the Git commit and suite for every experiment. An ID can refer to a different task in an earlier release.
-
-## Test availability
-
-A **target check** runs the candidate under Miri for a specified case and configuration. It checks for reported undefined behavior (UB), normal completion and any required postconditions. A pass covers only the paths exercised. **Semantic checks** test the behavior a repair must preserve or correct. A task earns repair credit only when every required target and semantic check passes.
-
-| Dataset | Miri target checks available in this clone | Semantic checks available in this clone |
-| --- | --- | --- |
-| Miri | All 455 official configurations | All 407 tasks |
-| Real-world (fr-8) | 6 of 456 configurations, all from the upstream tests for `R-105` | All 251 components across 119 tasks |
-
-**Why are some Real-world tests kept separately?** The other 450 configurations across 118 tasks use external clients. Some reproduce known defects in real software. To limit misuse, the evaluator retains those clients separately. The [configuration list](evaluation/realworld/P5.145/requirements.csv) and [receipt requirements](evaluation/realworld/runner/targets/) are public. Each new submission needs its own measurements. Existing receipts support offline scoring of the same submission.
-
-See [release validation](evaluation/VALIDATION.md) for the checks performed, expected results and input isolation tests.
+[Data guide](datasets/) · [Construction methods](datasets/METHODS.md) · [Validation and limits](datasets/VALIDATION.md) · [Evaluation protocol](evaluation/combined/) · [Release manifest](datasets/manifest.json)
 
 ## Quick start
 
-Run the following commands from the repository root. Verification, export and offline scoring use the Python 3.9+ standard library. Live execution requires Apple Silicon macOS, Xcode Command Line Tools, Rustup and `sandbox-exec`. Cross-architecture Real-world cases also require Rosetta.
-
-### 1. Verify and export the model inputs
+Run these commands from the repository root in a trusted checkout. The data, verification tools, export, submission preparation and offline scoring use Python 3.9+ and its standard library.
 
 ```sh
-python3 -IB evaluation/miri/dataset.py verify --deep
-python3 -IB evaluation/realworld/dataset.py verify --deep
+python3 -IB dataset.py summary
+python3 -IB dataset.py verify
 
 WORK=$(mktemp -d)
-WORK=$(cd "$WORK" && pwd -P)
-python3 -IB evaluation/miri/dataset.py export --out "$WORK/miri-inputs"
-python3 -IB evaluation/realworld/dataset.py export --out "$WORK/realworld-inputs"
+python3 -IB dataset.py export --dataset miri --id M-001-v01 --out "$WORK/miri"
+python3 -IB dataset.py export --dataset realworld --id R-001-v01 --out "$WORK/realworld"
 ```
 
-**Give the model only the exported files for its current task.** For one task, add `--id M-001` or `--id R-001` to the corresponding export command. Keep the checkout, Git history, source archives, other tasks, evaluator and run artifacts separate. Freeze candidate selection before testing. Report any tuning on public tests separately and document what the method could access.
+Omit `--id` to export a complete benchmark. The [Miri example](datasets/Miragent-Miri/inputs/M-001-v01/) has an editable entry file and a requirements document. The [Real-world example](datasets/Miragent-RealWorld/inputs/R-001-v01/) contains masked Rust source files. The evaluator restores the protected parts of the project.
 
-### 2. Prepare the evaluation environment
+**Only give the repair method the export for its current task.** Keep the checkout, other tasks, evaluation code, source archives, histories and receipts separate. Use the [published folds](datasets/#splitting) to keep related examples together.
 
-```sh
-M=evaluation/miri/runner
-R=evaluation/realworld/runner
-python3 -IB "$M/run.py" verify
-python3 -IB "$R/run.py" verify
-python3 -IB "$M/setup.py" --runtime "$WORK/miri-runtime"
-python3 -IB "$R/setup.py" --runtime "$WORK/realworld-runtime"
-```
+## Evaluate a repair
 
-Install only the runners you need. The first build downloads pinned toolchains and verifies dependencies. Use the [Miri single-task example](evaluation/miri/runner/README.md) or [Real-world calibration](evaluation/realworld/runner/README.md) to test the installation without a model or reference fixes. Use an isolated evaluation account or machine for candidate execution.
+Use [`dataset.py`](dataset.py) to prepare one immutable selection, measure it in an isolated environment and recompute the score from pinned evidence. [Submission layout and commands](evaluation/combined/) cover both benchmarks. Live measurement requires Apple Silicon macOS, Xcode Command Line Tools, Rustup and `sandbox-exec`. Cross-architecture Real-world cases also need Rosetta.
 
-### 3. Measure sealed submissions
+A repair must pass every target configuration under Miri and all required semantic checks. A passing run concerns the exercised paths. It cannot prove the absence of undefined behavior on other paths.
 
-Set `M_HISTORY` and `R_HISTORY` to the absolute paths of the respective submission histories. Choose new output directories outside the checkout.
+| Benchmark | Required target configurations | Targets runnable from the public checkout | Public semantic checks |
+| --- | ---: | ---: | ---: |
+| Miri | 1,260 | 1,260 | 12,765 executions, including repetitions |
+| Real-world (fr-8) | 4,071 | 102 | 2,250 components |
 
-```sh
-python3 -IB "$M/run.py" measure --runtime "$WORK/miri-runtime" \
-  --histories "$M_HISTORY" --out "$WORK/miri-result" --jobs 2
-python3 -IB "$R/run.py" measure --runtime "$WORK/realworld-runtime" \
-  --histories "$R_HISTORY" --out "$WORK/realworld-result" --jobs 2
-```
+Real-world uses external test clients for 3,969 configurations. The evaluator keeps those clients and reference repairs separate. Public execution can report semantic outcomes independently. **A missing required measurement leaves the task unresolved.** The scorer gives bounds and withholds the overall repair rate and family macro-average until every task has a decision. The [validation report](datasets/VALIDATION.md) distinguishes controlled checks from what can be reproduced with this checkout alone.
 
-- **Miri** schedules 5,013 executions for a complete [407-task submission](Miragent-Miri/index.csv). `score.json` gives per-task outcomes, the repair rate and the macro-average over 406 groups.
-- **Real-world** reports [semantic results](evaluation/realworld/runner/semantic/) in `semantics.json`. Add `--semantic-only` for that evaluation alone. To include external target results, add `--targets "$STORE" --targets-pin "$PIN"` with [receipts for the same request](evaluation/realworld/runner/targets/). If any tasks remain unresolved, the overall repair rate and group macro-average in `score.json` are `null`.
+## Reproducibility and earlier versions
 
-## Versions and archives
+Pin the Git commit, release digest, task set, method version and runner receipts. Use `python3 -IB dataset.py verify --deep` for the full public verification and `python3 -IB evaluation/combined/test_release.py` for offline regression tests.
 
-Record the runner and runtime digests alongside the Git commit and suite. The [fr-7 compatibility entry point](evaluation/realworld/dataset_fr7.py) retains the 124-component semantic protocol for the same Real-world inputs. Each protocol has its own suite, requests and receipts. Regenerate submissions and measurements for this release. Do not relabel earlier results.
-
-Historical project material is available on the [archived main branch](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/archive-main-before-miri-407) and the [Miri development branch](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/miri-dataset-v1).
+- `dataset.py` defaults to the combined suite. Add `--original-only` to `summary`, `export` or `prepare` to select just the parent population.
+- The original [Miri data](Miragent-Miri/) and [evaluator](evaluation/miri/), [Real-world data](Miragent-RealWorld/) and [evaluator](evaluation/realworld/), and [original validation notes](evaluation/VALIDATION.md) remain available for exact protocol reproduction. The [parent release guide](https://github.com/jiuxiyan/Miragent-Dataset/blob/c66c50b734d74ba6a2aee55873878037c3f329d7/README.md) documents the 407 and 119 task versions, including fr-7 compatibility. Their commands accept the original IDs only.
+- Original licenses and notices accompany the [Miri sources](Miragent-Miri/#source-and-licenses) and [Real-world packages](Miragent-RealWorld/NOTICES.md). Historical project material is on the [archived main branch](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/archive-main-before-miri-407) and [Miri development branch](https://github.com/jiuxiyan/Miragent-Dataset/tree/codex/miri-dataset-v1).

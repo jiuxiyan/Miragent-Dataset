@@ -1,0 +1,32 @@
+# M-404 · Task requirements
+
+Edit only `src/main.rs`.
+
+## Required interfaces
+
+Preserve the following interfaces and their original signatures.
+
+- `Trait` — `trait Trait<T> {}`
+  Crate root, immediately followed by the blanket implementation `impl<T>` `Trait<T>` for T {}
+
+- `main` — `fn main()`
+  Crate root
+
+## Required operations
+
+The repaired `main` must still perform each core operation below.
+
+- Perform at least one of the following operations.
+  - Call `mem::transmute(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `transmute(..)`.
+  - Call `std::mem::transmute(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `transmute(..)`.
+  - Call `ptr::from_ref(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `from_ref(..)`.
+  - Call `std::ptr::from_ref(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `from_ref(..)`.
+  - Call `ptr::addr_of(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `addr_of(..)`.
+  - Call `std::ptr::addr_of(..)`. Angle-bracket qualification is allowed. After importing this path with `use`, you may also call `addr_of(..)`.
+  - Cast to a raw pointer with `x as *const T` or `x as *mut T`. An alias such as `use a::b as c` does not count.
+
+## Evaluation
+
+The evaluator runs the repaired program under every official configuration with a fixed Miri toolchain and checks semantic consistency using hidden tests.
+The repaired `main` must return normally. A panic or abort fails even if Miri reports no undefined behavior.
+Preserve the original functionality. Removing the undefined behavior report alone is insufficient. Do not empty `main` or bypass a core operation.

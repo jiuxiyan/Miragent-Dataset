@@ -1,0 +1,89 @@
+{
+  "base_commit": "c66c50b734d74ba6a2aee55873878037c3f329d7",
+  "datasets": {
+    "miri": {
+      "catalogs": {
+        "configurations.jsonl": "9f6237831136f7ec063ebe5fca378b5b221cb48d32a95c660158f0fab15806a8",
+        "files.jsonl": "9641a5d9bc38c769eed1ea1c405d533f8fbda6f3dc951fa62c2c31fa86063883",
+        "index.csv": "de0005be2ed8370db670274652b9d0523d8584681f999cda8a36c55e494283b9"
+      },
+      "counts": {
+        "covered_parents": 407,
+        "families": 406,
+        "folds": {
+          "1": 223,
+          "2": 222,
+          "3": 224,
+          "4": 223,
+          "5": 223
+        },
+        "input_groups": 1113,
+        "inputs": 2288,
+        "isolation_groups": 309,
+        "operators": {
+          "CF": 39,
+          "COMB": 59,
+          "IC": 29,
+          "SM": 25,
+          "SS": 448,
+          "VR": 61,
+          "XF": 47
+        },
+        "originals": 407,
+        "public_targets": 1260,
+        "semantic_checks": 12765,
+        "split_units": 406,
+        "targets": 1260,
+        "tasks": 1115,
+        "variants": 708
+      },
+      "metadata": {
+        "LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+        "LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+        "inputs.jsonl": "497ffc2b16cfe8ca467868a6bb3db363568a1f3a6ea2729411e1d5a666a50368"
+      },
+      "tree": "394911484c9e28f2b05c2042ed71f0edaa3a4b4301af8d60a2de4c1af56e09e3"
+    },
+    "realworld": {
+      "catalogs": {
+        "configurations.jsonl": "000fd2faa4b10dbd05f8b1dcb2ce116d0c287cc8baf66c0bdc05e8628b69e26b",
+        "files.jsonl": "21f6bb5f84251a857a3d2b7cf7ed575bc4890969d1190e74d1cb4c97c1b4965c",
+        "index.csv": "f24a7499ea815e8e5c20c7022109cc6f963cbfbd11667e691f91e99bf9dd1d19"
+      },
+      "counts": {
+        "covered_parents": 112,
+        "families": 111,
+        "folds": {
+          "1": 315,
+          "2": 172,
+          "3": 220,
+          "4": 190,
+          "5": 161
+        },
+        "input_groups": 1051,
+        "inputs": 24587,
+        "isolation_groups": 97,
+        "operators": {
+          "CF": 289,
+          "COMB": 85,
+          "FR": 10,
+          "IC": 7,
+          "SM": 70,
+          "SS": 351,
+          "VR": 29,
+          "XF": 98
+        },
+        "originals": 119,
+        "public_targets": 102,
+        "semantic_checks": 2250,
+        "split_units": 104,
+        "targets": 4071,
+        "tasks": 1058,
+        "variants": 939
+      },
+      "metadata": {},
+      "tree": "052e5c65bf2ace1ff36a3aa3778023d1bfbd32191255482fedc312d2d25d5511"
+    }
+  },
+  "version": "miragent-v2"
+}
